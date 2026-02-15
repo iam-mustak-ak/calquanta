@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>All Tools Directory | FinCalc Central</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Manrope', sans-serif; }
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display transition-colors duration-200">
+<!-- Top Navigation Bar -->
+<nav class="sticky top-0 z-50 bg-white/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-primary/10 dark:border-primary/20">
+<div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
+<span class="material-icons-round text-white text-xl">calculate</span>
+</div>
+<span class="text-xl font-bold tracking-tight bg-gradient-to-r from-primary to-blue-600 bg-clip-text text-transparent">FinCalc</span>
+</div>
+<div class="hidden md:flex items-center flex-1 max-w-md mx-8">
+<div class="relative w-full">
+<span class="material-icons-round absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+<input class="w-full bg-slate-100 dark:bg-slate-800 border-none rounded-lg pl-10 pr-4 py-2 focus:ring-2 focus:ring-primary/50 text-sm" placeholder="Search for calculators..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-slate-500 hover:text-primary transition-colors flex items-center gap-1 text-sm font-medium">
+<span class="material-icons-round text-lg">history</span>
+<span class="hidden sm:inline">Recently Used</span>
+</button>
+<button class="bg-primary text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-primary/90 transition-all shadow-sm shadow-primary/20">
+                    Sign In
+                </button>
+</div>
+</div>
+</nav>
+<main class="max-w-7xl mx-auto px-4 py-8 flex flex-col md:flex-row gap-8">
+<!-- Sidebar Filter -->
+<aside class="w-full md:w-64 flex-shrink-0">
+<div class="sticky top-24 space-y-8">
+<div>
+<h2 class="text-xs font-bold uppercase tracking-widest text-slate-400 mb-4">Categories</h2>
+<nav class="space-y-1">
+<a class="group flex items-center justify-between px-3 py-2 bg-primary/10 text-primary rounded-lg font-semibold transition-all" href="#">
+<div class="flex items-center gap-3">
+<span class="material-icons-round text-[20px]">grid_view</span>
+<span>All Tools</span>
+</div>
+<span class="text-xs bg-primary/20 px-2 py-0.5 rounded-full">24</span>
+</a>
+<a class="group flex items-center justify-between px-3 py-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg text-slate-600 dark:text-slate-400 transition-all" href="#">
+<div class="flex items-center gap-3">
+<span class="material-icons-round text-[20px]">home</span>
+<span>Loans</span>
+</div>
+<span class="text-xs bg-slate-200 dark:bg-slate-700 px-2 py-0.5 rounded-full">8</span>
+</a>
+<a class="group flex items-center justify-between px-3 py-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg text-slate-600 dark:text-slate-400 transition-all" href="#">
+<div class="flex items-center gap-3">
+<span class="material-icons-round text-[20px]">trending_up</span>
+<span>Investments</span>
+</div>
+<span class="text-xs bg-slate-200 dark:bg-slate-700 px-2 py-0.5 rounded-full">6</span>
+</a>
+<a class="group flex items-center justify-between px-3 py-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg text-slate-600 dark:text-slate-400 transition-all" href="#">
+<div class="flex items-center gap-3">
+<span class="material-icons-round text-[20px]">savings</span>
+<span>Savings</span>
+</div>
+<span class="text-xs bg-slate-200 dark:bg-slate-700 px-2 py-0.5 rounded-full">5</span>
+</a>
+<a class="group flex items-center justify-between px-3 py-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg text-slate-600 dark:text-slate-400 transition-all" href="#">
+<div class="flex items-center gap-3">
+<span class="material-icons-round text-[20px]">receipt_long</span>
+<span>Taxes</span>
+</div>
+<span class="text-xs bg-slate-200 dark:bg-slate-700 px-2 py-0.5 rounded-full">5</span>
+</a>
+</nav>
+</div>
+<div>
+<h2 class="text-xs font-bold uppercase tracking-widest text-slate-400 mb-4">Quick Filters</h2>
+<div class="space-y-2">
+<label class="flex items-center gap-2 cursor-pointer group">
+<input class="rounded border-slate-300 text-primary focus:ring-primary" type="checkbox"/>
+<span class="text-sm text-slate-600 dark:text-slate-400 group-hover:text-primary transition-colors">Most Popular</span>
+</label>
+<label class="flex items-center gap-2 cursor-pointer group">
+<input class="rounded border-slate-300 text-primary focus:ring-primary" type="checkbox"/>
+<span class="text-sm text-slate-600 dark:text-slate-400 group-hover:text-primary transition-colors">Recently Added</span>
+</label>
+<label class="flex items-center gap-2 cursor-pointer group">
+<input class="rounded border-slate-300 text-primary focus:ring-primary" type="checkbox"/>
+<span class="text-sm text-slate-600 dark:text-slate-400 group-hover:text-primary transition-colors">Favorites</span>
+</label>
+</div>
+</div>
+<div class="p-4 bg-gradient-to-br from-primary to-blue-700 rounded-xl text-white">
+<p class="text-sm font-bold mb-1">Need a custom tool?</p>
+<p class="text-xs opacity-80 mb-3">Suggest a calculator and we'll build it for you.</p>
+<button class="w-full py-2 bg-white text-primary text-xs font-bold rounded-lg hover:bg-opacity-90 transition-all">Request Feature</button>
+</div>
+</div>
+</aside>
+<!-- Main Content Grid -->
+<section class="flex-1">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between mb-8 gap-4">
+<div>
+<h1 class="text-3xl font-extrabold text-slate-900 dark:text-white">Financial Directory</h1>
+<p class="text-slate-500 dark:text-slate-400 mt-1">Explore our suite of SEO-optimized financial calculators.</p>
+</div>
+<div class="flex items-center gap-2">
+<button class="flex items-center gap-2 px-3 py-2 border border-slate-200 dark:border-slate-700 rounded-lg text-sm font-medium hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+<span class="material-icons-round text-sm">download</span>
+                        Export PDF
+                    </button>
+<select class="px-3 py-2 border border-slate-200 dark:border-slate-700 rounded-lg text-sm font-medium bg-white dark:bg-slate-900 focus:ring-primary">
+<option>Sort by: Default</option>
+<option>Newest first</option>
+<option>Most Used</option>
+</select>
+</div>
+</div>
+<!-- Categories Sections -->
+<div class="space-y-12">
+<!-- Category: Loans -->
+<div class="category-block">
+<div class="flex items-center gap-2 mb-6 border-b border-slate-200 dark:border-slate-800 pb-2">
+<span class="material-icons-round text-primary">home</span>
+<h2 class="text-xl font-bold">Loan Calculators</h2>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
+<!-- Card 1 -->
+<div class="group bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-primary/50 hover:shadow-xl hover:shadow-primary/5 transition-all relative">
+<button class="absolute top-4 right-4 text-slate-300 hover:text-yellow-400 transition-colors">
+<span class="material-icons-round">star_outline</span>
+</button>
+<div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center text-primary mb-4">
+<span class="material-icons-round">home</span>
+</div>
+<h3 class="text-lg font-bold mb-2 group-hover:text-primary transition-colors">Mortgage Calculator</h3>
+<p class="text-sm text-slate-500 dark:text-slate-400 mb-6 line-clamp-2">Calculate your monthly payments, interest, and payoff date for your home loan.</p>
+<div class="flex items-center justify-between">
+<span class="text-[10px] font-bold uppercase tracking-widest text-slate-400 px-2 py-1 bg-slate-100 dark:bg-slate-800 rounded">Loan</span>
+<a class="text-sm font-bold text-primary flex items-center gap-1 group/btn" href="#">
+                                    Open Tool
+                                    <span class="material-icons-round text-sm transform group-hover/btn:translate-x-1 transition-transform">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="group bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-primary/50 hover:shadow-xl hover:shadow-primary/5 transition-all relative">
+<button class="absolute top-4 right-4 text-slate-300 hover:text-yellow-400 transition-colors">
+<span class="material-icons-round">star_outline</span>
+</button>
+<div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center text-primary mb-4">
+<span class="material-icons-round">directions_car</span>
+</div>
+<h3 class="text-lg font-bold mb-2 group-hover:text-primary transition-colors">Auto Loan Estimator</h3>
+<p class="text-sm text-slate-500 dark:text-slate-400 mb-6 line-clamp-2">Plan your car purchase with breakdown of interest rates and trade-in values.</p>
+<div class="flex items-center justify-between">
+<span class="text-[10px] font-bold uppercase tracking-widest text-slate-400 px-2 py-1 bg-slate-100 dark:bg-slate-800 rounded">Loan</span>
+<a class="text-sm font-bold text-primary flex items-center gap-1 group/btn" href="#">
+                                    Open Tool
+                                    <span class="material-icons-round text-sm transform group-hover/btn:translate-x-1 transition-transform">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="group bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-primary/50 hover:shadow-xl hover:shadow-primary/5 transition-all relative">
+<button class="absolute top-4 right-4 text-slate-300 hover:text-yellow-400 transition-colors">
+<span class="material-icons-round">star_outline</span>
+</button>
+<div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center text-primary mb-4">
+<span class="material-icons-round">table_chart</span>
+</div>
+<h3 class="text-lg font-bold mb-2 group-hover:text-primary transition-colors">Amortization Schedule</h3>
+<p class="text-sm text-slate-500 dark:text-slate-400 mb-6 line-clamp-2">Visualize your loan repayment timeline and see how much you pay in interest.</p>
+<div class="flex items-center justify-between">
+<span class="text-[10px] font-bold uppercase tracking-widest text-slate-400 px-2 py-1 bg-slate-100 dark:bg-slate-800 rounded">Analysis</span>
+<a class="text-sm font-bold text-primary flex items-center gap-1 group/btn" href="#">
+                                    Open Tool
+                                    <span class="material-icons-round text-sm transform group-hover/btn:translate-x-1 transition-transform">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+<!-- Category: Investments -->
+<div class="category-block">
+<div class="flex items-center gap-2 mb-6 border-b border-slate-200 dark:border-slate-800 pb-2">
+<span class="material-icons-round text-primary">trending_up</span>
+<h2 class="text-xl font-bold">Investment Strategies</h2>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
+<!-- Card 4 -->
+<div class="group bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-primary/50 hover:shadow-xl hover:shadow-primary/5 transition-all relative">
+<button class="absolute top-4 right-4 text-slate-300 hover:text-yellow-400 transition-colors">
+<span class="material-icons-round">star_outline</span>
+</button>
+<div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center text-primary mb-4">
+<span class="material-icons-round">insights</span>
+</div>
+<h3 class="text-lg font-bold mb-2 group-hover:text-primary transition-colors">Compound Interest</h3>
+<p class="text-sm text-slate-500 dark:text-slate-400 mb-6 line-clamp-2">See how your money grows over time with the power of compounding interest.</p>
+<div class="flex items-center justify-between">
+<span class="text-[10px] font-bold uppercase tracking-widest text-slate-400 px-2 py-1 bg-slate-100 dark:bg-slate-800 rounded">Growth</span>
+<a class="text-sm font-bold text-primary flex items-center gap-1 group/btn" href="#">
+                                    Open Tool
+                                    <span class="material-icons-round text-sm transform group-hover/btn:translate-x-1 transition-transform">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Card 5 -->
+<div class="group bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-primary/50 hover:shadow-xl hover:shadow-primary/5 transition-all relative">
+<button class="absolute top-4 right-4 text-slate-300 hover:text-yellow-400 transition-colors">
+<span class="material-icons-round text-yellow-500">star</span>
+</button>
+<div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center text-primary mb-4">
+<span class="material-icons-round">account_balance_wallet</span>
+</div>
+<h3 class="text-lg font-bold mb-2 group-hover:text-primary transition-colors">401k Retirement Planner</h3>
+<p class="text-sm text-slate-500 dark:text-slate-400 mb-6 line-clamp-2">Project your retirement nest egg based on current contributions and market returns.</p>
+<div class="flex items-center justify-between">
+<span class="text-[10px] font-bold uppercase tracking-widest text-slate-400 px-2 py-1 bg-slate-100 dark:bg-slate-800 rounded">Retirement</span>
+<a class="text-sm font-bold text-primary flex items-center gap-1 group/btn" href="#">
+                                    Open Tool
+                                    <span class="material-icons-round text-sm transform group-hover/btn:translate-x-1 transition-transform">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Card 6 -->
+<div class="group bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-primary/50 hover:shadow-xl hover:shadow-primary/5 transition-all relative">
+<button class="absolute top-4 right-4 text-slate-300 hover:text-yellow-400 transition-colors">
+<span class="material-icons-round">star_outline</span>
+</button>
+<div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center text-primary mb-4">
+<span class="material-icons-round">show_chart</span>
+</div>
+<h3 class="text-lg font-bold mb-2 group-hover:text-primary transition-colors">Stock Profit Calculator</h3>
+<p class="text-sm text-slate-500 dark:text-slate-400 mb-6 line-clamp-2">Calculate gains or losses on stock trades after accounting for broker commissions.</p>
+<div class="flex items-center justify-between">
+<span class="text-[10px] font-bold uppercase tracking-widest text-slate-400 px-2 py-1 bg-slate-100 dark:bg-slate-800 rounded">Stock</span>
+<a class="text-sm font-bold text-primary flex items-center gap-1 group/btn" href="#">
+                                    Open Tool
+                                    <span class="material-icons-round text-sm transform group-hover/btn:translate-x-1 transition-transform">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+<!-- Category: Savings -->
+<div class="category-block">
+<div class="flex items-center gap-2 mb-6 border-b border-slate-200 dark:border-slate-800 pb-2">
+<span class="material-icons-round text-primary">savings</span>
+<h2 class="text-xl font-bold">Savings &amp; Budget</h2>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
+<!-- Card 7 -->
+<div class="group bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-primary/50 hover:shadow-xl hover:shadow-primary/5 transition-all relative">
+<div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center text-primary mb-4">
+<span class="material-icons-round">emergency</span>
+</div>
+<h3 class="text-lg font-bold mb-2 group-hover:text-primary transition-colors">Emergency Fund Calc</h3>
+<p class="text-sm text-slate-500 dark:text-slate-400 mb-6 line-clamp-2">Find out exactly how much you need to save to cover 3-6 months of expenses.</p>
+<div class="flex items-center justify-between">
+<span class="text-[10px] font-bold uppercase tracking-widest text-slate-400 px-2 py-1 bg-slate-100 dark:bg-slate-800 rounded">Safety</span>
+<a class="text-sm font-bold text-primary flex items-center gap-1 group/btn" href="#">
+                                    Open Tool
+                                    <span class="material-icons-round text-sm transform group-hover/btn:translate-x-1 transition-transform">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- More cards could follow the same pattern -->
+</div>
+</div>
+</div>
+<!-- SEO Footer Content Section -->
+<div class="mt-20 border-t border-slate-200 dark:border-slate-800 pt-12 text-slate-600 dark:text-slate-400 leading-relaxed">
+<h2 class="text-xl font-bold text-slate-900 dark:text-white mb-4">Your Comprehensive Financial Resource</h2>
+<p class="mb-4">
+                    FinCalc provides a suite of advanced financial tools designed for precision and ease of use. Whether you're looking to calculate complex <strong>mortgage amortization schedules</strong>, project your <strong>retirement growth</strong>, or simply manage your <strong>monthly savings goals</strong>, our directory is organized to help you find the right tool instantly.
+                </p>
+<p class="mb-4">
+                    Our calculators are built using industry-standard formulas to ensure accuracy. We offer export features that allow users to download their calculation results in PDF or CSV formats, making it easy to share data with financial advisors or keep for personal records.
+                </p>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-8">
+<div>
+<h4 class="font-bold text-slate-900 dark:text-white mb-2 text-sm uppercase">Quick Links</h4>
+<ul class="text-xs space-y-2">
+<li><a class="hover:text-primary" href="#">About Us</a></li>
+<li><a class="hover:text-primary" href="#">Contact Support</a></li>
+<li><a class="hover:text-primary" href="#">Privacy Policy</a></li>
+<li><a class="hover:text-primary" href="#">Terms of Service</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-bold text-slate-900 dark:text-white mb-2 text-sm uppercase">Resources</h4>
+<ul class="text-xs space-y-2">
+<li><a class="hover:text-primary" href="#">Finance Blog</a></li>
+<li><a class="hover:text-primary" href="#">Tax Guides</a></li>
+<li><a class="hover:text-primary" href="#">Investment FAQ</a></li>
+<li><a class="hover:text-primary" href="#">Loan Glossary</a></li>
+</ul>
+</div>
+<div class="col-span-2">
+<h4 class="font-bold text-slate-900 dark:text-white mb-2 text-sm uppercase">Newsletter</h4>
+<p class="text-xs mb-3">Get monthly financial tips and new tool updates.</p>
+<div class="flex gap-2">
+<input class="flex-1 bg-slate-100 dark:bg-slate-800 border-none rounded-lg text-xs py-2 px-3 focus:ring-1 focus:ring-primary" placeholder="Email address" type="email"/>
+<button class="bg-primary text-white text-xs px-4 py-2 rounded-lg font-bold">Subscribe</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Map/Location Footer Visual -->
+<div class="w-full h-48 mt-12 overflow-hidden relative grayscale opacity-40 dark:invert">
+<img alt="Map view" class="w-full h-full object-cover" data-alt="Monochrome map texture background" data-location="Global Finance Map" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAndpeEpOFqNKOIvujnaPyaxt49Pd4gseUebL--DVC80bo71yn-OSFB9pxUh-0c_8PgIGTL7XAT14PRH3NAb2PBaLu5jXemg5F1W1bMbVDFh2bTeG2Tl6S1HEgLK266lFhLcEtANpQfPg2wvNsiZTxafKEFMH8-lWj4fqRq_T1874Xe6CyXE7w21ewffyq1oUnijJRehid246auaiY4ZaONh9-JVWWWyMGt7TWZJ_tmEhG4TqBPRuKzJE04lmlLUPhYfytmN8lqvHXZ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background-light dark:from-background-dark to-transparent"></div>
+</div>
+<!-- Final Footer -->
+<footer class="bg-white dark:bg-slate-950 py-8 border-t border-slate-200 dark:border-slate-800">
+<div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-4">
+<p class="text-xs text-slate-500">© 2024 FinCalc Directory. All financial calculations are for estimation purposes only.</p>
+<div class="flex items-center gap-6">
+<a class="text-slate-400 hover:text-primary transition-colors" href="#"><span class="material-icons-round text-xl">facebook</span></a>
+<a class="text-slate-400 hover:text-primary transition-colors" href="#"><span class="material-icons-round text-xl">alternate_email</span></a>
+<a class="text-slate-400 hover:text-primary transition-colors" href="#"><span class="material-icons-round text-xl">share</span></a>
+</div>
+</div>
+</footer>
+</body></html>
