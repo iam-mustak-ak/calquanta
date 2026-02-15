@@ -1,15 +1,23 @@
-import { Button } from "@workspace/ui/components/button"
+import { FinalCTA } from "@/components/landing/FinalCTA";
+import { Footer } from "@/components/landing/Footer";
+import { Header } from "@/components/landing/Header";
+import { HeroSection } from "@/components/landing/HeroSection";
+import { HowItWorks } from "@/components/landing/HowItWorks";
+import { PopularTools } from "@/components/landing/PopularTools";
+import { TrustStats } from "@/components/landing/TrustStats";
 
 export default function Page() {
-  return (
-    <div className="flex items-center justify-center min-h-svh">
-      <div className="flex flex-col items-center justify-center gap-4">
-        <h1 className="text-2xl font-bold">Hello World</h1>
-        <div className="flex gap-2">
-          <Button>Button</Button>
-          <Button variant="outline">Outline</Button>
+    return (
+        <div className="bg-bg-light dark:bg-bg-dark text-[#0d141b] selection:bg-brand/30 min-h-screen font-sans">
+            <Header />
+            <main>
+                <HeroSection />
+                <TrustStats />
+                <PopularTools />
+                <HowItWorks />
+                <FinalCTA />
+            </main>
+            <Footer />
         </div>
-      </div>
-    </div>
-  )
+    );
 }
