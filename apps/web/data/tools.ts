@@ -82,6 +82,6 @@ export const toolsData: Tool[] = [
             "Find out exactly how much you need to save to cover 3-6 months of expenses.",
         icon: ShieldAlert,
         category: "Safety",
-        href: "#",
+        href: "/tools/emergency-fund-calculator",
     },
 ];

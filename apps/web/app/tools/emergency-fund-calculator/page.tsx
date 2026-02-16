@@ -1,0 +1,59 @@
+import { EmergencyFundCalculator } from "@/components/calculators/EmergencyFundCalculator";
+import { Footer } from "@/components/landing/Footer";
+import { Header } from "@/components/landing/Header";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+    title: "Emergency Fund Calculator | CalQuanta",
+    description:
+        "Determine how much you need to save for emergencies. Calculate your 3-6 month safety net based on your monthly expenses.",
+    openGraph: {
+        title: "Emergency Fund Calculator | CalQuanta",
+        description:
+            "Determine how much you need to save for emergencies. Calculate your 3-6 month safety net based on your monthly expenses.",
+        type: "website",
+        url: "https://calquanta.com/tools/emergency-fund-calculator",
+    },
+};
+
+export default function EmergencyFundCalculatorPage() {
+    const jsonLd = {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        name: "CalQuanta Emergency Fund Calculator",
+        applicationCategory: "FinanceApplication",
+        operatingSystem: "Web",
+        offers: {
+            "@type": "Offer",
+            price: "0",
+            priceCurrency: "USD",
+        },
+        description:
+            "A free tool to help you calculate and plan your emergency fund savings goal based on monthly expenses.",
+        featureList: [
+            "Monthly Expense Breakdown",
+            "Customizable Target Duration (1-12 months)",
+            "Savings Progress Tracking",
+            "Shortfall Analysis",
+            "Visual Progress Indicator",
+        ],
+    };
+
+    return (
+        <div className="bg-bg-light dark:bg-bg-dark text-slate-900 dark:text-slate-100 font-sans min-h-screen flex flex-col">
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+            />
+            <div className="print:hidden">
+                <Header />
+            </div>
+            <main className="flex-1">
+                <EmergencyFundCalculator />
+            </main>
+            <div className="print:hidden">
+                <Footer />
+            </div>
+        </div>
+    );
+}
