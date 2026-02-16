@@ -1,7 +1,41 @@
+import { cn } from "@workspace/ui/lib/utils";
 import { Grid, Home, PiggyBank, Receipt, TrendingUp } from "lucide-react";
 import Link from "next/link";
 
-export function ToolsSidebar() {
+interface ToolsSidebarProps {
+    onCategorySelect?: (category: string) => void;
+    activeCategory?: string;
+}
+
+export function ToolsSidebar({
+    onCategorySelect,
+    activeCategory = "All",
+}: ToolsSidebarProps) {
+    const handleCategoryClick = (category: string) => (e: React.MouseEvent) => {
+        if (onCategorySelect) {
+            e.preventDefault();
+            onCategorySelect(category);
+        }
+    };
+
+    const getLinkClass = (category: string) => {
+        const isActive = activeCategory === category;
+        return cn(
+            "group flex items-center justify-between px-3 py-2 rounded-lg transition-all",
+            isActive
+                ? "bg-brand/10 text-brand font-semibold"
+                : "hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-400",
+        );
+    };
+
+    const getBadgeClass = (category: string) => {
+        const isActive = activeCategory === category;
+        return cn(
+            "text-xs px-2 py-0.5 rounded-full",
+            isActive ? "bg-brand/20" : "bg-slate-200 dark:bg-slate-700",
+        );
+    };
+
     return (
         <aside className="w-full md:w-64 shrink-0">
             <div className="sticky top-24 space-y-8">
@@ -11,64 +45,59 @@ export function ToolsSidebar() {
                     </h2>
                     <nav className="space-y-1">
                         <Link
-                            className="group flex items-center justify-between px-3 py-2 bg-brand/10 text-brand rounded-lg font-semibold transition-all"
+                            className={getLinkClass("All")}
                             href="/tools"
+                            onClick={handleCategoryClick("All")}
                         >
                             <div className="flex items-center gap-3">
                                 <Grid className="w-5 h-5" />
                                 <span>All Tools</span>
                             </div>
-                            <span className="text-xs bg-brand/20 px-2 py-0.5 rounded-full">
-                                24
-                            </span>
+                            <span className={getBadgeClass("All")}>24</span>
                         </Link>
                         <Link
-                            className="group flex items-center justify-between px-3 py-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg text-slate-600 dark:text-slate-400 transition-all"
+                            className={getLinkClass("Loan")}
                             href="#"
+                            onClick={handleCategoryClick("Loan")}
                         >
                             <div className="flex items-center gap-3">
                                 <Home className="w-5 h-5" />
                                 <span>Loans</span>
                             </div>
-                            <span className="text-xs bg-slate-200 dark:bg-slate-700 px-2 py-0.5 rounded-full">
-                                8
-                            </span>
+                            <span className={getBadgeClass("Loan")}>8</span>
                         </Link>
                         <Link
-                            className="group flex items-center justify-between px-3 py-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg text-slate-600 dark:text-slate-400 transition-all"
+                            className={getLinkClass("Growth")}
                             href="#"
+                            onClick={handleCategoryClick("Growth")}
                         >
                             <div className="flex items-center gap-3">
                                 <TrendingUp className="w-5 h-5" />
                                 <span>Investments</span>
                             </div>
-                            <span className="text-xs bg-slate-200 dark:bg-slate-700 px-2 py-0.5 rounded-full">
-                                6
-                            </span>
+                            <span className={getBadgeClass("Growth")}>6</span>
                         </Link>
                         <Link
-                            className="group flex items-center justify-between px-3 py-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg text-slate-600 dark:text-slate-400 transition-all"
+                            className={getLinkClass("Safety")}
                             href="#"
+                            onClick={handleCategoryClick("Safety")}
                         >
                             <div className="flex items-center gap-3">
                                 <PiggyBank className="w-5 h-5" />
                                 <span>Savings</span>
                             </div>
-                            <span className="text-xs bg-slate-200 dark:bg-slate-700 px-2 py-0.5 rounded-full">
-                                5
-                            </span>
+                            <span className={getBadgeClass("Safety")}>5</span>
                         </Link>
                         <Link
-                            className="group flex items-center justify-between px-3 py-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg text-slate-600 dark:text-slate-400 transition-all"
+                            className={getLinkClass("Tax")}
                             href="#"
+                            onClick={handleCategoryClick("Tax")}
                         >
                             <div className="flex items-center gap-3">
                                 <Receipt className="w-5 h-5" />
                                 <span>Taxes</span>
                             </div>
-                            <span className="text-xs bg-slate-200 dark:bg-slate-700 px-2 py-0.5 rounded-full">
-                                5
-                            </span>
+                            <span className={getBadgeClass("Tax")}>5</span>
                         </Link>
                     </nav>
                 </div>

@@ -1,0 +1,87 @@
+import {
+    Car,
+    Home,
+    LineChart,
+    LucideIcon,
+    ShieldAlert,
+    TableProperties,
+    TrendingUp,
+    Wallet,
+} from "lucide-react";
+
+export type ToolCategory =
+    | "Loan"
+    | "Analysis"
+    | "Growth"
+    | "Retirement"
+    | "Stock"
+    | "Safety";
+
+export interface Tool {
+    title: string;
+    description: string;
+    icon: LucideIcon;
+    category: ToolCategory;
+    href: string;
+    rating?: boolean;
+}
+
+export const toolsData: Tool[] = [
+    {
+        title: "Mortgage Calculator",
+        description:
+            "Calculate your monthly payments, interest, and payoff date for your home loan.",
+        icon: Home,
+        category: "Loan",
+        href: "/tools/mortgage-calculator",
+    },
+    {
+        title: "Auto Loan Estimator",
+        description:
+            "Plan your car purchase with breakdown of interest rates and trade-in values.",
+        icon: Car,
+        category: "Loan",
+        href: "#",
+    },
+    {
+        title: "Amortization Schedule",
+        description:
+            "Visualize your loan repayment timeline and see how much you pay in interest.",
+        icon: TableProperties,
+        category: "Analysis",
+        href: "#",
+    },
+    {
+        title: "Compound Interest",
+        description:
+            "See how your money grows over time with the power of compounding interest.",
+        icon: LineChart,
+        category: "Growth",
+        href: "#",
+    },
+    {
+        title: "401k Retirement Planner",
+        description:
+            "Project your retirement nest egg based on current contributions and market returns.",
+        icon: Wallet,
+        category: "Retirement",
+        href: "#",
+        rating: true,
+    },
+    {
+        title: "Stock Profit Calculator",
+        description:
+            "Calculate gains or losses on stock trades after accounting for broker commissions.",
+        icon: TrendingUp,
+        category: "Stock",
+        href: "#",
+    },
+    {
+        title: "Emergency Fund Calc",
+        description:
+            "Find out exactly how much you need to save to cover 3-6 months of expenses.",
+        icon: ShieldAlert,
+        category: "Safety",
+        href: "#",
+    },
+];

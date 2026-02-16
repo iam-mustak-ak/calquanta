@@ -1,7 +1,12 @@
 "use client";
 
-import { calculateMortgage, MortgageInput } from "@workspace/financial-engines";
-import { ArrowLeft, ChevronRight, Download, FileText } from "lucide-react";
+import { exportToCSV, exportToPDF } from "@/lib/exports";
+import {
+    AmortizationPayment,
+    calculateMortgage,
+    MortgageInput,
+} from "@workspace/financial-engines";
+import { ArrowLeft, ChevronRight, Download, FileText, X } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from "recharts";
@@ -24,7 +29,7 @@ export function MortgageCalculator() {
     const [downPaymentPercent, setDownPaymentPercent] = useState(16.6); // Approx
 
     const [otherInput, setOtherInput] = useState<
-        Omit<MortgageInput, "loanAmount">
+        Omit<MortgageInput, "loanAmount" | "startDate">
     >({
         interestRate: 6.5,
         loanTermYears: 30,
@@ -34,10 +39,13 @@ export function MortgageCalculator() {
         hoaFees: 0,
     });
 
+    const [isFullTableOpen, setIsFullTableOpen] = useState(false);
+
     // Calculate full input object
     const input: MortgageInput = {
         ...otherInput,
         loanAmount: homePrice - downPayment,
+        startDate: new Date(), // Pass current date explicitly
     };
 
     // Calculate result synchronously (or memoized)
@@ -95,6 +103,60 @@ export function MortgageCalculator() {
         },
     ];
 
+    const handleExportCSV = () => {
+        const headers = [
+            "Payment #",
+            "Date",
+            "Interest",
+            "Principal",
+            "Balance",
+            "Total Payment",
+        ];
+
+        exportToCSV(
+            "amortization-schedule.csv",
+            headers,
+            result.amortizationSchedule,
+            (payment: AmortizationPayment) => [
+                payment.paymentNumber,
+                payment.paymentDate.toLocaleDateString(),
+                payment.interestPayload,
+                payment.principalPayload,
+                payment.remainingBalance,
+                payment.totalPayment,
+            ],
+        );
+    };
+
+    const handleDownloadPDF = () => {
+        const headers = ["#", "Date", "Interest", "Principal", "Balance"];
+
+        const summary = [
+            { label: "Home Price", value: formatCurrency(homePrice) },
+            { label: "Loan Amount", value: formatCurrency(input.loanAmount) },
+            { label: "Interest Rate", value: `${input.interestRate}%` },
+            {
+                label: "Monthly Payment",
+                value: formatCurrency(result.totalMonthlyPayment),
+            },
+        ];
+
+        exportToPDF(
+            "mortgage-report.pdf",
+            "Mortgage Amortization Schedule",
+            headers,
+            result.amortizationSchedule,
+            (payment: AmortizationPayment) => [
+                payment.paymentNumber.toString(),
+                payment.paymentDate.toLocaleDateString(),
+                formatCurrency(payment.interestPayload),
+                formatCurrency(payment.principalPayload),
+                formatCurrency(payment.remainingBalance),
+            ],
+            summary,
+        );
+    };
+
     return (
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
             <header className="mb-10 text-center md:text-left">
@@ -123,9 +185,22 @@ export function MortgageCalculator() {
                                 <label className="text-sm font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
                                     Home Price
                                 </label>
-                                <span className="text-xl font-extrabold text-brand">
-                                    {formatCurrency(homePrice)}
-                                </span>
+
+                                <div className="relative w-40">
+                                    <span className="absolute left-3 top-2.5 text-brand font-extrabold text-sm">
+                                        $
+                                    </span>
+                                    <input
+                                        type="number"
+                                        value={homePrice}
+                                        onChange={(e) =>
+                                            handleHomePriceChange(
+                                                Number(e.target.value),
+                                            )
+                                        }
+                                        className="w-full pl-6 pr-3 py-2 text-right text-xl font-extrabold text-brand bg-transparent border border-transparent hover:border-slate-200 dark:hover:border-slate-700 focus:border-brand rounded transition-colors outline-none"
+                                    />
+                                </div>
                             </div>
                             <input
                                 type="range"
@@ -309,8 +384,8 @@ export function MortgageCalculator() {
                 <div className="lg:col-span-7 space-y-8">
                     <div className="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-brand/10 p-6 md:p-8">
                         <div className="flex flex-col md:flex-row items-center gap-10">
-                            <div className="w-full h-64 md:w-1/2">
-                                <ResponsiveContainer width="100%" height="100%">
+                            <div className="w-full h-64 md:w-1/2 min-w-[200px] relative">
+                                <ResponsiveContainer>
                                     <PieChart>
                                         <Pie
                                             data={chartData}
@@ -431,7 +506,10 @@ export function MortgageCalculator() {
                             <h3 className="font-bold text-slate-900 dark:text-white">
                                 Amortization Schedule Preview
                             </h3>
-                            <button className="text-brand text-sm font-semibold flex items-center gap-1 hover:underline">
+                            <button
+                                onClick={() => setIsFullTableOpen(true)}
+                                className="text-brand text-sm font-semibold flex items-center gap-1 hover:underline cursor-pointer"
+                            >
                                 Full Table <ChevronRight className="w-4 h-4" />
                             </button>
                         </div>
@@ -487,17 +565,119 @@ export function MortgageCalculator() {
 
                     {/* Action Buttons */}
                     <div className="flex flex-col sm:flex-row gap-4">
-                        <button className="flex-1 flex items-center justify-center gap-2 bg-brand text-white py-3 rounded-lg font-bold hover:bg-brand/90 transition-all shadow-lg shadow-brand/20">
+                        <button
+                            onClick={handleDownloadPDF}
+                            className="flex-1 flex items-center justify-center gap-2 bg-brand text-white py-3 rounded-lg font-bold hover:bg-brand/90 transition-all shadow-lg shadow-brand/20 cursor-pointer"
+                        >
                             <Download className="w-5 h-5" />
                             Download PDF Report
                         </button>
-                        <button className="flex-1 flex items-center justify-center gap-2 bg-white dark:bg-slate-900 border border-brand text-brand py-3 rounded-lg font-bold hover:bg-brand/5 transition-all">
+                        <button
+                            onClick={handleExportCSV}
+                            className="flex-1 flex items-center justify-center gap-2 bg-white dark:bg-slate-900 border border-brand text-brand py-3 rounded-lg font-bold hover:bg-brand/5 transition-all cursor-pointer"
+                        >
                             <FileText className="w-5 h-5" />
                             Export to CSV
                         </button>
                     </div>
                 </div>
             </div>
+
+            {/* Full Table Modal */}
+            {isFullTableOpen && (
+                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4">
+                    <div className="bg-white dark:bg-slate-900 w-full max-w-4xl max-h-[90vh] rounded-2xl shadow-2xl flex flex-col">
+                        <div className="flex justify-between items-center p-6 border-b border-slate-100 dark:border-slate-800">
+                            <h2 className="text-xl font-bold text-slate-900 dark:text-white">
+                                Full Amortization Schedule
+                            </h2>
+                            <button
+                                onClick={() => setIsFullTableOpen(false)}
+                                className="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full transition-colors"
+                            >
+                                <X className="w-5 h-5 text-slate-500" />
+                            </button>
+                        </div>
+
+                        <div className="overflow-auto flex-1 p-6">
+                            <table className="w-full text-left text-sm">
+                                <thead className="sticky top-0 bg-white dark:bg-slate-900 text-slate-500 uppercase text-[10px] font-bold shadow-sm">
+                                    <tr>
+                                        <th className="px-6 py-3">Date</th>
+                                        <th className="px-6 py-3 text-right">
+                                            Interest
+                                        </th>
+                                        <th className="px-6 py-3 text-right">
+                                            Principal
+                                        </th>
+                                        <th className="px-6 py-3 text-right">
+                                            Total Payment
+                                        </th>
+                                        <th className="px-6 py-3 text-right">
+                                            Remaining Balance
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                                    {result.amortizationSchedule.map(
+                                        (payment) => (
+                                            <tr
+                                                key={payment.paymentNumber}
+                                                className="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors"
+                                            >
+                                                <td className="px-6 py-3 text-slate-600 dark:text-slate-400 font-medium">
+                                                    {payment.paymentDate.toLocaleDateString(
+                                                        "en-US",
+                                                        {
+                                                            month: "short",
+                                                            year: "numeric",
+                                                        },
+                                                    )}
+                                                </td>
+                                                <td className="px-6 py-3 text-right text-slate-600 dark:text-slate-400">
+                                                    {formatCurrency(
+                                                        payment.interestPayload,
+                                                    )}
+                                                </td>
+                                                <td className="px-6 py-3 text-right text-slate-600 dark:text-slate-400">
+                                                    {formatCurrency(
+                                                        payment.principalPayload,
+                                                    )}
+                                                </td>
+                                                <td className="px-6 py-3 text-right text-slate-600 dark:text-slate-400">
+                                                    {formatCurrency(
+                                                        payment.totalPayment,
+                                                    )}
+                                                </td>
+                                                <td className="px-6 py-3 text-right text-slate-900 dark:text-white font-bold">
+                                                    {formatCurrency(
+                                                        payment.remainingBalance,
+                                                    )}
+                                                </td>
+                                            </tr>
+                                        ),
+                                    )}
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div className="p-4 border-t border-slate-100 dark:border-slate-800 flex justify-end gap-3">
+                            <button
+                                onClick={handleDownloadPDF}
+                                className="px-4 py-2 bg-brand text-white rounded-lg text-sm font-bold hover:bg-brand/90 transition-colors"
+                            >
+                                Download PDF
+                            </button>
+                            <button
+                                onClick={handleExportCSV}
+                                className="px-4 py-2 border border-slate-200 dark:border-slate-700 rounded-lg text-sm font-bold hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
+                            >
+                                Export CSV
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            )}
         </div>
     );
 }

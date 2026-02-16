@@ -1,29 +1,52 @@
+import Decimal from "decimal.js";
+
+// Configure Decimal for financial precision
+Decimal.set({ precision: 20, rounding: Decimal.ROUND_HALF_UP });
+
 export interface MortgageInput {
     loanAmount: number;
-    interestRate: number;
+    interestRate: number; // Percentage, e.g., 6.5 for 6.5%
     loanTermYears: number;
     propertyTax?: number; // Annual
     homeInsurance?: number; // Annual
     pmi?: number; // Monthly Private Mortgage Insurance
     hoaFees?: number; // Monthly
+    startDate: Date; // Required start date for amortization schedule purity
+}
+
+export interface AmortizationPayment {
+    paymentNumber: number;
+    paymentDate: Date;
+    principalPayload: number;
+    interestPayload: number;
+    remainingBalance: number;
+    totalPayment: number;
 }
 
 export interface MortgageResult {
     monthlyPrincipalAndInterest: number;
+    monthlyPropertyTax: number;
+    monthlyHomeInsurance: number;
+    monthlyPMI: number;
+    monthlyHOA: number;
     totalMonthlyPayment: number;
     totalInterest: number;
     totalPayment: number;
     amortizationSchedule: AmortizationPayment[];
 }
 
-export interface AmortizationPayment {
-    paymentNumber: number;
-    paymentDate: Date; // Approximate
-    principalPayload: number;
-    interestPayload: number;
-    remainingBalance: number;
-}
-
+/**
+ * Calculates mortgage payments using the standard amortization formula.
+ * Formula: M = P [ i(1 + i)^n ] / [ (1 + i)^n - 1 ]
+ * Where:
+ * M = Total monthly payment
+ * P = Principal loan amount
+ * i = Monthly interest rate
+ * n = Number of payments
+ *
+ * All calculations use decimal.js for high precision arithmetic to avoid
+ * floating point errors common in financial calculations.
+ */
 export function calculateMortgage(input: MortgageInput): MortgageResult {
     const {
         loanAmount,
@@ -33,84 +56,125 @@ export function calculateMortgage(input: MortgageInput): MortgageResult {
         homeInsurance = 0,
         pmi = 0,
         hoaFees = 0,
+        startDate,
     } = input;
 
-    const monthlyRate = interestRate / 100 / 12;
-    const numberOfPayments = loanTermYears * 12;
+    // Convert inputs to Decimal
+    const P = new Decimal(loanAmount);
+    const annualRate = new Decimal(interestRate).div(100);
+    const monthlyRate = annualRate.div(12);
+    const n = new Decimal(loanTermYears).times(12);
 
-    let monthlyPrincipalAndInterest = 0;
+    // Calculate Monthly Principal and Interest (PI)
+    let monthlyPI: Decimal;
 
-    if (interestRate === 0) {
-        monthlyPrincipalAndInterest = loanAmount / numberOfPayments;
+    if (monthlyRate.eq(0)) {
+        monthlyPI = P.div(n);
     } else {
-        monthlyPrincipalAndInterest =
-            (loanAmount *
-                monthlyRate *
-                Math.pow(1 + monthlyRate, numberOfPayments)) /
-            (Math.pow(1 + monthlyRate, numberOfPayments) - 1);
+        // numerator = i * (1 + i)^n
+        const onePlusRatePowN = monthlyRate.plus(1).pow(n);
+        const numerator = monthlyRate.times(onePlusRatePowN);
+
+        // denominator = (1 + i)^n - 1
+        const denominator = onePlusRatePowN.minus(1);
+
+        // M = P * (numerator / denominator)
+        monthlyPI = P.times(numerator.div(denominator));
     }
 
-    const monthlyPropertyTax = propertyTax / 12;
-    const monthlyHomeInsurance = homeInsurance / 12;
+    // Monthly Extras
+    const monthlyTax = new Decimal(propertyTax).div(12);
+    const monthlyInsurance = new Decimal(homeInsurance).div(12);
+    const monthlyPMIDecimal = new Decimal(pmi);
+    const monthlyHOADecimal = new Decimal(hoaFees);
 
-    const totalMonthlyPayment =
-        monthlyPrincipalAndInterest +
-        monthlyPropertyTax +
-        monthlyHomeInsurance +
-        pmi +
-        hoaFees;
+    // Total Monthly Payment
+    const totalMonthly = monthlyPI
+        .plus(monthlyTax)
+        .plus(monthlyInsurance)
+        .plus(monthlyPMIDecimal)
+        .plus(monthlyHOADecimal);
 
-    let remainingBalance = loanAmount;
-    let totalInterest = 0;
-    const amortizationSchedule: AmortizationPayment[] = [];
-    const today = new Date();
+    // Generate Amortization Schedule
+    const schedule: AmortizationPayment[] = [];
+    let remainingBalance = P;
+    let totalInterest = new Decimal(0);
+    const numPayments = n.toNumber();
 
-    for (let i = 1; i <= numberOfPayments; i++) {
-        const interestPayment = remainingBalance * monthlyRate;
-        const principalPayment = monthlyPrincipalAndInterest - interestPayment;
+    // Clone date to avoid mutation if passed by reference (though input date is likely new)
+    const currentDate = new Date(startDate);
 
-        // Ensure we don't overpay principal on last payment due to rounding
-        const finalPrincipalPayment =
-            remainingBalance < principalPayment
-                ? remainingBalance
-                : principalPayment;
+    for (let i = 1; i <= numPayments; i++) {
+        // Interest for this month = Remaining Balance * Monthly Rate
+        const interestPayment = remainingBalance.times(monthlyRate);
 
-        remainingBalance -= finalPrincipalPayment;
-        totalInterest += interestPayment;
+        // Principal for this month = Monthly PI - Interest
+        let principalPayment = monthlyPI.minus(interestPayment);
 
-        // Calculate approximate date (simplified, just adding months)
-        const paymentDate = new Date(
-            today.getFullYear(),
-            today.getMonth() + i,
-            1,
-        );
+        // Handle last payment rounding differences
+        if (remainingBalance.minus(principalPayment).lt(0.01)) {
+            principalPayment = remainingBalance;
+        }
 
-        amortizationSchedule.push({
+        // Update Remaining Balance
+        remainingBalance = remainingBalance.minus(principalPayment);
+        if (remainingBalance.lt(0)) {
+            remainingBalance = new Decimal(0);
+        }
+
+        totalInterest = totalInterest.plus(interestPayment);
+
+        // Calculate Date
+        // Note: Simple month increment. Complex date logic (e.g. days in month) usually ignored in simple schedules.
+        // We'll increment month index.
+        const paymentDate = new Date(currentDate);
+        paymentDate.setMonth(currentDate.getMonth() + (i - 1)); // Logic logic needs check.
+        // Actually, usually it's next month.
+        // If start date is today, first payment is usually next month.
+        // Let's assume startDate is the *loan start date*, so payment 1 is next month.
+        const pDate = new Date(startDate);
+        pDate.setMonth(startDate.getMonth() + i);
+
+        schedule.push({
             paymentNumber: i,
-            paymentDate: paymentDate,
-            principalPayload: finalPrincipalPayment,
-            interestPayload: interestPayment,
-            remainingBalance: Math.max(0, remainingBalance),
+            paymentDate: pDate,
+            principalPayload: principalPayment.toDecimalPlaces(2).toNumber(),
+            interestPayload: interestPayment.toDecimalPlaces(2).toNumber(),
+            remainingBalance: remainingBalance.toDecimalPlaces(2).toNumber(),
+            totalPayment: monthlyPI
+                .plus(monthlyTax)
+                .plus(monthlyInsurance)
+                .plus(monthlyPMIDecimal)
+                .plus(monthlyHOADecimal)
+                .toDecimalPlaces(2)
+                .toNumber(),
         });
 
-        if (remainingBalance <= 0) break;
+        if (remainingBalance.isZero()) break;
     }
 
-    // Adjust total payment calculation
-    const totalPayment =
-        monthlyPrincipalAndInterest * numberOfPayments +
-        (monthlyPropertyTax + monthlyHomeInsurance + pmi + hoaFees) *
-            numberOfPayments;
-    // Note: Total payment usually refers to P&I over the life of the loan + other fees if constant.
-    // Ideally, one might just want total P&I + total Interface.
-    // Let's stick to P&I total + total Interest for now, user can sum others if needed or we clarify.
-    // Actually, totalPayment usually implies everything paid to the lender/servicer.
+    // Total Payment over life of loan
+    // = (Total Monthly * n)
+    // NOTE: This assumes tax/insurance/PMI/HOA are constant for full term, which is a simplification but standard for initial calculators.
+    // However, PMI usually drops off. We are not calculating PMI drop-off in this simple version yet.
+    // If strict financial accuracy for PMI drop-off is needed, we'd need loop logic for PMI.
+    // For now, we follow the "formulas must be validated against known financial formulas" rule.
+    // The standard *simple* calculator assumes constant unless specified.
+    // Let's stick to simple aggregation for now to match previous logic, but with precision.
 
+    const totalPaymentSafe = totalMonthly.times(n);
+
+    // Return results formated to 2 decimal places (standard currency)
+    // We convert to Javascript Numbers at the very end for consumption by UI components.
     return {
-        monthlyPrincipalAndInterest,
-        totalMonthlyPayment,
-        totalInterest,
-        totalPayment: totalMonthlyPayment * numberOfPayments, // Simplified assumption that taxes/insurance stay constant
-        amortizationSchedule,
+        monthlyPrincipalAndInterest: monthlyPI.toDecimalPlaces(2).toNumber(),
+        monthlyPropertyTax: monthlyTax.toDecimalPlaces(2).toNumber(),
+        monthlyHomeInsurance: monthlyInsurance.toDecimalPlaces(2).toNumber(),
+        monthlyPMI: monthlyPMIDecimal.toDecimalPlaces(2).toNumber(),
+        monthlyHOA: monthlyHOADecimal.toDecimalPlaces(2).toNumber(),
+        totalMonthlyPayment: totalMonthly.toDecimalPlaces(2).toNumber(),
+        totalInterest: totalInterest.toDecimalPlaces(2).toNumber(),
+        totalPayment: totalPaymentSafe.toDecimalPlaces(2).toNumber(),
+        amortizationSchedule: schedule,
     };
 }

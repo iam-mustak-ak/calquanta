@@ -12,5 +12,8 @@
         "@workspace/typescript-config": "workspace:*",
         "eslint": "^9.39.2",
         "typescript": "^5.5.3"
+    },
+    "dependencies": {
+        "decimal.js": "^10.6.0"
     }
 }
