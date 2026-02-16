@@ -5,14 +5,14 @@ export function Header() {
     return (
         <header className="sticky top-0 z-50 w-full bg-white/80 dark:bg-bg-dark/80 backdrop-blur-md border-b border-[#e7edf3] dark:border-white/10 px-6 lg:px-20 py-4">
             <div className="max-w-7xl mx-auto flex items-center justify-between">
-                <div className="flex items-center gap-3">
+                <Link href="/" className="flex items-center gap-3">
                     <div className="bg-brand p-1.5 rounded-lg text-white">
                         <Calculator className="w-6 h-6" />
                     </div>
                     <h1 className="text-xl font-extrabold tracking-tight text-[#0d141b] dark:text-white">
                         CalQuanta
                     </h1>
-                </div>
+                </Link>
                 <nav className="hidden md:flex items-center gap-10">
                     <div className="relative group">
                         <Link

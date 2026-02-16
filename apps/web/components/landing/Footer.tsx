@@ -6,14 +6,14 @@ export function Footer() {
         <footer className="bg-white dark:bg-bg-dark border-t border-[#e7edf3] dark:border-white/5 py-16 px-6">
             <div className="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-12">
                 <div className="col-span-2">
-                    <div className="flex items-center gap-3 mb-6">
+                    <Link href="/" className="flex items-center gap-3 mb-6">
                         <div className="bg-brand p-1.5 rounded-lg text-white">
                             <Calculator className="w-6 h-6" />
                         </div>
                         <h1 className="text-xl font-extrabold tracking-tight text-[#0d141b] dark:text-white">
                             CalQuanta
                         </h1>
-                    </div>
+                    </Link>
                     <p className="text-[#4c739a] dark:text-slate-400 text-sm leading-relaxed mb-6">
                         Professional-grade financial tools for individuals,
                         homeowners, and planning professionals. Accurate,
