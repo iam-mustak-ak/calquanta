@@ -223,6 +223,20 @@ export function AmortizationCalculator() {
                             />
                         </div>
 
+                        <div className="pt-2 flex justify-end">
+                            <button
+                                onClick={() => {
+                                    setLoanAmount(0);
+                                    setInterestRate(0);
+                                    setLoanTermYears(0);
+                                    setStartDate(new Date());
+                                }}
+                                className="text-xs text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 underline"
+                            >
+                                Clear Inputs
+                            </button>
+                        </div>
+
                         {/* Summary Card */}
                         <div className="bg-brand/5 dark:bg-brand/10 rounded-lg p-5 border border-brand/10 space-y-4">
                             <div className="flex justify-between items-center">

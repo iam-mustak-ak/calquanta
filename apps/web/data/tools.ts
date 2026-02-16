@@ -65,7 +65,7 @@ export const toolsData: Tool[] = [
             "Project your retirement nest egg based on current contributions and market returns.",
         icon: Wallet,
         category: "Retirement",
-        href: "#",
+        href: "/tools/401k-retirement-calculator",
         rating: true,
     },
     {

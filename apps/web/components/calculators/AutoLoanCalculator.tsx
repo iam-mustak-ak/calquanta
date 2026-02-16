@@ -261,7 +261,6 @@ export function AutoLoanCalculator() {
                             </div>
                         </div>
 
-                        {/* Tax & Fees */}
                         <div className="pt-6 border-t border-slate-100 dark:border-slate-800 space-y-4">
                             <h3 className="text-sm font-bold text-slate-900 dark:text-white">
                                 Taxes & Fees
@@ -306,6 +305,22 @@ export function AutoLoanCalculator() {
                                         />
                                     </div>
                                 </div>
+                            </div>
+                            <div className="pt-2 flex justify-end">
+                                <button
+                                    onClick={() => {
+                                        setVehiclePrice(0);
+                                        setDownPayment(0);
+                                        setTradeInValue(0);
+                                        setInterestRate(0);
+                                        setLoanTermMonths(60);
+                                        setSalesTaxRate(0);
+                                        setFees(0);
+                                    }}
+                                    className="text-xs text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 underline"
+                                >
+                                    Clear Inputs
+                                </button>
                             </div>
                         </div>
                     </div>

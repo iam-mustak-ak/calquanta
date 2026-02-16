@@ -240,6 +240,20 @@ export function CompoundInterestCalculator() {
                                 </div>
                             </div>
                         </div>
+
+                        <div className="pt-2 flex justify-end">
+                            <button
+                                onClick={() => {
+                                    setInitialDeposit(0);
+                                    setMonthlyContribution(0);
+                                    setInterestRate(0);
+                                    setYears(0);
+                                }}
+                                className="text-xs text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 underline"
+                            >
+                                Clear Inputs
+                            </button>
+                        </div>
                     </div>
 
                     {/* Summary Card */}

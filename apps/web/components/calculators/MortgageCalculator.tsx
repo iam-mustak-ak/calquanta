@@ -569,6 +569,31 @@ export function MortgageCalculator() {
                                     </div>
                                 </div>
                             </div>
+                            <div className="pt-2 flex justify-end">
+                                <button
+                                    onClick={() => {
+                                        setHomePrice(0);
+                                        setDownPayment(0);
+                                        setDownPaymentPercent(0);
+                                        setOtherInput({
+                                            interestRate: 0,
+                                            loanTermYears: 30,
+                                            propertyTax: 0,
+                                            homeInsurance: 0,
+                                            pmi: 0,
+                                            hoaFees: 0,
+                                            otherCosts: 0,
+                                            propertyTaxIncreaseRate: 0,
+                                            homeInsuranceIncreaseRate: 0,
+                                            hoaFeeIncreaseRate: 0,
+                                            otherCostsIncreaseRate: 0,
+                                        });
+                                    }}
+                                    className="text-xs text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 underline"
+                                >
+                                    Clear Inputs
+                                </button>
+                            </div>
                         </div>
                     </div>
                 </div>
