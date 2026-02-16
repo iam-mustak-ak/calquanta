@@ -49,7 +49,7 @@ export const toolsData: Tool[] = [
             "Visualize your loan repayment timeline and see how much you pay in interest.",
         icon: TableProperties,
         category: "Analysis",
-        href: "#",
+        href: "/tools/amortization-schedule",
     },
     {
         title: "Compound Interest",
