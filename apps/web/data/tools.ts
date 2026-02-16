@@ -41,7 +41,7 @@ export const toolsData: Tool[] = [
             "Plan your car purchase with breakdown of interest rates and trade-in values.",
         icon: Car,
         category: "Loan",
-        href: "#",
+        href: "/tools/auto-loan-estimator",
     },
     {
         title: "Amortization Schedule",
