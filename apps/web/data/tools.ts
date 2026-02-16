@@ -57,7 +57,7 @@ export const toolsData: Tool[] = [
             "See how your money grows over time with the power of compounding interest.",
         icon: LineChart,
         category: "Growth",
-        href: "#",
+        href: "/tools/compound-interest-calculator",
     },
     {
         title: "401k Retirement Planner",
