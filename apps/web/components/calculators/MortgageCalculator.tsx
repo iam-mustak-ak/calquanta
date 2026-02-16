@@ -578,7 +578,7 @@ export function MortgageCalculator() {
                     <div className="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-brand/10 p-6 md:p-8">
                         <div className="flex flex-col md:flex-row items-center gap-10">
                             <div className="w-full h-64 md:w-1/2 min-w-[200px] relative">
-                                <ResponsiveContainer>
+                                <ResponsiveContainer width="100%" height="100%">
                                     <PieChart>
                                         <Pie
                                             data={chartData}

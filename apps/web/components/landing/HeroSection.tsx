@@ -1,6 +1,25 @@
+"use client";
+
 import { CheckCircle, Search } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
 
 export function HeroSection() {
+    const router = useRouter();
+    const [searchQuery, setSearchQuery] = useState("");
+
+    const handleSearch = () => {
+        if (searchQuery.trim()) {
+            router.push(`/tools?q=${encodeURIComponent(searchQuery)}`);
+        }
+    };
+
+    const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+        if (e.key === "Enter") {
+            handleSearch();
+        }
+    };
+
     return (
         <section className="relative pt-20 pb-16 lg:pt-32 lg:pb-24 px-6 overflow-hidden">
             <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full -z-10 opacity-30 dark:opacity-10 pointer-events-none">
@@ -27,11 +46,17 @@ export function HeroSection() {
                             <Search className="w-6 h-6" />
                         </div>
                         <input
+                            value={searchQuery}
+                            onChange={(e) => setSearchQuery(e.target.value)}
+                            onKeyDown={handleKeyDown}
                             className="flex-1 border-none focus:ring-0 bg-transparent text-[#0d141b] dark:text-white placeholder:text-[#4c739a]/60 px-4 py-3 text-base outline-none"
                             placeholder="Search for a calculator (e.g., 30-year mortgage)..."
                             type="text"
                         />
-                        <button className="hidden sm:block px-8 py-3 bg-brand text-white font-bold rounded-lg hover:bg-brand/90 transition-all cursor-pointer">
+                        <button
+                            onClick={handleSearch}
+                            className="hidden sm:block px-8 py-3 bg-brand text-white font-bold rounded-lg hover:bg-brand/90 transition-all cursor-pointer"
+                        >
                             Find Tool
                         </button>
                     </div>
