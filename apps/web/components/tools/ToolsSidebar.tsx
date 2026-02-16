@@ -12,7 +12,7 @@ export function ToolsSidebar() {
                     <nav className="space-y-1">
                         <Link
                             className="group flex items-center justify-between px-3 py-2 bg-brand/10 text-brand rounded-lg font-semibold transition-all"
-                            href="#"
+                            href="/tools"
                         >
                             <div className="flex items-center gap-3">
                                 <Grid className="w-5 h-5" />

@@ -1,5 +1,4 @@
 import { Footer } from "@/components/landing/Footer";
-import { Header } from "@/components/landing/Header";
 import { ToolCard } from "@/components/tools/ToolCard";
 import { ToolsSidebar } from "@/components/tools/ToolsSidebar";
 import {
@@ -17,10 +16,10 @@ import {
 export default function ToolsPage() {
     return (
         <div className="bg-bg-light dark:bg-bg-dark text-slate-900 dark:text-slate-100 font-sans min-h-screen flex flex-col">
-            <Header />
+            {/* <Header /> */}
 
             {/* Search Bar - Mobile optimized placement could be discussed but following layout generally */}
-            <nav className="sticky top-[73px] z-40 bg-white/80 dark:bg-bg-dark/80 backdrop-blur-md border-b border-brand/10 dark:border-brand/20 py-4 px-6 lg:px-20 hidden md:block">
+            <nav className="sticky top-0 z-40 bg-white/80 dark:bg-bg-dark/80 backdrop-blur-md border-b border-brand/10 dark:border-brand/20 py-4 px-6 lg:px-20 hidden md:block">
                 <div className="max-w-7xl mx-auto flex items-center justify-between">
                     <div className="flex items-center gap-2">
                         <span className="text-lg font-bold tracking-tight bg-linear-to-r from-brand to-blue-600 bg-clip-text text-transparent">

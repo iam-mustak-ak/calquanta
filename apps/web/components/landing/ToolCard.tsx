@@ -1,5 +1,6 @@
 import { ChevronRight, LucideIcon } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 
 interface ToolCardProps {
     title: string;
@@ -8,6 +9,7 @@ interface ToolCardProps {
     imageSrc: string;
     imageAlt: string;
     badgeText: string;
+    href?: string;
 }
 
 export function ToolCard({
@@ -17,10 +19,14 @@ export function ToolCard({
     imageSrc,
     imageAlt,
     badgeText,
+    href = "#",
 }: ToolCardProps) {
     return (
-        <div className="group flex flex-col bg-white dark:bg-slate-800 border border-[#e7edf3] dark:border-white/5 rounded-2xl overflow-hidden hover:shadow-xl transition-all cursor-pointer">
-            <div className="h-48 overflow-hidden relative">
+        <Link
+            href={href}
+            className="group flex flex-col bg-white dark:bg-slate-800 border border-[#e7edf3] dark:border-white/5 rounded-2xl overflow-hidden hover:shadow-xl transition-all cursor-pointer"
+        >
+            <div className="h-48 overflow-hidden relative w-full">
                 <Image
                     src={imageSrc}
                     alt={imageAlt}
@@ -43,6 +49,6 @@ export function ToolCard({
                     <ChevronRight className="w-4 h-4" />
                 </div>
             </div>
-        </div>
+        </Link>
     );
 }

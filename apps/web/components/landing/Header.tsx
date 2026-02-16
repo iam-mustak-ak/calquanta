@@ -1,4 +1,4 @@
-import { Calculator, ChevronDown } from "lucide-react";
+import { Calculator } from "lucide-react";
 import Link from "next/link";
 
 export function Header() {
@@ -15,9 +15,12 @@ export function Header() {
                 </div>
                 <nav className="hidden md:flex items-center gap-10">
                     <div className="relative group">
-                        <button className="flex items-center gap-1 text-sm font-semibold hover:text-brand transition-colors">
-                            Calculators <ChevronDown className="w-4 h-4" />
-                        </button>
+                        <Link
+                            href="/tools"
+                            className="flex items-center gap-1 text-sm font-semibold hover:text-brand transition-colors"
+                        >
+                            Calculators
+                        </Link>
                     </div>
                     <Link
                         className="text-sm font-semibold hover:text-brand transition-colors"
@@ -36,9 +39,12 @@ export function Header() {
                     <button className="px-5 py-2 text-sm font-bold text-[#0d141b] dark:text-white hover:bg-black/5 dark:hover:bg-white/5 rounded-lg transition-all">
                         Sign In
                     </button>
-                    <button className="px-5 py-2 text-sm font-bold bg-brand text-white rounded-lg shadow-lg shadow-brand/20 hover:bg-brand/90 transition-all">
+                    <Link
+                        href="/tools"
+                        className="px-5 py-2 text-sm font-bold bg-brand text-white rounded-lg shadow-lg shadow-brand/20 hover:bg-brand/90 transition-all"
+                    >
                         Get Started
-                    </button>
+                    </Link>
                 </div>
             </div>
         </header>

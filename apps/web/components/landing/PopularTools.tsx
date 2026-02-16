@@ -17,7 +17,7 @@ export function PopularTools() {
                 </div>
                 <Link
                     className="hidden sm:flex items-center gap-2 text-brand font-bold hover:underline"
-                    href="#"
+                    href="/tools"
                 >
                     View All Tools <ArrowRight className="w-5 h-5" />
                 </Link>
@@ -30,6 +30,7 @@ export function PopularTools() {
                     imageSrc="/images/mortgage.jpg"
                     imageAlt="Modern house architecture for mortgage concepts"
                     badgeText="FREE TOOL"
+                    href="/tools/mortgage-calculator"
                 />
                 <ToolCard
                     title="Loan Breakdown"
