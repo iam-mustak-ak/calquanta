@@ -1,6 +1,8 @@
+import { toolsData } from "@/data/tools";
 import { cn } from "@workspace/ui/lib/utils";
 import { Grid, Home, PiggyBank, Receipt, TrendingUp } from "lucide-react";
 import Link from "next/link";
+import { useMemo } from "react";
 
 interface ToolsSidebarProps {
     onCategorySelect?: (category: string) => void;
@@ -11,6 +13,30 @@ export function ToolsSidebar({
     onCategorySelect,
     activeCategory = "All",
 }: ToolsSidebarProps) {
+    const counts = useMemo(() => {
+        const toolCategories: Record<string, string[]> = {
+            Loan: ["Loan", "Analysis"],
+            Growth: ["Growth", "Retirement", "Stock"],
+            Safety: ["Safety"],
+            Tax: ["Tax"],
+        };
+
+        const getCount = (category: string) => {
+            if (category === "All") return toolsData.length;
+            const subCategories = toolCategories[category] || [category];
+            return toolsData.filter((t) => subCategories.includes(t.category))
+                .length;
+        };
+
+        return {
+            All: getCount("All"),
+            Loan: getCount("Loan"),
+            Growth: getCount("Growth"),
+            Safety: getCount("Safety"),
+            Tax: getCount("Tax"),
+        };
+    }, []);
+
     const handleCategoryClick = (category: string) => (e: React.MouseEvent) => {
         if (onCategorySelect) {
             e.preventDefault();
@@ -53,7 +79,9 @@ export function ToolsSidebar({
                                 <Grid className="w-5 h-5" />
                                 <span>All Tools</span>
                             </div>
-                            <span className={getBadgeClass("All")}>24</span>
+                            <span className={getBadgeClass("All")}>
+                                {counts.All}
+                            </span>
                         </Link>
                         <Link
                             className={getLinkClass("Loan")}
@@ -64,7 +92,9 @@ export function ToolsSidebar({
                                 <Home className="w-5 h-5" />
                                 <span>Loans</span>
                             </div>
-                            <span className={getBadgeClass("Loan")}>8</span>
+                            <span className={getBadgeClass("Loan")}>
+                                {counts.Loan}
+                            </span>
                         </Link>
                         <Link
                             className={getLinkClass("Growth")}
@@ -75,7 +105,9 @@ export function ToolsSidebar({
                                 <TrendingUp className="w-5 h-5" />
                                 <span>Investments</span>
                             </div>
-                            <span className={getBadgeClass("Growth")}>6</span>
+                            <span className={getBadgeClass("Growth")}>
+                                {counts.Growth}
+                            </span>
                         </Link>
                         <Link
                             className={getLinkClass("Safety")}
@@ -86,7 +118,9 @@ export function ToolsSidebar({
                                 <PiggyBank className="w-5 h-5" />
                                 <span>Savings</span>
                             </div>
-                            <span className={getBadgeClass("Safety")}>5</span>
+                            <span className={getBadgeClass("Safety")}>
+                                {counts.Safety}
+                            </span>
                         </Link>
                         <Link
                             className={getLinkClass("Tax")}
@@ -97,7 +131,9 @@ export function ToolsSidebar({
                                 <Receipt className="w-5 h-5" />
                                 <span>Taxes</span>
                             </div>
-                            <span className={getBadgeClass("Tax")}>5</span>
+                            <span className={getBadgeClass("Tax")}>
+                                {counts.Tax}
+                            </span>
                         </Link>
                     </nav>
                 </div>

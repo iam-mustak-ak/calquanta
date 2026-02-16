@@ -1,5 +1,6 @@
 "use client";
 
+import { PrintButton } from "@/components/tools/PrintButton";
 import { exportToCSV, exportToPDF } from "@/lib/exports";
 import {
     AmortizationPayment,
@@ -37,6 +38,11 @@ export function MortgageCalculator() {
         homeInsurance: 1440, // Annual
         pmi: 0,
         hoaFees: 0,
+        otherCosts: 0,
+        propertyTaxIncreaseRate: 0,
+        homeInsuranceIncreaseRate: 0,
+        hoaFeeIncreaseRate: 0,
+        otherCostsIncreaseRate: 0,
     });
 
     const [isFullTableOpen, setIsFullTableOpen] = useState(false);
@@ -88,18 +94,28 @@ export function MortgageCalculator() {
         },
         {
             name: "Property Tax",
-            value: (input.propertyTax || 0) / 12,
+            value: result.monthlyPropertyTax,
             color: "#fbbf24",
         },
         {
             name: "Home Insurance",
-            value: (input.homeInsurance || 0) / 12,
+            value: result.monthlyHomeInsurance,
             color: "#10b981",
         },
         {
-            name: "HOA & PMI",
-            value: (input.hoaFees || 0) + (input.pmi || 0),
+            name: "PMI",
+            value: result.monthlyPMI,
             color: "#f43f5e",
+        },
+        {
+            name: "HOA Fees",
+            value: result.monthlyHOA,
+            color: "#8b5cf6",
+        },
+        {
+            name: "Other Costs",
+            value: result.monthlyOtherCosts,
+            color: "#f97316",
         },
     ];
 
@@ -162,7 +178,7 @@ export function MortgageCalculator() {
             <header className="mb-10 text-center md:text-left">
                 <Link
                     href="/tools"
-                    className="inline-flex items-center text-sm text-slate-500 hover:text-brand mb-4"
+                    className="inline-flex items-center text-sm text-slate-500 hover:text-brand mb-4 print:hidden"
                 >
                     <ArrowLeft className="w-4 h-4 mr-1" /> Back to Tools
                 </Link>
@@ -377,6 +393,183 @@ export function MortgageCalculator() {
                                 </div>
                             </div>
                         </div>
+
+                        {/* Optional Costs & Increases */}
+                        <div className="pt-6 border-t border-slate-100 dark:border-slate-800 space-y-4">
+                            <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+                                Variable Costs & Increases (Optional)
+                            </h3>
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div className="space-y-1">
+                                    <label className="text-xs text-slate-500">
+                                        PMI (Monthly)
+                                    </label>
+                                    <div className="relative">
+                                        <span className="absolute left-3 top-2.5 text-slate-400">
+                                            $
+                                        </span>
+                                        <input
+                                            type="number"
+                                            value={otherInput.pmi}
+                                            onChange={(e) =>
+                                                setOtherInput({
+                                                    ...otherInput,
+                                                    pmi: Number(e.target.value),
+                                                })
+                                            }
+                                            className="w-full pl-6 pr-3 py-1.5 bg-bg-light dark:bg-slate-800 border-none rounded text-sm text-slate-900 dark:text-white outline-none"
+                                        />
+                                    </div>
+                                </div>
+                                <div className="space-y-1">
+                                    <label className="text-xs text-slate-500">
+                                        HOA Fee (Monthly)
+                                    </label>
+                                    <div className="relative">
+                                        <span className="absolute left-3 top-2.5 text-slate-400">
+                                            $
+                                        </span>
+                                        <input
+                                            type="number"
+                                            value={otherInput.hoaFees}
+                                            onChange={(e) =>
+                                                setOtherInput({
+                                                    ...otherInput,
+                                                    hoaFees: Number(
+                                                        e.target.value,
+                                                    ),
+                                                })
+                                            }
+                                            className="w-full pl-6 pr-3 py-1.5 bg-bg-light dark:bg-slate-800 border-none rounded text-sm text-slate-900 dark:text-white outline-none"
+                                        />
+                                    </div>
+                                </div>
+                                <div className="space-y-1">
+                                    <label className="text-xs text-slate-500">
+                                        Other Costs (Monthly)
+                                    </label>
+                                    <div className="relative">
+                                        <span className="absolute left-3 top-2.5 text-slate-400">
+                                            $
+                                        </span>
+                                        <input
+                                            type="number"
+                                            value={otherInput.otherCosts}
+                                            onChange={(e) =>
+                                                setOtherInput({
+                                                    ...otherInput,
+                                                    otherCosts: Number(
+                                                        e.target.value,
+                                                    ),
+                                                })
+                                            }
+                                            className="w-full pl-6 pr-3 py-1.5 bg-bg-light dark:bg-slate-800 border-none rounded text-sm text-slate-900 dark:text-white outline-none"
+                                        />
+                                    </div>
+                                </div>
+                                <div className="space-y-1">
+                                    <label className="text-xs text-slate-500">
+                                        Tax Increase (%/Year)
+                                    </label>
+                                    <div className="relative">
+                                        <input
+                                            type="number"
+                                            step="0.1"
+                                            value={
+                                                otherInput.propertyTaxIncreaseRate
+                                            }
+                                            onChange={(e) =>
+                                                setOtherInput({
+                                                    ...otherInput,
+                                                    propertyTaxIncreaseRate:
+                                                        Number(e.target.value),
+                                                })
+                                            }
+                                            className="w-full pl-3 pr-6 py-1.5 bg-bg-light dark:bg-slate-800 border-none rounded text-sm text-slate-900 dark:text-white outline-none"
+                                        />
+                                        <span className="absolute right-3 top-2.5 text-slate-400">
+                                            %
+                                        </span>
+                                    </div>
+                                </div>
+                                <div className="space-y-1">
+                                    <label className="text-xs text-slate-500">
+                                        Insurance Inc. (%/Year)
+                                    </label>
+                                    <div className="relative">
+                                        <input
+                                            type="number"
+                                            step="0.1"
+                                            value={
+                                                otherInput.homeInsuranceIncreaseRate
+                                            }
+                                            onChange={(e) =>
+                                                setOtherInput({
+                                                    ...otherInput,
+                                                    homeInsuranceIncreaseRate:
+                                                        Number(e.target.value),
+                                                })
+                                            }
+                                            className="w-full pl-3 pr-6 py-1.5 bg-bg-light dark:bg-slate-800 border-none rounded text-sm text-slate-900 dark:text-white outline-none"
+                                        />
+                                        <span className="absolute right-3 top-2.5 text-slate-400">
+                                            %
+                                        </span>
+                                    </div>
+                                </div>
+                                <div className="space-y-1">
+                                    <label className="text-xs text-slate-500">
+                                        HOA Increase (%/Year)
+                                    </label>
+                                    <div className="relative">
+                                        <input
+                                            type="number"
+                                            step="0.1"
+                                            value={
+                                                otherInput.hoaFeeIncreaseRate
+                                            }
+                                            onChange={(e) =>
+                                                setOtherInput({
+                                                    ...otherInput,
+                                                    hoaFeeIncreaseRate: Number(
+                                                        e.target.value,
+                                                    ),
+                                                })
+                                            }
+                                            className="w-full pl-3 pr-6 py-1.5 bg-bg-light dark:bg-slate-800 border-none rounded text-sm text-slate-900 dark:text-white outline-none"
+                                        />
+                                        <span className="absolute right-3 top-2.5 text-slate-400">
+                                            %
+                                        </span>
+                                    </div>
+                                </div>
+                                <div className="space-y-1">
+                                    <label className="text-xs text-slate-500">
+                                        Other Inc. (%/Year)
+                                    </label>
+                                    <div className="relative">
+                                        <input
+                                            type="number"
+                                            step="0.1"
+                                            value={
+                                                otherInput.otherCostsIncreaseRate
+                                            }
+                                            onChange={(e) =>
+                                                setOtherInput({
+                                                    ...otherInput,
+                                                    otherCostsIncreaseRate:
+                                                        Number(e.target.value),
+                                                })
+                                            }
+                                            className="w-full pl-3 pr-6 py-1.5 bg-bg-light dark:bg-slate-800 border-none rounded text-sm text-slate-900 dark:text-white outline-none"
+                                        />
+                                        <span className="absolute right-3 top-2.5 text-slate-400">
+                                            %
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
@@ -440,12 +633,12 @@ export function MortgageCalculator() {
                                         <div className="flex items-center gap-2">
                                             <div className="w-3 h-3 rounded-full bg-[#fbbf24]"></div>
                                             <span className="text-slate-600 dark:text-slate-400">
-                                                Property Taxes
+                                                Property Tax
                                             </span>
                                         </div>
                                         <span className="font-bold text-slate-900 dark:text-white">
                                             {formatCurrency(
-                                                (input.propertyTax || 0) / 12,
+                                                result.monthlyPropertyTax,
                                             )}
                                         </span>
                                     </li>
@@ -458,7 +651,42 @@ export function MortgageCalculator() {
                                         </div>
                                         <span className="font-bold text-slate-900 dark:text-white">
                                             {formatCurrency(
-                                                (input.homeInsurance || 0) / 12,
+                                                result.monthlyHomeInsurance,
+                                            )}
+                                        </span>
+                                    </li>
+                                    <li className="flex justify-between items-center text-sm">
+                                        <div className="flex items-center gap-2">
+                                            <div className="w-3 h-3 rounded-full bg-[#f43f5e]"></div>
+                                            <span className="text-slate-600 dark:text-slate-400">
+                                                PMI
+                                            </span>
+                                        </div>
+                                        <span className="font-bold text-slate-900 dark:text-white">
+                                            {formatCurrency(result.monthlyPMI)}
+                                        </span>
+                                    </li>
+                                    <li className="flex justify-between items-center text-sm">
+                                        <div className="flex items-center gap-2">
+                                            <div className="w-3 h-3 rounded-full bg-[#8b5cf6]"></div>
+                                            <span className="text-slate-600 dark:text-slate-400">
+                                                HOA Fees
+                                            </span>
+                                        </div>
+                                        <span className="font-bold text-slate-900 dark:text-white">
+                                            {formatCurrency(result.monthlyHOA)}
+                                        </span>
+                                    </li>
+                                    <li className="flex justify-between items-center text-sm">
+                                        <div className="flex items-center gap-2">
+                                            <div className="w-3 h-3 rounded-full bg-[#f97316]"></div>
+                                            <span className="text-slate-600 dark:text-slate-400">
+                                                Other Costs
+                                            </span>
+                                        </div>
+                                        <span className="font-bold text-slate-900 dark:text-white">
+                                            {formatCurrency(
+                                                result.monthlyOtherCosts,
                                             )}
                                         </span>
                                     </li>
@@ -564,10 +792,10 @@ export function MortgageCalculator() {
                     </div>
 
                     {/* Action Buttons */}
-                    <div className="flex flex-col sm:flex-row gap-4">
+                    <div className="flex flex-col sm:flex-row gap-4 print:hidden">
                         <button
                             onClick={handleDownloadPDF}
-                            className="flex-1 flex items-center justify-center gap-2 bg-brand text-white py-3 rounded-lg font-bold hover:bg-brand/90 transition-all shadow-lg shadow-brand/20 cursor-pointer"
+                            className="flex-1 flex items-center justify-center gap-2 bg-brand text-white py-3 px-4 rounded-lg font-bold hover:bg-brand/90 transition-all shadow-lg shadow-brand/20 cursor-pointer"
                         >
                             <Download className="w-5 h-5" />
                             Download PDF Report
@@ -579,6 +807,7 @@ export function MortgageCalculator() {
                             <FileText className="w-5 h-5" />
                             Export to CSV
                         </button>
+                        <PrintButton text="Print" className="flex-1" />
                     </div>
                 </div>
             </div>

@@ -11,7 +11,12 @@ export interface MortgageInput {
     homeInsurance?: number; // Annual
     pmi?: number; // Monthly Private Mortgage Insurance
     hoaFees?: number; // Monthly
+    otherCosts?: number; // Monthly
     startDate: Date; // Required start date for amortization schedule purity
+    propertyTaxIncreaseRate?: number; // Annual percentage increase
+    homeInsuranceIncreaseRate?: number; // Annual percentage increase
+    hoaFeeIncreaseRate?: number; // Annual percentage increase
+    otherCostsIncreaseRate?: number; // Annual percentage increase
 }
 
 export interface AmortizationPayment {
@@ -29,7 +34,13 @@ export interface MortgageResult {
     monthlyHomeInsurance: number;
     monthlyPMI: number;
     monthlyHOA: number;
-    totalMonthlyPayment: number;
+    monthlyOtherCosts: number;
+    totalMonthlyPayment: number; // For first month
+    totalLifetimePropertyTax: number;
+    totalLifetimeHomeInsurance: number;
+    totalLifetimeHOA: number;
+    totalLifetimePMI: number;
+    totalLifetimeOtherCosts: number;
     totalInterest: number;
     totalPayment: number;
     amortizationSchedule: AmortizationPayment[];
@@ -56,7 +67,12 @@ export function calculateMortgage(input: MortgageInput): MortgageResult {
         homeInsurance = 0,
         pmi = 0,
         hoaFees = 0,
+        otherCosts = 0,
         startDate,
+        propertyTaxIncreaseRate = 0,
+        homeInsuranceIncreaseRate = 0,
+        hoaFeeIncreaseRate = 0,
+        otherCostsIncreaseRate = 0,
     } = input;
 
     // Convert inputs to Decimal
@@ -82,29 +98,80 @@ export function calculateMortgage(input: MortgageInput): MortgageResult {
         monthlyPI = P.times(numerator.div(denominator));
     }
 
-    // Monthly Extras
-    const monthlyTax = new Decimal(propertyTax).div(12);
-    const monthlyInsurance = new Decimal(homeInsurance).div(12);
-    const monthlyPMIDecimal = new Decimal(pmi);
-    const monthlyHOADecimal = new Decimal(hoaFees);
+    // Initial Monthly Extras (Base Year 1)
+    const initialMonthlyTax = new Decimal(propertyTax).div(12);
+    const initialMonthlyInsurance = new Decimal(homeInsurance).div(12);
+    const initialMonthlyPMI = new Decimal(pmi);
+    const initialMonthlyHOA = new Decimal(hoaFees);
+    const initialMonthlyOther = new Decimal(otherCosts);
 
-    // Total Monthly Payment
-    const totalMonthly = monthlyPI
-        .plus(monthlyTax)
-        .plus(monthlyInsurance)
-        .plus(monthlyPMIDecimal)
-        .plus(monthlyHOADecimal);
+    // Total Initial Monthly Payment
+    const totalMonthlyInitial = monthlyPI
+        .plus(initialMonthlyTax)
+        .plus(initialMonthlyInsurance)
+        .plus(initialMonthlyPMI)
+        .plus(initialMonthlyHOA)
+        .plus(initialMonthlyOther);
 
     // Generate Amortization Schedule
     const schedule: AmortizationPayment[] = [];
     let remainingBalance = P;
     let totalInterest = new Decimal(0);
-    const numPayments = n.toNumber();
 
-    // Clone date to avoid mutation if passed by reference (though input date is likely new)
+    // Track lifetime totals
+    let totalLifetimeTax = new Decimal(0);
+    let totalLifetimeInsurance = new Decimal(0);
+    let totalLifetimeHOA = new Decimal(0);
+    let totalLifetimePMI = new Decimal(0);
+    let totalLifetimeOther = new Decimal(0);
+    let totalLifetimePayment = new Decimal(0);
+
+    const numPayments = n.toNumber();
     const currentDate = new Date(startDate);
 
+    // Multipliers for annual increases (starts at 1.0)
+    let taxMultiplier = new Decimal(1);
+    let insuranceMultiplier = new Decimal(1);
+    let hoaMultiplier = new Decimal(1);
+    let otherMultiplier = new Decimal(1);
+
+    // Rate increases per year (1 + rate/100)
+    const taxIncreaseFactor = new Decimal(1).plus(
+        new Decimal(propertyTaxIncreaseRate).div(100),
+    );
+    const insuranceIncreaseFactor = new Decimal(1).plus(
+        new Decimal(homeInsuranceIncreaseRate).div(100),
+    );
+    const hoaIncreaseFactor = new Decimal(1).plus(
+        new Decimal(hoaFeeIncreaseRate).div(100),
+    );
+    const otherIncreaseFactor = new Decimal(1).plus(
+        new Decimal(otherCostsIncreaseRate).div(100),
+    );
+
     for (let i = 1; i <= numPayments; i++) {
+        // Calculations for CURRENT month
+
+        // Check if we entered a new year (every 12 months) to apply increases
+        // Increase applies starting month 13, 25, etc.
+        if (i > 1 && (i - 1) % 12 === 0) {
+            taxMultiplier = taxMultiplier.times(taxIncreaseFactor);
+            insuranceMultiplier = insuranceMultiplier.times(
+                insuranceIncreaseFactor,
+            );
+            hoaMultiplier = hoaMultiplier.times(hoaIncreaseFactor);
+            otherMultiplier = otherMultiplier.times(otherIncreaseFactor);
+        }
+
+        const currentMonthlyTax = initialMonthlyTax.times(taxMultiplier);
+        const currentMonthlyInsurance =
+            initialMonthlyInsurance.times(insuranceMultiplier);
+        const currentMonthlyHOA = initialMonthlyHOA.times(hoaMultiplier);
+        // PMI assumes constant or manual removal logic (not implemented here fully dynamic removal based on LTV yet to keep simple)
+        // But let's assume PMI is constant for now as per previous logic, unless user sets 0.
+        const currentMonthlyPMI = initialMonthlyPMI;
+        const currentMonthlyOther = initialMonthlyOther.times(otherMultiplier);
+
         // Interest for this month = Remaining Balance * Monthly Rate
         const interestPayment = remainingBalance.times(monthlyRate);
 
@@ -124,14 +191,25 @@ export function calculateMortgage(input: MortgageInput): MortgageResult {
 
         totalInterest = totalInterest.plus(interestPayment);
 
+        // Accumulate specific lifetime totals
+        totalLifetimeTax = totalLifetimeTax.plus(currentMonthlyTax);
+        totalLifetimeInsurance = totalLifetimeInsurance.plus(
+            currentMonthlyInsurance,
+        );
+        totalLifetimeHOA = totalLifetimeHOA.plus(currentMonthlyHOA);
+        totalLifetimePMI = totalLifetimePMI.plus(currentMonthlyPMI);
+        totalLifetimeOther = totalLifetimeOther.plus(currentMonthlyOther);
+
+        const currentTotalPayment = monthlyPI
+            .plus(currentMonthlyTax)
+            .plus(currentMonthlyInsurance)
+            .plus(currentMonthlyPMI)
+            .plus(currentMonthlyHOA)
+            .plus(currentMonthlyOther);
+
+        totalLifetimePayment = totalLifetimePayment.plus(currentTotalPayment);
+
         // Calculate Date
-        // Note: Simple month increment. Complex date logic (e.g. days in month) usually ignored in simple schedules.
-        // We'll increment month index.
-        const paymentDate = new Date(currentDate);
-        paymentDate.setMonth(currentDate.getMonth() + (i - 1)); // Logic logic needs check.
-        // Actually, usually it's next month.
-        // If start date is today, first payment is usually next month.
-        // Let's assume startDate is the *loan start date*, so payment 1 is next month.
         const pDate = new Date(startDate);
         pDate.setMonth(startDate.getMonth() + i);
 
@@ -141,40 +219,37 @@ export function calculateMortgage(input: MortgageInput): MortgageResult {
             principalPayload: principalPayment.toDecimalPlaces(2).toNumber(),
             interestPayload: interestPayment.toDecimalPlaces(2).toNumber(),
             remainingBalance: remainingBalance.toDecimalPlaces(2).toNumber(),
-            totalPayment: monthlyPI
-                .plus(monthlyTax)
-                .plus(monthlyInsurance)
-                .plus(monthlyPMIDecimal)
-                .plus(monthlyHOADecimal)
-                .toDecimalPlaces(2)
-                .toNumber(),
+            totalPayment: currentTotalPayment.toDecimalPlaces(2).toNumber(),
         });
 
         if (remainingBalance.isZero()) break;
     }
 
-    // Total Payment over life of loan
-    // = (Total Monthly * n)
-    // NOTE: This assumes tax/insurance/PMI/HOA are constant for full term, which is a simplification but standard for initial calculators.
-    // However, PMI usually drops off. We are not calculating PMI drop-off in this simple version yet.
-    // If strict financial accuracy for PMI drop-off is needed, we'd need loop logic for PMI.
-    // For now, we follow the "formulas must be validated against known financial formulas" rule.
-    // The standard *simple* calculator assumes constant unless specified.
-    // Let's stick to simple aggregation for now to match previous logic, but with precision.
-
-    const totalPaymentSafe = totalMonthly.times(n);
-
-    // Return results formated to 2 decimal places (standard currency)
-    // We convert to Javascript Numbers at the very end for consumption by UI components.
     return {
         monthlyPrincipalAndInterest: monthlyPI.toDecimalPlaces(2).toNumber(),
-        monthlyPropertyTax: monthlyTax.toDecimalPlaces(2).toNumber(),
-        monthlyHomeInsurance: monthlyInsurance.toDecimalPlaces(2).toNumber(),
-        monthlyPMI: monthlyPMIDecimal.toDecimalPlaces(2).toNumber(),
-        monthlyHOA: monthlyHOADecimal.toDecimalPlaces(2).toNumber(),
-        totalMonthlyPayment: totalMonthly.toDecimalPlaces(2).toNumber(),
+        monthlyPropertyTax: initialMonthlyTax.toDecimalPlaces(2).toNumber(),
+        monthlyHomeInsurance: initialMonthlyInsurance
+            .toDecimalPlaces(2)
+            .toNumber(),
+        monthlyPMI: initialMonthlyPMI.toDecimalPlaces(2).toNumber(),
+        monthlyHOA: initialMonthlyHOA.toDecimalPlaces(2).toNumber(),
+        monthlyOtherCosts: initialMonthlyOther.toDecimalPlaces(2).toNumber(),
+        totalMonthlyPayment: totalMonthlyInitial.toDecimalPlaces(2).toNumber(),
+
+        totalLifetimePropertyTax: totalLifetimeTax
+            .toDecimalPlaces(2)
+            .toNumber(),
+        totalLifetimeHomeInsurance: totalLifetimeInsurance
+            .toDecimalPlaces(2)
+            .toNumber(),
+        totalLifetimeHOA: totalLifetimeHOA.toDecimalPlaces(2).toNumber(),
+        totalLifetimePMI: totalLifetimePMI.toDecimalPlaces(2).toNumber(),
+        totalLifetimeOtherCosts: totalLifetimeOther
+            .toDecimalPlaces(2)
+            .toNumber(),
+
         totalInterest: totalInterest.toDecimalPlaces(2).toNumber(),
-        totalPayment: totalPaymentSafe.toDecimalPlaces(2).toNumber(),
+        totalPayment: totalLifetimePayment.toDecimalPlaces(2).toNumber(),
         amortizationSchedule: schedule,
     };
 }
