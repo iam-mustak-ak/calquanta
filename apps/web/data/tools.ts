@@ -74,7 +74,7 @@ export const toolsData: Tool[] = [
             "Calculate gains or losses on stock trades after accounting for broker commissions.",
         icon: TrendingUp,
         category: "Stock",
-        href: "#",
+        href: "/tools/stock-profit-calculator",
     },
     {
         title: "Emergency Fund Calc",
