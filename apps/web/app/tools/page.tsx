@@ -1,3 +1,4 @@
+import { AdUnit } from "@/components/ads/AdUnit";
 import { Footer } from "@/components/landing/Footer";
 import { Header } from "@/components/landing/Header";
 import { ToolsBrowser } from "@/components/tools/ToolsBrowser";
@@ -56,6 +57,10 @@ export default function ToolsPage() {
             />
             <Header />
             {/* Search Bar Removed */}
+
+            <div className="max-w-7xl mx-auto w-full px-6 mt-4">
+                <AdUnit slot="tools-directory-top" />
+            </div>
 
             <Suspense
                 fallback={
