@@ -326,7 +326,7 @@ export function FinanceCalculator() {
     );
 }
 
-function InputField({
+export function InputField({
     label,
     value,
     onChange,

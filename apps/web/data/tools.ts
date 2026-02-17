@@ -1,4 +1,5 @@
 import {
+    BookOpen,
     Calculator,
     Car,
     Home,
@@ -101,5 +102,13 @@ export const toolsData: Tool[] = [
         icon: Calculator,
         category: "Analysis",
         href: "/tools/finance-calculator",
+    },
+    {
+        title: "Student Loan Calculator",
+        description:
+            "Calculate your monthly repayments and see how extra payments save you money.",
+        icon: BookOpen,
+        category: "Loan",
+        href: "/tools/student-loan-calculator",
     },
 ];
