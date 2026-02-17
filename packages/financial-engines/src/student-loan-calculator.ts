@@ -113,3 +113,84 @@ export function calculateStudentLoan(
         schedule,
     };
 }
+
+export interface LoanPayoffInput {
+    balance: number;
+    rate: number; // Annual %
+    monthlyPayment: number;
+}
+
+export interface LoanPayoffResult {
+    months: number;
+    years: number;
+    totalInterest: number;
+    totalPaid: number;
+    payoffDate: Date;
+    schedule: StudentLoanPayment[];
+    isUnpayable: boolean;
+}
+
+export function calculateLoanPayoff(input: LoanPayoffInput): LoanPayoffResult {
+    const { balance: startBalance, rate, monthlyPayment } = input;
+    const r = rate / 100 / 12;
+
+    // Check if payment covers interest
+    const initialInterest = startBalance * r;
+    if (monthlyPayment <= initialInterest) {
+        return {
+            months: Infinity,
+            years: Infinity,
+            totalInterest: Infinity,
+            totalPaid: Infinity,
+            payoffDate: new Date(8640000000000000), // Max date
+            schedule: [],
+            isUnpayable: true,
+        };
+    }
+
+    const schedule: StudentLoanPayment[] = [];
+    let balance = startBalance;
+    let totalInterest = 0;
+    let totalPaid = 0;
+    let currentMonth = 0;
+    const startDate = new Date();
+
+    // Safety break
+    const maxMonths = 1200; // 100 years cap
+
+    while (balance > 0.01 && currentMonth < maxMonths) {
+        currentMonth++;
+        const interest = balance * r;
+        totalInterest += interest;
+
+        let principal = monthlyPayment - interest;
+        let actualPayment = monthlyPayment;
+
+        if (principal > balance) {
+            principal = balance;
+            actualPayment = interest + principal;
+        }
+
+        balance -= principal;
+        totalPaid += actualPayment;
+
+        schedule.push({
+            month: currentMonth,
+            date: addMonths(startDate, currentMonth),
+            payment: actualPayment,
+            principal,
+            interest,
+            balance: balance > 0 ? balance : 0,
+        });
+    }
+
+    return {
+        months: currentMonth,
+        years: Number((currentMonth / 12).toFixed(1)),
+        totalInterest,
+        totalPaid,
+        payoffDate: addMonths(startDate, currentMonth),
+        schedule,
+        isUnpayable: false,
+    };
+}

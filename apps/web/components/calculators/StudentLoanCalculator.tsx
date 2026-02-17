@@ -1,6 +1,7 @@
 "use client";
 
 import { InputField } from "@/components/calculators/FinanceCalculator";
+import { PrintButton } from "@/components/tools/PrintButton";
 import {
     calculateStudentLoan,
     StudentLoanInput,
@@ -113,12 +114,14 @@ export function StudentLoanCalculator() {
                         <h2 className="text-lg font-bold text-slate-900 dark:text-white">
                             Loan Details
                         </h2>
-                        <button
-                            onClick={handleClear}
-                            className="text-xs text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 underline flex items-center gap-1"
-                        >
-                            <RotateCcw className="w-3 h-3" /> Reset
-                        </button>
+                        <div className="flex gap-4 print:hidden">
+                            <button
+                                onClick={handleClear}
+                                className="text-xs text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 underline flex items-center gap-1"
+                            >
+                                <RotateCcw className="w-3 h-3" /> Reset
+                            </button>
+                        </div>
                     </div>
 
                     <div className="space-y-5">
@@ -306,6 +309,9 @@ export function StudentLoanCalculator() {
                                         )}
                                     </div>
                                 </div>
+                            </div>
+                            <div className="flex justify-end print:hidden">
+                                <PrintButton />
                             </div>
                         </>
                     ) : (
