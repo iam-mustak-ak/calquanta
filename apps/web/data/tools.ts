@@ -3,6 +3,7 @@ import {
     Home,
     LineChart,
     LucideIcon,
+    Scale,
     ShieldAlert,
     TableProperties,
     TrendingUp,
@@ -83,5 +84,13 @@ export const toolsData: Tool[] = [
         icon: ShieldAlert,
         category: "Safety",
         href: "/tools/emergency-fund-calculator",
+    },
+    {
+        title: "Estate Tax Calculator",
+        description:
+            "Estimate Federal Estate Tax liability and inheritance for your heirs.",
+        icon: Scale,
+        category: "Safety",
+        href: "/tools/estate-tax-calculator",
     },
 ];
