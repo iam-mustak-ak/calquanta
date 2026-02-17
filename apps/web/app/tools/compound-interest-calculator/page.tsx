@@ -1,4 +1,5 @@
 import { CompoundInterestCalculator } from "@/components/calculators/CompoundInterestCalculator";
+import { CompoundInterestCalculatorContent } from "@/components/calculators/CompoundInterestCalculatorContent";
 import { Footer } from "@/components/landing/Footer";
 import { Header } from "@/components/landing/Header";
 import { Metadata } from "next";
@@ -49,6 +50,7 @@ export default function Page() {
             </div>
             <main className="flex-1">
                 <CompoundInterestCalculator />
+                <CompoundInterestCalculatorContent />
             </main>
             <div className="print:hidden">
                 <Footer />

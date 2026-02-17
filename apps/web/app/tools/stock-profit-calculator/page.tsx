@@ -1,4 +1,5 @@
 import { StockProfitCalculator } from "@/components/calculators/StockProfitCalculator";
+import { StockProfitCalculatorContent } from "@/components/calculators/StockProfitCalculatorContent";
 import { Footer } from "@/components/landing/Footer";
 import { Header } from "@/components/landing/Header";
 import { Metadata } from "next";
@@ -50,6 +51,7 @@ export default function StockProfitCalculatorPage() {
             </div>
             <main className="flex-1">
                 <StockProfitCalculator />
+                <StockProfitCalculatorContent />
             </main>
             <div className="print:hidden">
                 <Footer />

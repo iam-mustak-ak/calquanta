@@ -1,4 +1,5 @@
 import { StudentLoanRepaymentCalculator } from "@/components/calculators/StudentLoanRepaymentCalculator";
+import { StudentLoanRepaymentCalculatorContent } from "@/components/calculators/StudentLoanRepaymentCalculatorContent";
 import { Footer } from "@/components/landing/Footer";
 import { Header } from "@/components/landing/Header";
 import { Metadata } from "next";
@@ -49,6 +50,7 @@ export default function StudentLoanRepaymentCalculatorPage() {
             <Header />
             <main>
                 <StudentLoanRepaymentCalculator />
+                <StudentLoanRepaymentCalculatorContent />
             </main>
             <Footer />
         </div>

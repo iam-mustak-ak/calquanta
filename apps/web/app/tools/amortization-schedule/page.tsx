@@ -1,4 +1,5 @@
 import { AmortizationCalculator } from "@/components/calculators/AmortizationCalculator";
+import { AmortizationScheduleContent } from "@/components/calculators/AmortizationScheduleContent";
 import { Footer } from "@/components/landing/Footer";
 import { Header } from "@/components/landing/Header";
 import { Metadata } from "next";
@@ -49,6 +50,7 @@ export default function Page() {
             </div>
             <main className="flex-1">
                 <AmortizationCalculator />
+                <AmortizationScheduleContent />
             </main>
             <div className="print:hidden">
                 <Footer />

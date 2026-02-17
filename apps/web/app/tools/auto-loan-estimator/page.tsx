@@ -1,4 +1,5 @@
 import { AutoLoanCalculator } from "@/components/calculators/AutoLoanCalculator";
+import { AutoLoanCalculatorContent } from "@/components/calculators/AutoLoanCalculatorContent";
 import { Footer } from "@/components/landing/Footer";
 import { Header } from "@/components/landing/Header";
 import { Metadata } from "next";
@@ -49,6 +50,7 @@ export default function Page() {
             </div>
             <main className="flex-1">
                 <AutoLoanCalculator />
+                <AutoLoanCalculatorContent />
             </main>
             <div className="print:hidden">
                 <Footer />

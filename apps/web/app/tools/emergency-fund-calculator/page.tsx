@@ -1,4 +1,5 @@
 import { EmergencyFundCalculator } from "@/components/calculators/EmergencyFundCalculator";
+import { EmergencyFundCalculatorContent } from "@/components/calculators/EmergencyFundCalculatorContent";
 import { Footer } from "@/components/landing/Footer";
 import { Header } from "@/components/landing/Header";
 import { Metadata } from "next";
@@ -50,6 +51,7 @@ export default function EmergencyFundCalculatorPage() {
             </div>
             <main className="flex-1">
                 <EmergencyFundCalculator />
+                <EmergencyFundCalculatorContent />
             </main>
             <div className="print:hidden">
                 <Footer />

@@ -1,4 +1,5 @@
 import { Retirement401kCalculator } from "@/components/calculators/Retirement401kCalculator";
+import { Retirement401kCalculatorContent } from "@/components/calculators/Retirement401kCalculatorContent";
 import { Footer } from "@/components/landing/Footer";
 import { Header } from "@/components/landing/Header";
 import { Metadata } from "next";
@@ -49,6 +50,7 @@ export default function Page() {
             </div>
             <main className="flex-1">
                 <Retirement401kCalculator />
+                <Retirement401kCalculatorContent />
             </main>
             <div className="print:hidden">
                 <Footer />

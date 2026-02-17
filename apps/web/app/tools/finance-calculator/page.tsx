@@ -1,4 +1,5 @@
 import { FinanceCalculator } from "@/components/calculators/FinanceCalculator";
+import { FinanceCalculatorContent } from "@/components/calculators/FinanceCalculatorContent";
 import { Footer } from "@/components/landing/Footer";
 import { Header } from "@/components/landing/Header";
 import { Metadata } from "next";
@@ -51,6 +52,7 @@ export default function FinanceCalculatorPage() {
             </div>
             <main className="flex-1 text-slate-900 dark:text-white">
                 <FinanceCalculator />
+                <FinanceCalculatorContent />
             </main>
             <div className="print:hidden">
                 <Footer />

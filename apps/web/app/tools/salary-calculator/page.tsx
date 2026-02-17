@@ -1,4 +1,5 @@
 import { SalaryCalculator } from "@/components/calculators/SalaryCalculator";
+import { SalaryCalculatorContent } from "@/components/calculators/SalaryCalculatorContent";
 import { Footer } from "@/components/landing/Footer";
 import { Header } from "@/components/landing/Header";
 import { Metadata } from "next";
@@ -50,6 +51,7 @@ export default function SalaryCalculatorPage() {
             <Header />
             <main>
                 <SalaryCalculator />
+                <SalaryCalculatorContent />
             </main>
             <Footer />
         </div>
