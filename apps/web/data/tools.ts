@@ -1,4 +1,5 @@
 import {
+    Calculator,
     Car,
     Home,
     LineChart,
@@ -92,5 +93,13 @@ export const toolsData: Tool[] = [
         icon: Scale,
         category: "Safety",
         href: "/tools/estate-tax-calculator",
+    },
+    {
+        title: "Finance Calculator (TVM)",
+        description:
+            "Standard 5-key TVM calculator to solve for PV, FV, PMT, N, or Interest Rate.",
+        icon: Calculator,
+        category: "Analysis",
+        href: "/tools/finance-calculator",
     },
 ];
