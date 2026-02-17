@@ -289,7 +289,7 @@ export function CompoundInterestCalculator() {
                 {/* Right Panel: Chart */}
                 <div className="lg:col-span-8 space-y-8">
                     <div className="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-brand/10 p-6 md:p-8 h-[400px]">
-                        <ResponsiveContainer width="100%" height="100%">
+                        <ResponsiveContainer>
                             <AreaChart
                                 data={result.yearlyBreakdown}
                                 margin={{

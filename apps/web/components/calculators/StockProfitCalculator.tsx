@@ -283,7 +283,7 @@ export function StockProfitCalculator() {
                         <h3 className="text-sm font-bold text-slate-900 dark:text-white mb-6 uppercase tracking-wider">
                             Visual Breakdown
                         </h3>
-                        <ResponsiveContainer width="100%" height="100%">
+                        <ResponsiveContainer>
                             <BarChart
                                 data={chartData}
                                 layout="vertical"

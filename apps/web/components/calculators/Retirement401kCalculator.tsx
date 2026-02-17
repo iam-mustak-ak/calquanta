@@ -454,7 +454,7 @@ export function Retirement401kCalculator() {
                         <h3 className="font-bold text-slate-900 dark:text-white mb-4">
                             Balance Projections
                         </h3>
-                        <ResponsiveContainer width="100%" height="100%">
+                        <ResponsiveContainer>
                             <AreaChart
                                 data={result.yearlyBreakdown}
                                 margin={{

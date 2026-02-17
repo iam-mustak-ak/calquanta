@@ -275,7 +275,7 @@ export function AmortizationCalculator() {
                             Loan Balance Over Time
                         </h3>
                         <div className="h-[300px] w-full">
-                            <ResponsiveContainer width="100%" height="100%">
+                            <ResponsiveContainer>
                                 <AreaChart data={chartData}>
                                     <defs>
                                         <linearGradient

@@ -285,7 +285,7 @@ export function EmergencyFundCalculator() {
                             Progress Visualization
                         </h3>
                         <div className="w-full h-[300px] max-w-[400px]">
-                            <ResponsiveContainer width="100%" height="100%">
+                            <ResponsiveContainer>
                                 <PieChart>
                                     <Pie
                                         data={chartData}

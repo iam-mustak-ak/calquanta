@@ -215,10 +215,7 @@ export function StudentLoanRepaymentCalculator() {
                                         Payoff Timeline (Balance Over Time)
                                     </h3>
                                     <div className="h-72 w-full min-h-[300px]">
-                                        <ResponsiveContainer
-                                            width="100%"
-                                            height="100%"
-                                        >
+                                        <ResponsiveContainer>
                                             <AreaChart
                                                 data={chartData}
                                                 margin={{

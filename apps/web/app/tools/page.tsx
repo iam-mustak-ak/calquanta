@@ -2,6 +2,7 @@ import { Footer } from "@/components/landing/Footer";
 import { Header } from "@/components/landing/Header";
 import { ToolsBrowser } from "@/components/tools/ToolsBrowser";
 import { Metadata } from "next";
+import { Suspense } from "react";
 
 export const metadata: Metadata = {
     title: "Financial Tools Directory | Loans, Investment & Savings Calculators",
@@ -56,7 +57,13 @@ export default function ToolsPage() {
             <Header />
             {/* Search Bar Removed */}
 
-            <ToolsBrowser />
+            <Suspense
+                fallback={
+                    <div className="p-8 text-center">Loading tools...</div>
+                }
+            >
+                <ToolsBrowser />
+            </Suspense>
             <Footer />
         </div>
     );
