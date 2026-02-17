@@ -19,7 +19,8 @@ export type ToolCategory =
     | "Growth"
     | "Retirement"
     | "Stock"
-    | "Safety";
+    | "Safety"
+    | "Tax";
 
 export interface Tool {
     title: string;
@@ -31,6 +32,14 @@ export interface Tool {
 }
 
 export const toolsData: Tool[] = [
+    {
+        title: "Salary Calculator",
+        description:
+            "Calculate your net pay with federal and state tax breakdowns for 2024.",
+        icon: Banknote,
+        category: "Tax",
+        href: "/tools/salary-calculator",
+    },
     {
         title: "Mortgage Calculator",
         description:

@@ -3,7 +3,7 @@
 import { ToolCard } from "@/components/tools/ToolCard";
 import { ToolsSidebar } from "@/components/tools/ToolsSidebar";
 import { toolsData } from "@/data/tools";
-import { Home, Search, TrendingUp, Wallet } from "lucide-react";
+import { Home, Receipt, Search, TrendingUp, Wallet } from "lucide-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
 export function ToolsBrowser() {
@@ -63,6 +63,7 @@ export function ToolsBrowser() {
     const savings = filteredTools.filter((t) =>
         ["Safety"].includes(t.category),
     );
+    const taxes = filteredTools.filter((t) => ["Tax"].includes(t.category));
 
     return (
         <div className="flex-1 max-w-7xl mx-auto px-6 py-8 flex flex-col md:flex-row gap-8 w-full">
@@ -106,11 +107,37 @@ export function ToolsBrowser() {
                             <option value="Growth">Growth</option>
                             <option value="Retirement">Retirement</option>
                             <option value="Safety">Safety</option>
+                            <option value="Tax">Taxes</option>
                         </select>
                     </div>
                 </div>
 
                 <div className="space-y-12">
+                    {/* Category: Taxes */}
+                    {taxes.length > 0 && (
+                        <div className="category-block">
+                            <div className="flex items-center gap-2 mb-6 border-b border-slate-200 dark:border-slate-800 pb-2">
+                                <Receipt className="text-brand w-6 h-6" />
+                                <h2 className="text-xl font-bold">
+                                    Tax Calculators
+                                </h2>
+                            </div>
+                            <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
+                                {taxes.map((tool, idx) => (
+                                    <ToolCard
+                                        key={idx}
+                                        title={tool.title}
+                                        description={tool.description}
+                                        icon={tool.icon}
+                                        category={tool.category}
+                                        href={tool.href}
+                                        rating={tool.rating}
+                                    />
+                                ))}
+                            </div>
+                        </div>
+                    )}
+
                     {/* Category: Loans */}
                     {loans.length > 0 && (
                         <div className="category-block">

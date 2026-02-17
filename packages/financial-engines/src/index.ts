@@ -6,5 +6,6 @@ export * from "./estate-tax-calculator";
 export * from "./finance-calculator";
 export * from "./mortgage-calculator";
 export * from "./retirement-401k-calculator";
+export * from "./salary-calculator";
 export * from "./stock-profit-calculator";
 export * from "./student-loan-calculator";
