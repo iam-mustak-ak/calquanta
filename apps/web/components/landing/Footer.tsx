@@ -130,7 +130,7 @@ export function Footer() {
                     © 2024 CalQuanta Systems Inc. All rights reserved.
                 </p>
                 <div className="flex gap-8 text-xs text-[#4c739a] font-medium">
-                    <Link className="hover:text-brand" href="#">
+                    <Link className="hover:text-brand" href="/privacy-policy">
                         Privacy Policy
                     </Link>
                     <Link className="hover:text-brand" href="#">
