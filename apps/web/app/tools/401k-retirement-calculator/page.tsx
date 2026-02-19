@@ -1,4 +1,3 @@
-import { AdUnit } from "@/components/ads/AdUnit";
 import { Retirement401kCalculator } from "@/components/calculators/Retirement401kCalculator";
 import { Retirement401kCalculatorContent } from "@/components/calculators/Retirement401kCalculatorContent";
 import { Footer } from "@/components/landing/Footer";
@@ -65,10 +64,6 @@ export default function Page() {
             </div>
             <main className="flex-1">
                 <Retirement401kCalculator />
-
-                <div className="max-w-4xl mx-auto px-6">
-                    <AdUnit slot="401k-calc-top" />
-                </div>
 
                 <div className="print:hidden">
                     <RelatedTools currentPath="/tools/401k-retirement-calculator" />
