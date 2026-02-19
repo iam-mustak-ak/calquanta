@@ -2,6 +2,7 @@ import { AutoLoanCalculator } from "@/components/calculators/AutoLoanCalculator"
 import { AutoLoanCalculatorContent } from "@/components/calculators/AutoLoanCalculatorContent";
 import { Footer } from "@/components/landing/Footer";
 import { Header } from "@/components/landing/Header";
+import { RelatedTools } from "@/components/tools/RelatedTools";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -28,6 +29,7 @@ export default function Page() {
             "@type": "Offer",
             price: "0",
             priceCurrency: "USD",
+            url: "https://calquanta.com/tools/auto-loan-estimator",
         },
         description:
             "A comprehensive auto loan calculator to estimate monthly car payments, total interest, and tax.",
@@ -50,6 +52,9 @@ export default function Page() {
             </div>
             <main className="flex-1">
                 <AutoLoanCalculator />
+                <div className="print:hidden">
+                    <RelatedTools currentPath="/tools/auto-loan-estimator" />
+                </div>
                 <AutoLoanCalculatorContent />
             </main>
             <div className="print:hidden">

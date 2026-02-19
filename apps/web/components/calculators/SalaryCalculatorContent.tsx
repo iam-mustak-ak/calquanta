@@ -1,4 +1,3 @@
-import { AdUnit } from "@/components/ads/AdUnit";
 import {
     Accordion,
     AccordionContent,
@@ -9,7 +8,6 @@ import {
 export function SalaryCalculatorContent() {
     return (
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12 text-slate-700 dark:text-slate-300">
-            <AdUnit slot="salary-calc-top" />
             <section className="space-y-6">
                 <h2 className="text-3xl font-bold text-slate-900 dark:text-white">
                     Comprehensive Salary Paycheck Calculator

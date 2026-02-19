@@ -2,6 +2,7 @@ import { CompoundInterestCalculator } from "@/components/calculators/CompoundInt
 import { CompoundInterestCalculatorContent } from "@/components/calculators/CompoundInterestCalculatorContent";
 import { Footer } from "@/components/landing/Footer";
 import { Header } from "@/components/landing/Header";
+import { RelatedTools } from "@/components/tools/RelatedTools";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -50,6 +51,9 @@ export default function Page() {
             </div>
             <main className="flex-1">
                 <CompoundInterestCalculator />
+                <div className="print:hidden">
+                    <RelatedTools currentPath="/tools/compound-interest-calculator" />
+                </div>
                 <CompoundInterestCalculatorContent />
             </main>
             <div className="print:hidden">

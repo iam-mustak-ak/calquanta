@@ -2,6 +2,7 @@ import { EstateTaxCalculator } from "@/components/calculators/EstateTaxCalculato
 import { EstateTaxCalculatorContent } from "@/components/calculators/EstateTaxCalculatorContent";
 import { Footer } from "@/components/landing/Footer";
 import { Header } from "@/components/landing/Header";
+import { RelatedTools } from "@/components/tools/RelatedTools";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -51,6 +52,10 @@ export default function EstateTaxCalculatorPage() {
             </div>
             <main className="flex-1">
                 <EstateTaxCalculator />
+
+                <div className="print:hidden">
+                    <RelatedTools currentPath="/tools/estate-tax-calculator" />
+                </div>
                 <EstateTaxCalculatorContent />
             </main>
             <div className="print:hidden">

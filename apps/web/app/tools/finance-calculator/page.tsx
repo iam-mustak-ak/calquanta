@@ -2,6 +2,7 @@ import { FinanceCalculator } from "@/components/calculators/FinanceCalculator";
 import { FinanceCalculatorContent } from "@/components/calculators/FinanceCalculatorContent";
 import { Footer } from "@/components/landing/Footer";
 import { Header } from "@/components/landing/Header";
+import { RelatedTools } from "@/components/tools/RelatedTools";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -52,6 +53,10 @@ export default function FinanceCalculatorPage() {
             </div>
             <main className="flex-1 text-slate-900 dark:text-white">
                 <FinanceCalculator />
+
+                <div className="print:hidden">
+                    <RelatedTools currentPath="/tools/finance-calculator" />
+                </div>
                 <FinanceCalculatorContent />
             </main>
             <div className="print:hidden">

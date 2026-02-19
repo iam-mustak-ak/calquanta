@@ -2,6 +2,7 @@ import { MortgageCalculator } from "@/components/calculators/MortgageCalculator"
 import { MortgageCalculatorContent } from "@/components/calculators/MortgageCalculatorContent";
 import { Footer } from "@/components/landing/Footer";
 import { Header } from "@/components/landing/Header";
+import { RelatedTools } from "@/components/tools/RelatedTools";
 import { mortgageFaqs } from "@/data/mortgage-faqs";
 import { Metadata } from "next";
 
@@ -62,6 +63,10 @@ export default function Page() {
             </div>
             <main className="flex-1">
                 <MortgageCalculator />
+
+                <div className="print:hidden">
+                    <RelatedTools currentPath="/tools/mortgage-calculator" />
+                </div>
                 <div className="print:hidden">
                     <MortgageCalculatorContent />
                 </div>

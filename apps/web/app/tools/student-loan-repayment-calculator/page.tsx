@@ -2,6 +2,7 @@ import { StudentLoanRepaymentCalculator } from "@/components/calculators/Student
 import { StudentLoanRepaymentCalculatorContent } from "@/components/calculators/StudentLoanRepaymentCalculatorContent";
 import { Footer } from "@/components/landing/Footer";
 import { Header } from "@/components/landing/Header";
+import { RelatedTools } from "@/components/tools/RelatedTools";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -50,6 +51,9 @@ export default function StudentLoanRepaymentCalculatorPage() {
             <Header />
             <main>
                 <StudentLoanRepaymentCalculator />
+                <div className="print:hidden">
+                    <RelatedTools currentPath="/tools/student-loan-repayment-calculator" />
+                </div>
                 <StudentLoanRepaymentCalculatorContent />
             </main>
             <Footer />

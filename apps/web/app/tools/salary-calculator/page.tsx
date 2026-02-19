@@ -2,6 +2,7 @@ import { SalaryCalculator } from "@/components/calculators/SalaryCalculator";
 import { SalaryCalculatorContent } from "@/components/calculators/SalaryCalculatorContent";
 import { Footer } from "@/components/landing/Footer";
 import { Header } from "@/components/landing/Header";
+import { RelatedTools } from "@/components/tools/RelatedTools";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -51,6 +52,9 @@ export default function SalaryCalculatorPage() {
             <Header />
             <main>
                 <SalaryCalculator />
+                <div className="print:hidden">
+                    <RelatedTools currentPath="/tools/salary-calculator" />
+                </div>
                 <SalaryCalculatorContent />
             </main>
             <Footer />

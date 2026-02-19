@@ -2,6 +2,7 @@ import { EmergencyFundCalculator } from "@/components/calculators/EmergencyFundC
 import { EmergencyFundCalculatorContent } from "@/components/calculators/EmergencyFundCalculatorContent";
 import { Footer } from "@/components/landing/Footer";
 import { Header } from "@/components/landing/Header";
+import { RelatedTools } from "@/components/tools/RelatedTools";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -51,6 +52,9 @@ export default function EmergencyFundCalculatorPage() {
             </div>
             <main className="flex-1">
                 <EmergencyFundCalculator />
+                <div className="print:hidden">
+                    <RelatedTools currentPath="/tools/emergency-fund-calculator" />
+                </div>
                 <EmergencyFundCalculatorContent />
             </main>
             <div className="print:hidden">
