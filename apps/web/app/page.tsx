@@ -1,5 +1,4 @@
-import { AdUnit } from "@/components/ads/AdUnit";
-import { FinalCTA } from "@/components/landing/FinalCTA";
+import { FAQSection } from "@/components/landing/FAQSection";
 import { Footer } from "@/components/landing/Footer";
 import { Header } from "@/components/landing/Header";
 import { HeroSection } from "@/components/landing/HeroSection";
@@ -45,11 +44,9 @@ export default function Page() {
                 <HeroSection />
                 <TrustStats />
                 <PopularTools />
-                <div className="max-w-7xl mx-auto px-6">
-                    <AdUnit slot="home-middle" />
-                </div>
+
                 <HowItWorks />
-                <FinalCTA />
+                <FAQSection />
             </main>
             <Footer />
         </div>
