@@ -1,5 +1,6 @@
 import { AdUnit } from "@/components/ads/AdUnit";
 import { BmiCalculator } from "@/components/calculators/BmiCalculator";
+import { BmiCalculatorContent } from "@/components/calculators/BmiCalculatorContent";
 import { Footer } from "@/components/landing/Footer";
 import { Header } from "@/components/landing/Header";
 import { RelatedTools } from "@/components/tools/RelatedTools";
@@ -21,6 +22,7 @@ export default function Page() {
                     <AdUnit slot="tools-generic" />
                 </div>
                 <RelatedTools currentPath="/tools/bmi-calculator" />
+                <BmiCalculatorContent />
             </main>
             <Footer />
         </div>
