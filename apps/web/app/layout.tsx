@@ -22,17 +22,24 @@ import { Metadata } from "next";
 
 export const metadata: Metadata = {
     title: {
-        default: "CalQuanta | Modern Financial Calculators for Smart Decisions",
+        default: "CalQuanta | Universal Calculator & Modern Financial Tools",
         template: "%s | CalQuanta",
     },
     description:
-        "Free, professional-grade financial calculators for mortgage, loans, investments, taxes, and retirement planning. Make smarter financial decisions with accurate, instant results.",
+        "Free, professional-grade calculators for finance, health, fitness, date & time, and daily utilities. Make smarter decisions with accurate, instant results.",
     keywords: [
         "Financial calculators",
         "Mortgage calculator",
-        "Auto loan estimator",
+        "Loan estimator",
         "Investment calculator",
         "Retirement planning",
+        "BMI calculator",
+        "Calorie calculator",
+        "Date duration calculator",
+        "Bandwidth calculator",
+        "Binary converter",
+        "Universal tools",
+        "Free online calculators",
         "401k calculator",
         "Compound interest calculator",
         "Amortization schedule",
@@ -55,9 +62,9 @@ export const metadata: Metadata = {
         canonical: "/",
     },
     openGraph: {
-        title: "CalQuanta - Financial Planning Made Simple",
+        title: "CalQuanta - Calculations Made Simple",
         description:
-            "Smart financial decisions start with precise tools. Access our suite of 40+ free calculators for accurate mortgage, loan, and investment planning.",
+            "Smart decisions start with precise tools. Access our suite of free calculators for finance, health, and daily needs.",
         url: "https://calquanta.com",
         siteName: "CalQuanta",
         locale: "en_US",
@@ -65,9 +72,9 @@ export const metadata: Metadata = {
     },
     twitter: {
         card: "summary_large_image",
-        title: "CalQuanta | Modern Financial Calculators",
+        title: "CalQuanta | Universal Calculators",
         description:
-            "Make smarter money moves with our free, professional-grade financial calculators.",
+            "Make smarter moves with our free, professional-grade calculators for finance, health, and beyond.",
         creator: "@CalQuanta", // Placeholder handle
     },
     robots: {

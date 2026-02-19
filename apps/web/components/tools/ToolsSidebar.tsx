@@ -1,6 +1,6 @@
 import { toolsData } from "@/data/tools";
 import { cn } from "@workspace/ui/lib/utils";
-import { Grid, Home, PiggyBank, Receipt, TrendingUp } from "lucide-react";
+import { Clock, Cpu, Grid, HeartPulse, TrendingUp } from "lucide-react";
 import Link from "next/link";
 import { useMemo } from "react";
 
@@ -14,26 +14,17 @@ export function ToolsSidebar({
     activeCategory = "All",
 }: ToolsSidebarProps) {
     const counts = useMemo(() => {
-        const toolCategories: Record<string, string[]> = {
-            Loan: ["Loan", "Analysis"],
-            Growth: ["Growth", "Retirement", "Stock"],
-            Safety: ["Safety"],
-            Tax: ["Tax"],
-        };
-
-        const getCount = (category: string) => {
-            if (category === "All") return toolsData.length;
-            const subCategories = toolCategories[category] || [category];
-            return toolsData.filter((t) => subCategories.includes(t.category))
-                .length;
+        const getCount = (domain: string) => {
+            if (domain === "All") return toolsData.length;
+            return toolsData.filter((t) => t.domain === domain).length;
         };
 
         return {
             All: getCount("All"),
-            Loan: getCount("Loan"),
-            Growth: getCount("Growth"),
-            Safety: getCount("Safety"),
-            Tax: getCount("Tax"),
+            "Personal Finance": getCount("Personal Finance"),
+            "Health & Fitness": getCount("Health & Fitness"),
+            "Date & Time": getCount("Date & Time"),
+            Technology: getCount("Technology"),
         };
     }, []);
 
@@ -67,7 +58,7 @@ export function ToolsSidebar({
             <div className="sticky top-24 space-y-8">
                 <div>
                     <h2 className="text-xs font-bold uppercase tracking-widest text-slate-400 mb-4">
-                        Categories
+                        Domains
                     </h2>
                     <nav className="space-y-1">
                         <Link
@@ -84,55 +75,55 @@ export function ToolsSidebar({
                             </span>
                         </Link>
                         <Link
-                            className={getLinkClass("Loan")}
+                            className={getLinkClass("Personal Finance")}
                             href="#"
-                            onClick={handleCategoryClick("Loan")}
-                        >
-                            <div className="flex items-center gap-3">
-                                <Home className="w-5 h-5" />
-                                <span>Loans</span>
-                            </div>
-                            <span className={getBadgeClass("Loan")}>
-                                {counts.Loan}
-                            </span>
-                        </Link>
-                        <Link
-                            className={getLinkClass("Growth")}
-                            href="#"
-                            onClick={handleCategoryClick("Growth")}
+                            onClick={handleCategoryClick("Personal Finance")}
                         >
                             <div className="flex items-center gap-3">
                                 <TrendingUp className="w-5 h-5" />
-                                <span>Investments</span>
+                                <span>Finance</span>
                             </div>
-                            <span className={getBadgeClass("Growth")}>
-                                {counts.Growth}
+                            <span className={getBadgeClass("Personal Finance")}>
+                                {counts["Personal Finance"]}
                             </span>
                         </Link>
                         <Link
-                            className={getLinkClass("Safety")}
+                            className={getLinkClass("Health & Fitness")}
                             href="#"
-                            onClick={handleCategoryClick("Safety")}
+                            onClick={handleCategoryClick("Health & Fitness")}
                         >
                             <div className="flex items-center gap-3">
-                                <PiggyBank className="w-5 h-5" />
-                                <span>Savings</span>
+                                <HeartPulse className="w-5 h-5" />
+                                <span>Health</span>
                             </div>
-                            <span className={getBadgeClass("Safety")}>
-                                {counts.Safety}
+                            <span className={getBadgeClass("Health & Fitness")}>
+                                {counts["Health & Fitness"]}
                             </span>
                         </Link>
                         <Link
-                            className={getLinkClass("Tax")}
+                            className={getLinkClass("Date & Time")}
                             href="#"
-                            onClick={handleCategoryClick("Tax")}
+                            onClick={handleCategoryClick("Date & Time")}
                         >
                             <div className="flex items-center gap-3">
-                                <Receipt className="w-5 h-5" />
-                                <span>Taxes</span>
+                                <Clock className="w-5 h-5" />
+                                <span>Date & Time</span>
                             </div>
-                            <span className={getBadgeClass("Tax")}>
-                                {counts.Tax}
+                            <span className={getBadgeClass("Date & Time")}>
+                                {counts["Date & Time"]}
+                            </span>
+                        </Link>
+                        <Link
+                            className={getLinkClass("Technology")}
+                            href="#"
+                            onClick={handleCategoryClick("Technology")}
+                        >
+                            <div className="flex items-center gap-3">
+                                <Cpu className="w-5 h-5" />
+                                <span>Technology</span>
+                            </div>
+                            <span className={getBadgeClass("Technology")}>
+                                {counts["Technology"]}
                             </span>
                         </Link>
                     </nav>

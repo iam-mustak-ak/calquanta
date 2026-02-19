@@ -5,13 +5,13 @@ import { Metadata } from "next";
 import { Suspense } from "react";
 
 export const metadata: Metadata = {
-    title: "Financial Tools Directory | Loans, Investment & Savings Calculators",
+    title: "Universal Calculator Directory | Finance, Health, Date & Time",
     description:
-        "Browse our complete collection of free financial calculators. From mortgage planning to retirement strategies, find the right tool for your money.",
+        "Browse our complete collection of free online calculators. From mortgage planning to fitness tracking and date calculations.",
     openGraph: {
-        title: "CalQuanta Financial Tools Directory",
+        title: "CalQuanta Universal Tools Directory",
         description:
-            "Complete suite of professional financial calculators for every need.",
+            "Complete suite of professional calculators for every need.",
         type: "website",
         url: "https://calquanta.com/tools",
     },

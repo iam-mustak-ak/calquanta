@@ -8,11 +8,11 @@ export function PopularTools() {
             <div className="flex items-end justify-between mb-12">
                 <div className="max-w-lg">
                     <h2 className="text-3xl font-black text-[#0d141b] dark:text-white mb-4">
-                        Popular Financial Tools
+                        Popular Calculators
                     </h2>
                     <p className="text-[#4c739a] dark:text-slate-400">
-                        Our most frequently used calculators designed to give
-                        you instant insights into your financial future.
+                        Our most frequently used tools designed to give you
+                        instant insights.
                     </p>
                 </div>
                 <Link

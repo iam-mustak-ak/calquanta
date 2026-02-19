@@ -1,17 +1,28 @@
 import {
+    Activity,
     Banknote,
     BookOpen,
     Calculator,
+    CalendarClock,
     Car,
+    Dumbbell,
     Home,
     LineChart,
     LucideIcon,
     Scale,
+    Server,
     ShieldAlert,
     TableProperties,
     TrendingUp,
     Wallet,
+    Wifi,
 } from "lucide-react";
+
+export type ToolDomain =
+    | "Personal Finance"
+    | "Health & Fitness"
+    | "Date & Time"
+    | "Technology";
 
 export type ToolCategory =
     | "Loan"
@@ -20,23 +31,29 @@ export type ToolCategory =
     | "Retirement"
     | "Stock"
     | "Safety"
-    | "Tax";
+    | "Tax"
+    | "Fitness"
+    | "Time"
+    | "Network";
 
 export interface Tool {
     title: string;
     description: string;
     icon: LucideIcon;
+    domain: ToolDomain;
     category: ToolCategory;
     href: string;
     rating?: boolean;
 }
 
 export const toolsData: Tool[] = [
+    // --- Personal Finance ---
     {
         title: "Salary Calculator",
         description:
             "Calculate your net pay with federal and state tax breakdowns for 2024.",
         icon: Banknote,
+        domain: "Personal Finance",
         category: "Tax",
         href: "/tools/salary-calculator",
     },
@@ -45,6 +62,7 @@ export const toolsData: Tool[] = [
         description:
             "Calculate your monthly payments, interest, and payoff date for your home loan.",
         icon: Home,
+        domain: "Personal Finance",
         category: "Loan",
         href: "/tools/mortgage-calculator",
     },
@@ -53,6 +71,7 @@ export const toolsData: Tool[] = [
         description:
             "Plan your car purchase with breakdown of interest rates and trade-in values.",
         icon: Car,
+        domain: "Personal Finance",
         category: "Loan",
         href: "/tools/auto-loan-estimator",
     },
@@ -61,6 +80,7 @@ export const toolsData: Tool[] = [
         description:
             "Visualize your loan repayment timeline and see how much you pay in interest.",
         icon: TableProperties,
+        domain: "Personal Finance",
         category: "Analysis",
         href: "/tools/amortization-schedule",
     },
@@ -69,6 +89,7 @@ export const toolsData: Tool[] = [
         description:
             "See how your money grows over time with the power of compounding interest.",
         icon: LineChart,
+        domain: "Personal Finance",
         category: "Growth",
         href: "/tools/compound-interest-calculator",
     },
@@ -77,6 +98,7 @@ export const toolsData: Tool[] = [
         description:
             "Project your retirement nest egg based on current contributions and market returns.",
         icon: Wallet,
+        domain: "Personal Finance",
         category: "Retirement",
         href: "/tools/401k-retirement-calculator",
         rating: true,
@@ -86,6 +108,7 @@ export const toolsData: Tool[] = [
         description:
             "Calculate gains or losses on stock trades after accounting for broker commissions.",
         icon: TrendingUp,
+        domain: "Personal Finance",
         category: "Stock",
         href: "/tools/stock-profit-calculator",
     },
@@ -94,6 +117,7 @@ export const toolsData: Tool[] = [
         description:
             "Find out exactly how much you need to save to cover 3-6 months of expenses.",
         icon: ShieldAlert,
+        domain: "Personal Finance",
         category: "Safety",
         href: "/tools/emergency-fund-calculator",
     },
@@ -102,6 +126,7 @@ export const toolsData: Tool[] = [
         description:
             "Estimate Federal Estate Tax liability and inheritance for your heirs.",
         icon: Scale,
+        domain: "Personal Finance",
         category: "Safety",
         href: "/tools/estate-tax-calculator",
     },
@@ -110,6 +135,7 @@ export const toolsData: Tool[] = [
         description:
             "Standard 5-key TVM calculator to solve for PV, FV, PMT, N, or Interest Rate.",
         icon: Calculator,
+        domain: "Personal Finance",
         category: "Analysis",
         href: "/tools/finance-calculator",
     },
@@ -118,6 +144,7 @@ export const toolsData: Tool[] = [
         description:
             "Calculate your monthly repayments and see how extra payments save you money.",
         icon: BookOpen,
+        domain: "Personal Finance",
         category: "Loan",
         href: "/tools/student-loan-calculator",
     },
@@ -126,7 +153,58 @@ export const toolsData: Tool[] = [
         description:
             "Find out exactly when you'll be debt-free. Solve for time given your budget.",
         icon: Banknote,
+        domain: "Personal Finance",
         category: "Loan",
         href: "/tools/student-loan-repayment-calculator",
+    },
+
+    // --- Health & Fitness ---
+    {
+        title: "BMI Calculator",
+        description:
+            "Calculate your Body Mass Index (BMI) to understand your weight category.",
+        icon: Activity,
+        domain: "Health & Fitness",
+        category: "Fitness",
+        href: "/tools/bmi-calculator",
+    },
+    {
+        title: "Calorie Calculator",
+        description:
+            "Estimate effective daily calorie needs for weight maintenance or loss.",
+        icon: Dumbbell,
+        domain: "Health & Fitness",
+        category: "Fitness",
+        href: "/tools/calorie-calculator",
+    },
+
+    // --- Date & Time ---
+    {
+        title: "Date Duration",
+        description:
+            "Calculate the number of days, weeks, and months between two dates.",
+        icon: CalendarClock,
+        domain: "Date & Time",
+        category: "Time",
+        href: "/tools/date-duration-calculator",
+    },
+
+    // --- Technology ---
+    {
+        title: "Bandwidth Calculator",
+        description:
+            "Calculate download time for files based on your internet speed.",
+        icon: Wifi,
+        domain: "Technology",
+        category: "Network",
+        href: "/tools/bandwidth-calculator",
+    },
+    {
+        title: "Binary Converter",
+        description: "Convert text or numbers to binary code and back.",
+        icon: Server,
+        domain: "Technology",
+        category: "Network",
+        href: "/tools/binary-converter",
     },
 ];

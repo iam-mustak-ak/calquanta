@@ -8,13 +8,13 @@ import { TrustStats } from "@/components/landing/TrustStats";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-    title: "CalQuanta | Modern Financial Calculators for Smart Decisions",
+    title: "CalQuanta | Universal Calculator & Modern Financial Tools",
     description:
-        "Professional-grade financial tools for mortgage, loans, investments, and retirement planning. Accurate, fast, and free to use.",
+        "Professional-grade calculators for finance, health, fitness, and daily utilities. Accurate, fast, and free to use for smart decisions.",
     openGraph: {
-        title: "CalQuanta - Financial Planning Made Simple",
+        title: "CalQuanta - Calculations Made Simple",
         description:
-            "Smart financial decisions start with precise tools. Explore our suite of calculators.",
+            "Smart decisions start with precise tools. Explore our suite of universal calculators for finance, health, and more.",
         type: "website",
         url: "https://calquanta.com",
     },

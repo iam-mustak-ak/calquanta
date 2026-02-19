@@ -28,15 +28,16 @@ export function HeroSection() {
             </div>
             <div className="max-w-4xl mx-auto text-center">
                 <h2 className="inline-block px-4 py-1.5 mb-6 text-xs font-bold tracking-widest uppercase bg-brand/10 text-brand rounded-full">
-                    Financial Planning Made Simple
+                    Calculations Made Simple
                 </h2>
                 <h1 className="text-4xl md:text-6xl font-black leading-[1.1] tracking-tight text-[#0d141b] dark:text-white mb-8">
-                    Smart Financial Decisions Start with{" "}
+                    Smart Decisions Start with{" "}
                     <span className="text-brand">Precise Tools</span>
                 </h1>
                 <p className="text-lg md:text-xl text-[#4c739a] dark:text-slate-400 mb-10 max-w-2xl mx-auto">
-                    Access professional-grade mortgage, loan, and investment
-                    calculators designed for accuracy, speed, and ease of use.
+                    Access professional-grade calculators for finance, health,
+                    and daily utilities designed for accuracy, speed, and ease
+                    of use.
                 </p>
 
                 {/* Search Bar */}

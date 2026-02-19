@@ -34,7 +34,7 @@ export function RelatedTools({ currentPath }: RelatedToolsProps) {
             <div className="max-w-4xl mx-auto px-6">
                 <div className="flex items-center justify-between mb-8">
                     <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
-                        Related Financial Tools
+                        Related Tools
                     </h2>
                     <Link
                         href="/tools"
