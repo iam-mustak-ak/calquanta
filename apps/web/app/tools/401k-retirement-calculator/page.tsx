@@ -7,13 +7,26 @@ import { RelatedTools } from "@/components/tools/RelatedTools";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-    title: "401(k) Retirement Calculator | Retirement Savings Planner",
+    title: "401(k) Retirement Calculator | Estimate 401k Balance & Growth",
     description:
-        "Plan your retirement with our 401(k) calculator. Estimate your future savings based on contributions, employer match, and annual growth.",
+        "Plan your retirement with our free 401(k) projection tool. Estimate your future nest egg based on salary, contributions, employer match, + annual returns.",
+    keywords: [
+        "401k calculator",
+        "retirement planner",
+        "401k contribution calculator",
+        "employer match calculator",
+        "retirement savings tool",
+        "investment growth",
+        "pension calculator",
+        "traditional vs roth 401k",
+    ],
+    alternates: {
+        canonical: "/tools/401k-retirement-calculator",
+    },
     openGraph: {
-        title: "401(k) Retirement Planner - CalQuanta",
+        title: "401(k) Retirement Planner - Estimate Your Savings",
         description:
-            "Visualize your retirement savings growth with our free 401(k) calculator.",
+            "Will you have enough to retire? Calculate your 401(k) growth with employer matching and annual returns.",
         type: "website",
         url: "https://calquanta.com/tools/401k-retirement-calculator",
     },

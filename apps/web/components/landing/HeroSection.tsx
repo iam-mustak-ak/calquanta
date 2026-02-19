@@ -53,6 +53,7 @@ export function HeroSection() {
                             aria-label="Search financial calculator tools"
                             placeholder="Search for a calculator (e.g., 30-year mortgage)..."
                             type="text"
+                            suppressHydrationWarning
                         />
                         <button
                             onClick={handleSearch}

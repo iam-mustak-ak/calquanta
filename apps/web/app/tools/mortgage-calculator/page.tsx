@@ -7,13 +7,26 @@ import { mortgageFaqs } from "@/data/mortgage-faqs";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-    title: "Mortgage Calculator | Free & Accurate Monthly Payment Estimator",
+    title: "Mortgage Calculator | Free Monthly Payment & Amortization Estimator",
     description:
-        "Calculate your monthly mortgage payments with taxes, insurance, and PMI. See your full amortization schedule and payoff date instantly.",
+        "Calculate accurate monthly mortgage payments including principal, interest, taxes, and insurance (PITI). View your complete amortization schedule and payoff date.",
+    keywords: [
+        "mortgage calculator",
+        "home loan calculator",
+        "monthly payment estimator",
+        "amortization schedule",
+        "PITI calculator",
+        "housing market tool",
+        "interest rate calculator",
+        "real estate finance",
+    ],
+    alternates: {
+        canonical: "/tools/mortgage-calculator",
+    },
     openGraph: {
         title: "Mortgage Calculator - CalQuanta",
         description:
-            "Estimate your monthly payments and see how interest rates affect your loan.",
+            "Estimate your monthly payments and see how interest rates affect your home loan with our free, professional-grade mortgage calculator.",
         type: "website",
         url: "https://calquanta.com/tools/mortgage-calculator",
     },

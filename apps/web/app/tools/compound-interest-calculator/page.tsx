@@ -6,13 +6,26 @@ import { RelatedTools } from "@/components/tools/RelatedTools";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-    title: "Compound Interest Calculator | Investment Growth Estimator",
+    title: "Compound Interest Calculator - Investment & Savings Growth",
     description:
-        "Visualize how your money grows over time with compound interest. Calculate monthly contributions and annual returns.",
+        "Visualize how your money grows over time with the power of compounding interest. Calculate daily, monthly, or annual compounding with regular contributions.",
+    keywords: [
+        "compound interest calculator",
+        "investment growth",
+        "savings calculator",
+        "interest rate calculator",
+        "financial growth tool",
+        "compounding period",
+        "future value calculator",
+        "compound interest formula",
+    ],
+    alternates: {
+        canonical: "/tools/compound-interest-calculator",
+    },
     openGraph: {
-        title: "Compound Interest Calculator - CalQuanta",
+        title: "Compound Interest Calculator - See Your Money Grow",
         description:
-            "See the power of compound interest with our free growth calculator.",
+            "Visualize the power of compound interest. Calculate how much your savings or investments will grow over time.",
         type: "website",
         url: "https://calquanta.com/tools/compound-interest-calculator",
     },

@@ -6,21 +6,27 @@ import { RelatedTools } from "@/components/tools/RelatedTools";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-    title: "Student Loan Repayment Calculator | CalQuanta",
+    title: "Student Loan Repayment Calculator | Debt-Free Date Estimator",
     description:
-        "Find out exactly when you'll be debt-free based on your budget. Calculate time to payoff and total interest.",
+        "Calculate how long it will take to pay off your student loans based on your monthly budget. Discover your debt-free date and total interest saved.",
     keywords: [
         "student loan repayment calculator",
         "payoff calculator",
         "student debt",
         "loan timeline",
         "debt free date",
+        "early payoff calculator",
+        "student loan prepayment",
     ],
+    alternates: {
+        canonical: "/tools/student-loan-repayment-calculator",
+    },
     openGraph: {
-        title: "Student Loan Repayment Calculator | CalQuanta",
+        title: "Student Loan Repayment - When Will You Be Debt Free?",
         description:
-            "Visualize your student loan payoff timeline and see how fast you can be debt-free.",
+            "Visualize your path to financial freedom. See exactly when your student loans will be paid off.",
         type: "website",
+        url: "https://calquanta.com/tools/student-loan-repayment-calculator",
     },
 };
 

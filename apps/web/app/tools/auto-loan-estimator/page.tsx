@@ -6,15 +6,28 @@ import { RelatedTools } from "@/components/tools/RelatedTools";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-    title: "Auto Loan Estimator | Calculate Car Payments & Interest",
+    title: "Auto Loan Calculator 2024 - Estimate Car Payments & Interest",
     description:
-        "Estimate your monthly car payments with our free auto loan calculator. Factor in trade-in value, down payment, sales tax, and fees.",
+        "Calculate accurate monthly car payments with our free Auto Loan Estimator. Factor in trade-in value, down payment, sales tax, fees, and interest rates.",
+    keywords: [
+        "auto loan calculator",
+        "car loan estimator",
+        "monthly car payment",
+        "auto finance tool",
+        "car interest calculator",
+        "vehicle loan calculator",
+        "trade-in value calculator",
+        "car payment calculator with tax",
+    ],
+    alternates: {
+        canonical: "/tools/auto-loan-estimator",
+    },
     openGraph: {
-        title: "Auto Loan Estimator - CalQuanta",
+        title: "Auto Loan Calculator - Estimate Monthly Payments",
         description:
-            "Plan your next vehicle purchase with accurate monthly payment estimates.",
-        type: "website",
+            "Plan your next vehicle purchase with accurate monthly payment estimates including tax, title, and trade-in value.",
         url: "https://calquanta.com/tools/auto-loan-estimator",
+        type: "website",
     },
 };
 

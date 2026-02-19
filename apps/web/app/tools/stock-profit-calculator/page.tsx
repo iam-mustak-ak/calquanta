@@ -6,13 +6,26 @@ import { RelatedTools } from "@/components/tools/RelatedTools";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-    title: "Stock Profit Calculator | CalQuanta",
+    title: "Stock Profit Calculator | Calculate Investment Returns & ROI",
     description:
-        "Calculate your potential profit or loss from buying and selling stocks. Include commissions and see your ROI and break-even price.",
+        "Calculate your potential gain or loss from stock trades. Factor in buy/sell commissions and determine your break-even price and percentage return.",
+    keywords: [
+        "stock profit calculator",
+        "investment return calculator",
+        "stock potential profit",
+        "break even stock calculator",
+        "roi calculator",
+        "stock commission calculator",
+        "trading calculator",
+        "stock market tool",
+    ],
+    alternates: {
+        canonical: "/tools/stock-profit-calculator",
+    },
     openGraph: {
-        title: "Stock Profit Calculator | CalQuanta",
+        title: "Stock Profit Calculator - Calculate Your Gains",
         description:
-            "Calculate your potential profit or loss from buying and selling stocks. Include commissions and see your ROI and break-even price.",
+            "Track your trading performance. Calculate net profit, ROI, and break-even points with our free stock calculator.",
         type: "website",
         url: "https://calquanta.com/tools/stock-profit-calculator",
     },

@@ -6,13 +6,26 @@ import { RelatedTools } from "@/components/tools/RelatedTools";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-    title: "Estate Tax Calculator | CalQuanta",
+    title: "Estate Tax Calculator 2024-2025 | Calculate Inheritance Tax",
     description:
-        "Estimate your potential Federal Estate Tax liability. Determine taxable estate value and inheritance for your heirs.",
+        "Estimate Federal Estate Tax liability for 2024/2025. Calculate taxable estate, deductions, and potential inheritance for heirs.",
+    keywords: [
+        "estate tax calculator",
+        "inheritance tax calculator",
+        "federal estate tax",
+        "death tax calculator",
+        "taxable estate",
+        "estate planning tool",
+        "gift tax exemption",
+        "estate tax rates",
+    ],
+    alternates: {
+        canonical: "/tools/estate-tax-calculator",
+    },
     openGraph: {
-        title: "Estate Tax Calculator | CalQuanta",
+        title: "Estate Tax Calculator - Estimate Federal Tax Liability",
         description:
-            "Estimate your potential Federal Estate Tax liability. Determine taxable estate value and inheritance for your heirs.",
+            "Understand your potential estate tax liability. Plan ahead for your heirs with our free estate tax calculator.",
         type: "website",
         url: "https://calquanta.com/tools/estate-tax-calculator",
     },

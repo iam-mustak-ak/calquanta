@@ -6,13 +6,26 @@ import { RelatedTools } from "@/components/tools/RelatedTools";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-    title: "Finance Calculator (TVM) | CalQuanta",
+    title: "Finance Calculator (TVM) | Time Value of Money Solver",
     description:
-        "Time Value of Money (TVM) calculator. Solve for Future Value, Present Value, Number of Periods, Interest Rate, or Payment.",
+        "Free financial calculator for Time Value of Money (TVM). Solve for Future Value (FV), Present Value (PV), Interest Rate, Periods (N), or Payments (PMT).",
+    keywords: [
+        "finance calculator",
+        "tvm calculator",
+        "time value of money",
+        "future value calculator",
+        "present value calculator",
+        "financial math tool",
+        "loan calculator",
+        "financial analyst tool",
+    ],
+    alternates: {
+        canonical: "/tools/finance-calculator",
+    },
     openGraph: {
-        title: "Finance Calculator (TVM) | CalQuanta",
+        title: "Finance Calculator (TVM) - Solve Complex Problems",
         description:
-            "Time Value of Money (TVM) calculator. Solve for Future Value, Present Value, Number of Periods, Interest Rate, or Payment.",
+            "A powerful Time Value of Money (TVM) calculator for financial professionals and students. Solve for any variable.",
         type: "website",
         url: "https://calquanta.com/tools/finance-calculator",
     },

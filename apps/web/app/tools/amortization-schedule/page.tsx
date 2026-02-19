@@ -6,13 +6,25 @@ import { RelatedTools } from "@/components/tools/RelatedTools";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-    title: "Amortization Schedule Calculator | Free Loan Payment Schedule",
+    title: "Amortization Schedule Calculator | Loan Payoff Table & Graph",
     description:
-        "Generate a complete amortization schedule for your loan. See the breakdown of principal and interest for each monthly payment.",
+        "Generate a detailed amortization schedule for any loan. See exactly how much principal and interest you pay each month with our free amortization calculator.",
+    keywords: [
+        "amortization schedule",
+        "loan amortization calculator",
+        "mortgage amortization",
+        "principal and interest breakdown",
+        "loan payoff schedule",
+        "amortization table",
+        "monthly loan breakdown",
+    ],
+    alternates: {
+        canonical: "/tools/amortization-schedule",
+    },
     openGraph: {
-        title: "Amortization Schedule Calculator - CalQuanta",
+        title: "Amortization Schedule Calculator - Loan Payoff Breakdown",
         description:
-            "Visualize your loan payoff timeline with our free amortization calculator.",
+            "Visualize your loan payoff timeline with our free amortization calculator. Export your schedule to PDF or print it instantly.",
         type: "website",
         url: "https://calquanta.com/tools/amortization-schedule",
     },

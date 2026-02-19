@@ -6,21 +6,27 @@ import { RelatedTools } from "@/components/tools/RelatedTools";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-    title: "Salary Calculator & Paycheck Estimator | CalQuanta",
+    title: "Salary Calculator 2024 - Paycheck & Net Pay Estimator",
     description:
-        "Estimate your take-home pay with our free Salary Calculator. See a breakdown of federal and state taxes, FICA, and deductions for 2024.",
+        "Calculate your accurate take-home pay with our free Salary Calculator. See a detailed breakdown of federal and state taxes, FICA, and deductions.",
     keywords: [
         "salary calculator",
         "paycheck calculator",
+        "net pay estimator",
         "take home pay",
-        "net pay calculator",
-        "tax calculator",
-        "income tax",
+        "federal tax calculator",
+        "state tax calculator",
+        "income tax breakdown",
+        "hourly to salary",
     ],
+    alternates: {
+        canonical: "/tools/salary-calculator",
+    },
     openGraph: {
-        title: "Salary Calculator & Paycheck Estimator | CalQuanta",
+        title: "Salary Calculator - Calculate Take-Home Pay",
         description:
-            "Calculate your net pay, tax breakdown, and take-home salary. Weekly, bi-weekly, and monthly paycheck estimates.",
+            "Find out exactly how much you'll take home after taxes. Our free salary calculator provides detailed weekly, bi-weekly, and monthly pay estimates.",
+        url: "https://calquanta.com/tools/salary-calculator",
         type: "website",
     },
 };

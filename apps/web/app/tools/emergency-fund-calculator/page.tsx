@@ -6,13 +6,26 @@ import { RelatedTools } from "@/components/tools/RelatedTools";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-    title: "Emergency Fund Calculator | CalQuanta",
+    title: "Emergency Fund Calculator | How Much Should You Save?",
     description:
-        "Determine how much you need to save for emergencies. Calculate your 3-6 month safety net based on your monthly expenses.",
+        "Determine exactly how much you need to save for a 3-6 month emergency fund. Breakdown essential expenses to build a secure financial safety net.",
+    keywords: [
+        "emergency fund calculator",
+        "savings goal calculator",
+        "financial safety net",
+        "monthly expense calculator",
+        "rainy day fund",
+        "personal finance tool",
+        "savings planner",
+        "financial resilience",
+    ],
+    alternates: {
+        canonical: "/tools/emergency-fund-calculator",
+    },
     openGraph: {
-        title: "Emergency Fund Calculator | CalQuanta",
+        title: "Emergency Fund Calculator - Build Your Safety Net",
         description:
-            "Determine how much you need to save for emergencies. Calculate your 3-6 month safety net based on your monthly expenses.",
+            "Are you prepared for the unexpected? Calculate your ideal emergency fund size based on your monthly expenses.",
         type: "website",
         url: "https://calquanta.com/tools/emergency-fund-calculator",
     },

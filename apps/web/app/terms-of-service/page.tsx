@@ -23,7 +23,10 @@ export default function TermsOfServicePage() {
                 <h1 className="text-3xl md:text-4xl font-extrabold mb-4 text-slate-900 dark:text-white">
                     Terms of Service
                 </h1>
-                <p className="text-slate-500 dark:text-slate-400 mb-8">
+                <p
+                    className="text-slate-500 dark:text-slate-400 mb-8"
+                    suppressHydrationWarning
+                >
                     Last Updated:{" "}
                     {new Date().toLocaleDateString("en-US", {
                         year: "numeric",

@@ -6,21 +6,28 @@ import { RelatedTools } from "@/components/tools/RelatedTools";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-    title: "Student Loan Calculator | CalQuanta",
+    title: "Student Loan Calculator | Estimate Repayments & Interest",
     description:
-        "Calculate monthly repayments, total interest, and see how extra payments can save you money.",
+        "Calculate accurate student loan payments and see total interest costs. Compare different repayment plans and see how extra payments save you money.",
     keywords: [
         "student loan calculator",
         "college loan payoff",
         "student debt",
         "loan repayment",
         "amortization",
+        "federal student loan",
+        "private student loan",
+        "interest calculator",
     ],
+    alternates: {
+        canonical: "/tools/student-loan-calculator",
+    },
     openGraph: {
-        title: "Student Loan Calculator | CalQuanta",
+        title: "Student Loan Calculator - Plan Your Payoff",
         description:
-            "Plan your student loan payoff. Calculate monthly payments and see amortization schedules.",
+            "Visualize your student loan repayment journey. Calculate monthly payments and see how to become debt-free faster.",
         type: "website",
+        url: "https://calquanta.com/tools/student-loan-calculator",
     },
 };
 
