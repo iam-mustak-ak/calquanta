@@ -23,17 +23,42 @@ export function ToolsBrowser() {
     const pathname = usePathname();
 
     const searchTerm = searchParams.get("q") || "";
-    const searchDomain = searchParams.get("domain") || "All";
+    const searchCategory = searchParams.get("category") || "All";
+
+    const sectorMapping: Record<string, ToolDomain> = {
+        finance: "Personal Finance",
+        health: "Health & Fitness",
+        time: "Date & Time",
+        tech: "Technology",
+    };
+
+    const reverseMapping = Object.fromEntries(
+        Object.entries(sectorMapping).map(([k, v]) => [v, k]),
+    );
+
+    const currentSectorSlug = searchParams.get("sector") || "All";
+    const searchSector = sectorMapping[currentSectorSlug] || "All";
 
     const updateFilters = (key: string, value: string) => {
         const params = new URLSearchParams(searchParams.toString());
+
         if (value && value !== "All") {
-            params.set(key, value);
+            if (key === "domain") {
+                params.set(
+                    "sector",
+                    reverseMapping[value as ToolDomain] || value,
+                );
+            } else {
+                params.set(key, value);
+            }
         } else {
-            params.delete(key);
+            params.delete(key === "domain" ? "sector" : key);
         }
 
-        // Reset page if needed, but here we just filter list
+        if (key === "domain") {
+            params.delete("category");
+        }
+
         router.push(`${pathname}?${params.toString()}`);
     };
 
@@ -41,8 +66,12 @@ export function ToolsBrowser() {
         updateFilters("q", term);
     };
 
-    const handleDomainSelect = (domain: string) => {
-        updateFilters("domain", domain);
+    const handleSectorSelect = (sector: string) => {
+        updateFilters("domain", sector);
+    };
+
+    const handleCategorySelect = (category: string) => {
+        updateFilters("category", category);
     };
 
     const filteredTools = toolsData.filter((tool) => {
@@ -50,19 +79,33 @@ export function ToolsBrowser() {
             tool.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
             tool.description.toLowerCase().includes(searchTerm.toLowerCase());
 
-        const matchesDomain =
-            searchDomain === "All" || tool.domain === searchDomain;
+        const matchesSector =
+            searchSector === "All" || tool.domain === searchSector;
 
-        return matchesSearch && matchesDomain;
+        const matchesCategory =
+            searchCategory === "All" || tool.category === searchCategory;
+
+        return matchesSearch && matchesSector && matchesCategory;
     });
 
-    // Valid domains from data
-    const allDomains: ToolDomain[] = [
+    // Valid sectors from data
+    const allSectors: ToolDomain[] = [
         "Personal Finance",
         "Health & Fitness",
         "Date & Time",
         "Technology",
     ];
+
+    // Get available categories for the current sector
+    const availableCategories = Array.from(
+        new Set(
+            toolsData
+                .filter(
+                    (t) => searchSector === "All" || t.domain === searchSector,
+                )
+                .map((t) => t.category),
+        ),
+    ).sort();
 
     const renderFinanceSection = (tools: typeof toolsData) => {
         const loans = tools.filter((t) =>
@@ -158,12 +201,10 @@ export function ToolsBrowser() {
 
     return (
         <div className="flex-1 max-w-7xl mx-auto px-6 py-8 flex flex-col md:flex-row gap-8 w-full">
-            <div className="shrink-0">
-                <ToolsSidebar
-                    activeCategory={searchDomain}
-                    onCategorySelect={handleDomainSelect}
-                />
-            </div>
+            <ToolsSidebar
+                activeCategory={searchSector}
+                onCategorySelect={handleSectorSelect}
+            />
             <section className="flex-1">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-8 gap-4">
                     <div>
@@ -175,7 +216,7 @@ export function ToolsBrowser() {
                             finance, health, and more.
                         </p>
                     </div>
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
                         <div className="relative">
                             <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 w-4 h-4" />
                             <input
@@ -183,58 +224,82 @@ export function ToolsBrowser() {
                                 placeholder="Search..."
                                 value={searchTerm}
                                 onChange={(e) => handleSearch(e.target.value)}
-                                className="pl-9 pr-4 py-2 border border-slate-200 dark:border-slate-700 rounded-lg text-sm bg-white dark:bg-slate-900 focus:ring-2 focus:ring-brand outline-none w-64 transition-all"
+                                className="pl-9 pr-4 py-2 border border-slate-200 dark:border-slate-700 rounded-lg text-sm bg-white dark:bg-slate-900 focus:ring-2 focus:ring-brand outline-none w-48 sm:w-64 transition-all"
                             />
                         </div>
-                        <select
-                            className="px-3 py-2 border border-slate-200 dark:border-slate-700 rounded-lg text-sm font-medium bg-white dark:bg-slate-900 focus:ring-brand outline-none"
-                            value={searchDomain}
-                            onChange={(e) => handleDomainSelect(e.target.value)}
-                        >
-                            <option value="All">All Domains</option>
-                            {allDomains.map((d) => (
-                                <option key={d} value={d}>
-                                    {d}
-                                </option>
-                            ))}
-                        </select>
+                        <div className="flex gap-2">
+                            <select
+                                className="px-3 py-2 border border-slate-200 dark:border-slate-700 rounded-lg text-sm font-medium bg-white dark:bg-slate-900 focus:ring-brand outline-none"
+                                value={searchSector}
+                                onChange={(e) =>
+                                    handleSectorSelect(e.target.value)
+                                }
+                            >
+                                <option value="All">All Sectors</option>
+                                {allSectors.map((d) => (
+                                    <option key={d} value={d}>
+                                        {d}
+                                    </option>
+                                ))}
+                            </select>
+
+                            {availableCategories.length > 0 && (
+                                <select
+                                    className="px-3 py-2 border border-slate-200 dark:border-slate-700 rounded-lg text-sm font-medium bg-white dark:bg-slate-900 focus:ring-brand outline-none"
+                                    value={searchCategory}
+                                    onChange={(e) =>
+                                        handleCategorySelect(e.target.value)
+                                    }
+                                >
+                                    <option value="All">All Types</option>
+                                    {availableCategories.map((c) => (
+                                        <option key={c} value={c}>
+                                            {c}
+                                        </option>
+                                    ))}
+                                </select>
+                            )}
+                        </div>
                     </div>
                 </div>
 
                 <div className="space-y-12">
-                    {allDomains.map((domain) => {
-                        // If a specific domain is selected, only render that one
-                        if (searchDomain !== "All" && searchDomain !== domain) {
+                    {allSectors.map((sector) => {
+                        // If a specific sector is selected, only render that one
+                        if (searchSector !== "All" && searchSector !== sector) {
                             return null;
                         }
 
-                        const domainTools = filteredTools.filter(
-                            (t) => t.domain === domain,
+                        const sectorTools = filteredTools.filter(
+                            (t) => t.domain === sector,
                         );
 
-                        if (domainTools.length === 0) return null;
+                        if (sectorTools.length === 0) return null;
 
                         // Special handling for Finance to keep sub-categories
-                        if (domain === "Personal Finance") {
+                        if (
+                            sector === "Personal Finance" &&
+                            searchCategory === "All"
+                        ) {
                             return (
-                                <Fragment key={domain}>
-                                    {renderFinanceSection(domainTools)}
+                                <Fragment key={sector}>
+                                    {renderFinanceSection(sectorTools)}
                                 </Fragment>
                             );
                         }
 
                         // Generic handling for others
                         let icon = null;
-                        if (domain === "Health & Fitness") icon = HeartPulse;
-                        if (domain === "Date & Time") icon = Clock;
-                        if (domain === "Technology") icon = Cpu;
+                        if (sector === "Health & Fitness") icon = HeartPulse;
+                        if (sector === "Date & Time") icon = Clock;
+                        if (sector === "Technology") icon = Cpu;
 
                         return (
-                            <Fragment key={domain}>
+                            <Fragment key={sector}>
                                 {renderGenericSection(
-                                    domain,
+                                    sector,
                                     icon,
-                                    domainTools,
+                                    sectorTools,
                                 )}
                             </Fragment>
                         );
