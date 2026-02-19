@@ -7,11 +7,10 @@ import {
     calculateSalary,
     SalaryFrequency,
     SalaryInput,
-    SalaryResult,
 } from "@workspace/financial-engines";
 import { ArrowLeft, Banknote, RotateCcw } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useId, useMemo, useState } from "react";
 import {
     Cell,
     Legend,
@@ -38,25 +37,11 @@ export function SalaryCalculator() {
     const [preTaxDeductions, setPreTaxDeductions] = useState<string>("0");
     const [postTaxDeductions, setPostTaxDeductions] = useState<string>("0");
 
-    const [result, setResult] = useState<SalaryResult | null>(null);
+    const amountId = useId();
+    const frequencyId = useId();
+    const filingStatusId = useId();
 
-    useEffect(() => {
-        calculate();
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [
-        amount,
-        frequency,
-        hoursPerWeek,
-        daysPerWeek,
-        holidays,
-        vacation,
-        filingStatus,
-        stateTaxRate,
-        preTaxDeductions,
-        postTaxDeductions,
-    ]);
-
-    const calculate = () => {
+    const result = useMemo(() => {
         const salaryAmount = parseFloat(amount);
         const hours = parseFloat(hoursPerWeek);
         const days = parseFloat(daysPerWeek);
@@ -85,12 +70,21 @@ export function SalaryCalculator() {
                 postTaxDeductions: postTax,
             };
 
-            const res = calculateSalary(input);
-            setResult(res);
-        } else {
-            setResult(null);
+            return calculateSalary(input);
         }
-    };
+        return null;
+    }, [
+        amount,
+        frequency,
+        hoursPerWeek,
+        daysPerWeek,
+        holidays,
+        vacation,
+        filingStatus,
+        stateTaxRate,
+        preTaxDeductions,
+        postTaxDeductions,
+    ]);
 
     const handleClear = () => {
         setAmount("75000");
@@ -164,7 +158,10 @@ export function SalaryCalculator() {
 
                     <div className="space-y-5">
                         <div className="space-y-4">
-                            <label className="text-xs font-bold text-slate-500 uppercase block">
+                            <label
+                                htmlFor={amountId}
+                                className="text-xs font-bold text-slate-500 uppercase block"
+                            >
                                 Salary Amount
                             </label>
                             <div className="flex gap-2">
@@ -173,6 +170,7 @@ export function SalaryCalculator() {
                                         $
                                     </span>
                                     <input
+                                        id={amountId}
                                         type="number"
                                         value={amount}
                                         onChange={(e) =>
@@ -183,7 +181,14 @@ export function SalaryCalculator() {
                                     />
                                 </div>
                                 <div className="w-32">
+                                    <label
+                                        htmlFor={frequencyId}
+                                        className="sr-only"
+                                    >
+                                        Frequency
+                                    </label>
                                     <select
+                                        id={frequencyId}
                                         value={frequency}
                                         onChange={(e) =>
                                             setFrequency(
@@ -237,10 +242,14 @@ export function SalaryCalculator() {
                         </div>
 
                         <div className="space-y-2 pt-4 border-t border-slate-100 dark:border-slate-800">
-                            <label className="text-xs font-bold text-slate-500 uppercase">
+                            <label
+                                htmlFor={filingStatusId}
+                                className="text-xs font-bold text-slate-500 uppercase"
+                            >
                                 Filing Status
                             </label>
                             <select
+                                id={filingStatusId}
                                 value={filingStatus}
                                 onChange={(e) =>
                                     setFilingStatus(

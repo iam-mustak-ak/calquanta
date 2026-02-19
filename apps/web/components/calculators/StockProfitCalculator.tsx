@@ -7,7 +7,7 @@ import {
 } from "@workspace/financial-engines";
 import { ArrowLeft, Ban, TrendingDown, TrendingUp } from "lucide-react";
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useId, useMemo, useState } from "react";
 import {
     Bar,
     BarChart,
@@ -32,6 +32,12 @@ export function StockProfitCalculator() {
     const [shares, setShares] = useState(100);
     const [buyCommission, setBuyCommission] = useState(0);
     const [sellCommission, setSellCommission] = useState(0);
+
+    const buyPriceId = useId();
+    const sellPriceId = useId();
+    const sharesId = useId();
+    const buyCommId = useId();
+    const sellCommId = useId();
 
     const input: StockProfitInput = useMemo(
         () => ({
@@ -107,10 +113,14 @@ export function StockProfitCalculator() {
                         <div className="space-y-4">
                             <div className="grid grid-cols-2 gap-4">
                                 <div className="space-y-2">
-                                    <label className="text-xs font-bold text-slate-500 uppercase">
+                                    <label
+                                        htmlFor={buyPriceId}
+                                        className="text-xs font-bold text-slate-500 uppercase"
+                                    >
                                         Buy Price ($)
                                     </label>
                                     <input
+                                        id={buyPriceId}
                                         type="number"
                                         value={buyPrice}
                                         onChange={(e) =>
@@ -122,10 +132,14 @@ export function StockProfitCalculator() {
                                     />
                                 </div>
                                 <div className="space-y-2">
-                                    <label className="text-xs font-bold text-slate-500 uppercase">
+                                    <label
+                                        htmlFor={sellPriceId}
+                                        className="text-xs font-bold text-slate-500 uppercase"
+                                    >
                                         Sell Price ($)
                                     </label>
                                     <input
+                                        id={sellPriceId}
                                         type="number"
                                         value={sellPrice}
                                         onChange={(e) =>
@@ -139,10 +153,14 @@ export function StockProfitCalculator() {
                             </div>
 
                             <div className="space-y-2">
-                                <label className="text-xs font-bold text-slate-500 uppercase">
+                                <label
+                                    htmlFor={sharesId}
+                                    className="text-xs font-bold text-slate-500 uppercase"
+                                >
                                     Number of Shares
                                 </label>
                                 <input
+                                    id={sharesId}
                                     type="number"
                                     value={shares}
                                     onChange={(e) =>
@@ -158,7 +176,10 @@ export function StockProfitCalculator() {
                                 </h4>
                                 <div className="grid grid-cols-2 gap-4">
                                     <div className="space-y-2">
-                                        <label className="text-[10px] font-bold text-slate-500 uppercase">
+                                        <label
+                                            htmlFor={buyCommId}
+                                            className="text-[10px] font-bold text-slate-500 uppercase"
+                                        >
                                             Buy Commission
                                         </label>
                                         <div className="relative">
@@ -166,6 +187,7 @@ export function StockProfitCalculator() {
                                                 $
                                             </span>
                                             <input
+                                                id={buyCommId}
                                                 type="number"
                                                 value={buyCommission}
                                                 onChange={(e) =>
@@ -180,7 +202,10 @@ export function StockProfitCalculator() {
                                         </div>
                                     </div>
                                     <div className="space-y-2">
-                                        <label className="text-[10px] font-bold text-slate-500 uppercase">
+                                        <label
+                                            htmlFor={sellCommId}
+                                            className="text-[10px] font-bold text-slate-500 uppercase"
+                                        >
                                             Sell Commission
                                         </label>
                                         <div className="relative">
@@ -188,6 +213,7 @@ export function StockProfitCalculator() {
                                                 $
                                             </span>
                                             <input
+                                                id={sellCommId}
                                                 type="number"
                                                 value={sellCommission}
                                                 onChange={(e) =>

@@ -9,7 +9,7 @@ import {
 } from "@workspace/financial-engines";
 import { ArrowLeft, Download, FileText, PiggyBank } from "lucide-react";
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useId, useMemo, useState } from "react";
 import {
     Area,
     AreaChart,
@@ -40,6 +40,18 @@ export function Retirement401kCalculator() {
     const [salaryIncreaseRate, setSalaryIncreaseRate] = useState(2);
     const [annualReturnRate, setAnnualReturnRate] = useState(7);
     const [inflationRate, setInflationRate] = useState(3);
+
+    const currentAgeId = useId();
+    const salaryId = useId();
+    const balanceId = useId();
+    const contribId = useId();
+    const matchPercentId = useId();
+    const matchLimitId = useId();
+    const retireAgeId = useId();
+    const lifeExpId = useId();
+    const salaryIncId = useId();
+    const returnRateId = useId();
+    const inflationRateId = useId();
 
     const input: Retirement401kInput = useMemo(
         () => ({
@@ -172,10 +184,14 @@ export function Retirement401kCalculator() {
 
                         <div className="space-y-4">
                             <div className="space-y-2">
-                                <label className="text-xs font-bold text-slate-500 uppercase">
+                                <label
+                                    htmlFor={currentAgeId}
+                                    className="text-xs font-bold text-slate-500 uppercase"
+                                >
                                     Current Age
                                 </label>
                                 <input
+                                    id={currentAgeId}
                                     type="number"
                                     value={currentAge}
                                     onChange={(e) =>
@@ -185,7 +201,10 @@ export function Retirement401kCalculator() {
                                 />
                             </div>
                             <div className="space-y-2">
-                                <label className="text-xs font-bold text-slate-500 uppercase">
+                                <label
+                                    htmlFor={salaryId}
+                                    className="text-xs font-bold text-slate-500 uppercase"
+                                >
                                     Annual Salary
                                 </label>
                                 <div className="relative">
@@ -193,6 +212,7 @@ export function Retirement401kCalculator() {
                                         $
                                     </span>
                                     <input
+                                        id={salaryId}
                                         type="number"
                                         value={annualSalary}
                                         onChange={(e) =>
@@ -205,7 +225,10 @@ export function Retirement401kCalculator() {
                                 </div>
                             </div>
                             <div className="space-y-2">
-                                <label className="text-xs font-bold text-slate-500 uppercase">
+                                <label
+                                    htmlFor={balanceId}
+                                    className="text-xs font-bold text-slate-500 uppercase"
+                                >
                                     Current 401(k) Balance
                                 </label>
                                 <div className="relative">
@@ -213,6 +236,7 @@ export function Retirement401kCalculator() {
                                         $
                                     </span>
                                     <input
+                                        id={balanceId}
                                         type="number"
                                         value={currentBalance}
                                         onChange={(e) =>
@@ -225,11 +249,15 @@ export function Retirement401kCalculator() {
                                 </div>
                             </div>
                             <div className="space-y-2">
-                                <label className="text-xs font-bold text-slate-500 uppercase">
+                                <label
+                                    htmlFor={contribId}
+                                    className="text-xs font-bold text-slate-500 uppercase"
+                                >
                                     Contribution (% of Salary)
                                 </label>
                                 <div className="relative">
                                     <input
+                                        id={contribId}
                                         type="number"
                                         value={contributionPercent}
                                         onChange={(e) =>
@@ -247,11 +275,15 @@ export function Retirement401kCalculator() {
 
                             <div className="grid grid-cols-2 gap-4">
                                 <div className="space-y-2">
-                                    <label className="text-[10px] font-bold text-slate-500 uppercase">
+                                    <label
+                                        htmlFor={matchPercentId}
+                                        className="text-[10px] font-bold text-slate-500 uppercase"
+                                    >
                                         Employer Match
                                     </label>
                                     <div className="relative">
                                         <input
+                                            id={matchPercentId}
                                             type="number"
                                             value={employerMatchPercent}
                                             onChange={(e) =>
@@ -270,11 +302,15 @@ export function Retirement401kCalculator() {
                                     </p>
                                 </div>
                                 <div className="space-y-2">
-                                    <label className="text-[10px] font-bold text-slate-500 uppercase">
+                                    <label
+                                        htmlFor={matchLimitId}
+                                        className="text-[10px] font-bold text-slate-500 uppercase"
+                                    >
                                         Match Limit
                                     </label>
                                     <div className="relative">
                                         <input
+                                            id={matchLimitId}
                                             type="number"
                                             value={employerMatchLimit}
                                             onChange={(e) =>
@@ -303,10 +339,14 @@ export function Retirement401kCalculator() {
                         <div className="space-y-4">
                             <div className="grid grid-cols-2 gap-4">
                                 <div className="space-y-2">
-                                    <label className="text-[10px] font-bold text-slate-500 uppercase">
+                                    <label
+                                        htmlFor={retireAgeId}
+                                        className="text-[10px] font-bold text-slate-500 uppercase"
+                                    >
                                         Retire Age
                                     </label>
                                     <input
+                                        id={retireAgeId}
                                         type="number"
                                         value={retirementAge}
                                         onChange={(e) =>
@@ -318,10 +358,14 @@ export function Retirement401kCalculator() {
                                     />
                                 </div>
                                 <div className="space-y-2">
-                                    <label className="text-[10px] font-bold text-slate-500 uppercase">
+                                    <label
+                                        htmlFor={lifeExpId}
+                                        className="text-[10px] font-bold text-slate-500 uppercase"
+                                    >
                                         Life Expectancy
                                     </label>
                                     <input
+                                        id={lifeExpId}
                                         type="number"
                                         value={lifeExpectancy}
                                         onChange={(e) =>
@@ -336,11 +380,15 @@ export function Retirement401kCalculator() {
 
                             <div className="space-y-3">
                                 <div className="flex items-center justify-between">
-                                    <label className="text-[10px] font-bold text-slate-500 uppercase">
+                                    <label
+                                        htmlFor={salaryIncId}
+                                        className="text-[10px] font-bold text-slate-500 uppercase"
+                                    >
                                         Exp. Salary Increase
                                     </label>
                                     <div className="relative w-24">
                                         <input
+                                            id={salaryIncId}
                                             type="number"
                                             value={salaryIncreaseRate}
                                             onChange={(e) =>
@@ -356,11 +404,15 @@ export function Retirement401kCalculator() {
                                     </div>
                                 </div>
                                 <div className="flex items-center justify-between">
-                                    <label className="text-[10px] font-bold text-slate-500 uppercase">
+                                    <label
+                                        htmlFor={returnRateId}
+                                        className="text-[10px] font-bold text-slate-500 uppercase"
+                                    >
                                         Exp. Annual Return
                                     </label>
                                     <div className="relative w-24">
                                         <input
+                                            id={returnRateId}
                                             type="number"
                                             value={annualReturnRate}
                                             onChange={(e) =>
@@ -376,11 +428,15 @@ export function Retirement401kCalculator() {
                                     </div>
                                 </div>
                                 <div className="flex items-center justify-between">
-                                    <label className="text-[10px] font-bold text-slate-500 uppercase">
+                                    <label
+                                        htmlFor={inflationRateId}
+                                        className="text-[10px] font-bold text-slate-500 uppercase"
+                                    >
                                         Exp. Inflation Rate
                                     </label>
                                     <div className="relative w-24">
                                         <input
+                                            id={inflationRateId}
                                             type="number"
                                             value={inflationRate}
                                             onChange={(e) =>

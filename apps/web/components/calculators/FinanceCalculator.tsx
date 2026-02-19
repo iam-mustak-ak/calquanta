@@ -10,7 +10,7 @@ import {
 } from "@workspace/financial-engines";
 import { ArrowLeft, Calculator, RotateCcw } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useId, useMemo, useState } from "react";
 
 type SolveTarget = "FV" | "PV" | "PMT" | "N" | "IY";
 
@@ -26,13 +26,92 @@ export function FinanceCalculator() {
     // UI State
     const [mode, setMode] = useState<PaymentMode>("END");
     const [activeTab, setActiveTab] = useState<SolveTarget>("FV");
-    const [result, setResult] = useState<number | null>(null);
-    const [error, setError] = useState<string | null>(null);
+    const { result, error } = useMemo(() => {
+        // Parse inputs
+        const valN = parseFloat(n);
+        const valIy = parseFloat(iy);
+        const valPv = parseFloat(pv);
+        const valPmt = parseFloat(pmt);
+        const valFv = parseFloat(fv);
 
-    // Calculate whenever inputs change or tab changes
-    useEffect(() => {
-        calculate();
-        // eslint-disable-next-line react-hooks/exhaustive-deps
+        try {
+            let res = 0;
+            let err: string | null = null;
+
+            switch (activeTab) {
+                case "FV":
+                    if (
+                        isNaN(valN) ||
+                        isNaN(valIy) ||
+                        isNaN(valPv) ||
+                        isNaN(valPmt)
+                    )
+                        return { result: null, error: null };
+                    res = calculateFV(valN, valIy, valPv, valPmt, mode);
+                    break;
+                case "PV":
+                    if (
+                        isNaN(valN) ||
+                        isNaN(valIy) ||
+                        isNaN(valPmt) ||
+                        isNaN(valFv)
+                    )
+                        return { result: null, error: null };
+                    res = calculatePV(valN, valIy, valPmt, valFv, mode);
+                    break;
+                case "PMT":
+                    if (
+                        isNaN(valN) ||
+                        isNaN(valIy) ||
+                        isNaN(valPv) ||
+                        isNaN(valFv)
+                    )
+                        return { result: null, error: null };
+                    res = calculatePMT(valN, valIy, valPv, valFv, mode);
+                    break;
+                case "N":
+                    if (
+                        isNaN(valIy) ||
+                        isNaN(valPv) ||
+                        isNaN(valPmt) ||
+                        isNaN(valFv)
+                    )
+                        return { result: null, error: null };
+                    res = calculateN(valIy, valPv, valPmt, valFv, mode);
+                    break;
+                case "IY":
+                    if (
+                        isNaN(valN) ||
+                        isNaN(valPv) ||
+                        isNaN(valPmt) ||
+                        isNaN(valFv)
+                    )
+                        return { result: null, error: null };
+                    // IY calculation is iterative and might be slow or fail
+                    res = calculateIY(valN, valPv, valPmt, valFv, mode);
+                    break;
+            }
+
+            if (isNaN(res) || !isFinite(res)) {
+                // If calculation failed, check if it's likely due to signs
+                const isSignError = checkSignConvention(valPv, valPmt, valFv);
+
+                if (isSignError) {
+                    err =
+                        "Sign Convention Error: PV, PMT, and FV cannot all be the same sign (one must be inflow, one outflow).";
+                } else {
+                    err = "Calculation failed (No Solution). Check inputs.";
+                }
+                return { result: null, error: err };
+            } else {
+                return { result: res, error: null };
+            }
+        } catch {
+            return {
+                result: null,
+                error: "An error occurred during calculation. Ensure values are valid.",
+            };
+        }
     }, [n, iy, pv, pmt, fv, mode, activeTab]);
 
     // Helper to check if signs are potentially problematic (e.g. all positive)
@@ -54,102 +133,12 @@ export function FinanceCalculator() {
         return false;
     };
 
-    const calculate = () => {
-        setError(null);
-        setResult(null);
-
-        // Parse inputs
-        const valN = parseFloat(n);
-        const valIy = parseFloat(iy);
-        const valPv = parseFloat(pv);
-        const valPmt = parseFloat(pmt);
-        const valFv = parseFloat(fv);
-
-        try {
-            let res = 0;
-            switch (activeTab) {
-                case "FV":
-                    if (
-                        isNaN(valN) ||
-                        isNaN(valIy) ||
-                        isNaN(valPv) ||
-                        isNaN(valPmt)
-                    )
-                        return;
-                    res = calculateFV(valN, valIy, valPv, valPmt, mode);
-                    break;
-                case "PV":
-                    if (
-                        isNaN(valN) ||
-                        isNaN(valIy) ||
-                        isNaN(valPmt) ||
-                        isNaN(valFv)
-                    )
-                        return;
-                    res = calculatePV(valN, valIy, valPmt, valFv, mode);
-                    break;
-                case "PMT":
-                    if (
-                        isNaN(valN) ||
-                        isNaN(valIy) ||
-                        isNaN(valPv) ||
-                        isNaN(valFv)
-                    )
-                        return;
-                    res = calculatePMT(valN, valIy, valPv, valFv, mode);
-                    break;
-                case "N":
-                    if (
-                        isNaN(valIy) ||
-                        isNaN(valPv) ||
-                        isNaN(valPmt) ||
-                        isNaN(valFv)
-                    )
-                        return;
-                    res = calculateN(valIy, valPv, valPmt, valFv, mode);
-                    break;
-                case "IY":
-                    if (
-                        isNaN(valN) ||
-                        isNaN(valPv) ||
-                        isNaN(valPmt) ||
-                        isNaN(valFv)
-                    )
-                        return;
-                    // IY calculation is iterative and might be slow or fail
-                    res = calculateIY(valN, valPv, valPmt, valFv, mode);
-                    break;
-            }
-
-            if (isNaN(res) || !isFinite(res)) {
-                // If calculation failed, check if it's likely due to signs
-                const isSignError = checkSignConvention(valPv, valPmt, valFv);
-
-                if (isSignError) {
-                    setError(
-                        "Sign Convention Error: PV, PMT, and FV cannot all be the same sign (one must be inflow, one outflow).",
-                    );
-                } else {
-                    setError("Calculation failed (No Solution). Check inputs.");
-                }
-            } else {
-                setResult(res);
-            }
-        } catch {
-            setError(
-                "An error occurred during calculation. Ensure values are valid.",
-            );
-        }
-    };
-
     const handleClear = () => {
         setN("0");
         setIy("0");
         setPv("0");
         setPmt("0");
         setFv("0");
-        setResult(null);
-        setError(null);
     };
 
     const tabs: { id: SolveTarget; label: string }[] = [
@@ -339,12 +328,17 @@ export function InputField({
     placeholder?: string;
     hint?: string;
 }) {
+    const id = useId();
     return (
         <div className="space-y-1">
-            <label className="text-xs font-bold text-slate-500 uppercase">
+            <label
+                htmlFor={id}
+                className="text-xs font-bold text-slate-500 uppercase"
+            >
                 {label}
             </label>
             <input
+                id={id}
                 type="number"
                 value={value}
                 onChange={(e) => onChange(e.target.value)}

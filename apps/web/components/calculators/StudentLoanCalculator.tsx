@@ -5,12 +5,11 @@ import { PrintButton } from "@/components/tools/PrintButton";
 import {
     calculateStudentLoan,
     StudentLoanInput,
-    StudentLoanResult,
 } from "@workspace/financial-engines";
 import { format } from "date-fns";
 import { ArrowLeft, BookOpen, RotateCcw } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useMemo, useState } from "react";
 import {
     Cell,
     Legend,
@@ -28,14 +27,7 @@ export function StudentLoanCalculator() {
     const [loanTerm, setLoanTerm] = useState<string>("10"); // Years
     const [extraPayment, setExtraPayment] = useState<string>("0");
 
-    const [result, setResult] = useState<StudentLoanResult | null>(null);
-
-    useEffect(() => {
-        calculate();
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [loanAmount, interestRate, loanTerm, extraPayment]);
-
-    const calculate = () => {
+    const result = useMemo(() => {
         const amount = parseFloat(loanAmount);
         const rate = parseFloat(interestRate);
         const term = parseFloat(loanTerm);
@@ -56,12 +48,10 @@ export function StudentLoanCalculator() {
                 extraPayment: extra,
             };
 
-            const res = calculateStudentLoan(input);
-            setResult(res);
-        } else {
-            setResult(null);
+            return calculateStudentLoan(input);
         }
-    };
+        return null;
+    }, [loanAmount, interestRate, loanTerm, extraPayment]);
 
     const handleClear = () => {
         setLoanAmount("30000");

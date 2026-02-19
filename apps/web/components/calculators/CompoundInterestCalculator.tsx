@@ -9,7 +9,7 @@ import {
 } from "@workspace/financial-engines";
 import { ArrowLeft, Download, FileText, TrendingUp, X } from "lucide-react";
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useId, useMemo, useState } from "react";
 import {
     Area,
     AreaChart,
@@ -33,6 +33,12 @@ export function CompoundInterestCalculator() {
     const [monthlyContribution, setMonthlyContribution] = useState(500);
     const [interestRate, setInterestRate] = useState(7);
     const [years, setYears] = useState(10);
+
+    const initialDepositId = useId();
+    const monthlyContribId = useId();
+    const interestRateId = useId();
+    const yearsId = useId();
+
     const [isFullTableOpen, setIsFullTableOpen] = useState(false);
 
     const input: CompoundInterestInput = useMemo(
@@ -135,7 +141,10 @@ export function CompoundInterestCalculator() {
                     <div className="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-brand/10 p-6 md:p-8 space-y-6">
                         {/* Initial Deposit */}
                         <div className="space-y-3">
-                            <label className="text-sm font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
+                            <label
+                                htmlFor={initialDepositId}
+                                className="text-sm font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider"
+                            >
                                 Initial Deposit
                             </label>
                             <div className="relative">
@@ -143,6 +152,7 @@ export function CompoundInterestCalculator() {
                                     $
                                 </span>
                                 <input
+                                    id={initialDepositId}
                                     type="number"
                                     value={initialDeposit}
                                     onChange={(e) =>
@@ -155,6 +165,7 @@ export function CompoundInterestCalculator() {
                             </div>
                             <input
                                 type="range"
+                                aria-label="Initial Deposit Slider"
                                 min="0"
                                 max="100000"
                                 step="500"
@@ -168,7 +179,10 @@ export function CompoundInterestCalculator() {
 
                         {/* Monthly Contribution */}
                         <div className="space-y-3">
-                            <label className="text-sm font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
+                            <label
+                                htmlFor={monthlyContribId}
+                                className="text-sm font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider"
+                            >
                                 Monthly Contribution
                             </label>
                             <div className="relative">
@@ -176,6 +190,7 @@ export function CompoundInterestCalculator() {
                                     $
                                 </span>
                                 <input
+                                    id={monthlyContribId}
                                     type="number"
                                     value={monthlyContribution}
                                     onChange={(e) =>
@@ -188,6 +203,7 @@ export function CompoundInterestCalculator() {
                             </div>
                             <input
                                 type="range"
+                                aria-label="Monthly Contribution Slider"
                                 min="0"
                                 max="5000"
                                 step="50"
@@ -204,11 +220,15 @@ export function CompoundInterestCalculator() {
                         {/* Interest Rate & Years */}
                         <div className="grid grid-cols-2 gap-4">
                             <div className="space-y-2">
-                                <label className="text-xs font-bold text-slate-500 uppercase">
+                                <label
+                                    htmlFor={interestRateId}
+                                    className="text-xs font-bold text-slate-500 uppercase"
+                                >
                                     Interest Rate
                                 </label>
                                 <div className="relative">
                                     <input
+                                        id={interestRateId}
                                         type="number"
                                         step="0.1"
                                         value={interestRate}
@@ -225,11 +245,15 @@ export function CompoundInterestCalculator() {
                                 </div>
                             </div>
                             <div className="space-y-2">
-                                <label className="text-xs font-bold text-slate-500 uppercase">
+                                <label
+                                    htmlFor={yearsId}
+                                    className="text-xs font-bold text-slate-500 uppercase"
+                                >
                                     Years to Grow
                                 </label>
                                 <div className="relative">
                                     <input
+                                        id={yearsId}
                                         type="number"
                                         value={years}
                                         onChange={(e) =>

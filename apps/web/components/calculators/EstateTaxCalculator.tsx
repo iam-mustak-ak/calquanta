@@ -8,7 +8,7 @@ import {
 } from "@workspace/financial-engines";
 import { ArrowLeft, Ban, Scale, ShieldCheck } from "lucide-react";
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useId, useMemo, useState } from "react";
 import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from "recharts";
 
 const formatCurrency = (value: number) => {
@@ -18,6 +18,40 @@ const formatCurrency = (value: number) => {
         maximumFractionDigits: 0,
     }).format(value);
 };
+
+function EstateInput({
+    label,
+    value,
+    onChange,
+}: {
+    label: string;
+    value: number;
+    onChange: (val: number) => void;
+}) {
+    const id = useId();
+    return (
+        <div className="space-y-2">
+            <label
+                htmlFor={id}
+                className="text-xs font-bold text-slate-500 uppercase"
+            >
+                {label}
+            </label>
+            <div className="relative">
+                <span className="absolute left-3 top-2.5 text-slate-400 font-bold text-sm">
+                    $
+                </span>
+                <input
+                    id={id}
+                    type="number"
+                    value={value}
+                    onChange={(e) => onChange(parseFloat(e.target.value) || 0)}
+                    className="w-full pl-7 pr-3 py-2 bg-bg-light dark:bg-slate-800 border-none rounded focus:ring-2 focus:ring-brand text-slate-900 dark:text-white outline-none font-bold"
+                />
+            </div>
+        </div>
+    );
+}
 
 export function EstateTaxCalculator() {
     // State for Assets
@@ -40,6 +74,8 @@ export function EstateTaxCalculator() {
     // State for Exemptions
     const [lifetimeExemptionUsed, setLifetimeExemptionUsed] = useState(0);
     const [year, setYear] = useState<"2024" | "2025">("2024");
+
+    const yearId = useId();
 
     const inputData: EstateTaxInput = useMemo(
         () => ({
@@ -141,146 +177,41 @@ export function EstateTaxCalculator() {
                                 Assets
                             </h2>
                             <div className="grid grid-cols-1 gap-4">
-                                <div className="space-y-2">
-                                    <label className="text-xs font-bold text-slate-500 uppercase">
-                                        Residence & Real Estate
-                                    </label>
-                                    <div className="relative">
-                                        <span className="absolute left-3 top-2.5 text-slate-400 font-bold text-sm">
-                                            $
-                                        </span>
-                                        <input
-                                            type="number"
-                                            value={realEstate}
-                                            onChange={(e) =>
-                                                setRealEstate(
-                                                    numberInput(e.target.value),
-                                                )
-                                            }
-                                            className="w-full pl-7 pr-3 py-2 bg-bg-light dark:bg-slate-800 border-none rounded focus:ring-2 focus:ring-brand text-slate-900 dark:text-white outline-none font-bold"
-                                        />
-                                    </div>
-                                </div>
-                                <div className="space-y-2">
-                                    <label className="text-xs font-bold text-slate-500 uppercase">
-                                        Stocks, Bonds & Investments
-                                    </label>
-                                    <div className="relative">
-                                        <span className="absolute left-3 top-2.5 text-slate-400 font-bold text-sm">
-                                            $
-                                        </span>
-                                        <input
-                                            type="number"
-                                            value={investments}
-                                            onChange={(e) =>
-                                                setInvestments(
-                                                    numberInput(e.target.value),
-                                                )
-                                            }
-                                            className="w-full pl-7 pr-3 py-2 bg-bg-light dark:bg-slate-800 border-none rounded focus:ring-2 focus:ring-brand text-slate-900 dark:text-white outline-none font-bold"
-                                        />
-                                    </div>
-                                </div>
-                                <div className="space-y-2">
-                                    <label className="text-xs font-bold text-slate-500 uppercase">
-                                        Savings, CDs & Checking
-                                    </label>
-                                    <div className="relative">
-                                        <span className="absolute left-3 top-2.5 text-slate-400 font-bold text-sm">
-                                            $
-                                        </span>
-                                        <input
-                                            type="number"
-                                            value={cashAndSavings}
-                                            onChange={(e) =>
-                                                setCashAndSavings(
-                                                    numberInput(e.target.value),
-                                                )
-                                            }
-                                            className="w-full pl-7 pr-3 py-2 bg-bg-light dark:bg-slate-800 border-none rounded focus:ring-2 focus:ring-brand text-slate-900 dark:text-white outline-none font-bold"
-                                        />
-                                    </div>
-                                </div>
-                                <div className="space-y-2">
-                                    <label className="text-xs font-bold text-slate-500 uppercase">
-                                        Vehicles & Property
-                                    </label>
-                                    <div className="relative">
-                                        <span className="absolute left-3 top-2.5 text-slate-400 font-bold text-sm">
-                                            $
-                                        </span>
-                                        <input
-                                            type="number"
-                                            value={vehiclesAndProperty}
-                                            onChange={(e) =>
-                                                setVehiclesAndProperty(
-                                                    numberInput(e.target.value),
-                                                )
-                                            }
-                                            className="w-full pl-7 pr-3 py-2 bg-bg-light dark:bg-slate-800 border-none rounded focus:ring-2 focus:ring-brand text-slate-900 dark:text-white outline-none font-bold"
-                                        />
-                                    </div>
-                                </div>
-                                <div className="space-y-2">
-                                    <label className="text-xs font-bold text-slate-500 uppercase">
-                                        Retirement Plans
-                                    </label>
-                                    <div className="relative">
-                                        <span className="absolute left-3 top-2.5 text-slate-400 font-bold text-sm">
-                                            $
-                                        </span>
-                                        <input
-                                            type="number"
-                                            value={retirementPlans}
-                                            onChange={(e) =>
-                                                setRetirementPlans(
-                                                    numberInput(e.target.value),
-                                                )
-                                            }
-                                            className="w-full pl-7 pr-3 py-2 bg-bg-light dark:bg-slate-800 border-none rounded focus:ring-2 focus:ring-brand text-slate-900 dark:text-white outline-none font-bold"
-                                        />
-                                    </div>
-                                </div>
-                                <div className="space-y-2">
-                                    <label className="text-xs font-bold text-slate-500 uppercase">
-                                        Life Insurance Benefit
-                                    </label>
-                                    <div className="relative">
-                                        <span className="absolute left-3 top-2.5 text-slate-400 font-bold text-sm">
-                                            $
-                                        </span>
-                                        <input
-                                            type="number"
-                                            value={lifeInsurance}
-                                            onChange={(e) =>
-                                                setLifeInsurance(
-                                                    numberInput(e.target.value),
-                                                )
-                                            }
-                                            className="w-full pl-7 pr-3 py-2 bg-bg-light dark:bg-slate-800 border-none rounded focus:ring-2 focus:ring-brand text-slate-900 dark:text-white outline-none font-bold"
-                                        />
-                                    </div>
-                                </div>
-                                <div className="space-y-2">
-                                    <label className="text-xs font-bold text-slate-500 uppercase">
-                                        Other Assets
-                                    </label>
-                                    <div className="relative">
-                                        <span className="absolute left-3 top-2.5 text-slate-400 font-bold text-sm">
-                                            $
-                                        </span>
-                                        <input
-                                            type="number"
-                                            value={otherAssets}
-                                            onChange={(e) =>
-                                                setOtherAssets(
-                                                    numberInput(e.target.value),
-                                                )
-                                            }
-                                            className="w-full pl-7 pr-3 py-2 bg-bg-light dark:bg-slate-800 border-none rounded focus:ring-2 focus:ring-brand text-slate-900 dark:text-white outline-none font-bold"
-                                        />
-                                    </div>
-                                </div>
+                                <EstateInput
+                                    label="Residence & Real Estate"
+                                    value={realEstate}
+                                    onChange={setRealEstate}
+                                />
+                                <EstateInput
+                                    label="Stocks, Bonds & Investments"
+                                    value={investments}
+                                    onChange={setInvestments}
+                                />
+                                <EstateInput
+                                    label="Savings, CDs & Checking"
+                                    value={cashAndSavings}
+                                    onChange={setCashAndSavings}
+                                />
+                                <EstateInput
+                                    label="Vehicles & Property"
+                                    value={vehiclesAndProperty}
+                                    onChange={setVehiclesAndProperty}
+                                />
+                                <EstateInput
+                                    label="Retirement Plans"
+                                    value={retirementPlans}
+                                    onChange={setRetirementPlans}
+                                />
+                                <EstateInput
+                                    label="Life Insurance Benefit"
+                                    value={lifeInsurance}
+                                    onChange={setLifeInsurance}
+                                />
+                                <EstateInput
+                                    label="Other Assets"
+                                    value={otherAssets}
+                                    onChange={setOtherAssets}
+                                />
                             </div>
                         </div>
 
@@ -290,106 +221,31 @@ export function EstateTaxCalculator() {
                                 Liability, Costs, and Deductibles
                             </h2>
                             <div className="grid grid-cols-1 gap-4">
-                                <div className="space-y-2">
-                                    <label className="text-xs font-bold text-slate-500 uppercase">
-                                        Debts (Mortgages, Loans, etc)
-                                    </label>
-                                    <div className="relative">
-                                        <span className="absolute left-3 top-2.5 text-slate-400 font-bold text-sm">
-                                            $
-                                        </span>
-                                        <input
-                                            type="number"
-                                            value={debts}
-                                            onChange={(e) =>
-                                                setDebts(
-                                                    numberInput(e.target.value),
-                                                )
-                                            }
-                                            className="w-full pl-7 pr-3 py-2 bg-bg-light dark:bg-slate-800 border-none rounded focus:ring-2 focus:ring-brand text-slate-900 dark:text-white outline-none text-sm"
-                                        />
-                                    </div>
-                                </div>
-                                <div className="space-y-2">
-                                    <label className="text-xs font-bold text-slate-500 uppercase">
-                                        Funeral & Admin Expenses
-                                    </label>
-                                    <div className="relative">
-                                        <span className="absolute left-3 top-2.5 text-slate-400 font-bold text-sm">
-                                            $
-                                        </span>
-                                        <input
-                                            type="number"
-                                            value={funeralAndAdminExpenses}
-                                            onChange={(e) =>
-                                                setFuneralAndAdminExpenses(
-                                                    numberInput(e.target.value),
-                                                )
-                                            }
-                                            className="w-full pl-7 pr-3 py-2 bg-bg-light dark:bg-slate-800 border-none rounded focus:ring-2 focus:ring-brand text-slate-900 dark:text-white outline-none text-sm"
-                                        />
-                                    </div>
-                                </div>
-                                <div className="space-y-2">
-                                    <label className="text-xs font-bold text-slate-500 uppercase">
-                                        Charitable Contributions
-                                    </label>
-                                    <div className="relative">
-                                        <span className="absolute left-3 top-2.5 text-slate-400 font-bold text-sm">
-                                            $
-                                        </span>
-                                        <input
-                                            type="number"
-                                            value={charitableDeductions}
-                                            onChange={(e) =>
-                                                setCharitableDeductions(
-                                                    numberInput(e.target.value),
-                                                )
-                                            }
-                                            className="w-full pl-7 pr-3 py-2 bg-bg-light dark:bg-slate-800 border-none rounded focus:ring-2 focus:ring-brand text-slate-900 dark:text-white outline-none text-sm"
-                                        />
-                                    </div>
-                                </div>
-                                <div className="space-y-2">
-                                    <label className="text-xs font-bold text-slate-500 uppercase">
-                                        State Inheritance/Estate Taxes
-                                    </label>
-                                    <div className="relative">
-                                        <span className="absolute left-3 top-2.5 text-slate-400 font-bold text-sm">
-                                            $
-                                        </span>
-                                        <input
-                                            type="number"
-                                            value={stateEstateTax}
-                                            onChange={(e) =>
-                                                setStateEstateTax(
-                                                    numberInput(e.target.value),
-                                                )
-                                            }
-                                            className="w-full pl-7 pr-3 py-2 bg-bg-light dark:bg-slate-800 border-none rounded focus:ring-2 focus:ring-brand text-slate-900 dark:text-white outline-none text-sm"
-                                        />
-                                    </div>
-                                </div>
-                                <div className="space-y-2">
-                                    <label className="text-xs font-bold text-slate-500 uppercase">
-                                        Spousal Deduction
-                                    </label>
-                                    <div className="relative">
-                                        <span className="absolute left-3 top-2.5 text-slate-400 font-bold text-sm">
-                                            $
-                                        </span>
-                                        <input
-                                            type="number"
-                                            value={spousalDeduction}
-                                            onChange={(e) =>
-                                                setSpousalDeduction(
-                                                    numberInput(e.target.value),
-                                                )
-                                            }
-                                            className="w-full pl-7 pr-3 py-2 bg-bg-light dark:bg-slate-800 border-none rounded focus:ring-2 focus:ring-brand text-slate-900 dark:text-white outline-none text-sm"
-                                        />
-                                    </div>
-                                </div>
+                                <EstateInput
+                                    label="Debts (Mortgages, Loans, etc)"
+                                    value={debts}
+                                    onChange={setDebts}
+                                />
+                                <EstateInput
+                                    label="Funeral & Admin Expenses"
+                                    value={funeralAndAdminExpenses}
+                                    onChange={setFuneralAndAdminExpenses}
+                                />
+                                <EstateInput
+                                    label="Charitable Contributions"
+                                    value={charitableDeductions}
+                                    onChange={setCharitableDeductions}
+                                />
+                                <EstateInput
+                                    label="State Inheritance/Estate Taxes"
+                                    value={stateEstateTax}
+                                    onChange={setStateEstateTax}
+                                />
+                                <EstateInput
+                                    label="Spousal Deduction"
+                                    value={spousalDeduction}
+                                    onChange={setSpousalDeduction}
+                                />
                             </div>
                         </div>
 
@@ -399,31 +255,20 @@ export function EstateTaxCalculator() {
                                 Lifetime Gifted Amount
                             </h2>
                             <div className="grid grid-cols-1 gap-4">
+                                <EstateInput
+                                    label="Total amount gifted tax-free in lifetime"
+                                    value={lifetimeExemptionUsed}
+                                    onChange={setLifetimeExemptionUsed}
+                                />
                                 <div className="space-y-2">
-                                    <label className="text-xs font-bold text-slate-500 uppercase">
-                                        Total amount gifted tax-free in lifetime
-                                    </label>
-                                    <div className="relative">
-                                        <span className="absolute left-3 top-2.5 text-slate-400 font-bold text-sm">
-                                            $
-                                        </span>
-                                        <input
-                                            type="number"
-                                            value={lifetimeExemptionUsed}
-                                            onChange={(e) =>
-                                                setLifetimeExemptionUsed(
-                                                    numberInput(e.target.value),
-                                                )
-                                            }
-                                            className="w-full pl-7 pr-3 py-2 bg-bg-light dark:bg-slate-800 border-none rounded focus:ring-2 focus:ring-brand text-slate-900 dark:text-white outline-none text-sm"
-                                        />
-                                    </div>
-                                </div>
-                                <div className="space-y-2">
-                                    <label className="text-xs font-bold text-slate-500 uppercase">
+                                    <label
+                                        htmlFor={yearId}
+                                        className="text-xs font-bold text-slate-500 uppercase"
+                                    >
                                         Tax Year
                                     </label>
                                     <select
+                                        id={yearId}
                                         value={year}
                                         onChange={(e) =>
                                             setYear(
@@ -600,8 +445,3 @@ export function EstateTaxCalculator() {
         </div>
     );
 }
-
-const numberInput = (value: string) => {
-    if (value === "") return 0;
-    return parseFloat(value);
-};

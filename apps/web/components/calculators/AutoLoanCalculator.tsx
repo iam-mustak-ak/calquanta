@@ -9,7 +9,7 @@ import {
 } from "@workspace/financial-engines";
 import { ArrowLeft, ChevronRight, Download, FileText, X } from "lucide-react";
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useId, useMemo, useState } from "react";
 import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from "recharts";
 
 const formatCurrency = (value: number) => {
@@ -28,6 +28,14 @@ export function AutoLoanCalculator() {
     const [loanTermMonths, setLoanTermMonths] = useState(60);
     const [salesTaxRate, setSalesTaxRate] = useState(7);
     const [fees, setFees] = useState(500);
+
+    const vehiclePriceId = useId();
+    const downPaymentId = useId();
+    const tradeInId = useId();
+    const interestRateId = useId();
+    const loanTermId = useId();
+    const salesTaxId = useId();
+    const feesId = useId();
 
     const [isFullTableOpen, setIsFullTableOpen] = useState(false);
 
@@ -143,7 +151,10 @@ export function AutoLoanCalculator() {
                     <div className="space-y-6">
                         {/* Vehicle Price */}
                         <div className="space-y-3">
-                            <label className="text-sm font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
+                            <label
+                                htmlFor={vehiclePriceId}
+                                className="text-sm font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider"
+                            >
                                 Vehicle Price
                             </label>
                             <div className="relative">
@@ -151,6 +162,7 @@ export function AutoLoanCalculator() {
                                     $
                                 </span>
                                 <input
+                                    id={vehiclePriceId}
                                     type="number"
                                     value={vehiclePrice}
                                     onChange={(e) =>
@@ -161,6 +173,7 @@ export function AutoLoanCalculator() {
                             </div>
                             <input
                                 type="range"
+                                aria-label="Vehicle Price Slider"
                                 min="5000"
                                 max="150000"
                                 step="500"
@@ -175,7 +188,10 @@ export function AutoLoanCalculator() {
                         {/* Down Payment & Trade-In */}
                         <div className="grid grid-cols-2 gap-4">
                             <div className="space-y-2">
-                                <label className="text-xs font-bold text-slate-500 uppercase">
+                                <label
+                                    htmlFor={downPaymentId}
+                                    className="text-xs font-bold text-slate-500 uppercase"
+                                >
                                     Down Payment
                                 </label>
                                 <div className="relative">
@@ -183,6 +199,7 @@ export function AutoLoanCalculator() {
                                         $
                                     </span>
                                     <input
+                                        id={downPaymentId}
                                         type="number"
                                         value={downPayment}
                                         onChange={(e) =>
@@ -195,7 +212,10 @@ export function AutoLoanCalculator() {
                                 </div>
                             </div>
                             <div className="space-y-2">
-                                <label className="text-xs font-bold text-slate-500 uppercase">
+                                <label
+                                    htmlFor={tradeInId}
+                                    className="text-xs font-bold text-slate-500 uppercase"
+                                >
                                     Trade-In Value
                                 </label>
                                 <div className="relative">
@@ -203,6 +223,7 @@ export function AutoLoanCalculator() {
                                         $
                                     </span>
                                     <input
+                                        id={tradeInId}
                                         type="number"
                                         value={tradeInValue}
                                         onChange={(e) =>
@@ -219,11 +240,15 @@ export function AutoLoanCalculator() {
                         {/* Interest Rate & Term */}
                         <div className="grid grid-cols-2 gap-4">
                             <div className="space-y-2">
-                                <label className="text-xs font-bold text-slate-500 uppercase">
+                                <label
+                                    htmlFor={interestRateId}
+                                    className="text-xs font-bold text-slate-500 uppercase"
+                                >
                                     Interest Rate
                                 </label>
                                 <div className="relative">
                                     <input
+                                        id={interestRateId}
                                         type="number"
                                         step="0.1"
                                         value={interestRate}
@@ -240,10 +265,14 @@ export function AutoLoanCalculator() {
                                 </div>
                             </div>
                             <div className="space-y-2">
-                                <label className="text-xs font-bold text-slate-500 uppercase">
+                                <label
+                                    htmlFor={loanTermId}
+                                    className="text-xs font-bold text-slate-500 uppercase"
+                                >
                                     Loan Term (Months)
                                 </label>
                                 <select
+                                    id={loanTermId}
                                     value={loanTermMonths}
                                     onChange={(e) =>
                                         setLoanTermMonths(
@@ -267,11 +296,15 @@ export function AutoLoanCalculator() {
                             </h3>
                             <div className="grid grid-cols-2 gap-4">
                                 <div className="space-y-2">
-                                    <label className="text-xs font-bold text-slate-500 uppercase">
+                                    <label
+                                        htmlFor={salesTaxId}
+                                        className="text-xs font-bold text-slate-500 uppercase"
+                                    >
                                         Sales Tax
                                     </label>
                                     <div className="relative">
                                         <input
+                                            id={salesTaxId}
                                             type="number"
                                             step="0.1"
                                             value={salesTaxRate}
@@ -288,7 +321,10 @@ export function AutoLoanCalculator() {
                                     </div>
                                 </div>
                                 <div className="space-y-2">
-                                    <label className="text-xs font-bold text-slate-500 uppercase">
+                                    <label
+                                        htmlFor={feesId}
+                                        className="text-xs font-bold text-slate-500 uppercase"
+                                    >
                                         Fees (Doc/Title)
                                     </label>
                                     <div className="relative">
@@ -296,6 +332,7 @@ export function AutoLoanCalculator() {
                                             $
                                         </span>
                                         <input
+                                            id={feesId}
                                             type="number"
                                             value={fees}
                                             onChange={(e) =>

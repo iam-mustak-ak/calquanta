@@ -5,12 +5,11 @@ import { PrintButton } from "@/components/tools/PrintButton";
 import {
     calculateLoanPayoff,
     LoanPayoffInput,
-    LoanPayoffResult,
 } from "@workspace/financial-engines";
 import { format } from "date-fns";
 import { ArrowLeft, Banknote, RotateCcw } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useMemo, useState } from "react";
 import {
     Area,
     AreaChart,
@@ -26,14 +25,7 @@ export function StudentLoanRepaymentCalculator() {
     const [interestRate, setInterestRate] = useState<string>("5.5");
     const [monthlyPayment, setMonthlyPayment] = useState<string>("325.56"); // Standard 10yr amount for 30k
 
-    const [result, setResult] = useState<LoanPayoffResult | null>(null);
-
-    useEffect(() => {
-        calculate();
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [balance, interestRate, monthlyPayment]);
-
-    const calculate = () => {
+    const result = useMemo(() => {
         const bal = parseFloat(balance);
         const rate = parseFloat(interestRate);
         const payment = parseFloat(monthlyPayment);
@@ -52,12 +44,10 @@ export function StudentLoanRepaymentCalculator() {
                 monthlyPayment: payment,
             };
 
-            const res = calculateLoanPayoff(input);
-            setResult(res);
-        } else {
-            setResult(null);
+            return calculateLoanPayoff(input);
         }
-    };
+        return null;
+    }, [balance, interestRate, monthlyPayment]);
 
     const handleClear = () => {
         setBalance("30000");

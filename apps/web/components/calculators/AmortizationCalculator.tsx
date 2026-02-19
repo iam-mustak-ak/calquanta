@@ -10,7 +10,7 @@ import {
 import { format } from "date-fns";
 import { ArrowLeft, ChevronRight, Download, FileText, X } from "lucide-react";
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useId, useMemo, useState } from "react";
 import {
     Area,
     AreaChart,
@@ -34,6 +34,11 @@ export function AmortizationCalculator() {
     const [interestRate, setInterestRate] = useState(6.5);
     const [loanTermYears, setLoanTermYears] = useState(30);
     const [startDate, setStartDate] = useState(new Date());
+
+    const loanAmountId = useId();
+    const interestRateId = useId();
+    const loanTermId = useId();
+    const startDateId = useId();
 
     const [isFullTableOpen, setIsFullTableOpen] = useState(false);
 
@@ -139,7 +144,10 @@ export function AmortizationCalculator() {
                     <div className="space-y-6">
                         {/* Loan Amount */}
                         <div className="space-y-3">
-                            <label className="text-sm font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
+                            <label
+                                htmlFor={loanAmountId}
+                                className="text-sm font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider"
+                            >
                                 Loan Amount
                             </label>
                             <div className="relative">
@@ -147,6 +155,7 @@ export function AmortizationCalculator() {
                                     $
                                 </span>
                                 <input
+                                    id={loanAmountId}
                                     type="number"
                                     value={loanAmount}
                                     onChange={(e) =>
@@ -157,6 +166,7 @@ export function AmortizationCalculator() {
                             </div>
                             <input
                                 type="range"
+                                aria-label="Loan Amount Slider"
                                 min="10000"
                                 max="1000000"
                                 step="5000"
@@ -170,11 +180,15 @@ export function AmortizationCalculator() {
 
                         {/* Interest Rate */}
                         <div className="space-y-2">
-                            <label className="text-xs font-bold text-slate-500 uppercase">
+                            <label
+                                htmlFor={interestRateId}
+                                className="text-xs font-bold text-slate-500 uppercase"
+                            >
                                 Interest Rate (%)
                             </label>
                             <div className="relative">
                                 <input
+                                    id={interestRateId}
                                     type="number"
                                     step="0.1"
                                     value={interestRate}
@@ -191,11 +205,15 @@ export function AmortizationCalculator() {
 
                         {/* Loan Term */}
                         <div className="space-y-2">
-                            <label className="text-xs font-bold text-slate-500 uppercase">
+                            <label
+                                htmlFor={loanTermId}
+                                className="text-xs font-bold text-slate-500 uppercase"
+                            >
                                 Loan Term (Years)
                             </label>
                             <div className="relative">
                                 <input
+                                    id={loanTermId}
                                     type="number"
                                     value={loanTermYears}
                                     onChange={(e) =>
@@ -208,10 +226,14 @@ export function AmortizationCalculator() {
 
                         {/* Start Date */}
                         <div className="space-y-2">
-                            <label className="text-xs font-bold text-slate-500 uppercase">
+                            <label
+                                htmlFor={startDateId}
+                                className="text-xs font-bold text-slate-500 uppercase"
+                            >
                                 Start Date
                             </label>
                             <input
+                                id={startDateId}
                                 type="date"
                                 value={format(startDate, "yyyy-MM-dd")}
                                 onChange={(e) => {

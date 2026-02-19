@@ -9,7 +9,7 @@ import {
 } from "@workspace/financial-engines";
 import { ArrowLeft, ChevronRight, Download, FileText, X } from "lucide-react";
 import Link from "next/link";
-import { useState } from "react";
+import { useId, useState } from "react";
 import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from "recharts";
 
 const formatCurrency = (value: number) => {
@@ -44,6 +44,21 @@ export function MortgageCalculator() {
         hoaFeeIncreaseRate: 0,
         otherCostsIncreaseRate: 0,
     });
+
+    const homePriceId = useId();
+    const downPaymentAmountId = useId();
+    const downPaymentPercentId = useId();
+    const interestRateId = useId();
+    const loanTermId = useId();
+    const propertyTaxId = useId();
+    const homeInsuranceId = useId();
+    const pmiId = useId();
+    const hoaId = useId();
+    const otherCostsId = useId();
+    const taxIncId = useId();
+    const insuranceIncId = useId();
+    const hoaIncId = useId();
+    const otherIncId = useId();
 
     const [isFullTableOpen, setIsFullTableOpen] = useState(false);
 
@@ -198,7 +213,10 @@ export function MortgageCalculator() {
                         {/* Home Price */}
                         <div className="space-y-3">
                             <div className="flex justify-between items-center">
-                                <label className="text-sm font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
+                                <label
+                                    htmlFor={homePriceId}
+                                    className="text-sm font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider"
+                                >
                                     Home Price
                                 </label>
 
@@ -207,6 +225,7 @@ export function MortgageCalculator() {
                                         $
                                     </span>
                                     <input
+                                        id={homePriceId}
                                         type="number"
                                         value={homePrice}
                                         onChange={(e) =>
@@ -220,6 +239,7 @@ export function MortgageCalculator() {
                             </div>
                             <input
                                 type="range"
+                                aria-label="Home Price Slider"
                                 min="50000"
                                 max="2000000"
                                 step="5000"
@@ -240,7 +260,10 @@ export function MortgageCalculator() {
                         {/* Down Payment */}
                         <div className="grid grid-cols-2 gap-4">
                             <div className="space-y-2">
-                                <label className="text-xs font-bold text-slate-500 uppercase">
+                                <label
+                                    htmlFor={downPaymentAmountId}
+                                    className="text-xs font-bold text-slate-500 uppercase"
+                                >
                                     Down Payment ($)
                                 </label>
                                 <div className="relative">
@@ -248,6 +271,7 @@ export function MortgageCalculator() {
                                         $
                                     </span>
                                     <input
+                                        id={downPaymentAmountId}
                                         type="number"
                                         value={Math.round(downPayment)}
                                         onChange={(e) =>
@@ -260,11 +284,15 @@ export function MortgageCalculator() {
                                 </div>
                             </div>
                             <div className="space-y-2">
-                                <label className="text-xs font-bold text-slate-500 uppercase">
+                                <label
+                                    htmlFor={downPaymentPercentId}
+                                    className="text-xs font-bold text-slate-500 uppercase"
+                                >
                                     Down Payment (%)
                                 </label>
                                 <div className="relative">
                                     <input
+                                        id={downPaymentPercentId}
                                         type="number"
                                         value={Number(
                                             downPaymentPercent.toFixed(1),
@@ -286,11 +314,15 @@ export function MortgageCalculator() {
                         {/* Interest Rate & Term */}
                         <div className="grid grid-cols-2 gap-4">
                             <div className="space-y-2">
-                                <label className="text-xs font-bold text-slate-500 uppercase">
+                                <label
+                                    htmlFor={interestRateId}
+                                    className="text-xs font-bold text-slate-500 uppercase"
+                                >
                                     Interest Rate
                                 </label>
                                 <div className="relative">
                                     <input
+                                        id={interestRateId}
                                         type="number"
                                         step="0.1"
                                         value={otherInput.interestRate}
@@ -310,10 +342,14 @@ export function MortgageCalculator() {
                                 </div>
                             </div>
                             <div className="space-y-2">
-                                <label className="text-xs font-bold text-slate-500 uppercase">
+                                <label
+                                    htmlFor={loanTermId}
+                                    className="text-xs font-bold text-slate-500 uppercase"
+                                >
                                     Loan Term
                                 </label>
                                 <select
+                                    id={loanTermId}
                                     value={otherInput.loanTermYears}
                                     onChange={(e) =>
                                         setOtherInput({
@@ -340,7 +376,10 @@ export function MortgageCalculator() {
                             </h3>
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <div className="space-y-1">
-                                    <label className="text-xs text-slate-500">
+                                    <label
+                                        htmlFor={propertyTaxId}
+                                        className="text-xs text-slate-500"
+                                    >
                                         Property Tax (Monthly)
                                     </label>
                                     <div className="relative">
@@ -348,6 +387,7 @@ export function MortgageCalculator() {
                                             $
                                         </span>
                                         <input
+                                            id={propertyTaxId}
                                             type="number"
                                             value={Math.round(
                                                 (otherInput.propertyTax || 0) /
@@ -366,7 +406,10 @@ export function MortgageCalculator() {
                                     </div>
                                 </div>
                                 <div className="space-y-1">
-                                    <label className="text-xs text-slate-500">
+                                    <label
+                                        htmlFor={homeInsuranceId}
+                                        className="text-xs text-slate-500"
+                                    >
                                         Insurance (Monthly)
                                     </label>
                                     <div className="relative">
@@ -374,6 +417,7 @@ export function MortgageCalculator() {
                                             $
                                         </span>
                                         <input
+                                            id={homeInsuranceId}
                                             type="number"
                                             value={Math.round(
                                                 (otherInput.homeInsurance ||
@@ -401,7 +445,10 @@ export function MortgageCalculator() {
                             </h3>
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <div className="space-y-1">
-                                    <label className="text-xs text-slate-500">
+                                    <label
+                                        htmlFor={pmiId}
+                                        className="text-xs text-slate-500"
+                                    >
                                         PMI (Monthly)
                                     </label>
                                     <div className="relative">
@@ -409,6 +456,7 @@ export function MortgageCalculator() {
                                             $
                                         </span>
                                         <input
+                                            id={pmiId}
                                             type="number"
                                             value={otherInput.pmi}
                                             onChange={(e) =>
@@ -422,7 +470,10 @@ export function MortgageCalculator() {
                                     </div>
                                 </div>
                                 <div className="space-y-1">
-                                    <label className="text-xs text-slate-500">
+                                    <label
+                                        htmlFor={hoaId}
+                                        className="text-xs text-slate-500"
+                                    >
                                         HOA Fee (Monthly)
                                     </label>
                                     <div className="relative">
@@ -430,6 +481,7 @@ export function MortgageCalculator() {
                                             $
                                         </span>
                                         <input
+                                            id={hoaId}
                                             type="number"
                                             value={otherInput.hoaFees}
                                             onChange={(e) =>
@@ -445,7 +497,10 @@ export function MortgageCalculator() {
                                     </div>
                                 </div>
                                 <div className="space-y-1">
-                                    <label className="text-xs text-slate-500">
+                                    <label
+                                        htmlFor={otherCostsId}
+                                        className="text-xs text-slate-500"
+                                    >
                                         Other Costs (Monthly)
                                     </label>
                                     <div className="relative">
@@ -453,6 +508,7 @@ export function MortgageCalculator() {
                                             $
                                         </span>
                                         <input
+                                            id={otherCostsId}
                                             type="number"
                                             value={otherInput.otherCosts}
                                             onChange={(e) =>
@@ -468,11 +524,15 @@ export function MortgageCalculator() {
                                     </div>
                                 </div>
                                 <div className="space-y-1">
-                                    <label className="text-xs text-slate-500">
+                                    <label
+                                        htmlFor={taxIncId}
+                                        className="text-xs text-slate-500"
+                                    >
                                         Tax Increase (%/Year)
                                     </label>
                                     <div className="relative">
                                         <input
+                                            id={taxIncId}
                                             type="number"
                                             step="0.1"
                                             value={
@@ -493,11 +553,15 @@ export function MortgageCalculator() {
                                     </div>
                                 </div>
                                 <div className="space-y-1">
-                                    <label className="text-xs text-slate-500">
+                                    <label
+                                        htmlFor={insuranceIncId}
+                                        className="text-xs text-slate-500"
+                                    >
                                         Insurance Inc. (%/Year)
                                     </label>
                                     <div className="relative">
                                         <input
+                                            id={insuranceIncId}
                                             type="number"
                                             step="0.1"
                                             value={
@@ -518,11 +582,15 @@ export function MortgageCalculator() {
                                     </div>
                                 </div>
                                 <div className="space-y-1">
-                                    <label className="text-xs text-slate-500">
+                                    <label
+                                        htmlFor={hoaIncId}
+                                        className="text-xs text-slate-500"
+                                    >
                                         HOA Increase (%/Year)
                                     </label>
                                     <div className="relative">
                                         <input
+                                            id={hoaIncId}
                                             type="number"
                                             step="0.1"
                                             value={
@@ -544,11 +612,15 @@ export function MortgageCalculator() {
                                     </div>
                                 </div>
                                 <div className="space-y-1">
-                                    <label className="text-xs text-slate-500">
+                                    <label
+                                        htmlFor={otherIncId}
+                                        className="text-xs text-slate-500"
+                                    >
                                         Other Inc. (%/Year)
                                     </label>
                                     <div className="relative">
                                         <input
+                                            id={otherIncId}
                                             type="number"
                                             step="0.1"
                                             value={

@@ -8,7 +8,7 @@ import {
 } from "@workspace/financial-engines";
 import { ArrowLeft, Ban, CheckCircle, ShieldAlert } from "lucide-react";
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useId, useMemo, useState } from "react";
 import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from "recharts";
 
 const formatCurrency = (value: number) => {
@@ -18,6 +18,40 @@ const formatCurrency = (value: number) => {
         maximumFractionDigits: 0,
     }).format(value);
 };
+
+function ExpenseInput({
+    label,
+    value,
+    onChange,
+}: {
+    label: string;
+    value: number;
+    onChange: (val: number) => void;
+}) {
+    const id = useId();
+    return (
+        <div className="space-y-2">
+            <label
+                htmlFor={id}
+                className="text-xs font-bold text-slate-500 capitalize"
+            >
+                {label}
+            </label>
+            <div className="relative">
+                <span className="absolute left-3 top-2.5 text-slate-400 font-bold text-sm">
+                    $
+                </span>
+                <input
+                    id={id}
+                    type="number"
+                    value={value}
+                    onChange={(e) => onChange(Number(e.target.value))}
+                    className="w-full pl-7 pr-3 py-2 bg-bg-light dark:bg-slate-800 border-none rounded focus:ring-2 focus:ring-brand text-slate-900 dark:text-white outline-none"
+                />
+            </div>
+        </div>
+    );
+}
 
 export function EmergencyFundCalculator() {
     // Inputs
@@ -32,6 +66,9 @@ export function EmergencyFundCalculator() {
     });
     const [targetMonths, setTargetMonths] = useState(6);
     const [currentSavings, setCurrentSavings] = useState(5000);
+
+    const targetMonthsId = useId();
+    const currentSavingsId = useId();
 
     const input: EmergencyFundInput = useMemo(
         () => ({
@@ -113,27 +150,17 @@ export function EmergencyFundCalculator() {
                         </h2>
 
                         {Object.entries(monthlyExpenses).map(([key, val]) => (
-                            <div key={key} className="space-y-2">
-                                <label className="text-xs font-bold text-slate-500 capitalize">
-                                    {key.replace(/([A-Z])/g, " $1").trim()}
-                                </label>
-                                <div className="relative">
-                                    <span className="absolute left-3 top-2.5 text-slate-400 font-bold text-sm">
-                                        $
-                                    </span>
-                                    <input
-                                        type="number"
-                                        value={val}
-                                        onChange={(e) =>
-                                            handleExpenseChange(
-                                                key as keyof typeof monthlyExpenses,
-                                                numberInput(e.target.value),
-                                            )
-                                        }
-                                        className="w-full pl-7 pr-3 py-2 bg-bg-light dark:bg-slate-800 border-none rounded focus:ring-2 focus:ring-brand text-slate-900 dark:text-white outline-none"
-                                    />
-                                </div>
-                            </div>
+                            <ExpenseInput
+                                key={key}
+                                label={key.replace(/([A-Z])/g, " $1").trim()}
+                                value={val}
+                                onChange={(newVal) =>
+                                    handleExpenseChange(
+                                        key as keyof typeof monthlyExpenses,
+                                        newVal,
+                                    )
+                                }
+                            />
                         ))}
 
                         <div className="pt-6 border-t border-slate-100 dark:border-slate-800 space-y-4">
@@ -142,10 +169,14 @@ export function EmergencyFundCalculator() {
                             </h2>
                             <div className="grid grid-cols-2 gap-4">
                                 <div className="space-y-2">
-                                    <label className="text-xs font-bold text-slate-500 uppercase">
+                                    <label
+                                        htmlFor={targetMonthsId}
+                                        className="text-xs font-bold text-slate-500 uppercase"
+                                    >
                                         Target Months
                                     </label>
                                     <select
+                                        id={targetMonthsId}
                                         value={targetMonths}
                                         onChange={(e) =>
                                             setTargetMonths(
@@ -162,7 +193,10 @@ export function EmergencyFundCalculator() {
                                     </select>
                                 </div>
                                 <div className="space-y-2">
-                                    <label className="text-xs font-bold text-slate-500 uppercase">
+                                    <label
+                                        htmlFor={currentSavingsId}
+                                        className="text-xs font-bold text-slate-500 uppercase"
+                                    >
                                         Current Savings
                                     </label>
                                     <div className="relative">
@@ -170,6 +204,7 @@ export function EmergencyFundCalculator() {
                                             $
                                         </span>
                                         <input
+                                            id={currentSavingsId}
                                             type="number"
                                             value={currentSavings}
                                             onChange={(e) =>
