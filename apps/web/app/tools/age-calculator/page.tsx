@@ -1,3 +1,4 @@
+import { AdUnit } from "@/components/ads/AdUnit";
 import { AgeCalculator } from "@/components/calculators/AgeCalculator";
 import { AgeCalculatorContent } from "@/components/calculators/AgeCalculatorContent";
 import { Footer } from "@/components/landing/Footer";
@@ -24,6 +25,9 @@ export default function AgeCalculatorPage() {
             <Header />
             <main className="flex-1">
                 <AgeCalculator />
+                <div className="max-w-4xl mx-auto px-6 mt-12">
+                    <AdUnit slot="tools-generic" />
+                </div>
                 <RelatedTools currentPath="/tools/age-calculator" />
                 <AgeCalculatorContent />
             </main>

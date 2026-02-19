@@ -9,6 +9,7 @@ import {
     Menu,
     TrendingUp,
     X,
+    Zap,
 } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
@@ -35,6 +36,7 @@ export function ToolsSidebar({
             "Personal Finance": getCount("Personal Finance"),
             "Health & Fitness": getCount("Health & Fitness"),
             "Date & Time": getCount("Date & Time"),
+            Science: getCount("Science"),
             Technology: getCount("Technology"),
         };
     }, []);
@@ -178,6 +180,19 @@ export function ToolsSidebar({
                                         className={getBadgeClass("Date & Time")}
                                     >
                                         {counts["Date & Time"]}
+                                    </span>
+                                </Link>
+                                <Link
+                                    className={getLinkClass("Science")}
+                                    href="/tools?sector=science"
+                                    onClick={handleCategoryClick("Science")}
+                                >
+                                    <div className="flex items-center gap-3">
+                                        <Zap className="w-5 h-5" />
+                                        <span>Science</span>
+                                    </div>
+                                    <span className={getBadgeClass("Science")}>
+                                        {counts["Science"]}
                                     </span>
                                 </Link>
                                 <Link

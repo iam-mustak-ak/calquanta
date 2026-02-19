@@ -13,6 +13,7 @@ import {
     Search,
     TrendingUp,
     Wallet,
+    Zap,
 } from "lucide-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Fragment } from "react";
@@ -29,6 +30,7 @@ export function ToolsBrowser() {
         finance: "Personal Finance",
         health: "Health & Fitness",
         time: "Date & Time",
+        science: "Science",
         tech: "Technology",
     };
 
@@ -93,6 +95,7 @@ export function ToolsBrowser() {
         "Personal Finance",
         "Health & Fitness",
         "Date & Time",
+        "Science",
         "Technology",
     ];
 
@@ -292,6 +295,7 @@ export function ToolsBrowser() {
                         let icon = null;
                         if (sector === "Health & Fitness") icon = HeartPulse;
                         if (sector === "Date & Time") icon = Clock;
+                        if (sector === "Science") icon = Zap;
                         if (sector === "Technology") icon = Cpu;
 
                         return (

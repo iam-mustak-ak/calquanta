@@ -7,6 +7,7 @@ import {
     CalendarClock,
     Car,
     Dumbbell,
+    Gauge,
     Home,
     LineChart,
     LucideIcon,
@@ -24,6 +25,7 @@ export type ToolDomain =
     | "Personal Finance"
     | "Health & Fitness"
     | "Date & Time"
+    | "Science"
     | "Technology";
 
 export type ToolCategory =
@@ -36,6 +38,7 @@ export type ToolCategory =
     | "Tax"
     | "Fitness"
     | "Time"
+    | "Physics"
     | "Network";
 
 export interface Tool {
@@ -226,5 +229,15 @@ export const toolsData: Tool[] = [
         domain: "Technology",
         category: "Network",
         href: "/tools/ip-subnet-calculator",
+    },
+    // --- Science ---
+    {
+        title: "Speed Calculator",
+        description:
+            "Calculate speed, distance, or time with support for various units like km/h, mph, and knots.",
+        icon: Gauge,
+        domain: "Science",
+        category: "Physics",
+        href: "/tools/speed-calculator",
     },
 ];
