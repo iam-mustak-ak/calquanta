@@ -76,7 +76,7 @@ export function Footer() {
                     </h4>
                     <ul className="space-y-4 text-sm text-[#4c739a] dark:text-slate-400 font-medium">
                         <li>
-                            <Link className="hover:text-brand" href="#">
+                            <Link className="hover:text-brand" href="/about">
                                 About Us
                             </Link>
                         </li>
