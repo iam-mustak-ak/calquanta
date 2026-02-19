@@ -1,6 +1,7 @@
 import { Footer } from "@/components/landing/Footer";
 import { Header } from "@/components/landing/Header";
 import { Metadata } from "next";
+import Link from "next/link";
 
 export const metadata: Metadata = {
     title: "Terms of Service | CalQuanta",
@@ -20,176 +21,138 @@ export default function TermsOfServicePage() {
         <div className="bg-bg-light dark:bg-bg-dark text-slate-900 dark:text-slate-100 font-sans min-h-screen flex flex-col">
             <Header />
             <main className="flex-1 max-w-4xl mx-auto w-full px-6 py-12 md:py-20">
-                <h1 className="text-3xl md:text-4xl font-extrabold mb-4 text-slate-900 dark:text-white">
+                <h1 className="text-3xl md:text-5xl font-black mb-4 text-slate-900 dark:text-white tracking-tight">
                     Terms of Service
                 </h1>
                 <p
-                    className="text-slate-500 dark:text-slate-400 mb-8"
+                    className="text-slate-500 dark:text-slate-400 mb-12 font-medium"
                     suppressHydrationWarning
                 >
-                    Last Updated:{" "}
-                    {new Date().toLocaleDateString("en-US", {
-                        year: "numeric",
-                        month: "long",
-                        day: "numeric",
-                    })}
+                    Last Updated: March 20, 2024
                 </p>
 
-                <div className="prose prose-slate dark:prose-invert max-w-none space-y-8">
+                <div className="prose prose-slate dark:prose-invert max-w-none space-y-12">
                     <section>
-                        <h2 className="text-xl md:text-2xl font-bold mb-4 text-slate-900 dark:text-white">
-                            1. Acceptance of Terms
+                        <h2 className="text-2xl font-black mb-4 text-slate-900 dark:text-white underline decoration-brand decoration-4 underline-offset-8">
+                            1. Acceptance of Governance
                         </h2>
-                        <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
-                            By accessing or using the CalQuanta website, you
-                            agree to be bound by these Terms of Service and all
-                            applicable laws and regulations. If you do not agree
-                            with any of these terms, you are prohibited from
-                            using or accessing this site.
+                        <p className="text-slate-600 dark:text-slate-300 leading-relaxed text-lg">
+                            By interacting with the CalQuanta ecosystem, you
+                            agree to comply with these Terms of Service. Our
+                            platform is a repository of mathematical models and
+                            digital tools. If you carry out calculations on our
+                            site, you acknowledge that you have read and
+                            understood our
+                            <Link
+                                href="/privacy-policy"
+                                className="text-brand hover:underline font-bold"
+                            >
+                                Privacy Policy
+                            </Link>
+                            .
                         </p>
                     </section>
 
                     <section>
-                        <h2 className="text-xl md:text-2xl font-bold mb-4 text-slate-900 dark:text-white">
-                            2. Use License
+                        <h2 className="text-2xl font-black mb-4 text-slate-900 dark:text-white underline decoration-brand decoration-4 underline-offset-8">
+                            2. General Disclaimers (CRITICAL)
                         </h2>
-                        <p className="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
-                            Permission is granted to temporarily download one
-                            copy of the materials (information or software) on
-                            CalQuanta&apos;s website for personal,
-                            non-commercial transitory viewing only. This is the
-                            grant of a license, not a transfer of title, and
-                            under this license you may not:
+                        <div className="bg-red-50 dark:bg-red-900/10 border-l-4 border-red-500 p-6 space-y-4">
+                            <h3 className="font-black text-red-900 dark:text-red-400 uppercase text-sm tracking-widest">
+                                Notice of Non-Professional Advice
+                            </h3>
+                            <p className="text-slate-700 dark:text-slate-300 font-medium">
+                                CalQuanta provides mathematical tools for
+                                informational and educational purposes ONLY. We
+                                are a software platform, not a professional
+                                consultancy.
+                            </p>
+                            <ul className="list-disc pl-6 space-y-2 text-slate-700 dark:text-slate-300 text-sm">
+                                <li>
+                                    <strong>Finance:</strong> Tools do not
+                                    constitute financial or investment advice.
+                                    Consult a certified financial planner.
+                                </li>
+                                <li>
+                                    <strong>Health:</strong> Metrics like BMI or
+                                    Calorie targets are based on general
+                                    algorithms and do not replace medical advice
+                                    from a physician.
+                                </li>
+                                <li>
+                                    <strong>Technology:</strong> Network and
+                                    subnet tools are approximations. Verify all
+                                    mission-critical configurations with a
+                                    network engineer.
+                                </li>
+                            </ul>
+                        </div>
+                    </section>
+
+                    <section>
+                        <h2 className="text-2xl font-black mb-4 text-slate-900 dark:text-white underline decoration-brand decoration-4 underline-offset-8">
+                            3. Usage License
+                        </h2>
+                        <p className="text-slate-600 dark:text-slate-300 leading-relaxed text-lg mb-4">
+                            You are granted a non-exclusive license to use our
+                            calculators for personal or professional analysis.
+                            However, you are strictly prohibited from:
                         </p>
-                        <ul className="list-disc pl-6 space-y-2 text-slate-600 dark:text-slate-300">
-                            <li>modify or copy the materials;</li>
+                        <ul className="list-disc pl-6 space-y-3 text-slate-600 dark:text-slate-300 text-lg">
                             <li>
-                                use the materials for any commercial purpose, or
-                                for any public display (commercial or
-                                non-commercial);
+                                Scraping or mass-extracting data from our
+                                engines via automated means.
                             </li>
                             <li>
-                                attempt to decompile or reverse engineer any
-                                software contained on CalQuanta&apos;s website;
+                                Attempting to reverse engineer CalQuanta&apos;s
+                                proprietary calculation logic.
                             </li>
                             <li>
-                                remove any copyright or other proprietary
-                                notations from the materials; or
-                            </li>
-                            <li>
-                                transfer the materials to another person or
-                                &quot;mirror&quot; the materials on any other
-                                server.
+                                Redistributing our tools for commercial gain
+                                without explicit written consent.
                             </li>
                         </ul>
-                        <p className="text-slate-600 dark:text-slate-300 leading-relaxed mt-4">
-                            This license shall automatically terminate if you
-                            violate any of these restrictions and may be
-                            terminated by CalQuanta at any time.
-                        </p>
                     </section>
 
                     <section>
-                        <h2 className="text-xl md:text-2xl font-bold mb-4 text-slate-900 dark:text-white">
-                            3. Disclaimer
+                        <h2 className="text-2xl font-black mb-4 text-slate-900 dark:text-white underline decoration-brand decoration-4 underline-offset-8">
+                            4. Limitation of Liability
                         </h2>
-                        <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
-                            The materials on CalQuanta&apos;s website are
-                            provided on an &apos;as is&apos; basis. CalQuanta
-                            makes no warranties, expressed or implied, and
-                            hereby disclaims and negates all other warranties
-                            including, without limitation, implied warranties or
-                            conditions of merchantability, fitness for a
-                            particular purpose, or non-infringement of
-                            intellectual property or other violation of rights.
-                            <br />
-                            <br />
-                            Further, CalQuanta does not warrant or make any
-                            representations concerning the accuracy, likely
-                            results, or reliability of the use of the materials
-                            on its website or otherwise relating to such
-                            materials or on any sites linked to this site.
-                            <br />
-                            <br />
-                            <strong>Financial Disclaimer:</strong> The
-                            calculators and tools on this website are for
-                            informational and educational purposes only. They do
-                            not constitute financial advice. You should consult
-                            with a qualified financial advisor before making any
-                            financial decisions.
+                        <p className="text-slate-600 dark:text-slate-300 leading-relaxed text-lg">
+                            In no event shall CalQuanta, its contributors, or
+                            its parent entity be liable for any damages
+                            (including, without limitation, financial loss,
+                            health complications, or data loss) arising out of
+                            the use or inability to use the tools provided on
+                            this portal. Users assume 100% of the risk
+                            associated with the accuracy of their results.
                         </p>
                     </section>
 
-                    <section>
-                        <h2 className="text-xl md:text-2xl font-bold mb-4 text-slate-900 dark:text-white">
-                            4. Limitations
+                    <section className="bg-slate-50 dark:bg-slate-900 p-8 rounded-3xl border border-slate-100 dark:border-slate-800">
+                        <h2 className="text-2xl font-black mb-4 text-slate-900 dark:text-white">
+                            Legal & Compliance
                         </h2>
-                        <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
-                            In no event shall CalQuanta or its suppliers be
-                            liable for any damages (including, without
-                            limitation, damages for loss of data or profit, or
-                            due to business interruption) arising out of the use
-                            or inability to use the materials on
-                            CalQuanta&apos;s website, even if CalQuanta or a
-                            CalQuanta authorized representative has been
-                            notified orally or in writing of the possibility of
-                            such damage.
+                        <p className="text-slate-600 dark:text-slate-300 text-lg mb-6 leading-relaxed">
+                            These terms are governed by the laws of the State of
+                            California. We reserve the right to modify these
+                            terms at any time. Continued use of the platform
+                            constitutes acceptance of the updated terms.
                         </p>
-                    </section>
-
-                    <section>
-                        <h2 className="text-xl md:text-2xl font-bold mb-4 text-slate-900 dark:text-white">
-                            5. Accuracy of Materials
-                        </h2>
-                        <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
-                            The materials appearing on CalQuanta&apos;s website
-                            could include technical, typographical, or
-                            photographic errors. CalQuanta does not warrant that
-                            any of the materials on its website are accurate,
-                            complete or current. CalQuanta may make changes to
-                            the materials contained on its website at any time
-                            without notice. However, CalQuanta does not make any
-                            commitment to update the materials.
-                        </p>
-                    </section>
-
-                    <section>
-                        <h2 className="text-xl md:text-2xl font-bold mb-4 text-slate-900 dark:text-white">
-                            6. Links
-                        </h2>
-                        <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
-                            CalQuanta has not reviewed all of the sites linked
-                            to its website and is not responsible for the
-                            contents of any such linked site. The inclusion of
-                            any link does not imply endorsement by CalQuanta of
-                            the site. Use of any such linked website is at the
-                            user&apos;s own risk.
-                        </p>
-                    </section>
-
-                    <section>
-                        <h2 className="text-xl md:text-2xl font-bold mb-4 text-slate-900 dark:text-white">
-                            7. Modifications
-                        </h2>
-                        <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
-                            CalQuanta may revise these terms of service for its
-                            website at any time without notice. By using this
-                            website you are agreeing to be bound by the then
-                            current version of these terms of service.
-                        </p>
-                    </section>
-
-                    <section>
-                        <h2 className="text-xl md:text-2xl font-bold mb-4 text-slate-900 dark:text-white">
-                            8. Governing Law
-                        </h2>
-                        <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
-                            These terms and conditions are governed by and
-                            construed in accordance with the laws of the State
-                            of California and you irrevocably submit to the
-                            exclusive jurisdiction of the courts in that State
-                            or location.
-                        </p>
+                        <div className="flex flex-col sm:flex-row gap-4">
+                            <Link
+                                href="/privacy-policy"
+                                className="px-6 py-3 bg-brand text-white font-bold rounded-xl text-center"
+                            >
+                                View Privacy Policy
+                            </Link>
+                            <Link
+                                href="/about"
+                                className="px-6 py-3 bg-white dark:bg-slate-800 text-slate-900 dark:text-white border border-slate-200 dark:border-slate-700 font-bold rounded-xl text-center"
+                            >
+                                About CalQuanta
+                            </Link>
+                        </div>
                     </section>
                 </div>
             </main>

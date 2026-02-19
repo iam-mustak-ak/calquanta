@@ -2,6 +2,7 @@ import { Footer } from "@/components/landing/Footer";
 import { Header } from "@/components/landing/Header";
 import { Calculator, CheckCircle, Globe, Shield, Users } from "lucide-react";
 import { Metadata } from "next";
+import Link from "next/link";
 
 export const metadata: Metadata = {
     title: "About Us | CalQuanta",
@@ -22,82 +23,129 @@ export default function AboutPage() {
             <Header />
             <main className="flex-1">
                 {/* Hero Section */}
-                <section className="relative py-20 px-6 overflow-hidden">
-                    <div className="absolute inset-0 bg-brand/5 dark:bg-brand/10 -z-10" />
+                <section className="relative py-24 px-6 overflow-hidden">
+                    <div className="absolute inset-0 bg-linear-to-b from-brand/10 to-transparent -z-10" />
                     <div className="max-w-4xl mx-auto text-center">
-                        <h1 className="text-4xl md:text-5xl font-extrabold mb-6 text-slate-900 dark:text-white tracking-tight">
-                            Empowering Your{" "}
-                            <span className="text-brand">Financial Future</span>
+                        <h1 className="text-4xl md:text-6xl font-black mb-8 text-slate-900 dark:text-white tracking-tight leading-tight">
+                            Precision Tools for{" "}
+                            <span className="text-brand">Every Dimension</span>{" "}
+                            of Life
                         </h1>
-                        <p className="text-lg md:text-xl text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl mx-auto">
-                            CalQuanta is dedicated to simplifying complex
-                            financial decisions through accurate,
-                            professional-grade calculators and tools accessible
-                            to everyone.
+                        <p className="text-lg md:text-xl text-slate-600 dark:text-slate-300 leading-relaxed max-w-3xl mx-auto font-medium">
+                            CalQuanta is a premier digital laboratory dedicated
+                            to simplifying complex calculations. From
+                            high-stakes financial planning to daily health
+                            tracking, we provide the precision-grade tools you
+                            need to move forward with certainty.
                         </p>
+                        <div className="mt-10">
+                            <Link
+                                href="/tools"
+                                className="inline-flex items-center gap-2 px-8 py-4 bg-brand text-white font-black rounded-2xl shadow-xl shadow-brand/20 hover:scale-105 transition-all text-lg"
+                            >
+                                Explore the Directory
+                                <Calculator className="w-5 h-5" />
+                            </Link>
+                        </div>
                     </div>
                 </section>
 
                 {/* Our Mission */}
-                <section className="py-20 px-6">
-                    <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
-                        <div className="space-y-6">
-                            <h2 className="text-3xl font-bold text-slate-900 dark:text-white">
-                                Our Mission
+                <section className="py-24 px-6">
+                    <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center">
+                        <div className="space-y-8">
+                            <div className="inline-block px-4 py-1.5 bg-brand/5 dark:bg-brand/10 rounded-full border border-brand/10">
+                                <span className="text-xs font-black uppercase tracking-widest text-brand">
+                                    The Mission
+                                </span>
+                            </div>
+                            <h2 className="text-3xl md:text-4xl font-black text-slate-900 dark:text-white leading-tight">
+                                Breaking the Barrier to <br />
+                                <span className="text-brand">
+                                    Professional-Grade Intelligence
+                                </span>
                             </h2>
-                            <p className="text-slate-600 dark:text-slate-300 leading-relaxed text-lg">
-                                We believe that financial literacy is the
-                                foundation of a secure future. However, the
-                                tools needed to make informed decisions are
-                                often expensive, complicated, or hidden behind
-                                paywalls.
+                            <p className="text-slate-600 dark:text-slate-300 leading-relaxed text-lg font-medium">
+                                We believe that everyone should have access to
+                                the same analytical power as the experts.
+                                Whether you&apos;re calculating{" "}
+                                <Link
+                                    href="/tools?sector=finance"
+                                    className="text-brand hover:underline"
+                                >
+                                    mortgage interest
+                                </Link>
+                                , tracking{" "}
+                                <Link
+                                    href="/tools?sector=health"
+                                    className="text-brand hover:underline"
+                                >
+                                    basal metabolic rates
+                                </Link>
+                                , or managing complex{" "}
+                                <Link
+                                    href="/tools?sector=tech"
+                                    className="text-brand hover:underline"
+                                >
+                                    network subnets
+                                </Link>
+                                , the barriers of cost and complexity
+                                shouldn&apos;t stand in your way.
                             </p>
-                            <p className="text-slate-600 dark:text-slate-300 leading-relaxed text-lg">
-                                CalQuanta was built to change that. We provide
-                                precision-engineered financial calculators that
-                                help you plan mortgages, investments, loans, and
-                                retirement with confidence—completely free.
+                            <p className="text-slate-600 dark:text-slate-300 leading-relaxed text-lg font-medium">
+                                CalQuanta was engineered to be the web&apos;s
+                                most trusted open-access calculator
+                                hub—completely free, ad-minimal, and obsessively
+                                accurate.
                             </p>
                         </div>
                         <div className="grid grid-cols-2 gap-6">
-                            <div className="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700">
-                                <Calculator className="w-10 h-10 text-brand mb-4" />
-                                <h3 className="font-bold text-lg mb-2">
+                            <div className="bg-white dark:bg-slate-900 p-8 rounded-4xl shadow-sm border border-slate-100 dark:border-slate-800 transition-all hover:border-brand/30 group">
+                                <div className="w-12 h-12 bg-blue-100 dark:bg-blue-900/30 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                                    <Calculator className="w-6 h-6 text-blue-600" />
+                                </div>
+                                <h3 className="font-black text-xl mb-2">
                                     Precision
                                 </h3>
-                                <p className="text-sm text-slate-500 dark:text-slate-400">
-                                    Mathematically accurate algorithms trusted
-                                    by professionals.
+                                <p className="text-sm text-slate-500 dark:text-slate-400 font-medium leading-relaxed">
+                                    Mathematically vetted logic and engines
+                                    designed for absolute accuracy.
                                 </p>
                             </div>
-                            <div className="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700">
-                                <Shield className="w-10 h-10 text-brand mb-4" />
-                                <h3 className="font-bold text-lg mb-2">
+                            <div className="bg-white dark:bg-slate-900 p-8 rounded-4xl shadow-sm border border-slate-100 dark:border-slate-800 transition-all hover:border-brand/30 group">
+                                <div className="w-12 h-12 bg-purple-100 dark:bg-purple-900/30 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                                    <Shield className="w-6 h-6 text-purple-600" />
+                                </div>
+                                <h3 className="font-black text-xl mb-2">
                                     Privacy
                                 </h3>
-                                <p className="text-sm text-slate-500 dark:text-slate-400">
-                                    No data collection. Your financial data
-                                    stays on your device.
+                                <p className="text-sm text-slate-500 dark:text-slate-400 font-medium leading-relaxed">
+                                    Your data never leaves your device. We
+                                    prioritize edge-side processing.
                                 </p>
                             </div>
-                            <div className="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700">
-                                <Globe className="w-10 h-10 text-brand mb-4" />
-                                <h3 className="font-bold text-lg mb-2">
-                                    Accessibility
+                            <div className="bg-white dark:bg-slate-900 p-8 rounded-4xl shadow-sm border border-slate-100 dark:border-slate-800 transition-all hover:border-brand/30 group">
+                                <div className="w-12 h-12 bg-green-100 dark:bg-green-900/30 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                                    <Globe className="w-6 h-6 text-green-600" />
+                                </div>
+                                <h3 className="font-black text-xl mb-2">
+                                    Open Source
                                 </h3>
-                                <p className="text-sm text-slate-500 dark:text-slate-400">
-                                    Clean, intuitive designs that work on any
-                                    device.
+                                <p className="text-sm text-slate-500 dark:text-slate-400 font-medium leading-relaxed">
+                                    Completely free to use with no hidden
+                                    paywalls or registration locks.
                                 </p>
                             </div>
-                            <div className="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700">
-                                <Users className="w-10 h-10 text-brand mb-4" />
-                                <h3 className="font-bold text-lg mb-2">
-                                    Community
+                            <div className="bg-white dark:bg-slate-900 p-8 rounded-4xl shadow-sm border border-slate-100 dark:border-slate-800 transition-all hover:border-brand/30 group">
+                                <div className="w-12 h-12 bg-orange-100 dark:bg-orange-900/30 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                                    <Users className="w-6 h-6 text-orange-600" />
+                                </div>
+                                <h3 className="font-black text-xl mb-2">
+                                    Intuitive
                                 </h3>
-                                <p className="text-sm text-slate-500 dark:text-slate-400">
-                                    Built for individuals, families, and
-                                    financial planners.
+                                <p className="text-sm text-slate-500 dark:text-slate-400 font-medium leading-relaxed">
+                                    World-class UI/UX that makes even the most
+                                    complex tools a joy to use.
                                 </p>
                             </div>
                         </div>
@@ -105,25 +153,33 @@ export default function AboutPage() {
                 </section>
 
                 {/* Why Choose Us */}
-                <section className="py-20 px-6 bg-slate-50 dark:bg-slate-900/50">
-                    <div className="max-w-4xl mx-auto">
-                        <h2 className="text-3xl font-bold text-center text-slate-900 dark:text-white mb-12">
-                            Why Choose CalQuanta?
-                        </h2>
-                        <div className="space-y-6">
+                <section className="py-24 px-6 bg-slate-50 dark:bg-slate-900/50">
+                    <div className="max-w-5xl mx-auto">
+                        <div className="text-center mb-16">
+                            <h2 className="text-3xl md:text-4xl font-black text-slate-900 dark:text-white mb-4">
+                                The CalQuanta Advantage
+                            </h2>
+                            <p className="text-slate-500 dark:text-slate-400 font-medium">
+                                Why millions trust our calculations every day.
+                            </p>
+                        </div>
+                        <div className="grid sm:grid-cols-2 gap-4">
                             {[
-                                "Completely free to use, forever.",
-                                "No registration or account required.",
-                                "Instant results with zero lag.",
-                                "Mobile-friendly design for planning on the go.",
-                                "Regularly updated with the latest tax laws and rates.",
+                                "Industry-standard algorithms across all sectors.",
+                                "Zero registration required for any functionality.",
+                                "Client-side processing for maximum privacy.",
+                                "Fully responsive design for mobile planning.",
+                                "Regularly updated logic based on latest science & law.",
+                                "Open-access hub for community knowledge.",
                             ].map((item, index) => (
                                 <div
                                     key={index}
-                                    className="flex items-center gap-4 bg-white dark:bg-slate-800 p-4 rounded-xl border border-slate-100 dark:border-slate-700 shadow-sm"
+                                    className="flex items-center gap-4 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-xs hover:shadow-md transition-shadow"
                                 >
-                                    <CheckCircle className="w-6 h-6 text-green-500 shrink-0" />
-                                    <span className="text-lg text-slate-700 dark:text-slate-200 font-medium">
+                                    <div className="w-8 h-8 rounded-full bg-green-500/10 flex items-center justify-center shrink-0">
+                                        <CheckCircle className="w-5 h-5 text-green-500" />
+                                    </div>
+                                    <span className="text-base text-slate-700 dark:text-slate-200 font-bold">
                                         {item}
                                     </span>
                                 </div>
