@@ -1,0 +1,33 @@
+export interface BlogPost {
+    title: string;
+    description: string;
+    slug: string; // The URL part: /blog/[slug] - in this case '401k-retirement-calculator-guide'
+    date: string;
+    author: string;
+    category: string;
+    readTime: string;
+    imageUrl?: string; // Optional cover image
+}
+
+export const blogPosts: BlogPost[] = [
+    {
+        title: "2024 401(k) Contribution Limits: How Much Can You Save?",
+        description:
+            "The IRS has increased 401(k) contribution limits for 2024. Learn the new maximums, catch-up contributions, and strategies to maximize your tax-advantaged savings.",
+        slug: "2024-401k-contribution-limits",
+        date: "2024-02-19",
+        author: "CalQuanta Team",
+        category: "Retirement Planning",
+        readTime: "5 min read",
+    },
+    {
+        title: "How to Maximize Your Retirement Savings with Our 401(k) Calculator",
+        description:
+            "Learn how to use our 401(k) calculator to plan your retirement. Understand employer matching, compound interest, and strategies to grow your nest egg.",
+        slug: "401k-retirement-calculator-guide",
+        date: "2024-02-19",
+        author: "CalQuanta Team",
+        category: "Retirement Planning",
+        readTime: "8 min read",
+    },
+];
