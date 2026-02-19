@@ -13,6 +13,7 @@
     },
     "dependencies": {
         "@workspace/health-fitness-engines": "workspace:^",
+        "@workspace/computing-engines": "workspace:*",
         "@workspace/ui": "workspace:*",
         "clsx": "^2.1.1",
         "date-fns": "^4.1.0",
