@@ -3,6 +3,7 @@ import {
     Banknote,
     BookOpen,
     Calculator,
+    Calendar,
     CalendarClock,
     Car,
     Dumbbell,
@@ -188,6 +189,15 @@ export const toolsData: Tool[] = [
         domain: "Date & Time",
         category: "Time",
         href: "/tools/date-duration-calculator",
+    },
+    {
+        title: "Age Calculator",
+        description:
+            "Find your exact age in years, months and days, and see your next birthday countdown.",
+        icon: Calendar,
+        domain: "Date & Time",
+        category: "Time",
+        href: "/tools/age-calculator",
     },
 
     // --- Technology ---
