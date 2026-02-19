@@ -16,10 +16,11 @@ export function PopularTools() {
                     </p>
                 </div>
                 <Link
-                    className="hidden sm:flex items-center gap-2 text-brand font-bold hover:underline"
+                    className="hidden sm:flex items-center gap-2 text-brand font-bold hover:underline group"
                     href="/tools"
                 >
-                    View All Tools <ArrowRight className="w-5 h-5" />
+                    View All Tools
+                    <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                 </Link>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -27,26 +28,22 @@ export function PopularTools() {
                     title="Mortgage Calculator"
                     description="Estimate monthly payments, interest rates, and see your full 30-year amortization schedule in seconds."
                     icon={Home}
-                    imageSrc="/images/mortgage.jpg"
-                    imageAlt="Modern house architecture for mortgage concepts"
                     badgeText="FREE TOOL"
                     href="/tools/mortgage-calculator"
                 />
                 <ToolCard
-                    title="Loan Breakdown"
-                    description="Compare personal, auto, or student loans. Analyze interest structures to find the most cost-effective borrowing option."
+                    title="Auto Loan Estimator"
+                    description="Plan your car purchase with interest rate analysis and trade-in value calculations."
                     icon={Banknote}
-                    imageSrc="/images/loan.jpg"
-                    imageAlt="Stacks of coins representing loan and finance"
                     badgeText="MOST POPULAR"
+                    href="/tools/auto-loan-estimator"
                 />
                 <ToolCard
-                    title="Investment Projections"
-                    description="Calculate compound interest, retirement savings goals, and future ROI growth with custom contribution variables."
+                    title="Compound Interest"
+                    description="Visualize how your investments grow over time with the power of compounding interest."
                     icon={TrendingUp}
-                    imageSrc="/images/investment.jpg"
-                    imageAlt="Stock market chart showing upward growth"
                     badgeText="ADVANCED"
+                    href="/tools/compound-interest-calculator"
                 />
             </div>
         </section>

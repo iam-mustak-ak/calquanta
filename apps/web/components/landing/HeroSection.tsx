@@ -50,6 +50,7 @@ export function HeroSection() {
                             onChange={(e) => setSearchQuery(e.target.value)}
                             onKeyDown={handleKeyDown}
                             className="flex-1 border-none focus:ring-0 bg-transparent text-[#0d141b] dark:text-white placeholder:text-[#4c739a]/60 px-4 py-3 text-base outline-none"
+                            aria-label="Search financial calculator tools"
                             placeholder="Search for a calculator (e.g., 30-year mortgage)..."
                             type="text"
                         />

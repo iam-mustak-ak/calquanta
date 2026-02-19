@@ -1,8 +1,8 @@
 export function TrustStats() {
     return (
         <section className="max-w-7xl mx-auto px-6 py-12">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div className="group p-8 bg-white dark:bg-slate-800/50 border border-[#cfdbe7] dark:border-white/5 rounded-xl hover:border-brand/30 transition-all">
+            <ul className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <li className="group p-8 bg-white dark:bg-slate-800/50 border border-[#cfdbe7] dark:border-white/5 rounded-xl hover:border-brand/30 transition-all">
                     <p className="text-[#4c739a] text-sm font-bold uppercase tracking-wider mb-2">
                         Trusted Users
                     </p>
@@ -12,8 +12,8 @@ export function TrustStats() {
                     <p className="mt-2 text-xs text-[#4c739a]">
                         Individuals & financial advisors
                     </p>
-                </div>
-                <div className="group p-8 bg-white dark:bg-slate-800/50 border border-[#cfdbe7] dark:border-white/5 rounded-xl hover:border-brand/30 transition-all">
+                </li>
+                <li className="group p-8 bg-white dark:bg-slate-800/50 border border-[#cfdbe7] dark:border-white/5 rounded-xl hover:border-brand/30 transition-all">
                     <p className="text-[#4c739a] text-sm font-bold uppercase tracking-wider mb-2">
                         Tools Available
                     </p>
@@ -23,8 +23,8 @@ export function TrustStats() {
                     <p className="mt-2 text-xs text-[#4c739a]">
                         From mortgages to tax planning
                     </p>
-                </div>
-                <div className="group p-8 bg-white dark:bg-slate-800/50 border border-[#cfdbe7] dark:border-white/5 rounded-xl hover:border-brand/30 transition-all">
+                </li>
+                <li className="group p-8 bg-white dark:bg-slate-800/50 border border-[#cfdbe7] dark:border-white/5 rounded-xl hover:border-brand/30 transition-all">
                     <p className="text-[#4c739a] text-sm font-bold uppercase tracking-wider mb-2">
                         Calculations Made
                     </p>
@@ -34,8 +34,8 @@ export function TrustStats() {
                     <p className="mt-2 text-xs text-[#4c739a]">
                         Accurate reports generated
                     </p>
-                </div>
-            </div>
+                </li>
+            </ul>
         </section>
     );
 }
