@@ -5,6 +5,7 @@ const nextConfig = {
         "@workspace/financial-engines",
         "@workspace/health-fitness-engines",
         "@workspace/computing-engines",
+        "@workspace/date-time-engines",
     ],
 };
 
