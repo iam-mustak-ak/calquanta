@@ -9,6 +9,7 @@ import {
     Home,
     LineChart,
     LucideIcon,
+    Network,
     Scale,
     Server,
     ShieldAlert,
@@ -206,5 +207,14 @@ export const toolsData: Tool[] = [
         domain: "Technology",
         category: "Network",
         href: "/tools/binary-converter",
+    },
+    {
+        title: "IP Subnet Calculator",
+        description:
+            "Calculate range, netmask, and more from an IP address and CIDR.",
+        icon: Network,
+        domain: "Technology",
+        category: "Network",
+        href: "/tools/ip-subnet-calculator",
     },
 ];
