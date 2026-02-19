@@ -9,36 +9,25 @@ export function Header() {
                     <div className="bg-brand p-1.5 rounded-lg text-white">
                         <Calculator className="w-6 h-6" />
                     </div>
-                    <h1 className="text-xl font-extrabold tracking-tight text-[#0d141b] dark:text-white">
+                    <span className="text-xl font-extrabold tracking-tight text-[#0d141b] dark:text-white">
                         CalQuanta
-                    </h1>
+                    </span>
                 </Link>
                 <nav className="hidden md:flex items-center gap-10">
-                    <div className="relative group">
-                        <Link
-                            href="/tools"
-                            className="flex items-center gap-1 text-sm font-semibold hover:text-brand transition-colors"
-                        >
-                            Calculators
-                        </Link>
-                    </div>
                     <Link
+                        href="/tools"
                         className="text-sm font-semibold hover:text-brand transition-colors"
-                        href="#"
                     >
-                        Resources
+                        Calculators
                     </Link>
                     <Link
                         className="text-sm font-semibold hover:text-brand transition-colors"
-                        href="#"
+                        href="/about"
                     >
-                        Pricing
+                        About
                     </Link>
                 </nav>
                 <div className="flex items-center gap-3">
-                    <button className="px-5 py-2 text-sm font-bold text-[#0d141b] dark:text-white hover:bg-black/5 dark:hover:bg-white/5 rounded-lg transition-all">
-                        Sign In
-                    </button>
                     <Link
                         href="/tools"
                         className="px-5 py-2 text-sm font-bold bg-brand text-white rounded-lg shadow-lg shadow-brand/20 hover:bg-brand/90 transition-all"
