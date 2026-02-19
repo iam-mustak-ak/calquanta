@@ -12,6 +12,7 @@
         "typecheck": "tsc --noEmit"
     },
     "dependencies": {
+        "@workspace/health-fitness-engines": "workspace:^",
         "@workspace/ui": "workspace:*",
         "clsx": "^2.1.1",
         "date-fns": "^4.1.0",

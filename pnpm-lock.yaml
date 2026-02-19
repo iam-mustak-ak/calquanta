@@ -26,6 +26,9 @@ importers:
 
   apps/web:
     dependencies:
+      '@workspace/health-fitness-engines':
+        specifier: workspace:^
+        version: link:../../packages/health-fitness-engines
       '@workspace/ui':
         specifier: workspace:*
         version: link:../../packages/ui
@@ -141,6 +144,21 @@ importers:
       decimal.js:
         specifier: ^10.6.0
         version: 10.6.0
+    devDependencies:
+      '@workspace/eslint-config':
+        specifier: workspace:*
+        version: link:../eslint-config
+      '@workspace/typescript-config':
+        specifier: workspace:*
+        version: link:../typescript-config
+      eslint:
+        specifier: ^9.39.2
+        version: 9.39.2(jiti@2.6.1)
+      typescript:
+        specifier: ^5.5.3
+        version: 5.9.3
+
+  packages/health-fitness-engines:
     devDependencies:
       '@workspace/eslint-config':
         specifier: workspace:*

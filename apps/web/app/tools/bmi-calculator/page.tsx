@@ -1,13 +1,14 @@
 import { AdUnit } from "@/components/ads/AdUnit";
+import { BmiCalculator } from "@/components/calculators/BmiCalculator";
 import { Footer } from "@/components/landing/Footer";
 import { Header } from "@/components/landing/Header";
-import { ComingSoonTool } from "@/components/tools/ComingSoonTool";
 import { RelatedTools } from "@/components/tools/RelatedTools";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
     title: "BMI Calculator | CalQuanta",
-    description: "Calculate your Body Mass Index (BMI).",
+    description:
+        "Free BMI Calculator - Calculate your Body Mass Index for men, women, and children. Understand your healthy weight range.",
 };
 
 export default function Page() {
@@ -15,8 +16,8 @@ export default function Page() {
         <div className="bg-bg-light dark:bg-bg-dark text-slate-900 dark:text-slate-100 font-sans min-h-screen flex flex-col">
             <Header />
             <main className="flex-1">
-                <ComingSoonTool title="BMI Calculator" />
-                <div className="max-w-4xl mx-auto px-6">
+                <BmiCalculator />
+                <div className="max-w-4xl mx-auto px-6 mt-12">
                     <AdUnit slot="tools-generic" />
                 </div>
                 <RelatedTools currentPath="/tools/bmi-calculator" />

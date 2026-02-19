@@ -1,6 +1,10 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-    transpilePackages: ["@workspace/ui", "@workspace/financial-engines"],
+    transpilePackages: [
+        "@workspace/ui",
+        "@workspace/financial-engines",
+        "@workspace/health-fitness-engines",
+    ],
 };
 
 export default nextConfig;
