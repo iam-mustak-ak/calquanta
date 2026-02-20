@@ -184,11 +184,11 @@ export function TemperatureCalculatorContent() {
                             Is Kelvin capitalized?
                         </AccordionTrigger>
                         <AccordionContent className="text-slate-500 leading-relaxed">
-                            When referring to the unit of measurement, "kelvin"
-                            is written in lowercase (unless at the start of a
-                            sentence). However, the symbol "K" is always
-                            capitalized, and it does not use the degree (°)
-                            symbol.
+                            When referring to the unit of measurement,
+                            &quot;kelvin&quot; is written in lowercase (unless
+                            at the start of a sentence). However, the symbol
+                            &quot;K&quot; is always capitalized, and it does not
+                            use the degree (°) symbol.
                         </AccordionContent>
                     </AccordionItem>
                 </Accordion>

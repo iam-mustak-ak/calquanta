@@ -172,6 +172,15 @@ export const toolsData: Tool[] = [
         category: "Analysis",
         href: "/tools/credit-card-payoff-calculator",
     },
+    {
+        title: "Inflation Calculator",
+        description:
+            "Calculate how inflation erodes your purchasing power and estimate future costs of living.",
+        icon: TrendingUp,
+        domain: "Personal Finance",
+        category: "Analysis",
+        href: "/tools/inflation-calculator",
+    },
 
     // --- Health & Fitness ---
     {

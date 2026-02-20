@@ -511,7 +511,7 @@ export function CreditCardPayoffCalculator() {
                                 </button>
 
                                 {showSchedule && (
-                                    <div className="bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-[2rem] overflow-hidden animate-in slide-in-from-top-4 duration-300">
+                                    <div className="bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-4xl overflow-hidden animate-in slide-in-from-top-4 duration-300">
                                         <div className="overflow-x-auto">
                                             <table className="w-full text-left border-collapse">
                                                 <thead>

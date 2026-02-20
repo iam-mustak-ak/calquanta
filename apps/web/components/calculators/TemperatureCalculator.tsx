@@ -200,7 +200,7 @@ export function TemperatureCalculator() {
                                     >
                                         <div className="flex items-center justify-between mb-4">
                                             <div
-                                                className={`text-[10px] font-black uppercase tracking-[0.25em] py-1 px-3 rounded-full text-white bg-gradient-to-r ${getUnitClass(u.id)}`}
+                                                className={`text-[10px] font-black uppercase tracking-[0.25em] py-1 px-3 rounded-full text-white bg-linear-to-r ${getUnitClass(u.id)}`}
                                             >
                                                 {u.label}
                                             </div>
