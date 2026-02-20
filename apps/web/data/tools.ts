@@ -6,6 +6,7 @@ import {
     Calendar,
     CalendarClock,
     Car,
+    CreditCard,
     Dumbbell,
     Gauge,
     Home,
@@ -161,6 +162,15 @@ export const toolsData: Tool[] = [
         domain: "Personal Finance",
         category: "Loan",
         href: "/tools/student-loan-repayment-calculator",
+    },
+    {
+        title: "Credit Card Payoff",
+        description:
+            "Plan your path to debt freedom with a detailed credit card payoff schedule and interest analysis.",
+        icon: CreditCard,
+        domain: "Personal Finance",
+        category: "Analysis",
+        href: "/tools/credit-card-payoff-calculator",
     },
 
     // --- Health & Fitness ---

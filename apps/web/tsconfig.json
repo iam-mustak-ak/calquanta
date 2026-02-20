@@ -13,6 +13,9 @@
             ],
             "@workspace/date-time-engines": [
                 "../../packages/date-time-engines/src/index.ts"
+            ],
+            "@workspace/financial-engines": [
+                "../../packages/financial-engines/src/index.ts"
             ]
         },
         "plugins": [
