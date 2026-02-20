@@ -259,4 +259,13 @@ export const toolsData: Tool[] = [
         category: "Physics",
         href: "/tools/speed-calculator",
     },
+    {
+        title: "Temperature Calculator",
+        description:
+            "Convert between Celsius, Fahrenheit, Kelvin, and Rankine with instant precision.",
+        icon: Activity,
+        domain: "Science",
+        category: "Physics",
+        href: "/tools/temperature-calculator",
+    },
 ];
