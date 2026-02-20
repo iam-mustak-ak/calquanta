@@ -192,6 +192,15 @@ export const toolsData: Tool[] = [
         category: "Fitness",
         href: "/tools/calorie-calculator",
     },
+    {
+        title: "Body Fat Calculator",
+        description:
+            "Estimate your body fat percentage using the U.S. Navy Method.",
+        icon: Scale,
+        domain: "Health & Fitness",
+        category: "Fitness",
+        href: "/tools/body-fat-calculator",
+    },
 
     // --- Date & Time ---
     {
