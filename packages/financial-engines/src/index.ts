@@ -8,6 +8,7 @@ export * from "./finance-calculator";
 export * from "./inflation-calculator";
 export * from "./mortgage-calculator";
 export * from "./retirement-401k-calculator";
+export * from "./roth-ira-calculator";
 export * from "./salary-calculator";
 export * from "./stock-profit-calculator";
 export * from "./student-loan-calculator";

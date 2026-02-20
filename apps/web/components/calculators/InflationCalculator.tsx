@@ -16,6 +16,13 @@ import {
 import Link from "next/link";
 import { useMemo, useState } from "react";
 
+interface InflationModeResult {
+    futureValue: number;
+    purchasingPower: number;
+    totalInflation: number;
+    avgRate?: number;
+}
+
 export function InflationCalculator() {
     const [mode, setMode] = useState<"projection" | "historical">("projection");
 
@@ -61,7 +68,15 @@ export function InflationCalculator() {
                 avgRate: parseFloat(avgRate.toFixed(2)),
             };
         }
-    }, [mode, amount, rate, years, histAmount, startYear, endYear]);
+    }, [
+        mode,
+        amount,
+        rate,
+        years,
+        histAmount,
+        startYear,
+        endYear,
+    ]) as InflationModeResult | null;
 
     const handleReset = () => {
         setAmount("1000");
@@ -361,7 +376,7 @@ export function InflationCalculator() {
                                     <div className="text-3xl font-black text-slate-900 dark:text-white tabular-nums">
                                         {mode === "projection"
                                             ? rate
-                                            : (result as any).avgRate}
+                                            : result.avgRate}
                                         %
                                     </div>
                                 </div>

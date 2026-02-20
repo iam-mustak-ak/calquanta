@@ -13,6 +13,7 @@ import {
     LineChart,
     LucideIcon,
     Network,
+    PiggyBank,
     Scale,
     Server,
     ShieldAlert,
@@ -108,6 +109,15 @@ export const toolsData: Tool[] = [
         category: "Retirement",
         href: "/tools/401k-retirement-calculator",
         rating: true,
+    },
+    {
+        title: "Roth IRA Calculator",
+        description:
+            "Calculate your future Roth IRA balance and see the power of tax-free growth.",
+        icon: PiggyBank,
+        domain: "Personal Finance",
+        category: "Retirement",
+        href: "/tools/roth-ira-calculator",
     },
     {
         title: "Stock Profit Calculator",
