@@ -50,4 +50,14 @@ export const blogPosts: BlogPost[] = [
         category: "Personal Productivity",
         readTime: "12 min read",
     },
+    {
+        title: "Understanding Amortization: The Comprehensive Guide to Loan Repayment and Interest Savings",
+        description:
+            "Stop wondering where your monthly payment goes. Learn how amortization works, how to read an amortization schedule, and strategy to save thousands in interest.",
+        slug: "understanding-amortization-schedules-guide",
+        date: "2024-02-20",
+        author: "CalQuanta Team",
+        category: "Personal Finance",
+        readTime: "15 min read",
+    },
 ];

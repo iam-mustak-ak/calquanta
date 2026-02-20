@@ -562,7 +562,7 @@ export default function AgeCalculatorBlog() {
                             </div>
                         </section>
 
-                        <section className="mt-16 bg-slate-900 text-white rounded-[2rem] p-10 relative overflow-hidden group">
+                        <section className="mt-16 bg-slate-900 text-white rounded-4xl p-10 relative overflow-hidden group">
                             <div className="absolute top-0 right-0 w-64 h-64 bg-brand/10 rounded-full -mr-32 -mt-32 transition-transform duration-700 group-hover:scale-125"></div>
                             <h2 className="text-3xl font-black mb-6 relative z-10">
                                 Start Tracking Your Journey
