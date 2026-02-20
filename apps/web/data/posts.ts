@@ -60,4 +60,14 @@ export const blogPosts: BlogPost[] = [
         category: "Personal Finance",
         readTime: "15 min read",
     },
+    {
+        title: "The Ultimate Guide to Auto Loan Estimators: Mastering Your Car Purchase",
+        description:
+            "Don't walk into a dealership blind. Learn how to use data and mathematics to negotiate the best car loan and save thousands in hidden interest costs.",
+        slug: "ultimate-auto-loan-estimator-guide",
+        date: "2024-02-20",
+        author: "CalQuanta Team",
+        category: "Personal Finance",
+        readTime: "18 min read",
+    },
 ];
