@@ -5,6 +5,7 @@ import {
     Calculator,
     Calendar,
     CalendarClock,
+    CalendarDays,
     CalendarPlus,
     Car,
     Clock,
@@ -259,6 +260,15 @@ export const toolsData: Tool[] = [
         domain: "Date & Time",
         category: "Time",
         href: "/tools/date-calculator",
+    },
+    {
+        title: "Day of the Week Calculator",
+        description:
+            "Find exactly what day of the week a date falls on, alongside leap-year status.",
+        icon: CalendarDays,
+        domain: "Date & Time",
+        category: "Time",
+        href: "/tools/day-of-week-calculator",
     },
 
     // --- Technology ---
