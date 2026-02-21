@@ -6,6 +6,7 @@ import {
     Calendar,
     CalendarClock,
     Car,
+    Clock,
     CreditCard,
     Dumbbell,
     Gauge,
@@ -239,6 +240,15 @@ export const toolsData: Tool[] = [
         domain: "Date & Time",
         category: "Time",
         href: "/tools/age-calculator",
+    },
+    {
+        title: "Time Calculator",
+        description:
+            "Subtract times, add hours/minutes/seconds, and calculate duration between timestamps.",
+        icon: Clock,
+        domain: "Date & Time",
+        category: "Time",
+        href: "/tools/time-calculator",
     },
 
     // --- Technology ---
