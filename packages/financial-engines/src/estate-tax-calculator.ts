@@ -17,7 +17,7 @@ export interface EstateTaxInput {
 
     // Exemption
     lifetimeExemptionUsed: number;
-    year: "2026" | "2027";
+    year: "2023" | "2024" | "2025" | "2026" | "2027";
 }
 
 export interface EstateTaxResult {
@@ -32,8 +32,14 @@ export interface EstateTaxResult {
     inheritanceAmount: number; // What heirs get
 }
 
-const FEDERAL_EXEMPTION_2026 = 13610000;
-const FEDERAL_EXEMPTION_2027 = 13990000; // Projected/Adjusted
+const FEDERAL_EXEMPTIONS: Record<EstateTaxInput["year"], number> = {
+    "2023": 12920000,
+    "2024": 13610000,
+    "2025": 13990000,
+    "2026": 13610000,
+    "2027": 13990000,
+};
+
 const TAX_RATE = 0.4; // 40% on amount over exemption
 
 export function calculateEstateTax(input: EstateTaxInput): EstateTaxResult {
@@ -72,8 +78,7 @@ export function calculateEstateTax(input: EstateTaxInput): EstateTaxResult {
 
     const netEstateValue = Math.max(0, grossEstateValue - totalDeductions);
 
-    const baseExemption =
-        year === "2026" ? FEDERAL_EXEMPTION_2026 : FEDERAL_EXEMPTION_2027;
+    const baseExemption = FEDERAL_EXEMPTIONS[year];
     const remainingExemption = Math.max(
         0,
         baseExemption - lifetimeExemptionUsed,

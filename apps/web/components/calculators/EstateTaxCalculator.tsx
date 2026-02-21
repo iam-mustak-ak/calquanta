@@ -73,7 +73,7 @@ export function EstateTaxCalculator() {
 
     // State for Exemptions
     const [lifetimeExemptionUsed, setLifetimeExemptionUsed] = useState(0);
-    const [year, setYear] = useState<"2026" | "2027">("2026");
+    const [year, setYear] = useState<EstateTaxInput["year"]>("2026");
 
     const yearId = useId();
 
@@ -272,13 +272,15 @@ export function EstateTaxCalculator() {
                                         value={year}
                                         onChange={(e) =>
                                             setYear(
-                                                e.target.value as
-                                                    | "2026"
-                                                    | "2027",
+                                                e.target
+                                                    .value as EstateTaxInput["year"],
                                             )
                                         }
                                         className="w-full px-3 py-2 bg-bg-light dark:bg-slate-800 border-none rounded focus:ring-2 focus:ring-brand text-slate-900 dark:text-white outline-none text-sm"
                                     >
+                                        <option value="2023">2023</option>
+                                        <option value="2024">2024</option>
+                                        <option value="2025">2025</option>
                                         <option value="2026">2026</option>
                                         <option value="2027">2027</option>
                                     </select>
