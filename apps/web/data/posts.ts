@@ -270,4 +270,14 @@ export const blogPosts: BlogPost[] = [
         category: "Physics",
         readTime: "18 min read",
     },
+    {
+        title: "The Ultimate Guide to Calendar Math & Date Calculation",
+        description:
+            "Master the complexities of the Gregorian calendar. Learn why adding a month isn't just adding 30 days, and how to precisely map deadlines.",
+        slug: "ultimate-date-calculator-guide",
+        date: "2026-02-21",
+        author: "CalQuanta Team",
+        category: "Time",
+        readTime: "11 min read",
+    },
 ];

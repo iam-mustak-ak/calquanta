@@ -5,6 +5,7 @@ import {
     Calculator,
     Calendar,
     CalendarClock,
+    CalendarPlus,
     Car,
     Clock,
     CreditCard,
@@ -249,6 +250,15 @@ export const toolsData: Tool[] = [
         domain: "Date & Time",
         category: "Time",
         href: "/tools/time-calculator",
+    },
+    {
+        title: "Date Calculator",
+        description:
+            "Add or subtract days, weeks, months, and years from any specific calendar date.",
+        icon: CalendarPlus,
+        domain: "Date & Time",
+        category: "Time",
+        href: "/tools/date-calculator",
     },
 
     // --- Technology ---
