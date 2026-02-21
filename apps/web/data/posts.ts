@@ -260,4 +260,14 @@ export const blogPosts: BlogPost[] = [
         category: "Finance",
         readTime: "15 min read",
     },
+    {
+        title: "The Ultimate Guide to Kinematics & Velocity: Mastering the Equations of Motion",
+        description:
+            "Deconstruct the laws of one-dimensional motion. From braking cars to orbital rockets, learn the math that governs velocity, displacement, and constant acceleration.",
+        slug: "ultimate-velocity-kinematics-guide",
+        date: "2026-02-21",
+        author: "CalQuanta Team",
+        category: "Physics",
+        readTime: "18 min read",
+    },
 ];

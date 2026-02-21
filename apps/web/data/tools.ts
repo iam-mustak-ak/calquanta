@@ -287,4 +287,13 @@ export const toolsData: Tool[] = [
         category: "Physics",
         href: "/tools/temperature-calculator",
     },
+    {
+        title: "Velocity Calculator",
+        description:
+            "Solve for initial velocity, final velocity, acceleration, time, and displacement.",
+        icon: Activity, // You might want to import 'Move' from lucide-react at the top if it's not and use Move instead. Let me just use Activity for now since it's imported.
+        domain: "Science",
+        category: "Physics",
+        href: "/tools/velocity-calculator",
+    },
 ];
