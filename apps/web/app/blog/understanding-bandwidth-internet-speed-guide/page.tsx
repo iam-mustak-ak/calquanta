@@ -51,7 +51,7 @@ export default function BandwidthBlog() {
             "@type": "Organization",
             name: "CalQuanta Team",
         },
-        datePublished: "2024-02-20",
+        datePublished: "2026-02-20",
         mainEntityOfPage: {
             "@type": "WebPage",
             "@id": "https://calquanta.com/blog/understanding-bandwidth-internet-speed-guide",

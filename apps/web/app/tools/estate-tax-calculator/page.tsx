@@ -6,9 +6,9 @@ import { RelatedTools } from "@/components/tools/RelatedTools";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-    title: "Estate Tax Calculator 2024-2025 | Calculate Inheritance Tax",
+    title: "Estate Tax Calculator 2026-2027 | Calculate Inheritance Tax",
     description:
-        "Estimate Federal Estate Tax liability for 2024/2025. Calculate taxable estate, deductions, and potential inheritance for heirs.",
+        "Estimate Federal Estate Tax liability for 2026/2027. Calculate taxable estate, deductions, and potential inheritance for heirs.",
     keywords: [
         "estate tax calculator",
         "inheritance tax calculator",
@@ -47,7 +47,7 @@ export default function EstateTaxCalculatorPage() {
             "A free tool to estimate Federal Estate Tax based on gross assets, deductions, and exemptions for the current tax year.",
         featureList: [
             "Federal Estate Tax Estimation",
-            "Exemption Adjustment (2024/2025)",
+            "Exemption Adjustment (2026/2027)",
             "Deduction Handling (Debts, Charity, Spouse)",
             "Inheritance Visualization",
             "Effective Tax Rate Calculation",

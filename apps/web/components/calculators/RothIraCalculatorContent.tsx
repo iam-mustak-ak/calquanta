@@ -61,21 +61,21 @@ export function RothIraCalculatorContent() {
             <section className="space-y-6">
                 <h2 className="text-2xl font-black text-slate-900 dark:text-white flex items-center gap-3">
                     <Info className="w-6 h-6 text-brand" />
-                    Rules and Limits (2024 - 2025)
+                    Rules and Limits (2026 - 2027)
                 </h2>
                 <div className="prose dark:prose-invert max-w-none">
                     <ul className="list-disc pl-6 space-y-3">
                         <li>
-                            <strong>Contribution Limit:</strong> For 2024, you
+                            <strong>Contribution Limit:</strong> For 2026, you
                             can contribute up to **$7,000** ($8,000 if you are
-                            age 50 or older). In 2025, these limits typically
+                            age 50 or older). In 2027, these limits typically
                             adjust for inflation.
                         </li>
                         <li>
                             <strong>Income Limits:</strong> Your ability to
                             contribute to a Roth IRA &quot;phases out&quot;
                             based on your Modified Adjusted Gross Income (MAGI).
-                            For 2024, the phase-out starts at **$146,000** for
+                            For 2026, the phase-out starts at **$146,000** for
                             single filers and **$230,000** for married couples
                             filing jointly.
                         </li>

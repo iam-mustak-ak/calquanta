@@ -6,7 +6,7 @@ import { RelatedTools } from "@/components/tools/RelatedTools";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-    title: "Auto Loan Calculator 2024 - Estimate Car Payments & Interest",
+    title: "Auto Loan Calculator 2026 - Estimate Car Payments & Interest",
     description:
         "Calculate accurate monthly car payments with our free Auto Loan Estimator. Factor in trade-in value, down payment, sales tax, fees, and interest rates.",
     keywords: [

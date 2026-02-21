@@ -376,7 +376,7 @@ export default function BlogPost() {
                         </h3>
                         <p>
                             The IRS sets annual contribution limits for 401(k)s
-                            (e.g., $23,000 for 2024). If you are a high earner
+                            (e.g., $23,000 for 2026). If you are a high earner
                             or have low expenses, strive to hit this maximum.
                             The tax advantages are significant. Traditional
                             401(k) contributions lower your taxable income
@@ -391,7 +391,7 @@ export default function BlogPost() {
                         <p>
                             If you are age 50 or older, the IRS allows you to
                             make additional &quot;catch-up&quot; contributions
-                            (an extra $7,500 in 2024). This is a vital feature
+                            (an extra $7,500 in 2026). This is a vital feature
                             for those who may have started saving later in life
                             or paused contributions for major life events like
                             buying a home. Speaking of homes, if you are

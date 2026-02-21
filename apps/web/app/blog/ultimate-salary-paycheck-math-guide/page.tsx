@@ -52,7 +52,7 @@ export default function SalaryBlog() {
             "@type": "Organization",
             name: "CalQuanta Career Strategy Lab",
         },
-        datePublished: "2024-02-20",
+        datePublished: "2026-02-20",
         mainEntityOfPage: {
             "@type": "WebPage",
             "@id": "https://calquanta.com/blog/ultimate-salary-paycheck-math-guide",
@@ -249,7 +249,7 @@ export default function SalaryBlog() {
                                     </h4>
                                     <p className="text-sm opacity-70">
                                         This tax only applies to the first
-                                        **$168,600** (for 2024). Once you earn a
+                                        **$168,600** (for 2026). Once you earn a
                                         dollar more than that, your take-home
                                         pay actually increases for the rest of
                                         the year.

@@ -34,7 +34,7 @@ export function InflationCalculator() {
     // Historical State
     const [histAmount, setHistAmount] = useState<string>("100");
     const [startYear, setStartYear] = useState<string>("2000");
-    const [endYear, setEndYear] = useState<string>("2023");
+    const [endYear, setEndYear] = useState<string>("2025");
 
     const result = useMemo(() => {
         if (mode === "projection") {
@@ -84,7 +84,7 @@ export function InflationCalculator() {
         setYears("10");
         setHistAmount("100");
         setStartYear("2000");
-        setEndYear("2023");
+        setEndYear("2025");
     };
 
     const availableYears = Object.keys(US_CPI_DATA)

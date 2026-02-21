@@ -53,7 +53,7 @@ export default function InflationBlog() {
             "@type": "Organization",
             name: "CalQuanta Economic Intelligence Unit",
         },
-        datePublished: "2024-02-20",
+        datePublished: "2026-02-20",
         mainEntityOfPage: {
             "@type": "WebPage",
             "@id": "https://calquanta.com/blog/ultimate-inflation-purchasing-power-guide",
@@ -200,7 +200,7 @@ export default function InflationBlog() {
                                     </div>
                                     <div className="flex justify-between items-center">
                                         <span className="font-bold opacity-60">
-                                            Year: 2024
+                                            Year: 2026
                                         </span>
                                         <span className="text-2xl font-black text-emerald-500">
                                             $812.45+

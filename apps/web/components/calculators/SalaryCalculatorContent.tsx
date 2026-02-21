@@ -63,7 +63,7 @@ export function SalaryCalculatorContent() {
                         </li>
                         <li>
                             <strong>Federal Income Tax:</strong> We apply the
-                            2024 progressive federal tax brackets to your
+                            2026 progressive federal tax brackets to your
                             taxable income. This means your income is taxed in
                             chunks at increasing rates (10%, 12%, 22%, etc.)
                             rather than a single flat rate for the entire
@@ -172,7 +172,7 @@ export function SalaryCalculatorContent() {
                             fund Social Security and Medicare.
                             <strong>Social Security</strong> takes 6.2% of your
                             earnings up to a specific wage base limit ($168,600
-                            in 2024).
+                            in 2026).
                             <strong>Medicare</strong> takes 1.45% of all
                             earnings, with no limit. High earners (single filers
                             over $200k) pay an additional 0.9% Medicare tax.
@@ -192,7 +192,7 @@ export function SalaryCalculatorContent() {
                         </AccordionTrigger>
                         <AccordionContent>
                             This calculator provides a highly accurate estimate
-                            based on 2024 federal tax brackets and standard FICA
+                            based on 2026 federal tax brackets and standard FICA
                             rates. However, actual paychecks can vary due to
                             specific employer payroll methods, benefit
                             deductions (like health insurance), and specific
@@ -253,7 +253,7 @@ export function SalaryCalculatorContent() {
                             a year. This means two months out of the year you
                             will receive three paychecks instead of two.
                             Additionally, once you reach the Social Security
-                            wage base limit ($168,600 for 2024), Social Security
+                            wage base limit ($168,600 for 2026), Social Security
                             tax will stop being deducted, resulting in a sudden
                             increase in your net pay for the rest of the year.
                         </AccordionContent>

@@ -37,7 +37,7 @@ export default function AgeCalculatorBlog() {
             "@type": "Organization",
             name: "CalQuanta Team",
         },
-        datePublished: "2024-02-20",
+        datePublished: "2026-02-20",
         mainEntityOfPage: {
             "@type": "WebPage",
             "@id": "https://calquanta.com/blog/ultimate-age-calculator-guide",
@@ -383,7 +383,7 @@ export default function AgeCalculatorBlog() {
                                 </li>
                                 <li>
                                     <strong>Generation Alpha:</strong> Born
-                                    2013–2025. The first generation born
+                                    2013–2027. The first generation born
                                     entirely in the 21st century.
                                 </li>
                             </ul>

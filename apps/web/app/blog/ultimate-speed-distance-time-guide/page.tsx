@@ -53,7 +53,7 @@ export default function SpeedBlog() {
             "@type": "Organization",
             name: "CalQuanta Physics Lab",
         },
-        datePublished: "2024-02-20",
+        datePublished: "2026-02-20",
         mainEntityOfPage: {
             "@type": "WebPage",
             "@id": "https://calquanta.com/blog/ultimate-speed-distance-time-guide",

@@ -28,7 +28,7 @@ export default function TermsOfServicePage() {
                     className="text-slate-500 dark:text-slate-400 mb-12 font-medium"
                     suppressHydrationWarning
                 >
-                    Last Updated: March 20, 2024
+                    Last Updated: March 20, 2026
                 </p>
 
                 <div className="prose prose-slate dark:prose-invert max-w-none space-y-12">

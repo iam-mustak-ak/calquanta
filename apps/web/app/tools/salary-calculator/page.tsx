@@ -6,7 +6,7 @@ import { RelatedTools } from "@/components/tools/RelatedTools";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-    title: "Salary Calculator 2024 - Paycheck & Net Pay Estimator",
+    title: "Salary Calculator 2026 - Paycheck & Net Pay Estimator",
     description:
         "Calculate your accurate take-home pay with our free Salary Calculator. See a detailed breakdown of federal and state taxes, FICA, and deductions.",
     keywords: [

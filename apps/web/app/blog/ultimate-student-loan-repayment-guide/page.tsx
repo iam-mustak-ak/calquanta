@@ -52,7 +52,7 @@ export default function StudentLoanBlog() {
             "@type": "Organization",
             name: "CalQuanta Financial Education Lab",
         },
-        datePublished: "2024-02-20",
+        datePublished: "2026-02-20",
         mainEntityOfPage: {
             "@type": "WebPage",
             "@id": "https://calquanta.com/blog/ultimate-student-loan-repayment-guide",

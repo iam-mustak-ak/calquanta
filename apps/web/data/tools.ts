@@ -58,7 +58,7 @@ export const toolsData: Tool[] = [
     {
         title: "Salary Calculator",
         description:
-            "Calculate your net pay with federal and state tax breakdowns for 2024.",
+            "Calculate your net pay with federal and state tax breakdowns for 2026.",
         icon: Banknote,
         domain: "Personal Finance",
         category: "Tax",

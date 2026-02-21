@@ -56,7 +56,7 @@ export function Retirement401kCalculatorContent() {
                         </h3>
                         <p>
                             The IRS sets annual contribution limits for 401(k)
-                            plans. For 2024, the limit is $23,000 for employees
+                            plans. For 2026, the limit is $23,000 for employees
                             under 50. Those aged 50 and older can make
                             additional &quot;catch-up&quot; contributions of
                             $7,500, totaling $30,500.

@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     keywords: [
         "Roth IRA calculator guide",
         "Roth vs Traditional IRA math",
-        "Roth IRA contribution limits 2024",
+        "Roth IRA contribution limits 2026",
         "tax-free retirement growth",
         "backdoor Roth IRA explained",
         "Roth IRA withdrawal rules",
@@ -53,7 +53,7 @@ export default function RothIraBlog() {
             "@type": "Organization",
             name: "CalQuanta Retirement Strategy Lab",
         },
-        datePublished: "2024-02-20",
+        datePublished: "2026-02-20",
         mainEntityOfPage: {
             "@type": "WebPage",
             "@id": "https://calquanta.com/blog/ultimate-roth-ira-calculator-guide",
@@ -193,7 +193,7 @@ export default function RothIraBlog() {
                         <section className="mt-16 space-y-8">
                             <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
                                 <BadgeDollarSign className="text-emerald-500 w-8 h-8" />{" "}
-                                2. Contribution Rules (2024 - 2025)
+                                2. Contribution Rules (2026 - 2027)
                             </h2>
                             <p>
                                 The IRS heavily regulates who can contribute to
@@ -303,7 +303,7 @@ export default function RothIraBlog() {
                             </h2>
                             <p>
                                 What if you make &quot;too much money&quot;? For
-                                2024, the ability to contribute to a Roth IRA
+                                2026, the ability to contribute to a Roth IRA
                                 starts to phase out at **$146,000** for single
                                 filers. But high-earners have a secret weapon:
                                 The **Backdoor Roth IRA**.

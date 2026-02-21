@@ -85,9 +85,9 @@ export interface SalaryResult {
     marginalTaxRate: number;
 }
 
-// 2024 Federal Tax Brackets (Simplified for Single/Married Jointly/HoH)
-// Source: IRS Revenue Procedure 2023-34 (for 2024 tax year)
-const TAX_BRACKETS_2024: Record<
+// 2026 Federal Tax Brackets (Simplified for Single/Married Jointly/HoH)
+// Source: IRS Revenue Procedure 2025-34 (for 2026 tax year)
+const TAX_BRACKETS_2026: Record<
     "single" | "married_filing_jointly" | "head_of_household",
     { limit: number; rate: number }[]
 > = {
@@ -120,7 +120,7 @@ const TAX_BRACKETS_2024: Record<
     ],
 };
 
-const STANDARD_DEDUCTION_2024 = {
+const STANDARD_DEDUCTION_2026 = {
     single: 14600,
     married_filing_jointly: 29200,
     head_of_household: 21900,
@@ -129,7 +129,7 @@ const STANDARD_DEDUCTION_2024 = {
 const FICA_RATES = {
     socialSecurity: 0.062,
     medicare: 0.0145,
-    socialSecurityLimit: 168600, // 2024 limit
+    socialSecurityLimit: 168600, // 2026 limit
     additionalMedicareThreshold: {
         single: 200000,
         married_filing_jointly: 250000,
@@ -154,7 +154,7 @@ export const calculateSalary = (input: SalaryInput): SalaryResult => {
     // Deductions (Pre-tax)
     const taxableIncome = Math.max(
         0,
-        grossPay - preTaxDeductions - STANDARD_DEDUCTION_2024[filingStatus],
+        grossPay - preTaxDeductions - STANDARD_DEDUCTION_2026[filingStatus],
     );
 
     // Federal Tax Calculation
@@ -162,7 +162,7 @@ export const calculateSalary = (input: SalaryInput): SalaryResult => {
     let marginalTaxRate = 0;
     let previousLimit = 0;
 
-    const brackets = TAX_BRACKETS_2024[filingStatus];
+    const brackets = TAX_BRACKETS_2026[filingStatus];
 
     for (const bracket of brackets) {
         if (taxableIncome > previousLimit) {

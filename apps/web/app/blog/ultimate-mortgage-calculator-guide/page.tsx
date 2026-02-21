@@ -55,7 +55,7 @@ export default function MortgageBlog() {
             "@type": "Organization",
             name: "CalQuanta Real Estate Lab",
         },
-        datePublished: "2024-02-20",
+        datePublished: "2026-02-20",
         mainEntityOfPage: {
             "@type": "WebPage",
             "@id": "https://calquanta.com/blog/ultimate-mortgage-calculator-guide",

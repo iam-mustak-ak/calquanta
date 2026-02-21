@@ -102,7 +102,7 @@ export function EstateTaxCalculatorContent() {
                         </h3>
                         <p>
                             You can give away a certain amount per person per
-                            year (e.g., $18,000 in 2024) without it counting
+                            year (e.g., $18,000 in 2026) without it counting
                             against your lifetime exemption. This is a simple
                             way to reduce the size of your taxable estate over
                             time.
@@ -121,7 +121,7 @@ export function EstateTaxCalculatorContent() {
                             What is the current Estate Tax exemption?
                         </AccordionTrigger>
                         <AccordionContent>
-                            For 2024, the federal estate tax exemption is $13.61
+                            For 2026, the federal estate tax exemption is $13.61
                             million per individual. For a married couple, the
                             combined exemption is over $27 million. Estates
                             valued below this threshold generally owe $0 in

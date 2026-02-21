@@ -21,11 +21,11 @@ import Link from "next/link";
 export const metadata: Metadata = {
     title: "The Ultimate Guide to Federal Estate Tax | Legacy & Estate Planning",
     description:
-        "Understand the Federal Estate Tax (the 'Death Tax'). Learn about 2024 exemptions, the marital deduction, and strategies to protect your family legacy from 40% tax rates.",
+        "Understand the Federal Estate Tax (the 'Death Tax'). Learn about 2026 exemptions, the marital deduction, and strategies to protect your family legacy from 40% tax rates.",
     keywords: [
         "estate tax calculator guide",
         "how much is federal estate tax",
-        "estate tax exemption 2024",
+        "estate tax exemption 2026",
         "unlimited marital deduction explained",
         "gross estate calculation",
         "legacy planning strategies",
@@ -53,7 +53,7 @@ export default function EstateTaxBlog() {
             "@type": "Organization",
             name: "CalQuanta Wealth Management Team",
         },
-        datePublished: "2024-02-20",
+        datePublished: "2026-02-20",
         mainEntityOfPage: {
             "@type": "WebPage",
             "@id": "https://calquanta.com/blog/ultimate-estate-tax-calculator-guide",
@@ -120,7 +120,7 @@ export default function EstateTaxBlog() {
                                 designed to help you estimate your &quot;Gross
                                 Estate&quot; and visualize potential tax
                                 exposure. In this guide, we will break down the
-                                2024 exemption limits, explore the power of the
+                                2026 exemption limits, explore the power of the
                                 marital deduction, and analyze the gifting
                                 strategies that keep wealth in the family.
                             </p>
@@ -212,7 +212,7 @@ export default function EstateTaxBlog() {
                                 <div className="flex flex-col md:flex-row gap-10 items-center justify-around text-center">
                                     <div className="space-y-2">
                                         <h4 className="text-xs uppercase tracking-widest opacity-50 font-bold">
-                                            Single Person (2024)
+                                            Single Person (2026)
                                         </h4>
                                         <div className="text-3xl font-black text-amber-500">
                                             $13,610,000
@@ -239,7 +239,7 @@ export default function EstateTaxBlog() {
                                 **Important Note on &quot;The Sunset&quot;:**
                                 Without Congressional action, these historically
                                 high limits are scheduled to expire at the end
-                                of 2025—potentially dropping the exemption back
+                                of 2027—potentially dropping the exemption back
                                 down to roughly <strong>$7 million</strong>. If
                                 your net worth is in the &quot;danger zone&quot;
                                 ($5-$15M), use our
@@ -297,7 +297,7 @@ export default function EstateTaxBlog() {
                                         Annual Gifting
                                     </h4>
                                     <p className="text-sm opacity-70">
-                                        In 2024, you can give **$18,000** to as
+                                        In 2026, you can give **$18,000** to as
                                         many people as you want without it
                                         counting toward your lifetime limit. A
                                         married couple could give $36,000 to

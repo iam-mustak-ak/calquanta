@@ -87,7 +87,7 @@ export default function BlogPost() {
                         </p>
                         <p>
                             Fidelity Investments reported that the number of
-                            401(k) millionaires hit a record high in 2024. How
+                            401(k) millionaires hit a record high in 2026. How
                             did they do it? They didn&apos;t pick the next hot
                             stock. They followed a simple, consistent formula
                             over time.

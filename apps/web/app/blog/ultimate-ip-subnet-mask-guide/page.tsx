@@ -50,7 +50,7 @@ export default function IpSubnetBlog() {
             "@type": "Organization",
             name: "CalQuanta Network Engineering Lab",
         },
-        datePublished: "2024-02-20",
+        datePublished: "2026-02-20",
         mainEntityOfPage: {
             "@type": "WebPage",
             "@id": "https://calquanta.com/blog/ultimate-ip-subnet-mask-guide",

@@ -11,22 +11,22 @@ import { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-    title: "2024 401(k) Contribution Limits: How Much Can You Save? | CalQuanta",
+    title: "2026 401(k) Contribution Limits: How Much Can You Save? | CalQuanta",
     description:
-        "The IRS has increased 401(k) contribution limits for 2024. Learn the new maximums, catch-up contributions, and strategies to maximize your tax-advantaged savings.",
+        "The IRS has increased 401(k) contribution limits for 2026. Learn the new maximums, catch-up contributions, and strategies to maximize your tax-advantaged savings.",
     keywords: [
-        "2024 401k contribution limits",
-        "401k max contribution 2024",
+        "2026 401k contribution limits",
+        "401k max contribution 2026",
         "catch-up contribution age",
         "employer match limits",
         "highly compensated employee 401k",
     ],
     openGraph: {
-        title: "2024 401(k) Limits Explained: Save More for Retirement",
+        title: "2026 401(k) Limits Explained: Save More for Retirement",
         description:
             "The IRS raised the limit to $23,000. Find out what this means for your paycheck and your retirement timeline.",
         type: "article",
-        url: "https://calquanta.com/blog/2024-401k-contribution-limits",
+        url: "https://calquanta.com/blog/2026-401k-contribution-limits",
     },
 };
 
@@ -34,9 +34,9 @@ export default function BlogPost() {
     const jsonLd = {
         "@context": "https://schema.org",
         "@type": "BlogPosting",
-        headline: "2024 401(k) Contribution Limits: How Much Can You Save?",
+        headline: "2026 401(k) Contribution Limits: How Much Can You Save?",
         description:
-            "A detailed breakdown of the 2024 IRS contribution limits for 401(k) plans, including catch-up contributions and total plan maximums.",
+            "A detailed breakdown of the 2026 IRS contribution limits for 401(k) plans, including catch-up contributions and total plan maximums.",
         author: {
             "@type": "Organization",
             name: "CalQuanta Systems Inc.",
@@ -44,7 +44,7 @@ export default function BlogPost() {
         datePublished: new Date().toISOString(),
         mainEntityOfPage: {
             "@type": "WebPage",
-            "@id": "https://calquanta.com/blog/2024-401k-contribution-limits",
+            "@id": "https://calquanta.com/blog/2026-401k-contribution-limits",
         },
     };
 
@@ -63,7 +63,7 @@ export default function BlogPost() {
                             <TrendingUp className="w-4 h-4" /> Retirement News
                         </div>
                         <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-slate-900 dark:text-white mb-6 leading-tight">
-                            2024 401(k) Contribution Limits:{" "}
+                            2026 401(k) Contribution Limits:{" "}
                             <span className="text-brand">
                                 How Much Can You Save?
                             </span>
@@ -81,7 +81,7 @@ export default function BlogPost() {
                             Inflation has been a headache for everyone, but
                             there is a silver lining for retirement savers: the
                             IRS adjusts contribution limits annually based on
-                            inflation data. For 2024, those adjustments are
+                            inflation data. For 2026, those adjustments are
                             significant, giving you more room to lower your
                             taxes today while building wealth for tomorrow.
                         </p>
@@ -166,7 +166,7 @@ export default function BlogPost() {
                         </ul>
                         <p>
                             <strong>
-                                For 2024, the total limit is $69,000
+                                For 2026, the total limit is $69,000
                             </strong>{" "}
                             (or $76,500 if you are 50+). This means if you
                             contribute $23,000, your employer can technically
@@ -242,7 +242,7 @@ export default function BlogPost() {
                                         The IRS also limits the amount of
                                         compensation that can be taken into
                                         account when determining employer and
-                                        employee contributions. For 2024, this
+                                        employee contributions. For 2026, this
                                         limit is <strong>$345,000</strong>.
                                     </p>
                                 </div>
@@ -290,7 +290,7 @@ export default function BlogPost() {
 
                         <div className="mt-12 not-prose bg-brand/5 dark:bg-brand/10 p-8 rounded-2xl border border-brand/20 text-center">
                             <h3 className="text-2xl font-black text-slate-900 dark:text-white mb-4">
-                                Plan Your 2024 Contributions
+                                Plan Your 2026 Contributions
                             </h3>
                             <p className="text-slate-600 dark:text-slate-400 mb-8 max-w-lg mx-auto">
                                 See how your current contribution rate stacks up
