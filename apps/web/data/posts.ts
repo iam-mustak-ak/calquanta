@@ -280,4 +280,34 @@ export const blogPosts: BlogPost[] = [
         category: "Time",
         readTime: "11 min read",
     },
+    {
+        title: "The Art of the Perfect Tip: The Ultimate Tipping Guide",
+        description:
+            "Learn the economics of tipping culture, industry-standard rates for restaurants, hotels, and rideshares, plus the easiest mental math shortcuts to calculate gratuity instantly.",
+        slug: "ultimate-tip-calculator-guide",
+        date: "2026-03-19",
+        author: "CalQuanta Team",
+        category: "Personal Finance",
+        readTime: "10 min read",
+    },
+    {
+        title: "Decode Your GPA: The Ultimate GPA Calculator Guide",
+        description:
+            "Understand how weighted GPA is calculated, the difference between 4.0 and 4.33 grading scales, Latin honors thresholds, and five proven strategies to raise your cumulative average.",
+        slug: "ultimate-gpa-calculator-guide",
+        date: "2026-03-19",
+        author: "CalQuanta Team",
+        category: "Education",
+        readTime: "12 min read",
+    },
+    {
+        title: "Your Password Is Weaker Than You Think: The Ultimate Security Guide",
+        description:
+            "Learn how brute-force and dictionary attacks work, what password entropy means, why crypto.getRandomValues() matters, and how to build an uncrackable digital security setup.",
+        slug: "ultimate-password-security-guide",
+        date: "2026-03-19",
+        author: "CalQuanta Team",
+        category: "Technology",
+        readTime: "14 min read",
+    },
 ];

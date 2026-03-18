@@ -4,32 +4,12 @@ import { Footer } from "@/components/landing/Footer";
 import { Header } from "@/components/landing/Header";
 import { RelatedTools } from "@/components/tools/RelatedTools";
 import { Metadata } from "next";
+import { toolsData } from "@/data/tools";
+import { getBaseSeoTags, generateSecureJsonLdSchema } from "@/data/seo";
 
-export const metadata: Metadata = {
-    title: "Salary Calculator 2026 - Paycheck & Net Pay Estimator",
-    description:
-        "Calculate your accurate take-home pay with our free Salary Calculator. See a detailed breakdown of federal and state taxes, FICA, and deductions.",
-    keywords: [
-        "salary calculator",
-        "paycheck calculator",
-        "net pay estimator",
-        "take home pay",
-        "federal tax calculator",
-        "state tax calculator",
-        "income tax breakdown",
-        "hourly to salary",
-    ],
-    alternates: {
-        canonical: "/tools/salary-calculator",
-    },
-    openGraph: {
-        title: "Salary Calculator - Calculate Take-Home Pay",
-        description:
-            "Find out exactly how much you'll take home after taxes. Our free salary calculator provides detailed weekly, bi-weekly, and monthly pay estimates.",
-        url: "https://calquanta.com/tools/salary-calculator",
-        type: "website",
-    },
-};
+
+const toolItem = toolsData.find((t) => t.href.includes("/salary-calculator"));
+export const metadata = getBaseSeoTags(toolItem);
 
 export default function SalaryCalculatorPage() {
     const jsonLd = {
@@ -51,6 +31,7 @@ export default function SalaryCalculatorPage() {
 
     return (
         <div className="bg-bg-light dark:bg-bg-dark min-h-screen flex flex-col font-sans">
+            <script dangerouslySetInnerHTML={{ __html: JSON.stringify(generateSecureJsonLdSchema(toolItem)) }} type="application/ld+json" />
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

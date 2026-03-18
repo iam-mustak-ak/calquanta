@@ -4,32 +4,12 @@ import { Footer } from "@/components/landing/Footer";
 import { Header } from "@/components/landing/Header";
 import { RelatedTools } from "@/components/tools/RelatedTools";
 import { Metadata } from "next";
+import { toolsData } from "@/data/tools";
+import { getBaseSeoTags, generateSecureJsonLdSchema } from "@/data/seo";
 
-export const metadata: Metadata = {
-    title: "Emergency Fund Calculator | How Much Should You Save?",
-    description:
-        "Determine exactly how much you need to save for a 3-6 month emergency fund. Breakdown essential expenses to build a secure financial safety net.",
-    keywords: [
-        "emergency fund calculator",
-        "savings goal calculator",
-        "financial safety net",
-        "monthly expense calculator",
-        "rainy day fund",
-        "personal finance tool",
-        "savings planner",
-        "financial resilience",
-    ],
-    alternates: {
-        canonical: "/tools/emergency-fund-calculator",
-    },
-    openGraph: {
-        title: "Emergency Fund Calculator - Build Your Safety Net",
-        description:
-            "Are you prepared for the unexpected? Calculate your ideal emergency fund size based on your monthly expenses.",
-        type: "website",
-        url: "https://calquanta.com/tools/emergency-fund-calculator",
-    },
-};
+
+const toolItem = toolsData.find((t) => t.href.includes("/emergency-fund-calculator"));
+export const metadata = getBaseSeoTags(toolItem);
 
 export default function EmergencyFundCalculatorPage() {
     const jsonLd = {
@@ -56,6 +36,7 @@ export default function EmergencyFundCalculatorPage() {
 
     return (
         <div className="bg-bg-light dark:bg-bg-dark text-slate-900 dark:text-slate-100 font-sans min-h-screen flex flex-col">
+            <script dangerouslySetInnerHTML={{ __html: JSON.stringify(generateSecureJsonLdSchema(toolItem)) }} type="application/ld+json" />
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

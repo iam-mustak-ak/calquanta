@@ -5,25 +5,17 @@ import { Footer } from "@/components/landing/Footer";
 import { Header } from "@/components/landing/Header";
 import { RelatedTools } from "@/components/tools/RelatedTools";
 import { Metadata } from "next";
+import { toolsData } from "@/data/tools";
+import { getBaseSeoTags, generateSecureJsonLdSchema } from "@/data/seo";
 
-export const metadata: Metadata = {
-    title: "Inflation Calculator | Historical & Future Purchasing Power",
-    description:
-        "Free inflation calculator. Calculate how much your money was worth in the past using historical CPI data or estimate future costs based on annual inflation rates.",
-    keywords: [
-        "inflation calculator",
-        "purchasing power calculator",
-        "historical cpi calculator",
-        "us inflation rate",
-        "money value over time",
-        "future cost estimator",
-        "consumer price index tool",
-    ],
-};
+
+const toolItem = toolsData.find((t) => t.href.includes("/inflation-calculator"));
+export const metadata = getBaseSeoTags(toolItem);
 
 export default function InflationCalculatorPage() {
     return (
         <div className="bg-bg-light dark:bg-bg-dark text-slate-900 dark:text-slate-100 font-sans min-h-screen flex flex-col">
+            <script dangerouslySetInnerHTML={{ __html: JSON.stringify(generateSecureJsonLdSchema(toolItem)) }} type="application/ld+json" />
             <Header />
             <main className="flex-1">
                 <InflationCalculator />

@@ -5,25 +5,17 @@ import { Footer } from "@/components/landing/Footer";
 import { Header } from "@/components/landing/Header";
 import { RelatedTools } from "@/components/tools/RelatedTools";
 import { Metadata } from "next";
+import { toolsData } from "@/data/tools";
+import { getBaseSeoTags, generateSecureJsonLdSchema } from "@/data/seo";
 
-export const metadata: Metadata = {
-    title: "Temperature Calculator | Quick Celsius, Fahrenheit, Kelvin Converter",
-    description:
-        "Free high-precision temperature converter. Convert instantly between Celsius, Fahrenheit, Kelvin, and Rankine for science, engineering, and travel.",
-    keywords: [
-        "temperature calculator",
-        "celsius to fahrenheit converter",
-        "fahrenheit to celsius",
-        "kelvin converter",
-        "thermometer scale",
-        "rankine scale conversion",
-        "scientific temperature tools",
-    ],
-};
+
+const toolItem = toolsData.find((t) => t.href.includes("/temperature-calculator"));
+export const metadata = getBaseSeoTags(toolItem);
 
 export default function TemperatureCalculatorPage() {
     return (
         <div className="bg-bg-light dark:bg-bg-dark text-slate-900 dark:text-slate-100 font-sans min-h-screen flex flex-col">
+            <script dangerouslySetInnerHTML={{ __html: JSON.stringify(generateSecureJsonLdSchema(toolItem)) }} type="application/ld+json" />
             <Header />
             <main className="flex-1">
                 <TemperatureCalculator />

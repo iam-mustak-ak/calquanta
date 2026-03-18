@@ -4,6 +4,7 @@ import { ToolCard } from "@/components/tools/ToolCard";
 import { ToolsSidebar } from "@/components/tools/ToolsSidebar";
 import { ToolDomain, toolsData } from "@/data/tools";
 import {
+    BookOpen,
     Clock,
     Cpu,
     HeartPulse,
@@ -32,6 +33,7 @@ export function ToolsBrowser() {
         time: "Date & Time",
         science: "Science",
         tech: "Technology",
+        education: "Education",
     };
 
     const reverseMapping = Object.fromEntries(
@@ -97,6 +99,7 @@ export function ToolsBrowser() {
         "Date & Time",
         "Science",
         "Technology",
+        "Education",
     ];
 
     // Get available categories for the current sector
@@ -119,6 +122,7 @@ export function ToolsBrowser() {
         );
         const savings = tools.filter((t) => ["Safety"].includes(t.category));
         const taxes = tools.filter((t) => ["Tax"].includes(t.category));
+        const dining = tools.filter((t) => ["Dining"].includes(t.category));
 
         return (
             <div className="space-y-12">
@@ -142,6 +146,11 @@ export function ToolsBrowser() {
                         title: "Savings & Budget",
                         icon: Wallet,
                         items: savings,
+                    },
+                    {
+                        title: "Dining & Tipping",
+                        icon: Receipt,
+                        items: dining,
                     },
                 ].map((section, idx) => {
                     if (section.items.length === 0) return null;
@@ -207,6 +216,9 @@ export function ToolsBrowser() {
             <ToolsSidebar
                 activeCategory={searchSector}
                 onCategorySelect={handleSectorSelect}
+                activeSubcategory={searchCategory}
+                availableCategories={availableCategories}
+                onSubcategorySelect={handleCategorySelect}
             />
             <section className="flex-1">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-8 gap-4">
@@ -297,6 +309,7 @@ export function ToolsBrowser() {
                         if (sector === "Date & Time") icon = Clock;
                         if (sector === "Science") icon = Zap;
                         if (sector === "Technology") icon = Cpu;
+                        if (sector === "Education") icon = BookOpen;
 
                         return (
                             <Fragment key={sector}>

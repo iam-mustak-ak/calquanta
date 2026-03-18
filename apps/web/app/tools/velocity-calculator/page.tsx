@@ -4,32 +4,12 @@ import { Footer } from "@/components/landing/Footer";
 import { Header } from "@/components/landing/Header";
 import { RelatedTools } from "@/components/tools/RelatedTools";
 import { Metadata } from "next";
+import { toolsData } from "@/data/tools";
+import { getBaseSeoTags, generateSecureJsonLdSchema } from "@/data/seo";
 
-export const metadata: Metadata = {
-    title: "Kinematic Velocity Calculator | Solve Motion Physics",
-    description:
-        "Free Kinematics Calculator: Solve for initial velocity, final velocity, acceleration, time, and displacement instantly using standard physics equations.",
-    keywords: [
-        "velocity calculator",
-        "kinematics calculator",
-        "final velocity",
-        "initial velocity",
-        "acceleration calculator",
-        "physics calculator",
-        "displacement solver",
-        "motion calculator",
-    ],
-    alternates: {
-        canonical: "/tools/velocity-calculator",
-    },
-    openGraph: {
-        title: "Velocity & Kinematics Calculator",
-        description:
-            "Enter any 3 known variables (velocity, acceleration, time, displacement) to instantly solve physics problems and see the equations.",
-        type: "website",
-        url: "https://calquanta.com/tools/velocity-calculator",
-    },
-};
+
+const toolItem = toolsData.find((t) => t.href.includes("/velocity-calculator"));
+export const metadata = getBaseSeoTags(toolItem);
 
 export default function VelocityCalculatorPage() {
     const jsonLd = {
@@ -51,6 +31,7 @@ export default function VelocityCalculatorPage() {
 
     return (
         <div className="bg-bg-light dark:bg-bg-dark min-h-screen flex flex-col font-sans">
+            <script dangerouslySetInnerHTML={{ __html: JSON.stringify(generateSecureJsonLdSchema(toolItem)) }} type="application/ld+json" />
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

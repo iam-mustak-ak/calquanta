@@ -5,25 +5,17 @@ import { Footer } from "@/components/landing/Footer";
 import { Header } from "@/components/landing/Header";
 import { RelatedTools } from "@/components/tools/RelatedTools";
 import { Metadata } from "next";
+import { toolsData } from "@/data/tools";
+import { getBaseSeoTags, generateSecureJsonLdSchema } from "@/data/seo";
 
-export const metadata: Metadata = {
-    title: "Roth IRA Calculator | Visualize Tax-Free Retirement Growth",
-    description:
-        "Free Roth IRA calculator. Project your retirement savings, see the power of tax-free growth, and calculate potential tax savings vs Traditional IRAs.",
-    keywords: [
-        "roth ira calculator",
-        "retirement savings planner",
-        "tax-free retirement growth",
-        "roth vs traditional ira",
-        "compound interest calculator",
-        "ira contribution limits",
-        "retirement nest egg projector",
-    ],
-};
+
+const toolItem = toolsData.find((t) => t.href.includes("/roth-ira-calculator"));
+export const metadata = getBaseSeoTags(toolItem);
 
 export default function RothIraCalculatorPage() {
     return (
         <div className="bg-bg-light dark:bg-bg-dark text-slate-900 dark:text-slate-100 font-sans min-h-screen flex flex-col">
+            <script dangerouslySetInnerHTML={{ __html: JSON.stringify(generateSecureJsonLdSchema(toolItem)) }} type="application/ld+json" />
             <Header />
             <main className="flex-1">
                 <RothIraCalculator />

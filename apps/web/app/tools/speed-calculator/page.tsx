@@ -5,24 +5,17 @@ import { Footer } from "@/components/landing/Footer";
 import { Header } from "@/components/landing/Header";
 import { RelatedTools } from "@/components/tools/RelatedTools";
 import { Metadata } from "next";
+import { toolsData } from "@/data/tools";
+import { getBaseSeoTags, generateSecureJsonLdSchema } from "@/data/seo";
 
-export const metadata: Metadata = {
-    title: "Speed, Distance & Time Calculator | CalQuanta",
-    description:
-        "Calculate speed, distance, or time with our precision physics tool. Supports km/h, mph, knots, m/s and more with instant unit conversions.",
-    keywords: [
-        "speed calculator",
-        "distance calculator",
-        "time calculator",
-        "mph to kmh",
-        "knots to mph",
-        "physics tools",
-    ],
-};
+
+const toolItem = toolsData.find((t) => t.href.includes("/speed-calculator"));
+export const metadata = getBaseSeoTags(toolItem);
 
 export default function SpeedCalculatorPage() {
     return (
         <div className="bg-bg-light dark:bg-bg-dark text-slate-900 dark:text-slate-100 font-sans min-h-screen flex flex-col">
+            <script dangerouslySetInnerHTML={{ __html: JSON.stringify(generateSecureJsonLdSchema(toolItem)) }} type="application/ld+json" />
             <Header />
             <main className="flex-1">
                 <SpeedCalculator />

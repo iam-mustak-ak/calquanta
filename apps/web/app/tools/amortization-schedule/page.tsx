@@ -4,31 +4,12 @@ import { Footer } from "@/components/landing/Footer";
 import { Header } from "@/components/landing/Header";
 import { RelatedTools } from "@/components/tools/RelatedTools";
 import { Metadata } from "next";
+import { toolsData } from "@/data/tools";
+import { getBaseSeoTags, generateSecureJsonLdSchema } from "@/data/seo";
 
-export const metadata: Metadata = {
-    title: "Amortization Schedule Calculator | Loan Payoff Table & Graph",
-    description:
-        "Generate a detailed amortization schedule for any loan. See exactly how much principal and interest you pay each month with our free amortization calculator.",
-    keywords: [
-        "amortization schedule",
-        "loan amortization calculator",
-        "mortgage amortization",
-        "principal and interest breakdown",
-        "loan payoff schedule",
-        "amortization table",
-        "monthly loan breakdown",
-    ],
-    alternates: {
-        canonical: "/tools/amortization-schedule",
-    },
-    openGraph: {
-        title: "Amortization Schedule Calculator - Loan Payoff Breakdown",
-        description:
-            "Visualize your loan payoff timeline with our free amortization calculator. Export your schedule to PDF or print it instantly.",
-        type: "website",
-        url: "https://calquanta.com/tools/amortization-schedule",
-    },
-};
+
+const toolItem = toolsData.find((t) => t.href.includes("/amortization-schedule"));
+export const metadata = getBaseSeoTags(toolItem);
 
 export default function Page() {
     const jsonLd = {
@@ -54,6 +35,7 @@ export default function Page() {
 
     return (
         <div className="bg-bg-light dark:bg-bg-dark text-slate-900 dark:text-slate-100 font-sans min-h-screen flex flex-col">
+            <script dangerouslySetInnerHTML={{ __html: JSON.stringify(generateSecureJsonLdSchema(toolItem)) }} type="application/ld+json" />
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

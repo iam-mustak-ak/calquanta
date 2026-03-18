@@ -5,23 +5,12 @@ import { Footer } from "@/components/landing/Footer";
 import { Header } from "@/components/landing/Header";
 import { RelatedTools } from "@/components/tools/RelatedTools";
 import { Metadata } from "next";
+import { toolsData } from "@/data/tools";
+import { getBaseSeoTags, generateSecureJsonLdSchema } from "@/data/seo";
 
-export const metadata: Metadata = {
-    title: "Cron Job Scheduler | Visual Cron Expression Builder & Validator",
-    description:
-        "Free online cron job scheduler. Build, validate, and understand cron expressions with a visual builder, human-readable descriptions, and next-run time preview. Supports Linux crontab, GitHub Actions, AWS EventBridge, and more.",
-    keywords: [
-        "cron job scheduler",
-        "cron expression builder",
-        "cron expression validator",
-        "crontab generator",
-        "online cron builder",
-        "cron expression parser",
-        "cron next run calculator",
-        "github actions cron",
-        "aws eventbridge scheduler",
-    ],
-};
+
+const toolItem = toolsData.find((t) => t.href.includes("/cron-job-scheduler"));
+export const metadata = getBaseSeoTags(toolItem);
 
 export default function CronJobSchedulerPage() {
     const jsonLd = {
@@ -41,6 +30,7 @@ export default function CronJobSchedulerPage() {
 
     return (
         <div className="bg-bg-light dark:bg-bg-dark text-slate-900 dark:text-slate-100 font-sans min-h-screen flex flex-col">
+            <script dangerouslySetInnerHTML={{ __html: JSON.stringify(generateSecureJsonLdSchema(toolItem)) }} type="application/ld+json" />
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

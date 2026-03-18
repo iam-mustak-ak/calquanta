@@ -95,8 +95,35 @@ export default function RootLayout({
 }: Readonly<{
     children: React.ReactNode;
 }>) {
+    const jsonLd = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "WebSite",
+                "@id": "https://calquanta.com/#website",
+                url: "https://calquanta.com",
+                name: "CalQuanta",
+                description:
+                    "Free, professional-grade calculators for finance, health, fitness, date & time, and daily utilities.",
+            },
+            {
+                "@type": "Organization",
+                "@id": "https://calquanta.com/#organization",
+                name: "CalQuanta Systems Inc.",
+                url: "https://calquanta.com",
+                logo: "https://calquanta.com/favicon.ico",
+            },
+        ],
+    };
+
     return (
         <html lang="en" suppressHydrationWarning>
+            <head>
+                <script
+                    type="application/ld+json"
+                    dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+                />
+            </head>
             <body
                 className={`${fontManrope.variable} ${fontSans.variable} ${fontMono.variable} font-(family-name:--font-manrope) antialiased `}
             >

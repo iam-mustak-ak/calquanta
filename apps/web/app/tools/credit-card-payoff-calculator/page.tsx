@@ -4,24 +4,17 @@ import { Footer } from "@/components/landing/Footer";
 import { Header } from "@/components/landing/Header";
 import { RelatedTools } from "@/components/tools/RelatedTools";
 import { Metadata } from "next";
+import { toolsData } from "@/data/tools";
+import { getBaseSeoTags, generateSecureJsonLdSchema } from "@/data/seo";
 
-export const metadata: Metadata = {
-    title: "Credit Card Payoff Calculator | Debt Freedom Planner",
-    description:
-        "Free Credit Card Payoff Calculator. See how long it takes to pay off your balance and save thousands in interest with extra payments.",
-    keywords: [
-        "credit card payoff calculator",
-        "debt payoff planner",
-        "credit card interest calculator",
-        "pay off credit card",
-        "debt reduction calculator",
-        "apr calculator",
-    ],
-};
+
+const toolItem = toolsData.find((t) => t.href.includes("/credit-card-payoff-calculator"));
+export const metadata = getBaseSeoTags(toolItem);
 
 export default function CreditCardPayoffCalculatorPage() {
     return (
         <div className="bg-bg-light dark:bg-bg-dark text-slate-900 dark:text-slate-100 font-sans min-h-screen flex flex-col">
+            <script dangerouslySetInnerHTML={{ __html: JSON.stringify(generateSecureJsonLdSchema(toolItem)) }} type="application/ld+json" />
             <Header />
             <main className="flex-1">
                 <CreditCardPayoffCalculator />

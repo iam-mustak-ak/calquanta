@@ -4,32 +4,12 @@ import { Footer } from "@/components/landing/Footer";
 import { Header } from "@/components/landing/Header";
 import { RelatedTools } from "@/components/tools/RelatedTools";
 import { Metadata } from "next";
+import { toolsData } from "@/data/tools";
+import { getBaseSeoTags, generateSecureJsonLdSchema } from "@/data/seo";
 
-export const metadata: Metadata = {
-    title: "Compound Interest Calculator - Investment & Savings Growth",
-    description:
-        "Visualize how your money grows over time with the power of compounding interest. Calculate daily, monthly, or annual compounding with regular contributions.",
-    keywords: [
-        "compound interest calculator",
-        "investment growth",
-        "savings calculator",
-        "interest rate calculator",
-        "financial growth tool",
-        "compounding period",
-        "future value calculator",
-        "compound interest formula",
-    ],
-    alternates: {
-        canonical: "/tools/compound-interest-calculator",
-    },
-    openGraph: {
-        title: "Compound Interest Calculator - See Your Money Grow",
-        description:
-            "Visualize the power of compound interest. Calculate how much your savings or investments will grow over time.",
-        type: "website",
-        url: "https://calquanta.com/tools/compound-interest-calculator",
-    },
-};
+
+const toolItem = toolsData.find((t) => t.href.includes("/compound-interest-calculator"));
+export const metadata = getBaseSeoTags(toolItem);
 
 export default function Page() {
     const jsonLd = {
@@ -55,6 +35,7 @@ export default function Page() {
 
     return (
         <div className="bg-bg-light dark:bg-bg-dark text-slate-900 dark:text-slate-100 font-sans min-h-screen flex flex-col">
+            <script dangerouslySetInnerHTML={{ __html: JSON.stringify(generateSecureJsonLdSchema(toolItem)) }} type="application/ld+json" />
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

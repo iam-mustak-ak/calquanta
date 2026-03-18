@@ -1,3 +1,4 @@
+import { blogPosts } from "@/data/posts";
 import { toolsData } from "@/data/tools";
 import { MetadataRoute } from "next";
 
@@ -10,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         "/about",
         "/privacy-policy",
         "/terms-of-service",
+        "/blog",
     ].map((route) => ({
         url: `${baseUrl}${route}`,
         lastModified: new Date(),
@@ -24,5 +26,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
         priority: 0.9,
     }));
 
-    return [...staticRoutes, ...toolRoutes];
+    const blogRoutes = blogPosts.map((post) => ({
+        url: `${baseUrl}/blog/${post.slug}`,
+        lastModified: new Date(post.date),
+        changeFrequency: "monthly" as const,
+        priority: 0.7,
+    }));
+
+    return [...staticRoutes, ...toolRoutes, ...blogRoutes];
 }
+

@@ -11,12 +11,15 @@ import {
     Clock,
     CreditCard,
     Dumbbell,
+    GraduationCap,
     Gauge,
     Home,
+    KeyRound,
     LineChart,
     LucideIcon,
     Network,
     PiggyBank,
+    Receipt,
     Scale,
     Server,
     ShieldAlert,
@@ -32,7 +35,8 @@ export type ToolDomain =
     | "Health & Fitness"
     | "Date & Time"
     | "Science"
-    | "Technology";
+    | "Technology"
+    | "Education";
 
 export type ToolCategory =
     | "Loan"
@@ -46,7 +50,10 @@ export type ToolCategory =
     | "Time"
     | "Physics"
     | "Network"
-    | "Scheduler";
+    | "Scheduler"
+    | "Dining"
+    | "Education"
+    | "Security";
 
 export interface Tool {
     title: string;
@@ -196,6 +203,15 @@ export const toolsData: Tool[] = [
         category: "Analysis",
         href: "/tools/inflation-calculator",
     },
+    {
+        title: "Tip Calculator",
+        description:
+            "Calculate the tip and split the total bill equally among any number of people in seconds.",
+        icon: Receipt,
+        domain: "Personal Finance",
+        category: "Dining",
+        href: "/tools/tip-calculator",
+    },
 
     // --- Health & Fitness ---
     {
@@ -224,6 +240,16 @@ export const toolsData: Tool[] = [
         domain: "Health & Fitness",
         category: "Fitness",
         href: "/tools/body-fat-calculator",
+    },
+
+    {
+        title: "GPA Calculator",
+        description:
+            "Calculate your weighted cumulative GPA from multiple courses. Supports 4.0, 4.33, and percentage scales.",
+        icon: GraduationCap,
+        domain: "Education",
+        category: "Education",
+        href: "/tools/gpa-calculator",
     },
 
     // --- Date & Time ---
@@ -337,5 +363,15 @@ export const toolsData: Tool[] = [
         domain: "Science",
         category: "Physics",
         href: "/tools/velocity-calculator",
+    },
+    {
+        title: "Password Generator",
+        description:
+            "Generate cryptographically secure random passwords with custom length and character types. Runs entirely in your browser.",
+        icon: KeyRound,
+        domain: "Technology",
+        category: "Security",
+        href: "/tools/password-generator",
+        rating: true,
     },
 ];

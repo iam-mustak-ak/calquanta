@@ -4,32 +4,12 @@ import { Footer } from "@/components/landing/Footer";
 import { Header } from "@/components/landing/Header";
 import { RelatedTools } from "@/components/tools/RelatedTools";
 import { Metadata } from "next";
+import { toolsData } from "@/data/tools";
+import { getBaseSeoTags, generateSecureJsonLdSchema } from "@/data/seo";
 
-export const metadata: Metadata = {
-    title: "Auto Loan Calculator 2026 - Estimate Car Payments & Interest",
-    description:
-        "Calculate accurate monthly car payments with our free Auto Loan Estimator. Factor in trade-in value, down payment, sales tax, fees, and interest rates.",
-    keywords: [
-        "auto loan calculator",
-        "car loan estimator",
-        "monthly car payment",
-        "auto finance tool",
-        "car interest calculator",
-        "vehicle loan calculator",
-        "trade-in value calculator",
-        "car payment calculator with tax",
-    ],
-    alternates: {
-        canonical: "/tools/auto-loan-estimator",
-    },
-    openGraph: {
-        title: "Auto Loan Calculator - Estimate Monthly Payments",
-        description:
-            "Plan your next vehicle purchase with accurate monthly payment estimates including tax, title, and trade-in value.",
-        url: "https://calquanta.com/tools/auto-loan-estimator",
-        type: "website",
-    },
-};
+
+const toolItem = toolsData.find((t) => t.href.includes("/auto-loan-estimator"));
+export const metadata = getBaseSeoTags(toolItem);
 
 export default function Page() {
     const jsonLd = {
@@ -56,6 +36,7 @@ export default function Page() {
 
     return (
         <div className="bg-bg-light dark:bg-bg-dark text-slate-900 dark:text-slate-100 font-sans min-h-screen flex flex-col">
+            <script dangerouslySetInnerHTML={{ __html: JSON.stringify(generateSecureJsonLdSchema(toolItem)) }} type="application/ld+json" />
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

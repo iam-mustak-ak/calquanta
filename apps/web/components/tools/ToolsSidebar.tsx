@@ -1,6 +1,8 @@
+import { ToolCategory } from "@/data/tools";
 import { toolsData } from "@/data/tools";
 import { cn } from "@workspace/ui/lib/utils";
 import {
+    BookOpen,
     Clock,
     Cpu,
     Filter,
@@ -17,11 +19,17 @@ import { useEffect, useMemo, useState } from "react";
 interface ToolsSidebarProps {
     onCategorySelect?: (category: string) => void;
     activeCategory?: string;
+    activeSubcategory?: string;
+    availableCategories?: ToolCategory[];
+    onSubcategorySelect?: (category: string) => void;
 }
 
 export function ToolsSidebar({
     onCategorySelect,
     activeCategory = "All",
+    activeSubcategory = "All",
+    availableCategories = [],
+    onSubcategorySelect,
 }: ToolsSidebarProps) {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
 
@@ -38,6 +46,7 @@ export function ToolsSidebar({
             "Date & Time": getCount("Date & Time"),
             Science: getCount("Science"),
             Technology: getCount("Technology"),
+            Education: getCount("Education"),
         };
     }, []);
 
@@ -210,35 +219,61 @@ export function ToolsSidebar({
                                         {counts["Technology"]}
                                     </span>
                                 </Link>
+                                <Link
+                                    className={getLinkClass("Education")}
+                                    href="/tools?sector=education"
+                                    onClick={handleCategoryClick("Education")}
+                                >
+                                    <div className="flex items-center gap-3">
+                                        <BookOpen className="w-5 h-5" />
+                                        <span>Education</span>
+                                    </div>
+                                    <span
+                                        className={getBadgeClass("Education")}
+                                    >
+                                        {counts["Education"]}
+                                    </span>
+                                </Link>
                             </nav>
                         </div>
 
-                        <div className="mt-8 border-t border-slate-100 dark:border-slate-800 pt-8">
-                            <h2 className="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-5 flex items-center gap-2">
-                                <span className="w-1.5 h-1.5 rounded-full bg-blue-500" />
-                                Quick Filters
-                            </h2>
-                            <div className="space-y-3">
-                                <label className="flex items-center gap-3 cursor-pointer group">
-                                    <input
-                                        className="w-4 h-4 rounded border-slate-300 text-brand focus:ring-brand"
-                                        type="checkbox"
-                                    />
-                                    <span className="text-sm font-medium text-slate-600 dark:text-slate-400 group-hover:text-brand transition-colors">
-                                        Most Popular
-                                    </span>
-                                </label>
-                                <label className="flex items-center gap-3 cursor-pointer group">
-                                    <input
-                                        className="w-4 h-4 rounded border-slate-300 text-brand focus:ring-brand"
-                                        type="checkbox"
-                                    />
-                                    <span className="text-sm font-medium text-slate-600 dark:text-slate-400 group-hover:text-brand transition-colors">
-                                        Recently Added
-                                    </span>
-                                </label>
+
+                        {/* Dynamic Category Filters */}
+                        {availableCategories.length > 0 && (
+                            <div className="mt-8 border-t border-slate-100 dark:border-slate-800 pt-8">
+                                <h2 className="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-4 flex items-center gap-2">
+                                    <span className="w-1.5 h-1.5 rounded-full bg-brand" />
+                                    Filter by Type
+                                </h2>
+                                <div className="flex flex-wrap gap-2">
+                                    <button
+                                        onClick={() => onSubcategorySelect?.("All")}
+                                        className={cn(
+                                            "px-3 py-1.5 rounded-lg text-xs font-bold transition-all",
+                                            activeSubcategory === "All"
+                                                ? "bg-brand text-white shadow-md shadow-brand/20"
+                                                : "bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:bg-brand/10 hover:text-brand"
+                                        )}
+                                    >
+                                        All
+                                    </button>
+                                    {availableCategories.map((cat) => (
+                                        <button
+                                            key={cat}
+                                            onClick={() => onSubcategorySelect?.(cat)}
+                                            className={cn(
+                                                "px-3 py-1.5 rounded-lg text-xs font-bold transition-all capitalize",
+                                                activeSubcategory === cat
+                                                    ? "bg-brand text-white shadow-md shadow-brand/20"
+                                                    : "bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:bg-brand/10 hover:text-brand"
+                                            )}
+                                        >
+                                            {cat}
+                                        </button>
+                                    ))}
+                                </div>
                             </div>
-                        </div>
+                        )}
 
                         <div className="mt-8 pt-8">
                             <div className="p-5 bg-linear-to-br from-brand to-blue-700 rounded-2xl text-white shadow-lg shadow-brand/20 overflow-hidden relative group">

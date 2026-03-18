@@ -4,32 +4,12 @@ import { Footer } from "@/components/landing/Footer";
 import { Header } from "@/components/landing/Header";
 import { RelatedTools } from "@/components/tools/RelatedTools";
 import { Metadata } from "next";
+import { toolsData } from "@/data/tools";
+import { getBaseSeoTags, generateSecureJsonLdSchema } from "@/data/seo";
 
-export const metadata: Metadata = {
-    title: "Estate Tax Calculator 2026-2027 | Calculate Inheritance Tax",
-    description:
-        "Estimate Federal Estate Tax liability for 2026/2027. Calculate taxable estate, deductions, and potential inheritance for heirs.",
-    keywords: [
-        "estate tax calculator",
-        "inheritance tax calculator",
-        "federal estate tax",
-        "death tax calculator",
-        "taxable estate",
-        "estate planning tool",
-        "gift tax exemption",
-        "estate tax rates",
-    ],
-    alternates: {
-        canonical: "/tools/estate-tax-calculator",
-    },
-    openGraph: {
-        title: "Estate Tax Calculator - Estimate Federal Tax Liability",
-        description:
-            "Understand your potential estate tax liability. Plan ahead for your heirs with our free estate tax calculator.",
-        type: "website",
-        url: "https://calquanta.com/tools/estate-tax-calculator",
-    },
-};
+
+const toolItem = toolsData.find((t) => t.href.includes("/estate-tax-calculator"));
+export const metadata = getBaseSeoTags(toolItem);
 
 export default function EstateTaxCalculatorPage() {
     const jsonLd = {
@@ -56,6 +36,7 @@ export default function EstateTaxCalculatorPage() {
 
     return (
         <div className="bg-bg-light dark:bg-bg-dark text-slate-900 dark:text-slate-100 font-sans min-h-screen flex flex-col">
+            <script dangerouslySetInnerHTML={{ __html: JSON.stringify(generateSecureJsonLdSchema(toolItem)) }} type="application/ld+json" />
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

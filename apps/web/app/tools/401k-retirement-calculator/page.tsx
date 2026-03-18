@@ -4,32 +4,12 @@ import { Footer } from "@/components/landing/Footer";
 import { Header } from "@/components/landing/Header";
 import { RelatedTools } from "@/components/tools/RelatedTools";
 import { Metadata } from "next";
+import { toolsData } from "@/data/tools";
+import { getBaseSeoTags, generateSecureJsonLdSchema } from "@/data/seo";
 
-export const metadata: Metadata = {
-    title: "401(k) Retirement Calculator | Estimate 401k Balance & Growth",
-    description:
-        "Plan your retirement with our free 401(k) projection tool. Estimate your future nest egg based on salary, contributions, employer match, + annual returns.",
-    keywords: [
-        "401k calculator",
-        "retirement planner",
-        "401k contribution calculator",
-        "employer match calculator",
-        "retirement savings tool",
-        "investment growth",
-        "pension calculator",
-        "traditional vs roth 401k",
-    ],
-    alternates: {
-        canonical: "/tools/401k-retirement-calculator",
-    },
-    openGraph: {
-        title: "401(k) Retirement Planner - Estimate Your Savings",
-        description:
-            "Will you have enough to retire? Calculate your 401(k) growth with employer matching and annual returns.",
-        type: "website",
-        url: "https://calquanta.com/tools/401k-retirement-calculator",
-    },
-};
+
+const toolItem = toolsData.find((t) => t.href.includes("/401k-retirement-calculator"));
+export const metadata = getBaseSeoTags(toolItem);
 
 export default function Page() {
     const jsonLd = {
@@ -55,6 +35,7 @@ export default function Page() {
 
     return (
         <div className="bg-bg-light dark:bg-bg-dark text-slate-900 dark:text-slate-100 font-sans min-h-screen flex flex-col">
+            <script dangerouslySetInnerHTML={{ __html: JSON.stringify(generateSecureJsonLdSchema(toolItem)) }} type="application/ld+json" />
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

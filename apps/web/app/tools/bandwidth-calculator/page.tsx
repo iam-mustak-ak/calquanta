@@ -5,23 +5,17 @@ import { Footer } from "@/components/landing/Footer";
 import { Header } from "@/components/landing/Header";
 import { RelatedTools } from "@/components/tools/RelatedTools";
 import { Metadata } from "next";
+import { toolsData } from "@/data/tools";
+import { getBaseSeoTags, generateSecureJsonLdSchema } from "@/data/seo";
 
-export const metadata: Metadata = {
-    title: "Bandwidth Calculator | Download Time & Speed Converter",
-    description:
-        "Calculate how long it takes to download a file with your internet speed. Convert between Mbps, MB/s, GB, and more.",
-    keywords: [
-        "bandwidth calculator",
-        "download time calculator",
-        "internet speed test",
-        "mbps to mb converter",
-        "file transfer time",
-    ],
-};
+
+const toolItem = toolsData.find((t) => t.href.includes("/bandwidth-calculator"));
+export const metadata = getBaseSeoTags(toolItem);
 
 export default function Page() {
     return (
         <div className="bg-bg-light dark:bg-bg-dark text-slate-900 dark:text-slate-100 font-sans min-h-screen flex flex-col">
+            <script dangerouslySetInnerHTML={{ __html: JSON.stringify(generateSecureJsonLdSchema(toolItem)) }} type="application/ld+json" />
             <Header />
             <main className="flex-1">
                 <BandwidthCalculator />

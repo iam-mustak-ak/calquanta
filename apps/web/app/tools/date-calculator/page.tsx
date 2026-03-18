@@ -4,28 +4,12 @@ import { Footer } from "@/components/landing/Footer";
 import { Header } from "@/components/landing/Header";
 import { RelatedTools } from "@/components/tools/RelatedTools";
 import { Metadata } from "next";
+import { toolsData } from "@/data/tools";
+import { getBaseSeoTags, generateSecureJsonLdSchema } from "@/data/seo";
 
-export const metadata: Metadata = {
-    title: "Date Calculator | Add & Subtract Years, Months, and Days",
-    description:
-        "Easily add or subtract time directly from any calendar date. Avoid mental math for deadlines across years, months, weeks, and days.",
-    keywords: [
-        "date calculator",
-        "add days to date",
-        "subtract days from date",
-        "date addition",
-        "calculate future date",
-        "calculate past date",
-        "calendar days calculator",
-    ],
-    openGraph: {
-        title: "Date Calculator | Add & Subtract Calendar Durations",
-        description:
-            "Effortlessly calculate future or past deadlines by adding or subtracting years, months, weeks, and days to any specific calendar date.",
-        type: "website",
-        url: "https://calquanta.com/tools/date-calculator",
-    },
-};
+
+const toolItem = toolsData.find((t) => t.href.includes("/date-calculator"));
+export const metadata = getBaseSeoTags(toolItem);
 
 export default function DateCalculatorPage() {
     const jsonLd = {
@@ -41,6 +25,7 @@ export default function DateCalculatorPage() {
 
     return (
         <div className="bg-bg-light dark:bg-bg-dark min-h-screen flex flex-col font-sans">
+            <script dangerouslySetInnerHTML={{ __html: JSON.stringify(generateSecureJsonLdSchema(toolItem)) }} type="application/ld+json" />
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

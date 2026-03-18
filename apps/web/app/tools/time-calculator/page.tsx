@@ -4,28 +4,12 @@ import { Footer } from "@/components/landing/Footer";
 import { Header } from "@/components/landing/Header";
 import { RelatedTools } from "@/components/tools/RelatedTools";
 import { Metadata } from "next";
+import { toolsData } from "@/data/tools";
+import { getBaseSeoTags, generateSecureJsonLdSchema } from "@/data/seo";
 
-export const metadata: Metadata = {
-    title: "Time Calculator | Add, Subtract & Find Time Differences",
-    description:
-        "Easily add, subtract, and find the exact duration between two clock times. Our time calculator maps the total duration across hours, minutes, and seconds.",
-    keywords: [
-        "time calculator",
-        "calculate time duration",
-        "add time",
-        "subtract time",
-        "time difference calculator",
-        "hours and minutes calculator",
-        "time duration tool",
-    ],
-    openGraph: {
-        title: "Time Calculator | Add, Subtract & Find Differences",
-        description:
-            "Effortlessly calculate the displacement and duration between multiple time codes.",
-        type: "website",
-        url: "https://calquanta.com/tools/time-calculator",
-    },
-};
+
+const toolItem = toolsData.find((t) => t.href.includes("/time-calculator"));
+export const metadata = getBaseSeoTags(toolItem);
 
 export default function TimeCalculatorPage() {
     const jsonLd = {
@@ -41,6 +25,7 @@ export default function TimeCalculatorPage() {
 
     return (
         <div className="bg-bg-light dark:bg-bg-dark min-h-screen flex flex-col font-sans">
+            <script dangerouslySetInnerHTML={{ __html: JSON.stringify(generateSecureJsonLdSchema(toolItem)) }} type="application/ld+json" />
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

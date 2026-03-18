@@ -4,27 +4,17 @@ import { Footer } from "@/components/landing/Footer";
 import { Header } from "@/components/landing/Header";
 import { RelatedTools } from "@/components/tools/RelatedTools";
 import { Metadata } from "next";
+import { toolsData } from "@/data/tools";
+import { getBaseSeoTags, generateSecureJsonLdSchema } from "@/data/seo";
 
-export const metadata: Metadata = {
-    title: "IP Subnet Calculator | IPv4 & IPv6 CIDR, Network",
-    description:
-        "Free IP Subnet Calculator. Calculate network address, broadcast address, IP range, and subnet mask from an IPv4 or IPv6 address and CIDR block.",
-    keywords: [
-        "ip subnet calculator",
-        "cidr calculator",
-        "subnet mask",
-        "ip range calculator",
-        "network address",
-        "broadcast address",
-        "ipv4 calculator",
-        "ipv6 calculator",
-        "ipv6 subnetting",
-    ],
-};
+
+const toolItem = toolsData.find((t) => t.href.includes("/ip-subnet-calculator"));
+export const metadata = getBaseSeoTags(toolItem);
 
 export default function IpSubnetCalculatorPage() {
     return (
         <div className="bg-bg-light dark:bg-bg-dark text-slate-900 dark:text-slate-100 font-sans min-h-screen flex flex-col">
+            <script dangerouslySetInnerHTML={{ __html: JSON.stringify(generateSecureJsonLdSchema(toolItem)) }} type="application/ld+json" />
             <Header />
             <main className="flex-1">
                 <IpSubnetCalculator />
