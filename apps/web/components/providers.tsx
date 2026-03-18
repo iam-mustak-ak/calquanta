@@ -2,6 +2,7 @@
 
 import { ThemeProvider as NextThemesProvider } from "next-themes";
 import * as React from "react";
+import { BookmarksProvider } from "@/context/BookmarksContext";
 
 export function Providers({ children }: { children: React.ReactNode }) {
     return (
@@ -12,7 +13,9 @@ export function Providers({ children }: { children: React.ReactNode }) {
             disableTransitionOnChange
             enableColorScheme
         >
-            {children}
+            <BookmarksProvider>
+                {children}
+            </BookmarksProvider>
         </NextThemesProvider>
     );
 }

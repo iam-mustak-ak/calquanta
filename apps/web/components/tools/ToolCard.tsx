@@ -1,3 +1,6 @@
+"use client";
+
+import { useBookmarks } from "@/context/BookmarksContext";
 import { ArrowRight, LucideIcon, Star } from "lucide-react";
 import Link from "next/link";
 
@@ -16,13 +19,26 @@ export function ToolCard({
     icon: Icon,
     category,
     href,
-    rating,
 }: ToolCardProps) {
+    const { isBookmarked, toggleBookmark } = useBookmarks();
+    const active = isBookmarked(href);
+
     return (
         <div className="group bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-brand/50 hover:shadow-xl hover:shadow-brand/5 transition-all relative">
-            <button className="absolute top-4 right-4 text-slate-300 hover:text-yellow-400 transition-colors">
+            <button
+                onClick={(e) => {
+                    e.preventDefault();
+                    toggleBookmark(href);
+                }}
+                title={active ? "Remove Bookmark" : "Bookmark Tool"}
+                className={`absolute top-4 right-4 transition-colors z-10 ${
+                    active
+                        ? "text-yellow-500 hover:text-yellow-600"
+                        : "text-slate-300 hover:text-yellow-400"
+                }`}
+            >
                 <Star
-                    className={`w-5 h-5 ${rating ? "fill-yellow-500 text-yellow-500" : ""}`}
+                    className={`w-5 h-5 ${active ? "fill-yellow-500" : ""}`}
                 />
             </button>
             <div className="w-12 h-12 bg-brand/10 rounded-lg flex items-center justify-center text-brand mb-4">

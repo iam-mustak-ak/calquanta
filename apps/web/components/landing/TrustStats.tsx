@@ -18,7 +18,7 @@ export function TrustStats() {
                         Tools Available
                     </p>
                     <p className="text-4xl font-black text-[#0d141b] dark:text-white group-hover:text-brand transition-colors">
-                        40+
+                        30+
                     </p>
                     <p className="mt-2 text-xs text-[#4c739a]">
                         From mortgages to tax planning

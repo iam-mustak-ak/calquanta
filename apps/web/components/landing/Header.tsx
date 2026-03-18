@@ -32,6 +32,12 @@ export function Header() {
                     >
                         Blog
                     </Link>
+                    <Link
+                        className="text-sm font-semibold hover:text-yellow-500 transition-colors flex items-center gap-1"
+                        href="/bookmarks"
+                    >
+                        Bookmarks
+                    </Link>
                 </nav>
                 <div className="flex items-center gap-3">
                     <Link

@@ -1,3 +1,5 @@
+"use client";
+
 import { ToolCard } from "@/components/tools/ToolCard";
 import { toolsData } from "@/data/tools";
 import { ArrowRight } from "lucide-react";
