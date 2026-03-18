@@ -23,10 +23,10 @@ export function InflationCalculatorContent() {
                         smoothly.
                     </p>
                     <p>
-                        For individuals, inflation is a "hidden tax" that
-                        reduces the value of savings. If you keep $1,000 in a
-                        safe for 20 years, it will still be $1,000, but it might
-                        only buy half as many groceries as it once did.
+                        For individuals, inflation is a &quot;hidden tax&quot;
+                        that reduces the value of savings. If you keep $1,000 in
+                        a safe for 20 years, it will still be $1,000, but it
+                        might only buy half as many groceries as it once did.
                         Understanding these calculations is vital for long-term
                         **retirement planning** and **investment strategy**.
                     </p>
@@ -55,8 +55,9 @@ export function InflationCalculatorContent() {
                     <h3 className="text-xl font-bold mb-3">Cost of Living</h3>
                     <p className="text-sm text-slate-500 leading-relaxed">
                         Annual salary increases are often measured against the
-                        **Consumer Price Index (CPI)**. A raise that doesn't
-                        beat inflation is technically a pay cut in real value.
+                        **Consumer Price Index (CPI)**. A raise that
+                        doesn&apos;t beat inflation is technically a pay cut in
+                        real value.
                     </p>
                 </div>
             </div>
@@ -99,7 +100,7 @@ export function InflationCalculatorContent() {
                 <Accordion type="single" collapsible className="w-full">
                     <AccordionItem value="item-1">
                         <AccordionTrigger className="text-left py-4 hover:no-underline font-bold">
-                            What is a "normal" inflation rate?
+                            What is a &quot;normal&quot; inflation rate?
                         </AccordionTrigger>
                         <AccordionContent className="text-slate-500 leading-relaxed">
                             Most central banks, including the Federal Reserve in
@@ -114,12 +115,13 @@ export function InflationCalculatorContent() {
                             How do I protect my money from inflation?
                         </AccordionTrigger>
                         <AccordionContent className="text-slate-500 leading-relaxed">
-                            Investors often use "inflation hedges" such as real
-                            estate, gold, commodities, or inflation-protected
-                            securities like **TIPS** (Treasury
-                            Inflation-Protected Securities). Diversifying into
-                            the stock market historically provides returns that
-                            exceed inflation over long periods.
+                            Investors often use &quot;inflation hedges&quot;
+                            such as real estate, gold, commodities, or
+                            inflation-protected securities like **TIPS**
+                            (Treasury Inflation-Protected Securities).
+                            Diversifying into the stock market historically
+                            provides returns that exceed inflation over long
+                            periods.
                         </AccordionContent>
                     </AccordionItem>
                     <AccordionItem value="item-3">
@@ -143,7 +145,7 @@ export function InflationCalculatorContent() {
                             sign of a growing economy. It encourages people to
                             buy now rather than wait (preventing stagnation) and
                             makes it easier for borrowers to pay back debts with
-                            "cheaper" future dollars.
+                            &quot;cheaper&quot; future dollars.
                         </AccordionContent>
                     </AccordionItem>
                 </Accordion>

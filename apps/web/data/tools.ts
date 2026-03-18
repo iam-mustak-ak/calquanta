@@ -21,6 +21,7 @@ import {
     Server,
     ShieldAlert,
     TableProperties,
+    Terminal,
     TrendingUp,
     Wallet,
     Wifi,
@@ -44,7 +45,8 @@ export type ToolCategory =
     | "Fitness"
     | "Time"
     | "Physics"
-    | "Network";
+    | "Network"
+    | "Scheduler";
 
 export interface Tool {
     title: string;
@@ -272,6 +274,16 @@ export const toolsData: Tool[] = [
     },
 
     // --- Technology ---
+    {
+        title: "Cron Job Scheduler",
+        description:
+            "Build, validate, and understand cron expressions with a visual builder, humanreadable descriptions, and next-run previews.",
+        icon: Terminal,
+        domain: "Technology",
+        category: "Scheduler",
+        href: "/tools/cron-job-scheduler",
+        rating: true,
+    },
     {
         title: "Bandwidth Calculator",
         description:
