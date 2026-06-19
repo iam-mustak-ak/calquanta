@@ -1,4 +1,5 @@
 import { Geist, Geist_Mono, Manrope } from "next/font/google";
+import { GoogleTagManager, GoogleAnalytics } from "@next/third-parties/google";
 
 import { Providers } from "@/components/providers";
 import "@workspace/ui/globals.css";
@@ -129,6 +130,12 @@ export default function RootLayout({
             >
                 <Providers>{children}</Providers>
             </body>
+            {process.env.NEXT_PUBLIC_GTM_ID && (
+                <GoogleTagManager gtmId={process.env.NEXT_PUBLIC_GTM_ID} />
+            )}
+            {process.env.NEXT_PUBLIC_GA_ID && (
+                <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID} />
+            )}
         </html>
     );
 }
