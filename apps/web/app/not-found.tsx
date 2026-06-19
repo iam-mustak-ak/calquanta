@@ -17,7 +17,7 @@ export default function NotFound() {
     return (
         <div className="bg-bg-light dark:bg-bg-dark text-slate-900 dark:text-slate-100 font-sans min-h-screen flex flex-col">
             <Header />
-            
+
             <main className="flex-1 flex items-center justify-center py-20 px-6">
                 <div className="max-w-md w-full text-center space-y-8 relative">
                     {/* Background Decorative Glow */}
@@ -30,7 +30,7 @@ export default function NotFound() {
                         </div>
 
                         {/* Big 404 Text */}
-                        <h1 className="text-8xl font-black tracking-tight bg-gradient-to-r from-brand to-blue-500 bg-clip-text text-transparent select-none">
+                        <h1 className="text-8xl font-black tracking-tight bg-linear-to-r from-brand to-blue-500 bg-clip-text text-transparent select-none">
                             404
                         </h1>
 
@@ -39,7 +39,9 @@ export default function NotFound() {
                                 Page Not Found
                             </h2>
                             <p className="text-slate-600 dark:text-slate-400 leading-relaxed max-w-sm mx-auto">
-                                The path you requested does not exist or may have been moved. Let&apos;s get you back on track.
+                                The path you requested does not exist or may
+                                have been moved. Let&apos;s get you back on
+                                track.
                             </p>
                         </div>
 
@@ -55,7 +57,8 @@ export default function NotFound() {
                                 href="/tools"
                                 className="flex items-center justify-center gap-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 py-3 px-6 rounded-xl font-bold hover:border-brand/40 hover:text-brand transition-all hover:-translate-y-0.5"
                             >
-                                <Compass className="w-4 h-4" /> Browse Calculators
+                                <Compass className="w-4 h-4" /> Browse
+                                Calculators
                             </Link>
                         </div>
                     </div>
