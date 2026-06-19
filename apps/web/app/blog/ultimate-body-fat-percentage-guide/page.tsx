@@ -28,6 +28,9 @@ export const metadata: Metadata = {
         "body composition analysis",
         "ideal body fat for athletes",
     ],
+    alternates: {
+        canonical: "/blog/ultimate-body-fat-percentage-guide",
+    },
     openGraph: {
         title: "Master Your Body Composition: The Ultimate Body Fat Guide | CalQuanta",
         description:

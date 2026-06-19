@@ -4,8 +4,22 @@ import {
     AccordionItem,
     AccordionTrigger,
 } from "@workspace/ui/components/accordion";
+import { statesData } from "@/data/states";
+import Link from "next/link";
+
+const formatCurrency = (value: number) => {
+    return new Intl.NumberFormat("en-US", {
+        style: "currency",
+        currency: "USD",
+        maximumFractionDigits: 0,
+    }).format(value);
+};
 
 export function MortgageCalculatorContent({ stateName }: { stateName?: string } = {}) {
+    const activeState = stateName
+        ? statesData.find((s) => s.name.toLowerCase() === stateName.toLowerCase())
+        : undefined;
+
     return (
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12 text-slate-700 dark:text-slate-300">
             <section className="space-y-6">
@@ -34,6 +48,46 @@ export function MortgageCalculatorContent({ stateName }: { stateName?: string } 
                     </p>
                 </div>
             </section>
+
+            {activeState && (
+                <section className="bg-brand/5 dark:bg-brand/10 border border-brand/20 p-6 rounded-2xl space-y-4">
+                    <h3 className="text-xl font-bold text-slate-900 dark:text-white">
+                        {stateName} Mortgage & Housing Averages
+                    </h3>
+                    <p className="text-slate-600 dark:text-slate-400 text-sm">
+                        Here are the average state-level metrics dynamically pre-configured for your calculation in {stateName}:
+                    </p>
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-2">
+                        <div className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm text-center">
+                            <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-1">
+                                Average Home Price
+                            </span>
+                            <span className="text-2xl font-black text-slate-900 dark:text-white">
+                                {formatCurrency(activeState.avgHomePrice)}
+                            </span>
+                        </div>
+                        <div className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm text-center">
+                            <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-1">
+                                Property Tax Rate
+                            </span>
+                            <span className="text-2xl font-black text-brand">
+                                {activeState.taxRate}%
+                            </span>
+                        </div>
+                        <div className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm text-center">
+                            <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-1">
+                                Annual Insurance (Avg)
+                            </span>
+                            <span className="text-2xl font-black text-slate-900 dark:text-white">
+                                {formatCurrency(activeState.avgInsurance)}
+                            </span>
+                        </div>
+                    </div>
+                    <p className="text-xs text-slate-500 dark:text-slate-400 pt-2 leading-relaxed">
+                        * Property tax rate is the statewide average. Your actual tax liability will depend on your specific county and municipal tax rates. Home insurance premiums can vary based on coverage levels and regional risk factors.
+                    </p>
+                </section>
+            )}
 
             <section className="space-y-6">
                 <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
@@ -244,6 +298,33 @@ export function MortgageCalculatorContent({ stateName }: { stateName?: string } 
                         </AccordionContent>
                     </AccordionItem>
                 </Accordion>
+            </section>
+
+            <section className="space-y-6 pt-8 border-t border-slate-200 dark:border-slate-800">
+                <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+                    Compare State Mortgage Calculators
+                </h2>
+                <p className="text-slate-600 dark:text-slate-400 text-sm">
+                    Select a state below to view mortgage calculators customized with localized home prices, average insurance premiums, and exact tax rates:
+                </p>
+                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 pt-2">
+                    {statesData.map((state) => {
+                        const isCurrent = stateName?.toLowerCase() === state.name.toLowerCase();
+                        return (
+                            <Link
+                                key={state.slug}
+                                href={`/tools/mortgage-calculator/${state.slug}`}
+                                className={`px-3 py-2.5 rounded-xl border text-sm font-bold transition-all text-center duration-200
+                                    ${isCurrent
+                                        ? "bg-brand/10 border-brand text-brand shadow-sm"
+                                        : "bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:border-brand/40 hover:text-brand hover:shadow-md hover:-translate-y-0.5"
+                                    }`}
+                            >
+                                {state.name}
+                            </Link>
+                        );
+                    })}
+                </div>
             </section>
         </div>
     );

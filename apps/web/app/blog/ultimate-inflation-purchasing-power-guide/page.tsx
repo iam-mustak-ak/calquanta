@@ -32,6 +32,9 @@ export const metadata: Metadata = {
         "cost of living adjustment math",
         "historical inflation rates",
     ],
+    alternates: {
+        canonical: "/blog/ultimate-inflation-purchasing-power-guide",
+    },
     openGraph: {
         title: "Mastering the Invisible Thief: The Ultimate Inflation Guide | CalQuanta",
         description:

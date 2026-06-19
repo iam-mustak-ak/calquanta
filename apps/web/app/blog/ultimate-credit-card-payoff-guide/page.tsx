@@ -29,6 +29,9 @@ export const metadata: Metadata = {
         "high interest debt management",
         "financial freedom from debt",
     ],
+    alternates: {
+        canonical: "/blog/ultimate-credit-card-payoff-guide",
+    },
     openGraph: {
         title: "Escape the Debt Trap: The Ultimate Credit Card Payoff Guide | CalQuanta",
         description:

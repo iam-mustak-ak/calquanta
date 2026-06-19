@@ -30,6 +30,9 @@ export const metadata: Metadata = {
         "math of finance for beginners",
         "solving for annuities",
     ],
+    alternates: {
+        canonical: "/blog/ultimate-finance-tvm-calculator-guide",
+    },
     openGraph: {
         title: "Master the Math of Money: The Ultimate TVM Guide | CalQuanta",
         description:

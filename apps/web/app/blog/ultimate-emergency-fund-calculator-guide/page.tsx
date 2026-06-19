@@ -35,6 +35,9 @@ export const metadata: Metadata = {
         "essential living expenses calculation",
         "financial security roadmap",
     ],
+    alternates: {
+        canonical: "/blog/ultimate-emergency-fund-calculator-guide",
+    },
     openGraph: {
         title: "Build Your Fortress: The Complete Emergency Fund Guide | CalQuanta",
         description:

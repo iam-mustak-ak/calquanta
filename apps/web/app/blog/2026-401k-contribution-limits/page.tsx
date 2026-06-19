@@ -21,6 +21,9 @@ export const metadata: Metadata = {
         "employer match limits",
         "highly compensated employee 401k",
     ],
+    alternates: {
+        canonical: "/blog/2026-401k-contribution-limits",
+    },
     openGraph: {
         title: "2026 401(k) Limits Explained: Save More for Retirement",
         description:

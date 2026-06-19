@@ -27,6 +27,9 @@ export const metadata: Metadata = {
         "cryptographic random passwords",
         "password entropy",
     ],
+    alternates: {
+        canonical: "/blog/ultimate-password-security-guide",
+    },
     openGraph: {
         title: "The Ultimate Password Security Guide | CalQuanta",
         description:

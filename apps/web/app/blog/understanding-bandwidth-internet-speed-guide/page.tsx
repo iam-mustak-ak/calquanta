@@ -30,6 +30,9 @@ export const metadata: Metadata = {
         "latency and ping explained",
         "fiber internet advantages",
     ],
+    alternates: {
+        canonical: "/blog/understanding-bandwidth-internet-speed-guide",
+    },
     openGraph: {
         title: "Understanding Bandwidth: The Key to a Faster Digital Life | CalQuanta",
         description:

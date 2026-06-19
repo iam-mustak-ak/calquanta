@@ -32,6 +32,9 @@ export const metadata: Metadata = {
         "physics of movement guide",
         "kinematics for beginners",
     ],
+    alternates: {
+        canonical: "/blog/ultimate-speed-distance-time-guide",
+    },
     openGraph: {
         title: "Master the Physics of Motion: Speed, Distance, & Time | CalQuanta",
         description:

@@ -28,6 +28,9 @@ export const metadata: Metadata = {
         "time measurement standards",
         "milestone planning strategy",
     ],
+    alternates: {
+        canonical: "/blog/ultimate-date-duration-calculator-guide",
+    },
     openGraph: {
         title: "Master the Math of Time: The Complete Date Duration Guide | CalQuanta",
         description:

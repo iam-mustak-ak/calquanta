@@ -30,6 +30,9 @@ export const metadata: Metadata = {
         "metabolic rate factors",
         "nutrition planning 101",
     ],
+    alternates: {
+        canonical: "/blog/ultimate-calorie-tdee-nutrition-guide",
+    },
     openGraph: {
         title: "Master Your Metabolism: The Ultimate TDEE and Calorie Guide | CalQuanta",
         description:

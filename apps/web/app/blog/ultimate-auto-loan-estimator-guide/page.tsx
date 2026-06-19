@@ -28,6 +28,9 @@ export const metadata: Metadata = {
         "saving on auto financing",
         "auto loan amortization",
     ],
+    alternates: {
+        canonical: "/blog/ultimate-auto-loan-estimator-guide",
+    },
     openGraph: {
         title: "Master Your Car Purchase: The Auto Loan Estimator Guide | CalQuanta",
         description:

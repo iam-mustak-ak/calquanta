@@ -22,6 +22,9 @@ export const metadata: Metadata = {
         "compound interest calculator",
         "maximize 401k savings",
     ],
+    alternates: {
+        canonical: "/blog/5-steps-to-retire-millionaire-with-401k-calculator",
+    },
     openGraph: {
         title: "5 Steps to Retire a Millionaire Using a 401(k) Calculator",
         description:

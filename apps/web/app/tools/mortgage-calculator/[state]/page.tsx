@@ -33,6 +33,9 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
         title,
         description,
         keywords,
+        alternates: {
+            canonical: `/tools/mortgage-calculator/${stateItem.slug}`,
+        },
         openGraph: {
             title,
             description,

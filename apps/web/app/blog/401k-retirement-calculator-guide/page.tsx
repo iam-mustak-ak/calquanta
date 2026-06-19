@@ -22,6 +22,9 @@ export const metadata: Metadata = {
         "employer match explanation",
         "compound interest in 401k",
     ],
+    alternates: {
+        canonical: "/blog/401k-retirement-calculator-guide",
+    },
     openGraph: {
         title: "Master Your Retirement: The Ultimate 401(k) Calculator Guide",
         description:

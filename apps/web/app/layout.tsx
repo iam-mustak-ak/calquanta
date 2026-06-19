@@ -59,9 +59,6 @@ export const metadata: Metadata = {
         telephone: false,
     },
     metadataBase: new URL("https://calquanta.com"),
-    alternates: {
-        canonical: "/",
-    },
     openGraph: {
         title: "CalQuanta - Calculations Made Simple",
         description:

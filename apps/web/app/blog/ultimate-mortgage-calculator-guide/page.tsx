@@ -34,6 +34,9 @@ export const metadata: Metadata = {
         "down payment impact house",
         "15 vs 30 year mortgage math",
     ],
+    alternates: {
+        canonical: "/blog/ultimate-mortgage-calculator-guide",
+    },
     openGraph: {
         title: "Master Your Mortgage: The Ultimate Home Finance Guide | CalQuanta",
         description:

@@ -9,6 +9,9 @@ export const metadata: Metadata = {
     title: "Financial Insights & Guides | CalQuanta Blog",
     description:
         "Expert financial advice, calculator guides, and money management strategies to help you reach your financial goals.",
+    alternates: {
+        canonical: "/blog",
+    },
     openGraph: {
         title: "CalQuanta Blog - Financial Wisdom for Everyone",
         description:

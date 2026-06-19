@@ -32,6 +32,9 @@ export const metadata: Metadata = {
         "compounding in Roth IRA",
         "retirement planning strategy",
     ],
+    alternates: {
+        canonical: "/blog/ultimate-roth-ira-calculator-guide",
+    },
     openGraph: {
         title: "Master Your Future: The Ultimate Roth IRA Wealth Guide | CalQuanta",
         description:

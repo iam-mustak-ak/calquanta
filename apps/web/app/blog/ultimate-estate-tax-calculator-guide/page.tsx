@@ -32,6 +32,9 @@ export const metadata: Metadata = {
         "state estate tax vs federal",
         "how to avoid estate tax",
     ],
+    alternates: {
+        canonical: "/blog/ultimate-estate-tax-calculator-guide",
+    },
     openGraph: {
         title: "Protect Your Legacy: The Ultimate Estate Tax Planning Guide | CalQuanta",
         description:

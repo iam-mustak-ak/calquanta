@@ -1,5 +1,6 @@
 import { blogPosts } from "@/data/posts";
 import { toolsData } from "@/data/tools";
+import { statesData } from "@/data/states";
 import { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -33,6 +34,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
         priority: 0.7,
     }));
 
-    return [...staticRoutes, ...toolRoutes, ...blogRoutes];
+    const stateMortgageRoutes = statesData.map((state) => ({
+        url: `${baseUrl}/tools/mortgage-calculator/${state.slug}`,
+        lastModified: new Date(),
+        changeFrequency: "weekly" as const,
+        priority: 0.8,
+    }));
+
+    return [...staticRoutes, ...toolRoutes, ...blogRoutes, ...stateMortgageRoutes];
 }
 

@@ -11,6 +11,9 @@ export const metadata: Metadata = {
     title: "CalQuanta | Universal Calculator & Modern Financial Tools",
     description:
         "Professional-grade calculators for finance, health, fitness, and daily utilities. Accurate, fast, and free to use for smart decisions.",
+    alternates: {
+        canonical: "/",
+    },
     openGraph: {
         title: "CalQuanta - Calculations Made Simple",
         description:

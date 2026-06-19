@@ -16,6 +16,9 @@ export const metadata: Metadata = {
         "leap year age calculation",
         "life milestone tracking",
     ],
+    alternates: {
+        canonical: "/blog/ultimate-age-calculator-guide",
+    },
     openGraph: {
         title: "The Ultimate Guide to Age Calculation | CalQuanta",
         description:

@@ -31,6 +31,9 @@ export const metadata: Metadata = {
         "salary negotiation net pay",
         "how is income tax calculated",
     ],
+    alternates: {
+        canonical: "/blog/ultimate-salary-paycheck-math-guide",
+    },
     openGraph: {
         title: "Master Your Paycheck: The Ultimate Salary Math Guide | CalQuanta",
         description:

@@ -27,6 +27,9 @@ export const metadata: Metadata = {
         "tipping customs",
         "how to split the bill",
     ],
+    alternates: {
+        canonical: "/blog/ultimate-tip-calculator-guide",
+    },
     openGraph: {
         title: "The Ultimate Tip Calculator Guide | CalQuanta",
         description:

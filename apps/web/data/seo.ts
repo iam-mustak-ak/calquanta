@@ -58,6 +58,9 @@ export function getBaseSeoTags(toolItem: Tool | undefined): Metadata {
         title: `${toolItem.title} | Free Online Calculator | CalQuanta`,
         description: toolItem.description,
         keywords: keywordsList,
+        alternates: {
+            canonical: toolItem.href,
+        },
         openGraph: {
             title: `${toolItem.title} | CalQuanta`,
             description: toolItem.description,

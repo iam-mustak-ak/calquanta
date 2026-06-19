@@ -30,6 +30,9 @@ export const metadata: Metadata = {
         "athlete BMI limitations",
         "metabolic health metrics",
     ],
+    alternates: {
+        canonical: "/blog/understanding-bmi-health-metrics-guide",
+    },
     openGraph: {
         title: "Master Your Health Metrics: The Comprehensive BMI Guide | CalQuanta",
         description:

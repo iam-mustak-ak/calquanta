@@ -27,6 +27,9 @@ export const metadata: Metadata = {
         "physics problem solver",
         "1D kinematics guide",
     ],
+    alternates: {
+        canonical: "/blog/ultimate-velocity-kinematics-guide",
+    },
     openGraph: {
         title: "Master the Physics of Motion: Kinematics & Velocity | CalQuanta",
         description:

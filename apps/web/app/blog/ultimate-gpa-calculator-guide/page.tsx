@@ -26,6 +26,9 @@ export const metadata: Metadata = {
         "Latin honors GPA",
         "college GPA tips",
     ],
+    alternates: {
+        canonical: "/blog/ultimate-gpa-calculator-guide",
+    },
     openGraph: {
         title: "The Ultimate GPA Calculator Guide | CalQuanta",
         description:

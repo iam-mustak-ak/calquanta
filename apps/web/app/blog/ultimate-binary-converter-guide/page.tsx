@@ -30,6 +30,9 @@ export const metadata: Metadata = {
         "base-2 number system",
         "programmer number systems",
     ],
+    alternates: {
+        canonical: "/blog/ultimate-binary-converter-guide",
+    },
     openGraph: {
         title: "The Language of Silicon: Understanding Binary Conversion | CalQuanta",
         description:

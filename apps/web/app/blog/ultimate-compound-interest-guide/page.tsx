@@ -31,6 +31,9 @@ export const metadata: Metadata = {
         "magic of compound interest",
         "building long term wealth",
     ],
+    alternates: {
+        canonical: "/blog/ultimate-compound-interest-guide",
+    },
     openGraph: {
         title: "Master the Magic of Compounding: A Complete Guide | CalQuanta",
         description:

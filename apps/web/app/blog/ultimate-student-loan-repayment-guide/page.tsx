@@ -31,6 +31,9 @@ export const metadata: Metadata = {
         "student loan refinancing guide",
         "public service loan forgiveness math",
     ],
+    alternates: {
+        canonical: "/blog/ultimate-student-loan-repayment-guide",
+    },
     openGraph: {
         title: "Master Your Debt: The Ultimate Student Loan Guide | CalQuanta",
         description:

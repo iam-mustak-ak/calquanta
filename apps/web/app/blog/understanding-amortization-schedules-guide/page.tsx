@@ -29,6 +29,9 @@ export const metadata: Metadata = {
         "paying off loan early",
         "interest vs principal breakdown",
     ],
+    alternates: {
+        canonical: "/blog/understanding-amortization-schedules-guide",
+    },
     openGraph: {
         title: "Understanding Amortization: The Path to Debt Freedom | CalQuanta",
         description:

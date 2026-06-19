@@ -29,6 +29,9 @@ export const metadata: Metadata = {
         "private IP ranges RFC 1918",
         "IPv6 prefix length",
     ],
+    alternates: {
+        canonical: "/blog/ultimate-ip-subnet-mask-guide",
+    },
     openGraph: {
         title: "Mastering the Grid: The Ultimate IP Subnetting Guide | CalQuanta",
         description:

@@ -33,6 +33,9 @@ export const metadata: Metadata = {
         "capital gains tax awareness",
         "stock market math",
     ],
+    alternates: {
+        canonical: "/blog/ultimate-stock-profit-calculator-guide",
+    },
     openGraph: {
         title: "Master Your Portfolio: The Ultimate Stock Profit Guide | CalQuanta",
         description:

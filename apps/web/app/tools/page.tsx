@@ -8,6 +8,9 @@ export const metadata: Metadata = {
     title: "Universal Calculator Directory | Finance, Health, Date & Time",
     description:
         "Browse our complete collection of free online calculators. From mortgage planning to fitness tracking and date calculations.",
+    alternates: {
+        canonical: "/tools",
+    },
     openGraph: {
         title: "CalQuanta Universal Tools Directory",
         description:

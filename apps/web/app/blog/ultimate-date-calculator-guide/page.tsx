@@ -25,6 +25,9 @@ export const metadata: Metadata = {
         "add days to date",
         "subtract days from date",
     ],
+    alternates: {
+        canonical: "/blog/ultimate-date-calculator-guide",
+    },
     openGraph: {
         title: "Master Calendar Math: The Ultimate Date Calculation Guide",
         description:
