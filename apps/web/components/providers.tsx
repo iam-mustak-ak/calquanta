@@ -1,8 +1,8 @@
 "use client";
 
+import { BookmarksProvider } from "@/context/BookmarksContext";
 import { ThemeProvider as NextThemesProvider } from "next-themes";
 import * as React from "react";
-import { BookmarksProvider } from "@/context/BookmarksContext";
 
 export function Providers({ children }: { children: React.ReactNode }) {
     return (
@@ -13,9 +13,8 @@ export function Providers({ children }: { children: React.ReactNode }) {
             disableTransitionOnChange
             enableColorScheme
         >
-            <BookmarksProvider>
-                {children}
-            </BookmarksProvider>
+            {/* bookmark */}
+            <BookmarksProvider>{children}</BookmarksProvider>
         </NextThemesProvider>
     );
 }
