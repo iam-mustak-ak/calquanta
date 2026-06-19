@@ -1,0 +1,62 @@
+export interface StateData {
+    name: string;
+    slug: string;
+    abbreviation: string;
+    taxRate: number; // property tax rate in %
+    avgHomePrice: number; // average home price in USD
+    avgInsurance: number; // average annual home insurance in USD
+}
+
+export const statesData: StateData[] = [
+    { name: "Alabama", slug: "alabama", abbreviation: "AL", taxRate: 0.41, avgHomePrice: 220000, avgInsurance: 1900 },
+    { name: "Alaska", slug: "alaska", abbreviation: "AK", taxRate: 1.22, avgHomePrice: 350000, avgInsurance: 1500 },
+    { name: "Arizona", slug: "arizona", abbreviation: "AZ", taxRate: 0.62, avgHomePrice: 430000, avgInsurance: 1400 },
+    { name: "Arkansas", slug: "arkansas", abbreviation: "AR", taxRate: 0.62, avgHomePrice: 200000, avgInsurance: 2100 },
+    { name: "California", slug: "california", abbreviation: "CA", taxRate: 0.75, avgHomePrice: 760000, avgInsurance: 1450 },
+    { name: "Colorado", slug: "colorado", abbreviation: "CO", taxRate: 0.51, avgHomePrice: 530000, avgInsurance: 2400 },
+    { name: "Connecticut", slug: "connecticut", abbreviation: "CT", taxRate: 2.15, avgHomePrice: 380000, avgInsurance: 1600 },
+    { name: "Delaware", slug: "delaware", abbreviation: "DE", taxRate: 0.58, avgHomePrice: 370000, avgInsurance: 1100 },
+    { name: "District of Columbia", slug: "district-of-columbia", abbreviation: "DC", taxRate: 0.57, avgHomePrice: 630000, avgInsurance: 1300 },
+    { name: "Florida", slug: "florida", abbreviation: "FL", taxRate: 0.91, avgHomePrice: 390000, avgInsurance: 4200 },
+    { name: "Georgia", slug: "georgia", abbreviation: "GA", taxRate: 0.90, avgHomePrice: 320000, avgInsurance: 1800 },
+    { name: "Hawaii", slug: "hawaii", abbreviation: "HI", taxRate: 0.29, avgHomePrice: 840000, avgInsurance: 1100 },
+    { name: "Idaho", slug: "idaho", abbreviation: "ID", taxRate: 0.63, avgHomePrice: 440000, avgInsurance: 1100 },
+    { name: "Illinois", slug: "illinois", abbreviation: "IL", taxRate: 2.23, avgHomePrice: 270000, avgInsurance: 1800 },
+    { name: "Indiana", slug: "indiana", abbreviation: "IN", taxRate: 0.83, avgHomePrice: 230000, avgInsurance: 1400 },
+    { name: "Iowa", slug: "iowa", abbreviation: "IA", taxRate: 1.57, avgHomePrice: 210000, avgInsurance: 1700 },
+    { name: "Kansas", slug: "kansas", abbreviation: "KS", taxRate: 1.43, avgHomePrice: 220000, avgInsurance: 2300 },
+    { name: "Kentucky", slug: "kentucky", abbreviation: "KY", taxRate: 0.85, avgHomePrice: 200000, avgInsurance: 1600 },
+    { name: "Louisiana", slug: "louisiana", abbreviation: "LA", taxRate: 0.56, avgHomePrice: 210000, avgInsurance: 2900 },
+    { name: "Maine", slug: "maine", abbreviation: "ME", taxRate: 1.28, avgHomePrice: 360000, avgInsurance: 1200 },
+    { name: "Maryland", slug: "maryland", abbreviation: "MD", taxRate: 1.05, avgHomePrice: 400000, avgInsurance: 1400 },
+    { name: "Massachusetts", slug: "massachusetts", abbreviation: "MA", taxRate: 1.20, avgHomePrice: 590000, avgInsurance: 1500 },
+    { name: "Michigan", slug: "michigan", abbreviation: "MI", taxRate: 1.48, avgHomePrice: 230000, avgInsurance: 1600 },
+    { name: "Minnesota", slug: "minnesota", abbreviation: "MN", taxRate: 1.11, avgHomePrice: 330000, avgInsurance: 2000 },
+    { name: "Mississippi", slug: "mississippi", abbreviation: "MS", taxRate: 0.79, avgHomePrice: 175000, avgInsurance: 2200 },
+    { name: "Missouri", slug: "missouri", abbreviation: "MO", taxRate: 0.98, avgHomePrice: 240000, avgInsurance: 2000 },
+    { name: "Montana", slug: "montana", abbreviation: "MT", taxRate: 0.83, avgHomePrice: 450000, avgInsurance: 1700 },
+    { name: "Nebraska", slug: "nebraska", abbreviation: "NE", taxRate: 1.67, avgHomePrice: 250000, avgInsurance: 2400 },
+    { name: "Nevada", slug: "nevada", abbreviation: "NV", taxRate: 0.59, avgHomePrice: 420000, avgInsurance: 1200 },
+    { name: "New Hampshire", slug: "new-hampshire", abbreviation: "NH", taxRate: 2.09, avgHomePrice: 440000, avgInsurance: 1100 },
+    { name: "New Jersey", slug: "new-jersey", abbreviation: "NJ", taxRate: 2.47, avgHomePrice: 495000, avgInsurance: 1300 },
+    { name: "New Mexico", slug: "new-mexico", abbreviation: "NM", taxRate: 0.80, avgHomePrice: 290000, avgInsurance: 1500 },
+    { name: "New York", slug: "new-york", abbreviation: "NY", taxRate: 1.73, avgHomePrice: 450000, avgInsurance: 1600 },
+    { name: "North Carolina", slug: "north-carolina", abbreviation: "NC", taxRate: 0.80, avgHomePrice: 330000, avgInsurance: 1600 },
+    { name: "North Dakota", slug: "north-dakota", abbreviation: "ND", taxRate: 0.98, avgHomePrice: 250000, avgInsurance: 2100 },
+    { name: "Ohio", slug: "ohio", abbreviation: "OH", taxRate: 1.53, avgHomePrice: 220000, avgInsurance: 1300 },
+    { name: "Oklahoma", slug: "oklahoma", abbreviation: "OK", taxRate: 0.90, avgHomePrice: 190000, avgInsurance: 2800 },
+    { name: "Oregon", slug: "oregon", abbreviation: "OR", taxRate: 0.93, avgHomePrice: 485000, avgInsurance: 1100 },
+    { name: "Pennsylvania", slug: "pennsylvania", abbreviation: "PA", taxRate: 1.50, avgHomePrice: 255000, avgInsurance: 1200 },
+    { name: "Rhode Island", slug: "rhode-island", abbreviation: "RI", taxRate: 1.53, avgHomePrice: 430000, avgInsurance: 1500 },
+    { name: "South Carolina", slug: "south-carolina", abbreviation: "SC", taxRate: 0.56, avgHomePrice: 290000, avgInsurance: 1900 },
+    { name: "South Dakota", slug: "south-dakota", abbreviation: "SD", taxRate: 1.24, avgHomePrice: 290000, avgInsurance: 2100 },
+    { name: "Tennessee", slug: "tennessee", abbreviation: "TN", taxRate: 0.66, avgHomePrice: 310000, avgInsurance: 1700 },
+    { name: "Texas", slug: "texas", abbreviation: "TX", taxRate: 1.68, avgHomePrice: 300000, avgInsurance: 2800 },
+    { name: "Utah", slug: "utah", abbreviation: "UT", taxRate: 0.57, avgHomePrice: 500000, avgInsurance: 1100 },
+    { name: "Vermont", slug: "vermont", abbreviation: "VT", taxRate: 1.90, avgHomePrice: 380000, avgInsurance: 1100 },
+    { name: "Virginia", slug: "virginia", abbreviation: "VA", taxRate: 0.82, avgHomePrice: 375000, avgInsurance: 1300 },
+    { name: "Washington", slug: "washington", abbreviation: "WA", taxRate: 0.94, avgHomePrice: 595000, avgInsurance: 1200 },
+    { name: "West Virginia", slug: "west-virginia", abbreviation: "WV", taxRate: 0.57, avgHomePrice: 155000, avgInsurance: 1400 },
+    { name: "Wisconsin", slug: "wisconsin", abbreviation: "WI", taxRate: 1.73, avgHomePrice: 270000, avgInsurance: 1300 },
+    { name: "Wyoming", slug: "wyoming", abbreviation: "WY", taxRate: 0.61, avgHomePrice: 330000, avgInsurance: 1400 },
+];

@@ -59,7 +59,7 @@ export function calculateTimeDifference(
     startTime: TimeClock,
     endTime: TimeClock,
 ): TimeDurationResult {
-    let startSecs =
+    const startSecs =
         startTime.hours * 3600 + startTime.minutes * 60 + startTime.seconds;
     let endSecs = endTime.hours * 3600 + endTime.minutes * 60 + endTime.seconds;
 
@@ -84,7 +84,7 @@ export function shiftTime(
     duration: TimeDuration,
     operation: "add" | "subtract",
 ): TimeClockResult {
-    let baseSecs = time.hours * 3600 + time.minutes * 60 + time.seconds;
+    const baseSecs = time.hours * 3600 + time.minutes * 60 + time.seconds;
     const modSecs = duration.totalSeconds;
 
     let totalSecs =

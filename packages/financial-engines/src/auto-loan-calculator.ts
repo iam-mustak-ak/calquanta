@@ -85,7 +85,7 @@ export function calculateAutoLoan(input: AutoLoanInput): AutoLoanResult {
     const schedule: AutoLoanPayment[] = [];
     let remainingBalance = P;
     let totalInterest = new Decimal(0);
-    let currentDate = new Date(); // Start from today
+    const currentDate = new Date(); // Start from today
 
     for (let i = 1; i <= n.toNumber(); i++) {
         // Interest

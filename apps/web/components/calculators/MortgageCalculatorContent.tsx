@@ -5,12 +5,12 @@ import {
     AccordionTrigger,
 } from "@workspace/ui/components/accordion";
 
-export function MortgageCalculatorContent() {
+export function MortgageCalculatorContent({ stateName }: { stateName?: string } = {}) {
     return (
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12 text-slate-700 dark:text-slate-300">
             <section className="space-y-6">
                 <h2 className="text-3xl font-bold text-slate-900 dark:text-white">
-                    Comprehensive Mortgage Payment Estimator
+                    {stateName ? `${stateName} Mortgage Payment Estimator` : "Comprehensive Mortgage Payment Estimator"}
                 </h2>
                 <div className="prose dark:prose-invert max-w-none">
                     <p>
@@ -18,14 +18,14 @@ export function MortgageCalculatorContent() {
                         understanding the financial commitment is essential. A
                         mortgage is likely the largest debt you will ever take
                         on, and the monthly payment involves more than just
-                        paying back the loan. Our **Mortgage Calculator** is
+                        paying back the loan. Our {stateName ? `**${stateName} Mortgage Calculator**` : "**Mortgage Calculator**"} is
                         designed to give you a complete picture of your monthly
-                        housing costs by factoring in Principal, Interest,
+                        housing costs {stateName ? `in ${stateName} ` : ""}by factoring in Principal, Interest,
                         Taxes, and Insurance (PITI).
                     </p>
                     <p>
                         Whether you act as a first-time homebuyer trying to
-                        determine your budget or a seasoned investor looking to
+                        determine your budget {stateName ? `in ${stateName} ` : ""}or a seasoned investor looking to
                         refinance, this tool provides the precision you need. By
                         adjusting variables such as the down payment, interest
                         rate, and loan term, you can instantly see how these
@@ -37,7 +37,7 @@ export function MortgageCalculatorContent() {
 
             <section className="space-y-6">
                 <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
-                    How This Mortgage Calculator Works
+                    How This {stateName ? `${stateName} ` : ""}Mortgage Calculator Works
                 </h2>
                 <div className="prose dark:prose-invert max-w-none">
                     <p>
@@ -62,7 +62,7 @@ export function MortgageCalculatorContent() {
                         </li>
                         <li>
                             <strong>Taxes:</strong> Property taxes are collected
-                            by your local government to fund schools, roads, and
+                            by your local government{stateName ? ` in ${stateName}` : ""} to fund schools, roads, and
                             other public services. These are typically estimated
                             as an annual percentage of the home&apos;s value and
                             paid monthly into an escrow account.
@@ -81,7 +81,7 @@ export function MortgageCalculatorContent() {
 
             <section className="space-y-6">
                 <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
-                    Why Use a Mortgage Calculator?
+                    Why Use a {stateName ? `${stateName} ` : ""}Mortgage Calculator?
                 </h2>
                 <div className="prose dark:prose-invert max-w-none">
                     <p>

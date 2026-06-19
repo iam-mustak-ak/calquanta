@@ -32,7 +32,6 @@ export function calculateCompoundInterest(
         monthlyContribution,
         interestRate,
         years,
-        compoundingFrequency,
     } = input;
 
     const r = new Decimal(interestRate).div(100);

@@ -145,7 +145,7 @@ export function calculateIY(
     // 10%, 1%, 20%, -10%
     const guesses = [0.1, 0.01, 0.2, -0.1];
 
-    for (let startR of guesses) {
+    for (const startR of guesses) {
         let r = startR;
 
         for (let i = 0; i < maxIterations; i++) {

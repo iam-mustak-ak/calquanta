@@ -36,7 +36,7 @@ export function calculateStudentLoan(
     // 1. Calculate Standard Monthly Payment (Amortization Formula)
     // P = (r*PV) / (1 - (1+r)^-n)
     const r = interestRate / 100 / 12; // Monthly interest rate
-    let n = loanTermYears * 12; // Total months
+    const n = loanTermYears * 12; // Total months
 
     let monthlyPayment: number;
     if (interestRate === 0) {

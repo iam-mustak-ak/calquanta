@@ -149,7 +149,7 @@ export const calculateSalary = (input: SalaryInput): SalaryResult => {
     } = input;
 
     // Gross Pay
-    const grossPay = input.annualSalary;
+    const grossPay = annualSalary;
 
     // Deductions (Pre-tax)
     const taxableIncome = Math.max(

@@ -9,8 +9,10 @@ import {
 } from "@workspace/financial-engines";
 import { ArrowLeft, ChevronRight, Download, FileText, X } from "lucide-react";
 import Link from "next/link";
-import { useId, useState } from "react";
+import { useRouter } from "next/navigation";
+import { useId, useState, useEffect } from "react";
 import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from "recharts";
+import { statesData } from "@/data/states";
 
 const formatCurrency = (value: number) => {
     return new Intl.NumberFormat("en-US", {
@@ -20,22 +22,29 @@ const formatCurrency = (value: number) => {
     }).format(value);
 };
 
-export function MortgageCalculator() {
-    // We need to derive "Home Price" vs "Down Payment" because input takes loan amount.
-    // We'll store homePrice and downPayment in state, and derive input.loanAmount.
-    const [homePrice, setHomePrice] = useState(540000);
-    const [downPayment, setDownPayment] = useState(90000);
+export function MortgageCalculator({ initialStateSlug }: { initialStateSlug?: string } = {}) {
+    const router = useRouter();
 
-    // Percent is derived for display, but also used to update amount if user changes percent.
-    const [downPaymentPercent, setDownPaymentPercent] = useState(16.6); // Approx
+    const activeState = initialStateSlug
+        ? statesData.find((s) => s.slug === initialStateSlug)
+        : undefined;
+
+    // Use state-specific defaults if activeState is found, otherwise national defaults.
+    const initialPrice = activeState ? activeState.avgHomePrice : 540000;
+    const initialTax = activeState ? Math.round(activeState.avgHomePrice * (activeState.taxRate / 100)) : 4500;
+    const initialInsurance = activeState ? activeState.avgInsurance : 1440;
+
+    const [homePrice, setHomePrice] = useState(initialPrice);
+    const [downPayment, setDownPayment] = useState(Math.round(initialPrice * 0.20));
+    const [downPaymentPercent, setDownPaymentPercent] = useState(20);
 
     const [otherInput, setOtherInput] = useState<
         Omit<MortgageInput, "loanAmount" | "startDate">
     >({
         interestRate: 6.5,
         loanTermYears: 30,
-        propertyTax: 4500, // Annual
-        homeInsurance: 1440, // Annual
+        propertyTax: initialTax, // Annual
+        homeInsurance: initialInsurance, // Annual
         pmi: 0,
         hoaFees: 0,
         otherCosts: 0,
@@ -44,6 +53,21 @@ export function MortgageCalculator() {
         hoaFeeIncreaseRate: 0,
         otherCostsIncreaseRate: 0,
     });
+
+    useEffect(() => {
+        const defaultPrice = activeState ? activeState.avgHomePrice : 540000;
+        const defaultTax = activeState ? Math.round(activeState.avgHomePrice * (activeState.taxRate / 100)) : 4500;
+        const defaultIns = activeState ? activeState.avgInsurance : 1440;
+
+        setHomePrice(defaultPrice);
+        setDownPayment(Math.round(defaultPrice * 0.20));
+        setDownPaymentPercent(20);
+        setOtherInput((prev) => ({
+            ...prev,
+            propertyTax: defaultTax,
+            homeInsurance: defaultIns,
+        }));
+    }, [initialStateSlug, activeState]);
 
     const homePriceId = useId();
     const downPaymentAmountId = useId();
@@ -75,10 +99,6 @@ export function MortgageCalculator() {
     const handleHomePriceChange = (value: number) => {
         setHomePrice(value);
         // If down payment exceeds home price, cap it.
-        // Otherwise keep amount constant (standard behavior) or percent constant?
-        // Let's keep percent constant as it's more common in calculators when changing price.
-        // Actually, typical calculators might keep amount constant unless it's impossible.
-        // Let's stick to keeping amount constant unless it's > price.
         if (downPayment > value) {
             setDownPayment(value);
             setDownPaymentPercent(100);
@@ -87,6 +107,14 @@ export function MortgageCalculator() {
             const percent = (downPayment / value) * 100;
             setDownPaymentPercent(percent);
         }
+
+        // Dynamically adjust property tax based on state's rate
+        const currentTaxRate = activeState ? activeState.taxRate : 0.833333; // 4500 / 540000 * 100
+        const newPropertyTax = Math.round(value * (currentTaxRate / 100));
+        setOtherInput((prev) => ({
+            ...prev,
+            propertyTax: newPropertyTax,
+        }));
     };
 
     const handleDownPaymentAmountChange = (value: number) => {
@@ -198,11 +226,12 @@ export function MortgageCalculator() {
                     <ArrowLeft className="w-4 h-4 mr-1" /> Back to Tools
                 </Link>
                 <h1 className="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white mb-3">
-                    Mortgage Calculator
+                    {activeState ? `${activeState.name} Mortgage Calculator` : "Mortgage Calculator"}
                 </h1>
                 <p className="text-slate-600 dark:text-slate-400 max-w-2xl">
-                    Estimate your monthly mortgage payments based on home price,
-                    down payment, and current interest rates.
+                    {activeState
+                        ? `Estimate your monthly mortgage payments in ${activeState.name} based on local average home prices, property taxes, and current interest rates.`
+                        : "Estimate your monthly mortgage payments based on home price, down payment, and current interest rates."}
                 </p>
             </header>
 
@@ -210,6 +239,32 @@ export function MortgageCalculator() {
                 {/* Left Panel: Inputs */}
                 <div className="lg:col-span-5 bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-brand/10 p-6 md:p-8">
                     <div className="space-y-6">
+                        {/* State Selection */}
+                        <div className="space-y-2">
+                            <label className="text-xs font-bold text-slate-500 uppercase tracking-wider block">
+                                Select Location (State)
+                            </label>
+                            <select
+                                value={activeState ? activeState.slug : ""}
+                                onChange={(e) => {
+                                    const val = e.target.value;
+                                    if (val) {
+                                        router.push(`/tools/mortgage-calculator/${val}`);
+                                    } else {
+                                        router.push(`/tools/mortgage-calculator`);
+                                    }
+                                }}
+                                className="w-full px-3 py-2 bg-bg-light dark:bg-slate-800 border-none rounded focus:ring-2 focus:ring-brand text-slate-900 dark:text-white outline-none"
+                            >
+                                <option value="">National Average</option>
+                                {statesData.map((s) => (
+                                    <option key={s.slug} value={s.slug}>
+                                        {s.name} ({s.abbreviation})
+                                    </option>
+                                ))}
+                            </select>
+                        </div>
+
                         {/* Home Price */}
                         <div className="space-y-3">
                             <div className="flex justify-between items-center">

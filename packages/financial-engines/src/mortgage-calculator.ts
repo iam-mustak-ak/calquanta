@@ -127,7 +127,6 @@ export function calculateMortgage(input: MortgageInput): MortgageResult {
     let totalLifetimePayment = new Decimal(0);
 
     const numPayments = n.toNumber();
-    const currentDate = new Date(startDate);
 
     // Multipliers for annual increases (starts at 1.0)
     let taxMultiplier = new Decimal(1);

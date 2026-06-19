@@ -74,7 +74,7 @@ export function calculateCreditCardPayoff(
 
     for (let month = 1; month <= monthsToPayoff; month++) {
         const interest = remainingBalance * monthlyRate;
-        let payment = Math.min(monthlyPayment, remainingBalance + interest);
+        const payment = Math.min(monthlyPayment, remainingBalance + interest);
         const principal = payment - interest;
 
         remainingBalance -= principal;

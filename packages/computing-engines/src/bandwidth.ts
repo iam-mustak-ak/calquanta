@@ -51,18 +51,6 @@ export function convertBandwidth(
 ): BandwidthResult {
     const valueInBps = value * UNIT_MULTIPLIERS[fromUnit];
 
-    const formatTransferTime = (seconds: number): string => {
-        if (seconds < 60) return `${seconds.toFixed(2)} sec`;
-        const minutes = Math.floor(seconds / 60);
-        const remainingSeconds = Math.round(seconds % 60);
-        if (minutes < 60) return `${minutes} min ${remainingSeconds} sec`;
-        const hours = Math.floor(minutes / 60);
-        const remainingMinutes = minutes % 60;
-        if (hours < 24) return `${hours} hr ${remainingMinutes} min`;
-
-        return "> 1 day";
-    };
-
     return {
         bps: valueInBps,
         kbps: valueInBps / 1000,

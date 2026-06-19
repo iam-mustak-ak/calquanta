@@ -3,25 +3,6 @@ export type VelocityUnit = "m/s" | "km/h" | "mph";
 export type KinematicDistanceUnit = "m" | "km" | "miles";
 export type KinematicTimeUnit = "s" | "hours" | "minutes";
 
-// SI Unit Conversions
-const VELOCITY_TO_MPS: Record<VelocityUnit, number> = {
-    "m/s": 1,
-    "km/h": 1 / 3.6,
-    mph: 0.44704,
-};
-
-const DISTANCE_TO_M: Record<KinematicDistanceUnit, number> = {
-    m: 1,
-    km: 1000,
-    miles: 1609.34,
-};
-
-const TIME_TO_S: Record<KinematicTimeUnit, number> = {
-    s: 1,
-    minutes: 60,
-    hours: 3600,
-};
-
 export interface KinematicsInput {
     initialVelocity?: number; // v0
     finalVelocity?: number; // v
@@ -54,7 +35,7 @@ export function solveKinematics(input: KinematicsInput): KinematicsResult {
         displacement,
     ].filter((v) => v !== undefined && v !== null).length;
 
-    let equationsUsed: string[] = [];
+    const equationsUsed: string[] = [];
 
     if (knownsCount < 3) {
         throw new Error(
