@@ -8,6 +8,14 @@ import { ArrowLeft, Calendar, CalendarClock, Copy } from "lucide-react";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 
+function parseLocalDate(dateStr: string): Date {
+    const parts = dateStr.split("-").map(Number);
+    const year = parts[0] ?? 0;
+    const month = parts[1] ?? 1;
+    const day = parts[2] ?? 1;
+    return new Date(year, month - 1, day);
+}
+
 export function DateDurationCalculator() {
     const today = new Date().toISOString().split("T")[0];
 
@@ -23,8 +31,8 @@ export function DateDurationCalculator() {
         if (!dates.startDate || !dates.endDate) return null;
         try {
             return calculateDateDuration(
-                new Date(dates.startDate),
-                new Date(dates.endDate),
+                parseLocalDate(dates.startDate),
+                parseLocalDate(dates.endDate),
                 dates.includeEndDate,
             );
         } catch (e) {

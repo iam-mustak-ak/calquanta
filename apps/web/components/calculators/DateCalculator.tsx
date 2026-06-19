@@ -6,6 +6,14 @@ import { ArrowLeft, Calendar, CalendarPlus, RotateCcw } from "lucide-react";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 
+function parseLocalDate(dateStr: string): Date {
+    const parts = dateStr.split("-").map(Number);
+    const year = parts[0] ?? 0;
+    const month = parts[1] ?? 1;
+    const day = parts[2] ?? 1;
+    return new Date(year, month - 1, day);
+}
+
 export function DateCalculator() {
     const [baseDate, setBaseDate] = useState(() =>
         format(new Date(), "yyyy-MM-dd"),
@@ -20,7 +28,7 @@ export function DateCalculator() {
     const resultDate = useMemo(() => {
         if (!baseDate) return null;
         try {
-            const dateObj = new Date(baseDate);
+            const dateObj = parseLocalDate(baseDate);
             if (isNaN(dateObj.getTime())) return null;
 
             const duration: DateShiftInput = {
@@ -220,7 +228,7 @@ export function DateCalculator() {
                                     <p className="text-sm text-brand-50 opacity-90 font-medium">
                                         Starting from{" "}
                                         {format(
-                                            new Date(baseDate),
+                                            parseLocalDate(baseDate),
                                             "MMM do, yyyy",
                                         )}
                                         , we{" "}

@@ -43,21 +43,28 @@ export function calculateRothIra({
 
     const currentYear = new Date().getFullYear();
 
-    for (let i = 0; i <= years; i++) {
-        const yearContribution = i === 0 ? 0 : annualContribution;
-        const interestEarned = balance * r;
+    yearlyBreakdown.push({
+        age: currentAge,
+        year: currentYear,
+        contribution: 0,
+        interest: 0,
+        balance: parseFloat(startingBalance.toFixed(2)),
+        totalContributions: parseFloat(startingBalance.toFixed(2)),
+    });
 
-        balance += interestEarned + yearContribution;
-        totalContributions += yearContribution;
+    for (let i = 1; i <= years; i++) {
+        const interestEarned = balance * r;
+        balance += interestEarned + annualContribution;
+        totalContributions += annualContribution;
         totalInterest += interestEarned;
 
         yearlyBreakdown.push({
             age: currentAge + i,
             year: currentYear + i,
-            contribution: yearContribution,
+            contribution: annualContribution,
             interest: parseFloat(interestEarned.toFixed(2)),
             balance: parseFloat(balance.toFixed(2)),
-            totalContributions,
+            totalContributions: parseFloat(totalContributions.toFixed(2)),
         });
     }
 

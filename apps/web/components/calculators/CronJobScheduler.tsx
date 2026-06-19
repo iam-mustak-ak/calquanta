@@ -228,13 +228,24 @@ function getNextRuns(parsed: ParsedCron, count = 5): Date[] {
 }
 
 function matchesCron(date: Date, parsed: ParsedCron): boolean {
-    return (
-        matchField(date.getMinutes(), parsed.minute, 0, 59) &&
-        matchField(date.getHours(), parsed.hour, 0, 23) &&
-        matchField(date.getDate(), parsed.dayOfMonth, 1, 31) &&
-        matchField(date.getMonth() + 1, parsed.month, 1, 12) &&
-        matchField(date.getDay(), parsed.dayOfWeek, 0, 7)
-    );
+    const minMatch = matchField(date.getMinutes(), parsed.minute, 0, 59);
+    const hourMatch = matchField(date.getHours(), parsed.hour, 0, 23);
+    const monthMatch = matchField(date.getMonth() + 1, parsed.month, 1, 12);
+
+    const domRestricted = parsed.dayOfMonth !== "*";
+    const dowRestricted = parsed.dayOfWeek !== "*";
+
+    const domMatch = matchField(date.getDate(), parsed.dayOfMonth, 1, 31);
+    const dowMatch = matchField(date.getDay(), parsed.dayOfWeek, 0, 7);
+
+    let dayMatch = true;
+    if (domRestricted && dowRestricted) {
+        dayMatch = domMatch || dowMatch;
+    } else {
+        dayMatch = domMatch && dowMatch;
+    }
+
+    return minMatch && hourMatch && monthMatch && dayMatch;
 }
 
 function matchField(value: number, expr: string, min: number, max: number): boolean {

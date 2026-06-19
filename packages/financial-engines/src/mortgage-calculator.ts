@@ -75,6 +75,26 @@ export function calculateMortgage(input: MortgageInput): MortgageResult {
         otherCostsIncreaseRate = 0,
     } = input;
 
+    if (loanAmount <= 0 || loanTermYears <= 0) {
+        return {
+            monthlyPrincipalAndInterest: 0,
+            monthlyPropertyTax: 0,
+            monthlyHomeInsurance: 0,
+            monthlyPMI: 0,
+            monthlyHOA: 0,
+            monthlyOtherCosts: 0,
+            totalMonthlyPayment: 0,
+            totalLifetimePropertyTax: 0,
+            totalLifetimeHomeInsurance: 0,
+            totalLifetimeHOA: 0,
+            totalLifetimePMI: 0,
+            totalLifetimeOtherCosts: 0,
+            totalInterest: 0,
+            totalPayment: 0,
+            amortizationSchedule: [],
+        };
+    }
+
     // Convert inputs to Decimal
     const P = new Decimal(loanAmount);
     const annualRate = new Decimal(interestRate).div(100);
@@ -199,7 +219,9 @@ export function calculateMortgage(input: MortgageInput): MortgageResult {
         totalLifetimePMI = totalLifetimePMI.plus(currentMonthlyPMI);
         totalLifetimeOther = totalLifetimeOther.plus(currentMonthlyOther);
 
-        const currentTotalPayment = monthlyPI
+        const currentPI = principalPayment.plus(interestPayment);
+
+        const currentTotalPayment = currentPI
             .plus(currentMonthlyTax)
             .plus(currentMonthlyInsurance)
             .plus(currentMonthlyPMI)

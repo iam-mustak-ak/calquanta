@@ -16,9 +16,9 @@ export function TipCalculator() {
     const effectiveTip = isCustom ? parseFloat(customTip) || 0 : tipPercent;
 
     const result = useMemo(() => {
-        const bill = parseFloat(billAmount) || 0;
-        const people = parseInt(numPeople) || 1;
-        const tip = effectiveTip;
+        const bill = Math.max(0, parseFloat(billAmount) || 0);
+        const people = Math.max(1, parseInt(numPeople) || 1);
+        const tip = Math.max(0, effectiveTip);
 
         const tipAmount = (bill * tip) / 100;
         const totalAmount = bill + tipAmount;

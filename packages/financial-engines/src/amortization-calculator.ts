@@ -28,6 +28,17 @@ export interface SimpleLoanPayment {
 export function calculateSimpleLoan(input: SimpleLoanInput): SimpleLoanResult {
     const { loanAmount, interestRate, loanTermYears, startDate } = input;
 
+    if (loanAmount <= 0 || loanTermYears <= 0) {
+        return {
+            monthlyPayment: 0,
+            totalPrincipal: loanAmount > 0 ? loanAmount : 0,
+            totalInterest: 0,
+            totalCost: loanAmount > 0 ? loanAmount : 0,
+            payoffDate: startDate,
+            amortizationSchedule: [],
+        };
+    }
+
     const P = new Decimal(loanAmount);
     const annualRate = new Decimal(interestRate).div(100);
     const monthlyRate = annualRate.div(12);
@@ -58,9 +69,11 @@ export function calculateSimpleLoan(input: SimpleLoanInput): SimpleLoanResult {
         // Principal for this month
         let principal = monthlyPayment.minus(interest);
 
+        let currentTotalPayment = monthlyPayment;
         // Adjust for last payment to avoid negative balance or tiny remainders
         if (remainingBalance.minus(principal).lt(0.01)) {
             principal = remainingBalance;
+            currentTotalPayment = principal.plus(interest);
         }
 
         remainingBalance = remainingBalance.minus(principal);
@@ -83,7 +96,7 @@ export function calculateSimpleLoan(input: SimpleLoanInput): SimpleLoanResult {
             principalPayload: principal.toDecimalPlaces(2).toNumber(),
             interestPayload: interest.toDecimalPlaces(2).toNumber(),
             remainingBalance: remainingBalance.toDecimalPlaces(2).toNumber(),
-            totalPayment: monthlyPayment.toDecimalPlaces(2).toNumber(),
+            totalPayment: currentTotalPayment.toDecimalPlaces(2).toNumber(),
         });
 
         if (remainingBalance.isZero()) break;

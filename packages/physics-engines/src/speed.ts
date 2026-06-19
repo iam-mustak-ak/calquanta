@@ -84,7 +84,9 @@ export function calculateTime(
     const distanceInMeters = distance * DISTANCE_TO_METERS[distanceUnit];
     const speedInMps = speed / METERS_PER_SECOND_TO_UNITS[speedUnit];
 
-    if (speedInMps === 0) return 0;
+    if (speedInMps === 0) {
+        return distanceInMeters === 0 ? 0 : Infinity;
+    }
 
     const timeInSeconds = distanceInMeters / speedInMps;
     return timeInSeconds / TIME_TO_SECONDS[outputUnit];

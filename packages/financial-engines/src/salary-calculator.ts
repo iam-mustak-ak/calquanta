@@ -92,38 +92,38 @@ const TAX_BRACKETS_2026: Record<
     { limit: number; rate: number }[]
 > = {
     single: [
-        { limit: 11600, rate: 0.1 },
-        { limit: 47150, rate: 0.12 },
-        { limit: 100525, rate: 0.22 },
-        { limit: 191950, rate: 0.24 },
-        { limit: 243725, rate: 0.32 },
-        { limit: 609350, rate: 0.35 },
+        { limit: 11925, rate: 0.1 },
+        { limit: 48475, rate: 0.12 },
+        { limit: 103350, rate: 0.22 },
+        { limit: 197300, rate: 0.24 },
+        { limit: 250525, rate: 0.32 },
+        { limit: 626350, rate: 0.35 },
         { limit: Infinity, rate: 0.37 },
     ],
     married_filing_jointly: [
-        { limit: 23200, rate: 0.1 },
-        { limit: 94300, rate: 0.12 },
-        { limit: 201050, rate: 0.22 },
-        { limit: 383900, rate: 0.24 },
-        { limit: 487450, rate: 0.32 },
+        { limit: 23850, rate: 0.1 },
+        { limit: 96950, rate: 0.12 },
+        { limit: 206700, rate: 0.22 },
+        { limit: 394600, rate: 0.24 },
+        { limit: 501050, rate: 0.32 },
         { limit: 731200, rate: 0.35 },
         { limit: Infinity, rate: 0.37 },
     ],
     head_of_household: [
-        { limit: 16550, rate: 0.1 },
-        { limit: 63100, rate: 0.12 },
-        { limit: 100500, rate: 0.22 },
-        { limit: 191950, rate: 0.24 },
-        { limit: 243700, rate: 0.32 },
-        { limit: 609350, rate: 0.35 },
+        { limit: 17000, rate: 0.1 },
+        { limit: 64900, rate: 0.12 },
+        { limit: 103350, rate: 0.22 },
+        { limit: 197300, rate: 0.24 },
+        { limit: 250500, rate: 0.32 },
+        { limit: 626350, rate: 0.35 },
         { limit: Infinity, rate: 0.37 },
     ],
 };
 
 const STANDARD_DEDUCTION_2026 = {
-    single: 14600,
-    married_filing_jointly: 29200,
-    head_of_household: 21900,
+    single: 15000,
+    married_filing_jointly: 30000,
+    head_of_household: 22500,
 };
 
 const FICA_RATES = {
@@ -222,7 +222,7 @@ export const calculateSalary = (input: SalaryInput): SalaryResult => {
         ficaTax: createBreakdown(ficaTaxTotal),
         totalTax: createBreakdown(totalTax),
         netPay: createBreakdown(netPayAnnual),
-        effectiveTaxRate: (totalTax / grossPay) * 100,
+        effectiveTaxRate: grossPay > 0 ? (totalTax / grossPay) * 100 : 0,
         marginalTaxRate: marginalTaxRate * 100,
     };
 };

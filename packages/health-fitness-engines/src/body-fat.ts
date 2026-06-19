@@ -38,15 +38,23 @@ export function calculateBodyFat(params: BodyFatParams): BodyFatResult {
     if (gender === "male") {
         // U.S. Navy Method for Men
         // BF% = 495 / (1.0324 - 0.19077 * log10(waist - neck) + 0.15456 * log10(height)) - 450
-        const denom =
-            1.0324 - 0.19077 * Math.log10(wa - n) + 0.15456 * Math.log10(h);
-        bodyFatPercentage = 495 / denom - 450;
+        if (wa - n <= 0 || h <= 0) {
+            bodyFatPercentage = 0;
+        } else {
+            const denom =
+                1.0324 - 0.19077 * Math.log10(wa - n) + 0.15456 * Math.log10(h);
+            bodyFatPercentage = 495 / denom - 450;
+        }
     } else {
         // U.S. Navy Method for Women
         // BF% = 495 / (1.29579 - 0.35004 * log10(waist + hip - neck) + 0.22100 * log10(height)) - 450
-        const denom =
-            1.29579 - 0.35004 * Math.log10(wa + hi - n) + 0.221 * Math.log10(h);
-        bodyFatPercentage = 495 / denom - 450;
+        if (wa + hi - n <= 0 || h <= 0) {
+            bodyFatPercentage = 0;
+        } else {
+            const denom =
+                1.29579 - 0.35004 * Math.log10(wa + hi - n) + 0.221 * Math.log10(h);
+            bodyFatPercentage = 495 / denom - 450;
+        }
     }
 
     // Sanity checks

@@ -38,6 +38,22 @@ export function calculateCalories({
     activityLevel,
     unit,
 }: CalorieParams): CalorieResult {
+    if (weight <= 0 || height <= 0 || age <= 0) {
+        return {
+            bmr: 0,
+            tdee: 0,
+            goals: {
+                maintain: 0,
+                mildWeightLoss: 0,
+                weightLoss: 0,
+                extremeWeightLoss: 0,
+                mildWeightGain: 0,
+                weightGain: 0,
+                fastWeightGain: 0,
+            },
+        };
+    }
+
     let weightKg = weight;
     let heightCm = height;
 
@@ -65,15 +81,17 @@ export function calculateCalories({
     };
 
     const tdee = bmr * multipliers[activityLevel];
+    const maintain = Math.round(tdee);
+    const minSafeCalories = gender === "male" ? 1500 : 1200;
 
     return {
         bmr: Math.round(bmr),
-        tdee: Math.round(tdee),
+        tdee: maintain,
         goals: {
-            maintain: Math.round(tdee),
-            mildWeightLoss: Math.round(tdee - 250),
-            weightLoss: Math.round(tdee - 500),
-            extremeWeightLoss: Math.round(tdee - 1000),
+            maintain,
+            mildWeightLoss: Math.max(minSafeCalories, Math.round(tdee - 250)),
+            weightLoss: Math.max(minSafeCalories, Math.round(tdee - 500)),
+            extremeWeightLoss: Math.max(minSafeCalories, Math.round(tdee - 1000)),
             mildWeightGain: Math.round(tdee + 250),
             weightGain: Math.round(tdee + 500),
             fastWeightGain: Math.round(tdee + 1000),

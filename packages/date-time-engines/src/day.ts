@@ -12,7 +12,11 @@ export interface DayOfWeekResult {
 }
 
 export function calculateDayOfWeek(dateString: string): DayOfWeekResult {
-    const targetDate = new Date(dateString);
+    const parts = dateString.split("-").map(Number);
+    const year = parts[0] ?? 0;
+    const month = parts[1] ?? 1;
+    const day = parts[2] ?? 1;
+    const targetDate = new Date(year, month - 1, day);
 
     // Using date-fns for robust calendar measurements
     const dayOfWeekStr = format(targetDate, "EEEE");

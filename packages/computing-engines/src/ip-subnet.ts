@@ -211,7 +211,7 @@ function getIpV6Type(
     if (high8 === 0xff) return "Multicast";
 
     // Link-Local: fe80::/10 (1111 1110 10 = 0xfe8)
-    if (high10 === 0x27e) return "Link-Local"; // fe80 >> 6 = 0x3fa? No. fe80 is 1111 1110 1000 0000. Top 10 bits: 1111 1110 10 -> 0x3fa.
+    if (high10 === 0x3fa) return "Link-Local";
     // Wait, let's look at hex directly
     // fe80 = 1111111010000000.  Top 10 bits: 1111111010 = 1018.
     // Let's use simpler ranges.
