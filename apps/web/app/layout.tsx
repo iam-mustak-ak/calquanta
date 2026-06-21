@@ -58,12 +58,12 @@ export const metadata: Metadata = {
         address: false,
         telephone: false,
     },
-    metadataBase: new URL("https://calquanta.com"),
+    metadataBase: new URL("https://www.calquanta.com"),
     openGraph: {
         title: "CalQuanta - Calculations Made Simple",
         description:
             "Smart decisions start with precise tools. Access our suite of free calculators for finance, health, and daily needs.",
-        url: "https://calquanta.com",
+        url: "https://www.calquanta.com",
         siteName: "CalQuanta",
         locale: "en_US",
         type: "website",
@@ -98,18 +98,18 @@ export default function RootLayout({
         "@graph": [
             {
                 "@type": "WebSite",
-                "@id": "https://calquanta.com/#website",
-                url: "https://calquanta.com",
+                "@id": "https://www.calquanta.com/#website",
+                url: "https://www.calquanta.com",
                 name: "CalQuanta",
                 description:
                     "Free, professional-grade calculators for finance, health, fitness, date & time, and daily utilities.",
             },
             {
                 "@type": "Organization",
-                "@id": "https://calquanta.com/#organization",
+                "@id": "https://www.calquanta.com/#organization",
                 name: "CalQuanta Systems Inc.",
-                url: "https://calquanta.com",
-                logo: "https://calquanta.com/favicon.ico",
+                url: "https://www.calquanta.com",
+                logo: "https://www.calquanta.com/favicon.ico",
             },
         ],
     };

@@ -30,7 +30,7 @@ export const metadata: Metadata = {
         description:
             "Stop guessing about your financial future. Learn exactly how to use a 401(k) calculator to build a secure retirement plan.",
         type: "article",
-        url: "https://calquanta.com/blog/401k-retirement-calculator-guide",
+        url: "https://www.calquanta.com/blog/401k-retirement-calculator-guide",
     },
 };
 
@@ -49,7 +49,7 @@ export default function BlogPost() {
         datePublished: new Date().toISOString(),
         mainEntityOfPage: {
             "@type": "WebPage",
-            "@id": "https://calquanta.com/blog/401k-retirement-calculator-guide",
+            "@id": "https://www.calquanta.com/blog/401k-retirement-calculator-guide",
         },
     };
 

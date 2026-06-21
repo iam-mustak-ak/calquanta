@@ -37,7 +37,7 @@ export const metadata: Metadata = {
         description:
             "From binary bits to global routing. Discover the mathematics of subnetting and learn how to architect scalable, high-performance networks.",
         type: "article",
-        url: "https://calquanta.com/blog/ultimate-ip-subnet-mask-guide",
+        url: "https://www.calquanta.com/blog/ultimate-ip-subnet-mask-guide",
     },
 };
 
@@ -56,7 +56,7 @@ export default function IpSubnetBlog() {
         datePublished: "2026-02-20",
         mainEntityOfPage: {
             "@type": "WebPage",
-            "@id": "https://calquanta.com/blog/ultimate-ip-subnet-mask-guide",
+            "@id": "https://www.calquanta.com/blog/ultimate-ip-subnet-mask-guide",
         },
     };
 

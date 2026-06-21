@@ -40,7 +40,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
             title,
             description,
             type: "website",
-            url: `https://calquanta.com/tools/mortgage-calculator/${stateItem.slug}`,
+            url: `https://www.calquanta.com/tools/mortgage-calculator/${stateItem.slug}`,
             siteName: "CalQuanta",
         },
         twitter: {
@@ -102,7 +102,7 @@ export default async function Page({ params }: { params: Promise<Params> }) {
                         __html: JSON.stringify({
                             ...baseJsonLd,
                             name: `${stateItem.name} Mortgage Calculator`,
-                            url: `https://calquanta.com/tools/mortgage-calculator/${stateItem.slug}`,
+                            url: `https://www.calquanta.com/tools/mortgage-calculator/${stateItem.slug}`,
                         }),
                     }}
                     type="application/ld+json"

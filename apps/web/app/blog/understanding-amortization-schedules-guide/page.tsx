@@ -37,7 +37,7 @@ export const metadata: Metadata = {
         description:
             "Don't let interest eat your savings. Learn the math behind your loan payments and take control of your financial future.",
         type: "article",
-        url: "https://calquanta.com/blog/understanding-amortization-schedules-guide",
+        url: "https://www.calquanta.com/blog/understanding-amortization-schedules-guide",
     },
 };
 
@@ -56,7 +56,7 @@ export default function AmortizationBlog() {
         datePublished: "2026-02-20",
         mainEntityOfPage: {
             "@type": "WebPage",
-            "@id": "https://calquanta.com/blog/understanding-amortization-schedules-guide",
+            "@id": "https://www.calquanta.com/blog/understanding-amortization-schedules-guide",
         },
     };
 

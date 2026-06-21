@@ -15,11 +15,11 @@ export function generateSecureJsonLdSchema(toolItem: Tool | undefined) {
             price: "0",
             priceCurrency: "USD",
         },
-        url: `https://calquanta.com${toolItem.href}`,
+        url: `https://www.calquanta.com${toolItem.href}`,
         author: {
             "@type": "Organization",
             name: "CalQuanta",
-            url: "https://calquanta.com",
+            url: "https://www.calquanta.com",
         },
     };
 }
@@ -65,7 +65,7 @@ export function getBaseSeoTags(toolItem: Tool | undefined): Metadata {
             title: `${toolItem.title} | CalQuanta`,
             description: toolItem.description,
             type: "website",
-            url: `https://calquanta.com${toolItem.href}`,
+            url: `https://www.calquanta.com${toolItem.href}`,
             siteName: "CalQuanta",
         },
         twitter: {

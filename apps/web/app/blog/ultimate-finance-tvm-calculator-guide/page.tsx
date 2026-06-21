@@ -38,7 +38,7 @@ export const metadata: Metadata = {
         description:
             "Money today is worth more than money tomorrow. Discover why, and learn the industrial-strength math used by professionals to value assets and loans.",
         type: "article",
-        url: "https://calquanta.com/blog/ultimate-finance-tvm-calculator-guide",
+        url: "https://www.calquanta.com/blog/ultimate-finance-tvm-calculator-guide",
     },
 };
 
@@ -57,7 +57,7 @@ export default function TVMBlog() {
         datePublished: "2026-02-20",
         mainEntityOfPage: {
             "@type": "WebPage",
-            "@id": "https://calquanta.com/blog/ultimate-finance-tvm-calculator-guide",
+            "@id": "https://www.calquanta.com/blog/ultimate-finance-tvm-calculator-guide",
         },
     };
 

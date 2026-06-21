@@ -40,7 +40,7 @@ export const metadata: Metadata = {
         description:
             "Don't let taxes eat your retirement. Discover the mathematics of tax-free compounding and learn how a Roth IRA can transform your financial destiny.",
         type: "article",
-        url: "https://calquanta.com/blog/ultimate-roth-ira-calculator-guide",
+        url: "https://www.calquanta.com/blog/ultimate-roth-ira-calculator-guide",
     },
 };
 
@@ -59,7 +59,7 @@ export default function RothIraBlog() {
         datePublished: "2026-02-20",
         mainEntityOfPage: {
             "@type": "WebPage",
-            "@id": "https://calquanta.com/blog/ultimate-roth-ira-calculator-guide",
+            "@id": "https://www.calquanta.com/blog/ultimate-roth-ira-calculator-guide",
         },
     };
 

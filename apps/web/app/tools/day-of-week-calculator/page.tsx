@@ -20,7 +20,7 @@ export default function DayOfWeekCalculatorPage() {
             "An analytical utility that ingests numerical calendar strings and deduces the resulting weekday, week of the year, and leap-year attributes.",
         applicationCategory: "Utility",
         operatingSystem: "All",
-        url: "https://calquanta.com/tools/day-of-week-calculator",
+        url: "https://www.calquanta.com/tools/day-of-week-calculator",
     };
 
     return (

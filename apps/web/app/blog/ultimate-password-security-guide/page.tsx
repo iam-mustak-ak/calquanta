@@ -35,7 +35,7 @@ export const metadata: Metadata = {
         description:
             "Stop using weak passwords. Learn the science of password strength and generate cryptographically secure credentials.",
         type: "article",
-        url: "https://calquanta.com/blog/ultimate-password-security-guide",
+        url: "https://www.calquanta.com/blog/ultimate-password-security-guide",
     },
 };
 
@@ -54,7 +54,7 @@ export default function PasswordSecurityBlog() {
         datePublished: "2026-03-19",
         mainEntityOfPage: {
             "@type": "WebPage",
-            "@id": "https://calquanta.com/blog/ultimate-password-security-guide",
+            "@id": "https://www.calquanta.com/blog/ultimate-password-security-guide",
         },
     };
 

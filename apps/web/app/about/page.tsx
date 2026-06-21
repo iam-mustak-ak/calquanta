@@ -13,7 +13,7 @@ export const metadata: Metadata = {
         description:
             "We believe financial clarity should be accessible to all. Discover our story and mission.",
         type: "website",
-        url: "https://calquanta.com/about",
+        url: "https://www.calquanta.com/about",
     },
 };
 

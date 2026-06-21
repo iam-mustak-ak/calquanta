@@ -38,7 +38,7 @@ export const metadata: Metadata = {
         description:
             "Don't get fooled by ISP marketing. Learn the math of bandwidth and optimize your home network for streaming, gaming, and remote work.",
         type: "article",
-        url: "https://calquanta.com/blog/understanding-bandwidth-internet-speed-guide",
+        url: "https://www.calquanta.com/blog/understanding-bandwidth-internet-speed-guide",
     },
 };
 
@@ -57,7 +57,7 @@ export default function BandwidthBlog() {
         datePublished: "2026-02-20",
         mainEntityOfPage: {
             "@type": "WebPage",
-            "@id": "https://calquanta.com/blog/understanding-bandwidth-internet-speed-guide",
+            "@id": "https://www.calquanta.com/blog/understanding-bandwidth-internet-speed-guide",
         },
     };
 

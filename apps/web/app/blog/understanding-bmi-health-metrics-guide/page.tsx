@@ -38,7 +38,7 @@ export const metadata: Metadata = {
         description:
             "Stop obsessing over the number on the scale. Learn the science of BMI and how to interpret it for long-term health and vitality.",
         type: "article",
-        url: "https://calquanta.com/blog/understanding-bmi-health-metrics-guide",
+        url: "https://www.calquanta.com/blog/understanding-bmi-health-metrics-guide",
     },
 };
 
@@ -57,7 +57,7 @@ export default function BmiBlog() {
         datePublished: "2026-02-20",
         mainEntityOfPage: {
             "@type": "WebPage",
-            "@id": "https://calquanta.com/blog/understanding-bmi-health-metrics-guide",
+            "@id": "https://www.calquanta.com/blog/understanding-bmi-health-metrics-guide",
         },
     };
 

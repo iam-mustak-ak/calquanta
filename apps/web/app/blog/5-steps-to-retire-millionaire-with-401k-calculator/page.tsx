@@ -30,7 +30,7 @@ export const metadata: Metadata = {
         description:
             "Map your path to financial independence with these 5 proven steps and our powerful 401(k) calculator.",
         type: "article",
-        url: "https://calquanta.com/blog/5-steps-to-retire-millionaire-with-401k-calculator",
+        url: "https://www.calquanta.com/blog/5-steps-to-retire-millionaire-with-401k-calculator",
     },
 };
 
@@ -48,7 +48,7 @@ export default function BlogPost() {
         datePublished: new Date().toISOString(),
         mainEntityOfPage: {
             "@type": "WebPage",
-            "@id": "https://calquanta.com/blog/5-steps-to-retire-millionaire-with-401k-calculator",
+            "@id": "https://www.calquanta.com/blog/5-steps-to-retire-millionaire-with-401k-calculator",
         },
     };
 

@@ -33,7 +33,7 @@ export const metadata: Metadata = {
         description:
             "Deconstruct the Gregorian calendar. Learn why adding a month isn't just adding 30 days, and how to precisely map deadlines years into the future.",
         type: "article",
-        url: "https://calquanta.com/blog/ultimate-date-calculator-guide",
+        url: "https://www.calquanta.com/blog/ultimate-date-calculator-guide",
     },
 };
 
@@ -51,7 +51,7 @@ export default function DateCalculatorBlog() {
         datePublished: "2026-02-21",
         mainEntityOfPage: {
             "@type": "WebPage",
-            "@id": "https://calquanta.com/blog/ultimate-date-calculator-guide",
+            "@id": "https://www.calquanta.com/blog/ultimate-date-calculator-guide",
         },
     };
 

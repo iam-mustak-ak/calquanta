@@ -20,7 +20,7 @@ export default function TimeCalculatorPage() {
             "A precise utility engineered to measure time duration, subtract hours and minutes, and calculate absolute time drift.",
         applicationCategory: "Utility",
         operatingSystem: "All",
-        url: "https://calquanta.com/tools/time-calculator",
+        url: "https://www.calquanta.com/tools/time-calculator",
     };
 
     return (

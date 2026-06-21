@@ -40,7 +40,7 @@ export const metadata: Metadata = {
         description:
             "A dollar today isn't a dollar tomorrow. Discover the mathematics of inflation and learn how to maintain your standard of living across decades.",
         type: "article",
-        url: "https://calquanta.com/blog/ultimate-inflation-purchasing-power-guide",
+        url: "https://www.calquanta.com/blog/ultimate-inflation-purchasing-power-guide",
     },
 };
 
@@ -59,7 +59,7 @@ export default function InflationBlog() {
         datePublished: "2026-02-20",
         mainEntityOfPage: {
             "@type": "WebPage",
-            "@id": "https://calquanta.com/blog/ultimate-inflation-purchasing-power-guide",
+            "@id": "https://www.calquanta.com/blog/ultimate-inflation-purchasing-power-guide",
         },
     };
 

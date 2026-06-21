@@ -43,7 +43,7 @@ export const metadata: Metadata = {
         description:
             "Stop living paycheck to paycheck and start building a mathematical wall between you and life's surprises. Your roadmap to financial peace starts here.",
         type: "article",
-        url: "https://calquanta.com/blog/ultimate-emergency-fund-calculator-guide",
+        url: "https://www.calquanta.com/blog/ultimate-emergency-fund-calculator-guide",
     },
 };
 
@@ -62,7 +62,7 @@ export default function EmergencyFundBlog() {
         datePublished: "2026-02-20",
         mainEntityOfPage: {
             "@type": "WebPage",
-            "@id": "https://calquanta.com/blog/ultimate-emergency-fund-calculator-guide",
+            "@id": "https://www.calquanta.com/blog/ultimate-emergency-fund-calculator-guide",
         },
     };
 

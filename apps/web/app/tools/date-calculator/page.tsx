@@ -20,7 +20,7 @@ export default function DateCalculatorPage() {
             "A precise calendar utility engineered to calculate past or future dates across years, months, weeks, and days while intelligently avoiding irregular leap-year or month-end errors.",
         applicationCategory: "Utility",
         operatingSystem: "All",
-        url: "https://calquanta.com/tools/date-calculator",
+        url: "https://www.calquanta.com/tools/date-calculator",
     };
 
     return (

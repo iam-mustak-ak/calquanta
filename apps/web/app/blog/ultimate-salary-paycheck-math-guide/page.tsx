@@ -39,7 +39,7 @@ export const metadata: Metadata = {
         description:
             "Your annual salary is only half the story. Discover the mathematics of tax withholding and learn how to maximize your actual take-home pay.",
         type: "article",
-        url: "https://calquanta.com/blog/ultimate-salary-paycheck-math-guide",
+        url: "https://www.calquanta.com/blog/ultimate-salary-paycheck-math-guide",
     },
 };
 
@@ -58,7 +58,7 @@ export default function SalaryBlog() {
         datePublished: "2026-02-20",
         mainEntityOfPage: {
             "@type": "WebPage",
-            "@id": "https://calquanta.com/blog/ultimate-salary-paycheck-math-guide",
+            "@id": "https://www.calquanta.com/blog/ultimate-salary-paycheck-math-guide",
         },
     };
 

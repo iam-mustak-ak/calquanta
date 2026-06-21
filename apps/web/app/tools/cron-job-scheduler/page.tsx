@@ -19,7 +19,7 @@ export default function CronJobSchedulerPage() {
         name: "Cron Job Scheduler",
         description:
             "Visual cron expression builder with validation, human-readable descriptions, and next-run preview.",
-        url: "https://calquanta.com/tools/cron-job-scheduler",
+        url: "https://www.calquanta.com/tools/cron-job-scheduler",
         applicationCategory: "DeveloperApplication",
         offers: {
             "@type": "Offer",

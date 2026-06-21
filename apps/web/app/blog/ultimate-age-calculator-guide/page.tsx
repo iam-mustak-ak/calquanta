@@ -24,7 +24,7 @@ export const metadata: Metadata = {
         description:
             "Stop guessing your exact age. Learn how precision date math works and why every second counts.",
         type: "article",
-        url: "https://calquanta.com/blog/ultimate-age-calculator-guide",
+        url: "https://www.calquanta.com/blog/ultimate-age-calculator-guide",
     },
 };
 
@@ -43,7 +43,7 @@ export default function AgeCalculatorBlog() {
         datePublished: "2026-02-20",
         mainEntityOfPage: {
             "@type": "WebPage",
-            "@id": "https://calquanta.com/blog/ultimate-age-calculator-guide",
+            "@id": "https://www.calquanta.com/blog/ultimate-age-calculator-guide",
         },
     };
 

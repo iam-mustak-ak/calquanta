@@ -36,7 +36,7 @@ export const metadata: Metadata = {
         description:
             "Stop chasing weight loss and start chasing fat loss. Learn the math of body composition and transform your physique with science-backed metrics.",
         type: "article",
-        url: "https://calquanta.com/blog/ultimate-body-fat-percentage-guide",
+        url: "https://www.calquanta.com/blog/ultimate-body-fat-percentage-guide",
     },
 };
 
@@ -55,7 +55,7 @@ export default function BodyFatBlog() {
         datePublished: "2026-02-20",
         mainEntityOfPage: {
             "@type": "WebPage",
-            "@id": "https://calquanta.com/blog/ultimate-body-fat-percentage-guide",
+            "@id": "https://www.calquanta.com/blog/ultimate-body-fat-percentage-guide",
         },
     };
 

@@ -19,7 +19,7 @@ export default function GpaCalculatorPage() {
         name: "GPA Calculator",
         description:
             "Calculate weighted cumulative GPA from multiple courses with support for 4.0, 4.33, and percentage grading scales.",
-        url: "https://calquanta.com/tools/gpa-calculator",
+        url: "https://www.calquanta.com/tools/gpa-calculator",
         applicationCategory: "EducationApplication",
         offers: {
             "@type": "Offer",

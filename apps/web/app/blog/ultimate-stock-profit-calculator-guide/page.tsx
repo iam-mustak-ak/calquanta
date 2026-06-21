@@ -41,7 +41,7 @@ export const metadata: Metadata = {
         description:
             "Picking winners is only half the battle. Discover the mathematics of exit strategies and learn how to quantify your real trading performance.",
         type: "article",
-        url: "https://calquanta.com/blog/ultimate-stock-profit-calculator-guide",
+        url: "https://www.calquanta.com/blog/ultimate-stock-profit-calculator-guide",
     },
 };
 
@@ -60,7 +60,7 @@ export default function StockProfitBlog() {
         datePublished: "2026-02-20",
         mainEntityOfPage: {
             "@type": "WebPage",
-            "@id": "https://calquanta.com/blog/ultimate-stock-profit-calculator-guide",
+            "@id": "https://www.calquanta.com/blog/ultimate-stock-profit-calculator-guide",
         },
     };
 

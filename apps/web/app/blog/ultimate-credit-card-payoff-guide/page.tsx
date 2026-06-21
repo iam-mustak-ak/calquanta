@@ -37,7 +37,7 @@ export const metadata: Metadata = {
         description:
             "Stop paying for your past and start investing in your future. Learn the mathematics of debt payoff and build a plan to be debt-free.",
         type: "article",
-        url: "https://calquanta.com/blog/ultimate-credit-card-payoff-guide",
+        url: "https://www.calquanta.com/blog/ultimate-credit-card-payoff-guide",
     },
 };
 
@@ -56,7 +56,7 @@ export default function CreditCardBlog() {
         datePublished: "2026-02-20",
         mainEntityOfPage: {
             "@type": "WebPage",
-            "@id": "https://calquanta.com/blog/ultimate-credit-card-payoff-guide",
+            "@id": "https://www.calquanta.com/blog/ultimate-credit-card-payoff-guide",
         },
     };
 

@@ -29,7 +29,7 @@ export const metadata: Metadata = {
         description:
             "The IRS raised the limit to $23,000. Find out what this means for your paycheck and your retirement timeline.",
         type: "article",
-        url: "https://calquanta.com/blog/2026-401k-contribution-limits",
+        url: "https://www.calquanta.com/blog/2026-401k-contribution-limits",
     },
 };
 
@@ -47,7 +47,7 @@ export default function BlogPost() {
         datePublished: new Date().toISOString(),
         mainEntityOfPage: {
             "@type": "WebPage",
-            "@id": "https://calquanta.com/blog/2026-401k-contribution-limits",
+            "@id": "https://www.calquanta.com/blog/2026-401k-contribution-limits",
         },
     };
 

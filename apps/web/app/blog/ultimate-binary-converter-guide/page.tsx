@@ -38,7 +38,7 @@ export const metadata: Metadata = {
         description:
             "From transistors to text encoding. Learn the math behind the code and use our converter to master binary, hex, and more.",
         type: "article",
-        url: "https://calquanta.com/blog/ultimate-binary-converter-guide",
+        url: "https://www.calquanta.com/blog/ultimate-binary-converter-guide",
     },
 };
 
@@ -57,7 +57,7 @@ export default function BinaryBlog() {
         datePublished: "2026-02-20",
         mainEntityOfPage: {
             "@type": "WebPage",
-            "@id": "https://calquanta.com/blog/ultimate-binary-converter-guide",
+            "@id": "https://www.calquanta.com/blog/ultimate-binary-converter-guide",
         },
     };
 

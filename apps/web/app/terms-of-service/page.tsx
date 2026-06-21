@@ -12,7 +12,7 @@ export const metadata: Metadata = {
         description:
             "Please read our Terms of Service carefully before using our website.",
         type: "website",
-        url: "https://calquanta.com/terms-of-service",
+        url: "https://www.calquanta.com/terms-of-service",
     },
 };
 

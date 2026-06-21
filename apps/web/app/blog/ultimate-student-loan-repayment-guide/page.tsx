@@ -39,7 +39,7 @@ export const metadata: Metadata = {
         description:
             "Education is an investment; don't let the debt become a burden. Master the mathematics of student loan repayment and reclaim your financial freedom.",
         type: "article",
-        url: "https://calquanta.com/blog/ultimate-student-loan-repayment-guide",
+        url: "https://www.calquanta.com/blog/ultimate-student-loan-repayment-guide",
     },
 };
 
@@ -58,7 +58,7 @@ export default function StudentLoanBlog() {
         datePublished: "2026-02-20",
         mainEntityOfPage: {
             "@type": "WebPage",
-            "@id": "https://calquanta.com/blog/ultimate-student-loan-repayment-guide",
+            "@id": "https://www.calquanta.com/blog/ultimate-student-loan-repayment-guide",
         },
     };
 

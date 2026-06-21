@@ -19,7 +19,7 @@ export default function TipCalculatorPage() {
         name: "Tip Calculator",
         description:
             "Calculate tip amounts and split the bill equally among any number of people.",
-        url: "https://calquanta.com/tools/tip-calculator",
+        url: "https://www.calquanta.com/tools/tip-calculator",
         applicationCategory: "FinanceApplication",
         offers: {
             "@type": "Offer",

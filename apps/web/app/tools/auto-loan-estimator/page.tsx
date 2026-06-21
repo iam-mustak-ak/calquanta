@@ -22,7 +22,7 @@ export default function Page() {
             "@type": "Offer",
             price: "0",
             priceCurrency: "USD",
-            url: "https://calquanta.com/tools/auto-loan-estimator",
+            url: "https://www.calquanta.com/tools/auto-loan-estimator",
         },
         description:
             "A comprehensive auto loan calculator to estimate monthly car payments, total interest, and tax.",

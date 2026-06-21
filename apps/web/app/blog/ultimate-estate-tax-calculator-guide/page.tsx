@@ -40,7 +40,7 @@ export const metadata: Metadata = {
         description:
             "Your life's work shouldn't be consumed by taxes. Master the mathematics of estate planning and learn how to pass more to your heirs.",
         type: "article",
-        url: "https://calquanta.com/blog/ultimate-estate-tax-calculator-guide",
+        url: "https://www.calquanta.com/blog/ultimate-estate-tax-calculator-guide",
     },
 };
 
@@ -59,7 +59,7 @@ export default function EstateTaxBlog() {
         datePublished: "2026-02-20",
         mainEntityOfPage: {
             "@type": "WebPage",
-            "@id": "https://calquanta.com/blog/ultimate-estate-tax-calculator-guide",
+            "@id": "https://www.calquanta.com/blog/ultimate-estate-tax-calculator-guide",
         },
     };
 

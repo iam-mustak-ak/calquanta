@@ -40,7 +40,7 @@ export const metadata: Metadata = {
         description:
             "From road trips to rocket launches, everything that moves follows the same mathematical laws. Deconstruct the formula for speed and master your journey.",
         type: "article",
-        url: "https://calquanta.com/blog/ultimate-speed-distance-time-guide",
+        url: "https://www.calquanta.com/blog/ultimate-speed-distance-time-guide",
     },
 };
 
@@ -59,7 +59,7 @@ export default function SpeedBlog() {
         datePublished: "2026-02-20",
         mainEntityOfPage: {
             "@type": "WebPage",
-            "@id": "https://calquanta.com/blog/ultimate-speed-distance-time-guide",
+            "@id": "https://www.calquanta.com/blog/ultimate-speed-distance-time-guide",
         },
     };
 

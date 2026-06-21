@@ -16,7 +16,7 @@ export const metadata: Metadata = {
         title: "CalQuanta Blog - Financial Wisdom for Everyone",
         description:
             "Read our latest articles on personal finance, investment strategies, and how to use our tools to build wealth.",
-        url: "https://calquanta.com/blog",
+        url: "https://www.calquanta.com/blog",
         type: "website",
     },
 };

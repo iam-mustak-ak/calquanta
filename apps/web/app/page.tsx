@@ -19,7 +19,7 @@ export const metadata: Metadata = {
         description:
             "Smart decisions start with precise tools. Explore our suite of universal calculators for finance, health, and more.",
         type: "website",
-        url: "https://calquanta.com",
+        url: "https://www.calquanta.com",
     },
 };
 
@@ -28,10 +28,10 @@ export default function Page() {
         "@context": "https://schema.org",
         "@type": "WebSite",
         name: "CalQuanta",
-        url: "https://calquanta.com",
+        url: "https://www.calquanta.com",
         potentialAction: {
             "@type": "SearchAction",
-            target: "https://calquanta.com/search?q={search_term_string}",
+            target: "https://www.calquanta.com/search?q={search_term_string}",
             "query-input": "required name=search_term_string",
         },
     };

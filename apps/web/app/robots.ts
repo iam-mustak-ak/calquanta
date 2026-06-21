@@ -1,7 +1,7 @@
 import { MetadataRoute } from "next";
 
 export default function robots(): MetadataRoute.Robots {
-    const baseUrl = "https://calquanta.com";
+    const baseUrl = "https://www.calquanta.com";
     return {
         rules: {
             userAgent: "*",

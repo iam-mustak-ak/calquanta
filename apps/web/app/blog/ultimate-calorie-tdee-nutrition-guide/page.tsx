@@ -38,7 +38,7 @@ export const metadata: Metadata = {
         description:
             "Stop guessing and start quantifying. Learn the science of energy expenditure and transform your body with data-driven nutrition.",
         type: "article",
-        url: "https://calquanta.com/blog/ultimate-calorie-tdee-nutrition-guide",
+        url: "https://www.calquanta.com/blog/ultimate-calorie-tdee-nutrition-guide",
     },
 };
 
@@ -57,7 +57,7 @@ export default function CalorieBlog() {
         datePublished: "2026-02-20",
         mainEntityOfPage: {
             "@type": "WebPage",
-            "@id": "https://calquanta.com/blog/ultimate-calorie-tdee-nutrition-guide",
+            "@id": "https://www.calquanta.com/blog/ultimate-calorie-tdee-nutrition-guide",
         },
     };
 

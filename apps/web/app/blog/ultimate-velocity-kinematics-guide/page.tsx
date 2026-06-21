@@ -35,7 +35,7 @@ export const metadata: Metadata = {
         description:
             "Deconstruct the laws of one-dimensional motion. From braking cars to orbital rockets, learn the math that governs velocity and acceleration.",
         type: "article",
-        url: "https://calquanta.com/blog/ultimate-velocity-kinematics-guide",
+        url: "https://www.calquanta.com/blog/ultimate-velocity-kinematics-guide",
     },
 };
 
@@ -54,7 +54,7 @@ export default function VelocityBlog() {
         datePublished: "2026-02-21",
         mainEntityOfPage: {
             "@type": "WebPage",
-            "@id": "https://calquanta.com/blog/ultimate-velocity-kinematics-guide",
+            "@id": "https://www.calquanta.com/blog/ultimate-velocity-kinematics-guide",
         },
     };
 

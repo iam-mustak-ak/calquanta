@@ -34,7 +34,7 @@ export const metadata: Metadata = {
         description:
             "Master the math behind GPA, understand grading scales, and discover proven strategies to raise your semester average.",
         type: "article",
-        url: "https://calquanta.com/blog/ultimate-gpa-calculator-guide",
+        url: "https://www.calquanta.com/blog/ultimate-gpa-calculator-guide",
     },
 };
 
@@ -53,7 +53,7 @@ export default function GpaCalculatorBlog() {
         datePublished: "2026-03-19",
         mainEntityOfPage: {
             "@type": "WebPage",
-            "@id": "https://calquanta.com/blog/ultimate-gpa-calculator-guide",
+            "@id": "https://www.calquanta.com/blog/ultimate-gpa-calculator-guide",
         },
     };
 

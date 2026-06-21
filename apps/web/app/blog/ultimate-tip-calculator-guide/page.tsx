@@ -35,7 +35,7 @@ export const metadata: Metadata = {
         description:
             "Master tipping etiquette for every occasion — restaurants, hotels, rideshares, and more. Plus the math to split bills fairly every time.",
         type: "article",
-        url: "https://calquanta.com/blog/ultimate-tip-calculator-guide",
+        url: "https://www.calquanta.com/blog/ultimate-tip-calculator-guide",
     },
 };
 
@@ -54,7 +54,7 @@ export default function TipCalculatorBlog() {
         datePublished: "2026-03-19",
         mainEntityOfPage: {
             "@type": "WebPage",
-            "@id": "https://calquanta.com/blog/ultimate-tip-calculator-guide",
+            "@id": "https://www.calquanta.com/blog/ultimate-tip-calculator-guide",
         },
     };
 

@@ -39,7 +39,7 @@ export const metadata: Metadata = {
         description:
             "Stop working for money and let your money work for you. Discover the mathematical force that powers the world's greatest fortunes.",
         type: "article",
-        url: "https://calquanta.com/blog/ultimate-compound-interest-guide",
+        url: "https://www.calquanta.com/blog/ultimate-compound-interest-guide",
     },
 };
 
@@ -58,7 +58,7 @@ export default function CompoundInterestBlog() {
         datePublished: "2026-02-20",
         mainEntityOfPage: {
             "@type": "WebPage",
-            "@id": "https://calquanta.com/blog/ultimate-compound-interest-guide",
+            "@id": "https://www.calquanta.com/blog/ultimate-compound-interest-guide",
         },
     };
 

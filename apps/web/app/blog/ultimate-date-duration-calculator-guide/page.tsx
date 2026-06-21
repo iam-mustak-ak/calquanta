@@ -36,7 +36,7 @@ export const metadata: Metadata = {
         description:
             "From project deadlines to life milestones, learn the science of measuring time precisely. Discover the tools and techniques for master-level time tracking.",
         type: "article",
-        url: "https://calquanta.com/blog/ultimate-date-duration-calculator-guide",
+        url: "https://www.calquanta.com/blog/ultimate-date-duration-calculator-guide",
     },
 };
 
@@ -55,7 +55,7 @@ export default function DateDurationBlog() {
         datePublished: "2026-02-20",
         mainEntityOfPage: {
             "@type": "WebPage",
-            "@id": "https://calquanta.com/blog/ultimate-date-duration-calculator-guide",
+            "@id": "https://www.calquanta.com/blog/ultimate-date-duration-calculator-guide",
         },
     };
 

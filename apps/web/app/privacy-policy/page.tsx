@@ -12,7 +12,7 @@ export const metadata: Metadata = {
         description:
             "We are committed to protecting your privacy. Read our detailed Privacy Policy.",
         type: "website",
-        url: "https://calquanta.com/privacy-policy",
+        url: "https://www.calquanta.com/privacy-policy",
     },
 };
 

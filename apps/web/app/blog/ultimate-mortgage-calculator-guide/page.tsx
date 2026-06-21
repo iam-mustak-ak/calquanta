@@ -42,7 +42,7 @@ export const metadata: Metadata = {
         description:
             "A home is your largest investment. Don't guess the numbers. Master the mathematics of PITI and equity growth with our comprehensive roadmap.",
         type: "article",
-        url: "https://calquanta.com/blog/ultimate-mortgage-calculator-guide",
+        url: "https://www.calquanta.com/blog/ultimate-mortgage-calculator-guide",
     },
 };
 
@@ -61,7 +61,7 @@ export default function MortgageBlog() {
         datePublished: "2026-02-20",
         mainEntityOfPage: {
             "@type": "WebPage",
-            "@id": "https://calquanta.com/blog/ultimate-mortgage-calculator-guide",
+            "@id": "https://www.calquanta.com/blog/ultimate-mortgage-calculator-guide",
         },
     };
 

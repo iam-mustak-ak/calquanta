@@ -36,7 +36,7 @@ export const metadata: Metadata = {
         description:
             "Stop guessing your car payments. Learn the math behind auto financing and drive away with the best possible deal.",
         type: "article",
-        url: "https://calquanta.com/blog/ultimate-auto-loan-estimator-guide",
+        url: "https://www.calquanta.com/blog/ultimate-auto-loan-estimator-guide",
     },
 };
 
@@ -55,7 +55,7 @@ export default function AutoLoanBlog() {
         datePublished: "2026-02-20",
         mainEntityOfPage: {
             "@type": "WebPage",
-            "@id": "https://calquanta.com/blog/ultimate-auto-loan-estimator-guide",
+            "@id": "https://www.calquanta.com/blog/ultimate-auto-loan-estimator-guide",
         },
     };
 

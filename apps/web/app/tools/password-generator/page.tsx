@@ -19,7 +19,7 @@ export default function PasswordGeneratorPage() {
         name: "Password Generator",
         description:
             "Generate cryptographically secure random passwords with custom length and character types. Runs entirely in your browser.",
-        url: "https://calquanta.com/tools/password-generator",
+        url: "https://www.calquanta.com/tools/password-generator",
         applicationCategory: "SecurityApplication",
         offers: {
             "@type": "Offer",

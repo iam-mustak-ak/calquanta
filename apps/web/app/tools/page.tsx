@@ -16,7 +16,7 @@ export const metadata: Metadata = {
         description:
             "Complete suite of professional calculators for every need.",
         type: "website",
-        url: "https://calquanta.com/tools",
+        url: "https://www.calquanta.com/tools",
     },
 };
 
@@ -33,19 +33,19 @@ export default function ToolsPage() {
                     "@type": "ListItem",
                     position: 1,
                     name: "Mortgage Calculator",
-                    url: "https://calquanta.com/tools/mortgage-calculator",
+                    url: "https://www.calquanta.com/tools/mortgage-calculator",
                 },
                 {
                     "@type": "ListItem",
                     position: 2,
                     name: "Auto Loan Estimator",
-                    url: "https://calquanta.com/tools/auto-loan-estimator",
+                    url: "https://www.calquanta.com/tools/auto-loan-estimator",
                 },
                 {
                     "@type": "ListItem",
                     position: 3,
                     name: "Compound Interest Calculator",
-                    url: "https://calquanta.com/tools/compound-interest-calculator",
+                    url: "https://www.calquanta.com/tools/compound-interest-calculator",
                 },
             ],
         },
