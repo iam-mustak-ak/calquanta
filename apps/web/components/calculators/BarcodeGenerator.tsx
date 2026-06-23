@@ -98,11 +98,14 @@ const DEFAULT_PRODUCT: ProductConfig = {
 
 export function BarcodeGenerator() {
     // Mode State
-    const [mode, setMode] = useState<"simple" | "product">("product");
+    const [mode, setMode] = useState<"simple" | "product">("simple");
     const [activeTab, setActiveTab] = useState<
         "generator" | "inventory" | "custom_fields"
     >("generator");
     const [simpleText, setSimpleText] = useState("CALQUANTA-128");
+    const [simpleLabelTitle, setSimpleLabelTitle] = useState("Custom Barcode Label");
+    const [simpleShowHeader, setSimpleShowHeader] = useState(true);
+    const [simpleShowFooter, setSimpleShowFooter] = useState(true);
 
     // Core States
     const [product, setProduct] = useState<ProductConfig>(DEFAULT_PRODUCT);
@@ -362,7 +365,7 @@ export function BarcodeGenerator() {
                     ? product
                     : {
                           ...DEFAULT_PRODUCT,
-                          name: `Simple Barcode (${barcodeValue})`,
+                          name: simpleLabelTitle || "Barcode Label",
                           sku: barcodeValue,
                           description: "Generated in Simple Mode",
                       },
@@ -397,6 +400,7 @@ export function BarcodeGenerator() {
         if (item.product.description === "Generated in Simple Mode") {
             setMode("simple");
             setSimpleText(item.product.sku);
+            setSimpleLabelTitle(item.product.name);
         } else {
             setMode("product");
             setProduct(item.product);
@@ -493,9 +497,21 @@ export function BarcodeGenerator() {
                 }
             } else {
                 // Simple Mode Header
-                ctx.font = "bold 18px sans-serif";
-                ctx.fillStyle = "#0f172a";
-                ctx.fillText("Barcode Label", 30, 50);
+                if (simpleShowHeader && simpleLabelTitle.trim()) {
+                    ctx.font = "bold 18px sans-serif";
+                    ctx.fillStyle = "#0f172a";
+                    let title = simpleLabelTitle;
+                    if (title.length > 38) title = title.substring(0, 35) + "...";
+                    ctx.fillText(title, 30, 50);
+
+                    // Divider line
+                    ctx.strokeStyle = "#f1f5f9";
+                    ctx.lineWidth = 1.5;
+                    ctx.beginPath();
+                    ctx.moveTo(30, 68);
+                    ctx.lineTo(570, 68);
+                    ctx.stroke();
+                }
             }
 
             // Draw Barcode Image
@@ -506,7 +522,20 @@ export function BarcodeGenerator() {
                     const bWidth = 440;
                     const bHeight = 160;
                     const x = (canvas.width - bWidth) / 2;
-                    const y = 110;
+                    let y = 110;
+                    
+                    const hasHeader = simpleShowHeader && simpleLabelTitle.trim();
+                    const hasFooter = simpleShowFooter;
+
+                    if (mode === "simple") {
+                        if (!hasHeader && !hasFooter) {
+                            y = (canvas.height - bHeight) / 2;
+                        } else if (!hasHeader && hasFooter) {
+                            y = 80;
+                        } else if (hasHeader && !hasFooter) {
+                            y = 140;
+                        }
+                    }
                     ctx.drawImage(img, x, y, bWidth, bHeight);
                     resolve();
                 };
@@ -561,11 +590,13 @@ export function BarcodeGenerator() {
                 }
             } else {
                 // Simple Mode SKU Text
-                ctx.font = "14px monospace";
-                ctx.fillStyle = "#4f46e5";
-                ctx.textAlign = "center";
-                ctx.fillText(barcodeValue, canvas.width / 2, 310);
-                ctx.textAlign = "left";
+                if (simpleShowFooter) {
+                    ctx.font = "14px monospace";
+                    ctx.fillStyle = "#4f46e5";
+                    ctx.textAlign = "center";
+                    ctx.fillText(barcodeValue, canvas.width / 2, 310);
+                    ctx.textAlign = "left";
+                }
             }
 
             // Trigger Download
@@ -639,15 +670,34 @@ export function BarcodeGenerator() {
                     doc.text(name, 5, 12);
                 }
             } else {
-                doc.setFont("helvetica", "bold");
-                doc.setFontSize(10);
-                doc.setTextColor(15, 23, 42);
-                doc.text("Barcode Label", 5, 9);
+                if (simpleShowHeader && simpleLabelTitle.trim()) {
+                    doc.setFont("helvetica", "bold");
+                    doc.setFontSize(10);
+                    doc.setTextColor(15, 23, 42);
+                    doc.text(simpleLabelTitle, 5, 9);
+
+                    // Divider line
+                    doc.setDrawColor(241, 245, 249);
+                    doc.setLineWidth(0.2);
+                    doc.line(5, 12, 75, 12);
+                }
             }
 
             // Draw Barcode Image (scaled to fit)
             // PDF size: width 80, height 50. Barcode: 70mm width, 22mm height
-            doc.addImage(barcodeUrl, "PNG", 5, 16, 70, 20);
+            let barcodeY = 16;
+            if (mode === "simple") {
+                const hasHeader = simpleShowHeader && simpleLabelTitle.trim();
+                const hasFooter = simpleShowFooter;
+                if (!hasHeader && !hasFooter) {
+                    barcodeY = (50 - 20) / 2; // 15
+                } else if (!hasHeader && hasFooter) {
+                    barcodeY = 11;
+                } else if (hasHeader && !hasFooter) {
+                    barcodeY = 20;
+                }
+            }
+            doc.addImage(barcodeUrl, "PNG", 5, barcodeY, 70, 20);
 
             // Footer Details
             if (mode === "product") {
@@ -690,10 +740,12 @@ export function BarcodeGenerator() {
                 }
             } else {
                 // Simple Mode text
-                doc.setFont("courier", "normal");
-                doc.setFontSize(8);
-                doc.setTextColor(79, 70, 229);
-                doc.text(barcodeValue, 40, 42, { align: "center" });
+                if (simpleShowFooter) {
+                    doc.setFont("courier", "normal");
+                    doc.setFontSize(8);
+                    doc.setTextColor(79, 70, 229);
+                    doc.text(barcodeValue, 40, 42, { align: "center" });
+                }
             }
 
             // Save Doc
@@ -752,33 +804,40 @@ export function BarcodeGenerator() {
                     </div>
 
                     {/* Mode Selector */}
-                    <div className="flex justify-center bg-slate-100 dark:bg-slate-800 p-1.5 rounded-xl border border-slate-200 dark:border-slate-700">
-                        <button
-                            onClick={() => {
-                                setMode("product");
-                                setError(null);
-                            }}
-                            className={`px-4 py-2 text-xs font-bold rounded-lg transition-all ${
-                                mode === "product"
-                                    ? "bg-white dark:bg-slate-700 text-[#4f46e5] dark:text-white shadow-sm"
-                                    : "text-slate-500 hover:text-slate-800 dark:hover:text-slate-300"
-                            }`}
-                        >
-                            Product Tag Mode
-                        </button>
-                        <button
-                            onClick={() => {
-                                setMode("simple");
-                                setError(null);
-                            }}
-                            className={`px-4 py-2 text-xs font-bold rounded-lg transition-all ${
-                                mode === "simple"
-                                    ? "bg-white dark:bg-slate-700 text-[#4f46e5] dark:text-white shadow-sm"
-                                    : "text-slate-500 hover:text-slate-800 dark:hover:text-slate-300"
-                            }`}
-                        >
-                            Simple Value Mode
-                        </button>
+                    <div className="flex flex-col items-center md:items-end gap-1.5">
+                        <div className="flex bg-slate-100 dark:bg-slate-800 p-1.5 rounded-xl border border-slate-200 dark:border-slate-700">
+                            <button
+                                onClick={() => {
+                                    setMode("simple");
+                                    setError(null);
+                                }}
+                                className={`px-4 py-2 text-xs font-bold rounded-lg transition-all ${
+                                    mode === "simple"
+                                        ? "bg-white dark:bg-slate-700 text-[#4f46e5] dark:text-white shadow-sm"
+                                        : "text-slate-500 hover:text-slate-800 dark:hover:text-slate-350"
+                                }`}
+                            >
+                                Simple Value Mode
+                            </button>
+                            <button
+                                onClick={() => {
+                                    setMode("product");
+                                    setError(null);
+                                }}
+                                className={`px-4 py-2 text-xs font-bold rounded-lg transition-all ${
+                                    mode === "product"
+                                        ? "bg-white dark:bg-slate-700 text-[#4f46e5] dark:text-white shadow-sm"
+                                        : "text-slate-500 hover:text-slate-800 dark:hover:text-slate-350"
+                                }`}
+                            >
+                                Product Tag Mode
+                            </button>
+                        </div>
+                        <span className="text-[10px] text-slate-400 dark:text-slate-500 font-semibold italic text-center md:text-right">
+                            {mode === "simple"
+                                ? "Generates a clean label with only the barcode and a custom title"
+                                : "Generates a retail/inventory tag with pricing, brand, and custom fields"}
+                        </span>
                     </div>
                 </div>
             </header>
@@ -833,7 +892,7 @@ export function BarcodeGenerator() {
                             <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800 space-y-5">
                                 <h2 className="text-lg font-bold text-slate-900 dark:text-white border-b border-slate-100 dark:border-slate-800 pb-3 flex items-center gap-2">
                                     <Barcode className="w-5 h-5 text-[#4f46e5]" />
-                                    1. Barcode Setup
+                                    Barcode Details
                                 </h2>
 
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -880,22 +939,68 @@ export function BarcodeGenerator() {
                                     </div>
 
                                     {mode === "simple" ? (
-                                        <div className="space-y-2">
-                                            <label className="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest">
-                                                Barcode Value
-                                            </label>
-                                            <input
-                                                type="text"
-                                                value={simpleText}
-                                                onChange={(e) =>
-                                                    setSimpleText(
-                                                        e.target.value,
-                                                    )
-                                                }
-                                                placeholder="Enter barcode string..."
-                                                className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800 border-none rounded-xl text-slate-900 dark:text-white outline-none font-bold focus:ring-2 focus:ring-brand"
-                                            />
-                                        </div>
+                                        <>
+                                            <div className="space-y-2">
+                                                <label className="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest">
+                                                    Barcode Value
+                                                </label>
+                                                <input
+                                                    type="text"
+                                                    value={simpleText}
+                                                    onChange={(e) =>
+                                                        setSimpleText(
+                                                            e.target.value,
+                                                        )
+                                                    }
+                                                    placeholder="Enter barcode string..."
+                                                    className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800 border-none rounded-xl text-slate-900 dark:text-white outline-none font-bold focus:ring-2 focus:ring-brand"
+                                                />
+                                            </div>
+                                            <div className="space-y-2 md:col-span-2">
+                                                <label className="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest">
+                                                    Label Title / Header (Printed on Label)
+                                                </label>
+                                                <input
+                                                    type="text"
+                                                    value={simpleLabelTitle}
+                                                    onChange={(e) =>
+                                                        setSimpleLabelTitle(
+                                                            e.target.value,
+                                                        )
+                                                    }
+                                                    placeholder="e.g. Asset Tag, Price Tag, Custom Label (leave blank to hide)..."
+                                                    className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800 border-none rounded-xl text-slate-900 dark:text-white outline-none font-bold focus:ring-2 focus:ring-brand"
+                                                />
+                                            </div>
+                                            <div className="flex flex-col sm:flex-row gap-4 md:col-span-2 pt-1">
+                                                <label className="flex items-center gap-2 text-xs font-bold text-slate-700 dark:text-slate-355 cursor-pointer select-none">
+                                                    <input
+                                                        type="checkbox"
+                                                        checked={simpleShowHeader}
+                                                        onChange={(e) =>
+                                                            setSimpleShowHeader(
+                                                                e.target.checked,
+                                                            )
+                                                        }
+                                                        className="w-4 h-4 rounded text-[#4f46e5] accent-[#4f46e5] cursor-pointer"
+                                                    />
+                                                    Show Title on Label
+                                                </label>
+                                                <label className="flex items-center gap-2 text-xs font-bold text-slate-700 dark:text-slate-355 cursor-pointer select-none">
+                                                    <input
+                                                        type="checkbox"
+                                                        checked={simpleShowFooter}
+                                                        onChange={(e) =>
+                                                            setSimpleShowFooter(
+                                                                e.target.checked,
+                                                            )
+                                                        }
+                                                        className="w-4 h-4 rounded text-[#4f46e5] accent-[#4f46e5] cursor-pointer"
+                                                    />
+                                                    Show Value Text below Barcode
+                                                </label>
+                                            </div>
+                                        </>
                                     ) : (
                                         <div className="space-y-2">
                                             <label className="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest">
@@ -930,7 +1035,7 @@ export function BarcodeGenerator() {
                                 <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800 space-y-5">
                                     <h2 className="text-lg font-bold text-slate-900 dark:text-white border-b border-slate-100 dark:border-slate-800 pb-3 flex items-center gap-2">
                                         <Sparkles className="w-5 h-5 text-[#4f46e5]" />
-                                        2. Product Information
+                                        Product Information
                                     </h2>
 
                                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -1179,7 +1284,7 @@ export function BarcodeGenerator() {
                             <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800 space-y-5">
                                 <h2 className="text-lg font-bold text-slate-900 dark:text-white border-b border-slate-100 dark:border-slate-800 pb-3 flex items-center gap-2">
                                     <Sliders className="w-5 h-5 text-[#4f46e5]" />
-                                    3. Barcode Styling Customization
+                                    Design & Styling
                                 </h2>
 
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -1746,9 +1851,9 @@ export function BarcodeGenerator() {
                                     )}
 
                                 {/* Simple Mode Title */}
-                                {mode === "simple" && (
-                                    <h3 className="font-extrabold text-slate-900 dark:text-white text-sm border-b pb-2 print:text-slate-900 print:text-[10px]">
-                                        Custom Barcode Label
+                                {mode === "simple" && simpleShowHeader && simpleLabelTitle.trim() && (
+                                    <h3 className="font-extrabold text-slate-900 dark:text-white text-sm border-b border-slate-100 dark:border-slate-800/80 pb-2 print:text-slate-900 print:text-[10px] truncate">
+                                        {simpleLabelTitle}
                                     </h3>
                                 )}
 
@@ -1831,7 +1936,7 @@ export function BarcodeGenerator() {
                                                 </div>
                                             )}
                                     </div>
-                                ) : (
+                                ) : simpleShowFooter ? (
                                     <>
                                         <div className="text-center pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-center gap-1.5 print:hidden">
                                             <span
@@ -1858,7 +1963,7 @@ export function BarcodeGenerator() {
                                             </span>
                                         </div>
                                     </>
-                                )}
+                                ) : null}
                             </div>
                         </div>
 

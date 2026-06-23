@@ -244,6 +244,15 @@ export const toolsData: Tool[] = [
         category: "Fitness",
         href: "/tools/body-fat-calculator",
     },
+    {
+        title: "Ideal Weight Calculator",
+        description:
+            "Calculate your ideal body weight based on popular medical formulas and your body frame size.",
+        icon: Scale,
+        domain: "Health & Fitness",
+        category: "Fitness",
+        href: "/tools/ideal-weight-calculator",
+    },
 
     {
         title: "GPA Calculator",
