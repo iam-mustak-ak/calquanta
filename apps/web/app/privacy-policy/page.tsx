@@ -7,6 +7,9 @@ export const metadata: Metadata = {
     title: "Privacy Policy | CalQuanta",
     description:
         "Learn how CalQuanta collects, uses, and protects your personal information. Read our Privacy Policy.",
+    alternates: {
+        canonical: "/privacy-policy",
+    },
     openGraph: {
         title: "Privacy Policy - CalQuanta",
         description:

@@ -7,6 +7,9 @@ export const metadata: Metadata = {
     title: "Terms of Service | CalQuanta",
     description:
         "Read CalQuanta's Terms of Service. Understand the rules and regulations for using our financial calculators and tools.",
+    alternates: {
+        canonical: "/terms-of-service",
+    },
     openGraph: {
         title: "Terms of Service - CalQuanta",
         description:

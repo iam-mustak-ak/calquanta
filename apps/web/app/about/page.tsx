@@ -8,6 +8,9 @@ export const metadata: Metadata = {
     title: "About Us | CalQuanta",
     description:
         "Learn about CalQuanta's mission to provide professional-grade financial tools for everyone. Meet our team and discover our values.",
+    alternates: {
+        canonical: "/about",
+    },
     openGraph: {
         title: "About CalQuanta - Empowering Financial Decisions",
         description:
