@@ -314,7 +314,7 @@ export function BinaryConverter() {
                                         )}
                                     </div>
                                 </div>
-                                <div className="w-full px-4 py-3 bg-slate-100 dark:bg-slate-950/50 rounded-lg text-slate-700 dark:text-slate-300 font-mono font-bold break-all border border-slate-200 dark:border-slate-800 min-h-[50px] flex items-center">
+                                <div className="w-full px-4 py-3 bg-slate-100 dark:bg-slate-950/50 rounded-lg text-slate-700 dark:text-slate-300 font-mono font-bold break-all border border-slate-200 dark:border-slate-800 min-h-12.5 flex items-center">
                                     {numberOutput || (
                                         <span className="text-slate-400 italic font-normal">
                                             Result...

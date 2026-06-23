@@ -29,7 +29,9 @@ import {
     Wallet,
     Wifi,
     QrCode,
+    Barcode,
 } from "lucide-react";
+
 
 export type ToolDomain =
     | "Personal Finance"
@@ -385,4 +387,15 @@ export const toolsData: Tool[] = [
         href: "/tools/qr-code-generator",
         rating: true,
     },
+    {
+        title: "Barcode Generator",
+        description:
+            "Generate modern, customizable barcode labels for products, business, or inventory. Support custom fields and local storage.",
+        icon: Barcode,
+        domain: "Technology",
+        category: "Security",
+        href: "/tools/barcode-generator",
+        rating: true,
+    },
 ];
+
