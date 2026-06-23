@@ -310,4 +310,44 @@ export const blogPosts: BlogPost[] = [
         category: "Technology",
         readTime: "14 min read",
     },
+    {
+        title: "The Ultimate Guide to QR Code Design: How to Customize QR Codes for Your Brand",
+        description:
+            "Learn how to design high-scanning, beautiful, and customizable QR codes with custom logos, colors, gradients, and shapes to maximize brand recognition and user trust.",
+        slug: "ultimate-guide-qr-code-design-branding",
+        date: "2026-06-23",
+        author: "CalQuanta Team",
+        category: "Technology",
+        readTime: "12 min read",
+    },
+    {
+        title: "Static vs. Dynamic QR Codes: Which Should You Use for Your Business?",
+        description:
+            "Discover the key differences between static and dynamic QR codes, including costs, security, lifetimes, and redirect risks, to choose the perfect option for your brand.",
+        slug: "static-vs-dynamic-qr-codes-business-guide",
+        date: "2026-06-23",
+        author: "CalQuanta Team",
+        category: "Business Strategy",
+        readTime: "10 min read",
+    },
+    {
+        title: "QR Code Best Practices: How to Ensure Your QR Codes Scan Every Time",
+        description:
+            "Ensure 100% scanning success with this QR code layout, contrast, sizing, print, and density guide. Learn the 10:1 distance rule and troubleshooting tips.",
+        slug: "qr-code-best-practices-scanning-guide",
+        date: "2026-06-23",
+        author: "CalQuanta Team",
+        category: "Technology",
+        readTime: "9 min read",
+    },
+    {
+        title: "How to Create a QR Code for Your Business: A Step-by-Step Guide",
+        description:
+            "A complete step-by-step walkthrough on how to generate, style, and download a custom branded QR code with your logo for marketing, packaging, and business cards.",
+        slug: "how-to-create-qr-code-business-guide",
+        date: "2026-06-23",
+        author: "CalQuanta Team",
+        category: "Business Strategy",
+        readTime: "8 min read",
+    },
 ];
