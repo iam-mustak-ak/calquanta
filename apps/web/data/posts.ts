@@ -380,4 +380,35 @@ export const blogPosts: BlogPost[] = [
         category: "Business Strategy",
         readTime: "8 min read",
     },
+    {
+        title: "The Ultimate Guide to Ideal Body Weight: Formulas, Frame Sizes, and Healthy Targets",
+        description:
+            "Learn how ideal body weight is calculated using Devine, Robinson, Miller, and Hamwi formulas. Discover how skeletal frame size affects your healthy target weight.",
+        slug: "ultimate-guide-ideal-body-weight-formulas",
+        date: "2026-06-24",
+        author: "CalQuanta Team",
+        category: "Health & Fitness",
+        readTime: "11 min read",
+    },
+    {
+        title: "Ideal Body Weight vs. BMI: Which Health Metric Actually Matters?",
+        description:
+            "Compare Ideal Body Weight (IBW) formulas against Body Mass Index (BMI). Learn the history, differences, clinical limitations, and how to use both for a complete fitness picture.",
+        slug: "ideal-body-weight-vs-healthy-bmi-comparison",
+        date: "2026-06-24",
+        author: "CalQuanta Team",
+        category: "Health & Fitness",
+        readTime: "12 min read",
+    },
+    {
+        title: "How to Determine Your Body Frame Size: The Science of Skeletal Structure",
+        description:
+            "Discover how to calculate your body frame size using the height-to-wrist ratio. Learn how skeletal structure affects your ideal weight targets and metabolic health.",
+        slug: "why-body-frame-size-matters-ideal-weight-wrist",
+        date: "2026-06-24",
+        author: "CalQuanta Team",
+        category: "Health & Fitness",
+        readTime: "10 min read",
+    },
 ];
+
