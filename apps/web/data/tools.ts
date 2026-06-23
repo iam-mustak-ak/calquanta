@@ -28,6 +28,7 @@ import {
     TrendingUp,
     Wallet,
     Wifi,
+    QrCode,
 } from "lucide-react";
 
 export type ToolDomain =
@@ -372,6 +373,16 @@ export const toolsData: Tool[] = [
         domain: "Technology",
         category: "Security",
         href: "/tools/password-generator",
+        rating: true,
+    },
+    {
+        title: "QR Code Generator",
+        description:
+            "Create modern, customizable QR codes with custom colors, templates, and your own logo.",
+        icon: QrCode,
+        domain: "Technology",
+        category: "Security",
+        href: "/tools/qr-code-generator",
         rating: true,
     },
 ];

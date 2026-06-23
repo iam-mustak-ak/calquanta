@@ -506,7 +506,7 @@ export function Retirement401kCalculator() {
 
                 {/* Right Panel: Chart & Table */}
                 <div className="lg:col-span-8 space-y-8">
-                    <div className="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-brand/10 p-6 md:p-8 h-[400px]">
+                    <div className="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-brand/10 p-6 md:p-8 h-100">
                         <h3 className="font-bold text-slate-900 dark:text-white mb-4">
                             Balance Projections
                         </h3>
