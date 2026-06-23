@@ -350,4 +350,34 @@ export const blogPosts: BlogPost[] = [
         category: "Business Strategy",
         readTime: "8 min read",
     },
+    {
+        title: "The Ultimate Guide to Barcode Symbologies: CODE128, EAN-13, and Beyond",
+        description:
+            "Master the difference between major barcode formats like CODE128, EAN-13, UPC-A, and CODE39. Learn when to use each symbology for retail, warehouse logistics, and tracking.",
+        slug: "ultimate-guide-barcode-symbologies-retail-logistics",
+        date: "2026-06-24",
+        author: "CalQuanta Team",
+        category: "Technology",
+        readTime: "10 min read",
+    },
+    {
+        title: "How to Design and Print Custom Barcode Labels for Inventory Management",
+        description:
+            "Follow our step-by-step guide to design, format, and print customized barcode tags. Learn how to use brand headers, custom price tags, and direct print layouts.",
+        slug: "how-to-design-print-custom-barcode-labels-inventory",
+        date: "2026-06-24",
+        author: "CalQuanta Team",
+        category: "Business Strategy",
+        readTime: "9 min read",
+    },
+    {
+        title: "Streamlining Small Business Logistics with Custom Fields in Barcode Labels",
+        description:
+            "Discover how custom barcode field tagging (like expiry dates and bin locations) can optimize your small business inventory database without expensive server-side software.",
+        slug: "importance-custom-fields-product-barcode-tagging-business",
+        date: "2026-06-24",
+        author: "CalQuanta Team",
+        category: "Business Strategy",
+        readTime: "8 min read",
+    },
 ];
