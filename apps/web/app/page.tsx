@@ -6,7 +6,6 @@ import { HeroSection } from "@/components/landing/HeroSection";
 import { HowItWorks } from "@/components/landing/HowItWorks";
 import { PopularTools } from "@/components/landing/PopularTools";
 import { TrustStats } from "@/components/landing/TrustStats";
-import { AdsterraResponsive } from "@/components/ads/AdsterraResponsive";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
