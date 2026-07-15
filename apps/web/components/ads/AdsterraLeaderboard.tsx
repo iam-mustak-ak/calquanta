@@ -29,6 +29,7 @@ export function AdsterraLeaderboard({ className }: AdsterraLeaderboardProps) {
                     style={{ border: "none", overflow: "hidden" }}
                     scrolling="no"
                     title="Advertisement"
+                    loading="lazy"
                 />
             </div>
         </div>

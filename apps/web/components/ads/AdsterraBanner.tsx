@@ -29,6 +29,7 @@ export function AdsterraBanner({ className }: AdsterraBannerProps) {
                     style={{ border: "none", overflow: "hidden" }}
                     scrolling="no"
                     title="Advertisement"
+                    loading="lazy"
                 />
             </div>
         </div>
