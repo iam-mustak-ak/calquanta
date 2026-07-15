@@ -1,3 +1,4 @@
+import { AdsterraResponsive } from "@/components/ads/AdsterraResponsive";
 import { Footer } from "@/components/landing/Footer";
 import { Header } from "@/components/landing/Header";
 import { Metadata } from "next";
@@ -33,6 +34,10 @@ export default function TermsOfServicePage() {
                 >
                     Last Updated: March 20, 2026
                 </p>
+
+                <div className="max-w-4xl mx-auto px-6">
+                    <AdsterraResponsive />
+                </div>
 
                 <div className="prose prose-slate dark:prose-invert max-w-none space-y-12">
                     <section>
@@ -159,6 +164,9 @@ export default function TermsOfServicePage() {
                     </section>
                 </div>
             </main>
+            <div className="max-w-4xl mx-auto px-6">
+                <AdsterraResponsive />
+            </div>
             <Footer />
         </div>
     );

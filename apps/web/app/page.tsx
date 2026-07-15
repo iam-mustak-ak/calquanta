@@ -1,3 +1,4 @@
+import { AdsterraResponsive } from "@/components/ads/AdsterraResponsive";
 import { FAQSection } from "@/components/landing/FAQSection";
 import { Footer } from "@/components/landing/Footer";
 import { Header } from "@/components/landing/Header";
@@ -5,6 +6,7 @@ import { HeroSection } from "@/components/landing/HeroSection";
 import { HowItWorks } from "@/components/landing/HowItWorks";
 import { PopularTools } from "@/components/landing/PopularTools";
 import { TrustStats } from "@/components/landing/TrustStats";
+import { AdsterraResponsive } from "@/components/ads/AdsterraResponsive";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -46,9 +48,17 @@ export default function Page() {
             <main>
                 <HeroSection />
                 <TrustStats />
+                <div className="max-w-4xl mx-auto px-6">
+                    <AdsterraResponsive />
+                </div>
                 <PopularTools />
-
+                <div className="max-w-4xl mx-auto px-6">
+                    <AdsterraResponsive />
+                </div>
                 <HowItWorks />
+                <div className="max-w-4xl mx-auto px-6">
+                    <AdsterraResponsive />
+                </div>
                 <FAQSection />
             </main>
             <Footer />

@@ -1,3 +1,4 @@
+import { AdsterraResponsive } from "@/components/ads/AdsterraResponsive";
 import { TimeCalculator } from "@/components/calculators/TimeCalculator";
 import { TimeCalculatorContent } from "@/components/calculators/TimeCalculatorContent";
 import { Footer } from "@/components/landing/Footer";
@@ -39,6 +40,7 @@ export default function TimeCalculatorPage() {
 
                 <TimeCalculatorContent />
             </main>
+            <div className="max-w-4xl mx-auto px-6 mb-8"><AdsterraResponsive /></div>
             <Footer />
         </div>
     );

@@ -1,4 +1,4 @@
-import { AdUnit } from "@/components/ads/AdUnit";
+import { AdsterraResponsive } from "@/components/ads/AdsterraResponsive";
 import { DateDurationCalculator } from "@/components/calculators/DateDurationCalculator";
 import { DateDurationContent } from "@/components/calculators/DateDurationContent";
 import { Footer } from "@/components/landing/Footer";
@@ -20,11 +20,15 @@ export default function Page() {
             <main className="flex-1">
                 <DateDurationCalculator />
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-                    <AdUnit slot="tools-generic" />
+                    <AdsterraResponsive />
                     <RelatedTools currentPath="/tools/date-duration-calculator" />
                 </div>
                 <DateDurationContent />
             </main>
+            <div className="max-w-4xl mx-auto px-6">
+                <AdsterraResponsive />
+            </div>
+            <div className="max-w-4xl mx-auto px-6 mb-8"><AdsterraResponsive /></div>
             <Footer />
         </div>
     );

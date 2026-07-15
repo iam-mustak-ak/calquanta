@@ -1,3 +1,4 @@
+import { AdsterraResponsive } from "@/components/ads/AdsterraResponsive";
 import { Footer } from "@/components/landing/Footer";
 import { Header } from "@/components/landing/Header";
 import { ArrowLeft, Compass, FileQuestion } from "lucide-react";
@@ -64,6 +65,10 @@ export default function NotFound() {
                     </div>
                 </div>
             </main>
+
+            <div className="max-w-4xl mx-auto px-6">
+                <AdsterraResponsive />
+            </div>
 
             <Footer />
         </div>

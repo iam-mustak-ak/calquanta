@@ -1,4 +1,4 @@
-import { AdUnit } from "@/components/ads/AdUnit";
+import { AdsterraResponsive } from "@/components/ads/AdsterraResponsive";
 import { AgeCalculator } from "@/components/calculators/AgeCalculator";
 import { AgeCalculatorContent } from "@/components/calculators/AgeCalculatorContent";
 import { Footer } from "@/components/landing/Footer";
@@ -20,11 +20,15 @@ export default function AgeCalculatorPage() {
             <main className="flex-1">
                 <AgeCalculator />
                 <div className="max-w-4xl mx-auto px-6 mt-12">
-                    <AdUnit slot="tools-generic" />
+                    <AdsterraResponsive />
                 </div>
                 <RelatedTools currentPath="/tools/age-calculator" />
                 <AgeCalculatorContent />
             </main>
+            <div className="max-w-4xl mx-auto px-6">
+                <AdsterraResponsive />
+            </div>
+            <div className="max-w-4xl mx-auto px-6 mb-8"><AdsterraResponsive /></div>
             <Footer />
         </div>
     );

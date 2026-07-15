@@ -1,4 +1,4 @@
-import { AdUnit } from "@/components/ads/AdUnit";
+import { AdsterraResponsive } from "@/components/ads/AdsterraResponsive";
 import { BarcodeGenerator } from "@/components/calculators/BarcodeGenerator";
 import { BarcodeGeneratorContent } from "@/components/calculators/BarcodeGeneratorContent";
 import { Footer } from "@/components/landing/Footer";
@@ -39,13 +39,17 @@ export default function BarcodeGeneratorPage() {
                 <BarcodeGenerator />
 
                 <div className="max-w-4xl mx-auto px-6 mt-12 print:hidden">
-                    <AdUnit slot="tools-generic" />
+                    <AdsterraResponsive />
                 </div>
 
                 <RelatedTools currentPath="/tools/barcode-generator" />
 
                 <BarcodeGeneratorContent />
             </main>
+            <div className="max-w-4xl mx-auto px-6">
+                <AdsterraResponsive />
+            </div>
+            <div className="max-w-4xl mx-auto px-6 mb-8"><AdsterraResponsive /></div>
             <Footer />
         </div>
     );

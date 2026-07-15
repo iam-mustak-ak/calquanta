@@ -1,9 +1,13 @@
 import { Calculator } from "lucide-react";
 import Link from "next/link";
+import { AdsterraResponsive } from "@/components/ads/AdsterraResponsive";
 
 export function Footer() {
     return (
         <footer className="bg-white dark:bg-bg-dark border-t border-[#e7edf3] dark:border-white/5 py-16 px-6">
+            <div className="max-w-4xl mx-auto px-6 mb-12">
+                <AdsterraResponsive />
+            </div>
             <div className="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-12">
                 <div className="col-span-2">
                     <Link href="/" className="flex items-center gap-3 mb-6">

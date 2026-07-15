@@ -1,4 +1,4 @@
-import { AdUnit } from "@/components/ads/AdUnit";
+import { AdsterraResponsive } from "@/components/ads/AdsterraResponsive";
 import { RothIraCalculator } from "@/components/calculators/RothIraCalculator";
 import { RothIraCalculatorContent } from "@/components/calculators/RothIraCalculatorContent";
 import { Footer } from "@/components/landing/Footer";
@@ -21,13 +21,17 @@ export default function RothIraCalculatorPage() {
                 <RothIraCalculator />
 
                 <div className="max-w-4xl mx-auto px-6 mt-12 print:hidden">
-                    <AdUnit slot="tools-generic" />
+                    <AdsterraResponsive />
                 </div>
 
                 <RelatedTools currentPath="/tools/roth-ira-calculator" />
 
                 <RothIraCalculatorContent />
             </main>
+            <div className="max-w-4xl mx-auto px-6">
+                <AdsterraResponsive />
+            </div>
+            <div className="max-w-4xl mx-auto px-6 mb-8"><AdsterraResponsive /></div>
             <Footer />
         </div>
     );

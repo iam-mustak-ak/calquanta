@@ -1,4 +1,4 @@
-import { AdUnit } from "@/components/ads/AdUnit";
+import { AdsterraResponsive } from "@/components/ads/AdsterraResponsive";
 import { TemperatureCalculator } from "@/components/calculators/TemperatureCalculator";
 import { TemperatureCalculatorContent } from "@/components/calculators/TemperatureCalculatorContent";
 import { Footer } from "@/components/landing/Footer";
@@ -21,13 +21,17 @@ export default function TemperatureCalculatorPage() {
                 <TemperatureCalculator />
 
                 <div className="max-w-4xl mx-auto px-6 mt-12 print:hidden">
-                    <AdUnit slot="tools-generic" />
+                    <AdsterraResponsive />
                 </div>
 
                 <RelatedTools currentPath="/tools/temperature-calculator" />
 
                 <TemperatureCalculatorContent />
             </main>
+            <div className="max-w-4xl mx-auto px-6">
+                <AdsterraResponsive />
+            </div>
+            <div className="max-w-4xl mx-auto px-6 mb-8"><AdsterraResponsive /></div>
             <Footer />
         </div>
     );

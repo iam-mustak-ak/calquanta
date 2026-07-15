@@ -1,3 +1,4 @@
+import { AdsterraResponsive } from "@/components/ads/AdsterraResponsive";
 import { Footer } from "@/components/landing/Footer";
 import { Header } from "@/components/landing/Header";
 import { Clock, Hourglass, Milestone, Star, Zap } from "lucide-react";
@@ -55,6 +56,7 @@ export default function AgeCalculatorBlog() {
             />
             <Header />
             <main className="flex-1">
+                <div className="max-w-4xl mx-auto px-6 pt-8"><AdsterraResponsive /></div>
                 <article className="max-w-4xl mx-auto px-6 py-16 md:py-24">
                     {/* Hero Section */}
                     <header className="mb-12 text-center">
@@ -648,6 +650,7 @@ export default function AgeCalculatorBlog() {
                         </div>
                     </footer>
                 </article>
+                <div className="max-w-4xl mx-auto px-6 pb-8"><AdsterraResponsive /></div>
             </main>
             <Footer />
         </div>

@@ -1,3 +1,4 @@
+import { AdsterraResponsive } from "@/components/ads/AdsterraResponsive";
 import { Footer } from "@/components/landing/Footer";
 import { Header } from "@/components/landing/Header";
 import { ToolsBrowser } from "@/components/tools/ToolsBrowser";
@@ -59,6 +60,9 @@ export default function ToolsPage() {
             />
             <Header />
             {/* Search Bar Removed */}
+            <div className="max-w-4xl mx-auto px-6">
+                <AdsterraResponsive />
+            </div>
 
             <Suspense
                 fallback={
@@ -67,6 +71,9 @@ export default function ToolsPage() {
             >
                 <ToolsBrowser />
             </Suspense>
+            <div className="max-w-4xl mx-auto px-6 mb-8">
+                <AdsterraResponsive />
+            </div>
             <Footer />
         </div>
     );

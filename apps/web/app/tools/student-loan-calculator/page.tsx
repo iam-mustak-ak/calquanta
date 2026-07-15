@@ -1,3 +1,4 @@
+import { AdsterraResponsive } from "@/components/ads/AdsterraResponsive";
 import { StudentLoanCalculator } from "@/components/calculators/StudentLoanCalculator";
 import { StudentLoanCalculatorContent } from "@/components/calculators/StudentLoanCalculatorContent";
 import { Footer } from "@/components/landing/Footer";
@@ -44,6 +45,7 @@ export default function StudentLoanCalculatorPage() {
                 </div>
                 <StudentLoanCalculatorContent />
             </main>
+            <div className="max-w-4xl mx-auto px-6 mb-8"><AdsterraResponsive /></div>
             <Footer />
         </div>
     );

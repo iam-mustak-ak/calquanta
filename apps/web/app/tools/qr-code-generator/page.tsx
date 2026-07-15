@@ -1,4 +1,4 @@
-import { AdUnit } from "@/components/ads/AdUnit";
+import { AdsterraResponsive } from "@/components/ads/AdsterraResponsive";
 import { QrCodeGenerator } from "@/components/calculators/QrCodeGenerator";
 import { QrCodeGeneratorContent } from "@/components/calculators/QrCodeGeneratorContent";
 import { Footer } from "@/components/landing/Footer";
@@ -39,13 +39,17 @@ export default function QrCodeGeneratorPage() {
                 <QrCodeGenerator />
 
                 <div className="max-w-4xl mx-auto px-6 mt-12 print:hidden">
-                    <AdUnit slot="tools-generic" />
+                    <AdsterraResponsive />
                 </div>
 
                 <RelatedTools currentPath="/tools/qr-code-generator" />
 
                 <QrCodeGeneratorContent />
             </main>
+            <div className="max-w-4xl mx-auto px-6">
+                <AdsterraResponsive />
+            </div>
+            <div className="max-w-4xl mx-auto px-6 mb-8"><AdsterraResponsive /></div>
             <Footer />
         </div>
     );

@@ -1,3 +1,4 @@
+import { AdsterraResponsive } from "@/components/ads/AdsterraResponsive";
 import { EmergencyFundCalculator } from "@/components/calculators/EmergencyFundCalculator";
 import { EmergencyFundCalculatorContent } from "@/components/calculators/EmergencyFundCalculatorContent";
 import { Footer } from "@/components/landing/Footer";
@@ -52,6 +53,7 @@ export default function EmergencyFundCalculatorPage() {
                 <EmergencyFundCalculatorContent />
             </main>
             <div className="print:hidden">
+                <div className="max-w-4xl mx-auto px-6 mb-8"><AdsterraResponsive /></div>
                 <Footer />
             </div>
         </div>

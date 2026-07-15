@@ -1,3 +1,4 @@
+import { AdsterraResponsive } from "@/components/ads/AdsterraResponsive";
 import { EstateTaxCalculator } from "@/components/calculators/EstateTaxCalculator";
 import { EstateTaxCalculatorContent } from "@/components/calculators/EstateTaxCalculatorContent";
 import { Footer } from "@/components/landing/Footer";
@@ -53,6 +54,7 @@ export default function EstateTaxCalculatorPage() {
                 <EstateTaxCalculatorContent />
             </main>
             <div className="print:hidden">
+                <div className="max-w-4xl mx-auto px-6 mb-8"><AdsterraResponsive /></div>
                 <Footer />
             </div>
         </div>

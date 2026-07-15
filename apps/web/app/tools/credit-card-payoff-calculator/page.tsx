@@ -3,6 +3,7 @@ import { CreditCardPayoffCalculatorContent } from "@/components/calculators/Cred
 import { Footer } from "@/components/landing/Footer";
 import { Header } from "@/components/landing/Header";
 import { RelatedTools } from "@/components/tools/RelatedTools";
+import { AdsterraResponsive } from "@/components/ads/AdsterraResponsive";
 import { Metadata } from "next";
 import { toolsData } from "@/data/tools";
 import { getBaseSeoTags, generateSecureJsonLdSchema } from "@/data/seo";
@@ -19,10 +20,18 @@ export default function CreditCardPayoffCalculatorPage() {
             <main className="flex-1">
                 <CreditCardPayoffCalculator />
 
+                <div className="max-w-4xl mx-auto px-6">
+                    <AdsterraResponsive />
+                </div>
+
                 <RelatedTools currentPath="/tools/credit-card-payoff-calculator" />
 
                 <CreditCardPayoffCalculatorContent />
             </main>
+            <div className="max-w-4xl mx-auto px-6">
+                <AdsterraResponsive />
+            </div>
+            <div className="max-w-4xl mx-auto px-6 mb-8"><AdsterraResponsive /></div>
             <Footer />
         </div>
     );

@@ -1,3 +1,4 @@
+import { AdsterraResponsive } from "@/components/ads/AdsterraResponsive";
 import { IpSubnetCalculator } from "@/components/calculators/IpSubnetCalculator";
 import { IpSubnetCalculatorContent } from "@/components/calculators/IpSubnetCalculatorContent";
 import { Footer } from "@/components/landing/Footer";
@@ -25,6 +26,7 @@ export default function IpSubnetCalculatorPage() {
 
                 <IpSubnetCalculatorContent />
             </main>
+            <div className="max-w-4xl mx-auto px-6 mb-8"><AdsterraResponsive /></div>
             <Footer />
         </div>
     );

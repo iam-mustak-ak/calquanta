@@ -1,4 +1,4 @@
-import { AdUnit } from "@/components/ads/AdUnit";
+import { AdsterraResponsive } from "@/components/ads/AdsterraResponsive";
 import { CronJobScheduler } from "@/components/calculators/CronJobScheduler";
 import { CronJobSchedulerContent } from "@/components/calculators/CronJobSchedulerContent";
 import { Footer } from "@/components/landing/Footer";
@@ -40,13 +40,17 @@ export default function CronJobSchedulerPage() {
                 <CronJobScheduler />
 
                 <div className="max-w-4xl mx-auto px-6 mt-12 print:hidden">
-                    <AdUnit slot="tools-generic" />
+                    <AdsterraResponsive />
                 </div>
 
                 <RelatedTools currentPath="/tools/cron-job-scheduler" />
 
                 <CronJobSchedulerContent />
             </main>
+            <div className="max-w-4xl mx-auto px-6">
+                <AdsterraResponsive />
+            </div>
+            <div className="max-w-4xl mx-auto px-6 mb-8"><AdsterraResponsive /></div>
             <Footer />
         </div>
     );

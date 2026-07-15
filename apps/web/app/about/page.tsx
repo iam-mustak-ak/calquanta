@@ -1,3 +1,4 @@
+import { AdsterraResponsive } from "@/components/ads/AdsterraResponsive";
 import { Footer } from "@/components/landing/Footer";
 import { Header } from "@/components/landing/Header";
 import { Calculator, CheckCircle, Globe, Shield, Users } from "lucide-react";
@@ -52,6 +53,10 @@ export default function AboutPage() {
                         </div>
                     </div>
                 </section>
+
+                <div className="max-w-4xl mx-auto px-6">
+                    <AdsterraResponsive />
+                </div>
 
                 {/* Our Mission */}
                 <section className="py-24 px-6">
@@ -154,6 +159,10 @@ export default function AboutPage() {
                         </div>
                     </div>
                 </section>
+
+                <div className="max-w-4xl mx-auto px-6">
+                    <AdsterraResponsive />
+                </div>
 
                 {/* Why Choose Us */}
                 <section className="py-24 px-6 bg-slate-50 dark:bg-slate-900/50">
