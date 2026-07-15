@@ -7,42 +7,38 @@ interface AdsterraLeaderboardProps {
     className?: string;
 }
 
+const atOptions = {
+    key: "33d68281181f7392ecf1cc155a698ff1",
+    format: "iframe",
+    height: 90,
+    width: 728,
+    params: {},
+};
+
 /**
  * Adsterra Leaderboard Ad (728×90)
  * Desktop-friendly leaderboard — ideal for between-section placements.
  */
 export function AdsterraLeaderboard({ className }: AdsterraLeaderboardProps) {
-    const adRef = useRef<HTMLDivElement>(null);
-    const loaded = useRef(false);
+    const banner = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
-        if (loaded.current || !adRef.current) return;
-        loaded.current = true;
+        if (banner.current && !banner.current.firstChild) {
+            const conf = document.createElement("script");
+            const script = document.createElement("script");
+            script.type = "text/javascript";
+            script.src = `//www.highperformanceformat.com/${atOptions.key}/invoke.js`;
+            conf.innerHTML = `atOptions = ${JSON.stringify(atOptions)}`;
 
-        const configScript = document.createElement("script");
-        configScript.type = "text/javascript";
-        configScript.text = `
-            atOptions = {
-                'key' : '33d68281181f7392ecf1cc155a698ff1',
-                'format' : 'iframe',
-                'height' : 90,
-                'width' : 728,
-                'params' : {}
-            };
-        `;
-        adRef.current.appendChild(configScript);
-
-        const invokeScript = document.createElement("script");
-        invokeScript.type = "text/javascript";
-        invokeScript.src =
-            "https://www.highperformanceformat.com/33d68281181f7392ecf1cc155a698ff1/invoke.js";
-        adRef.current.appendChild(invokeScript);
-    }, []);
+            banner.current.append(conf);
+            banner.current.append(script);
+        }
+    }, [banner]);
 
     return (
         <div
             className={cn(
-                "flex flex-col items-center justify-center my-6 mx-auto",
+                "flex flex-col items-center justify-center my-6 mx-auto w-full",
                 className,
             )}
         >
@@ -50,8 +46,8 @@ export function AdsterraLeaderboard({ className }: AdsterraLeaderboardProps) {
                 Advertisement
             </div>
             <div
-                ref={adRef}
                 className="flex items-center justify-center min-h-22.5"
+                ref={banner}
             />
         </div>
     );

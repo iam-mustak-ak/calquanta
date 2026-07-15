@@ -7,42 +7,38 @@ interface AdsterraBannerProps {
     className?: string;
 }
 
+const atOptions = {
+    key: "ddcf9a8e2a3b65ea65cee2785d3c572d",
+    format: "iframe",
+    height: 50,
+    width: 320,
+    params: {},
+};
+
 /**
  * Adsterra Banner Ad (320×50)
  * Mobile-friendly small banner — ideal for inline placements.
  */
 export function AdsterraBanner({ className }: AdsterraBannerProps) {
-    const adRef = useRef<HTMLDivElement>(null);
-    const loaded = useRef(false);
+    const banner = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
-        if (loaded.current || !adRef.current) return;
-        loaded.current = true;
+        if (banner.current && !banner.current.firstChild) {
+            const conf = document.createElement("script");
+            const script = document.createElement("script");
+            script.type = "text/javascript";
+            script.src = `//www.highperformanceformat.com/${atOptions.key}/invoke.js`;
+            conf.innerHTML = `atOptions = ${JSON.stringify(atOptions)}`;
 
-        const configScript = document.createElement("script");
-        configScript.type = "text/javascript";
-        configScript.text = `
-            atOptions = {
-                'key' : 'ddcf9a8e2a3b65ea65cee2785d3c572d',
-                'format' : 'iframe',
-                'height' : 50,
-                'width' : 320,
-                'params' : {}
-            };
-        `;
-        adRef.current.appendChild(configScript);
-
-        const invokeScript = document.createElement("script");
-        invokeScript.type = "text/javascript";
-        invokeScript.src =
-            "https://www.highperformanceformat.com/ddcf9a8e2a3b65ea65cee2785d3c572d/invoke.js";
-        adRef.current.appendChild(invokeScript);
-    }, []);
+            banner.current.append(conf);
+            banner.current.append(script);
+        }
+    }, [banner]);
 
     return (
         <div
             className={cn(
-                "flex flex-col items-center justify-center my-6 mx-auto",
+                "flex flex-col items-center justify-center my-6 mx-auto w-full",
                 className,
             )}
         >
@@ -50,8 +46,8 @@ export function AdsterraBanner({ className }: AdsterraBannerProps) {
                 Advertisement
             </div>
             <div
-                ref={adRef}
                 className="flex items-center justify-center min-h-12.5"
+                ref={banner}
             />
         </div>
     );
