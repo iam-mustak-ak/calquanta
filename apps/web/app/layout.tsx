@@ -1,5 +1,5 @@
+import { GoogleAnalytics, GoogleTagManager } from "@next/third-parties/google";
 import { Geist, Geist_Mono, Manrope } from "next/font/google";
-import { GoogleTagManager, GoogleAnalytics } from "@next/third-parties/google";
 
 import { Providers } from "@/components/providers";
 import "@workspace/ui/globals.css";
@@ -120,12 +120,6 @@ export default function RootLayout({
                 <script
                     type="application/ld+json"
                     dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-                />
-                <script
-                    src="https://quge5.com/88/tag.min.js"
-                    data-zone="260042"
-                    async
-                    data-cfasync="false"
                 />
             </head>
             <body
