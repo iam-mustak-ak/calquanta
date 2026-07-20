@@ -3,6 +3,7 @@ import { Geist, Geist_Mono, Manrope } from "next/font/google";
 
 import { Providers } from "@/components/providers";
 import "@workspace/ui/globals.css";
+import Script from "next/script";
 
 const fontSans = Geist({
     subsets: ["latin"],
@@ -121,6 +122,7 @@ export default function RootLayout({
                     type="application/ld+json"
                     dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
                 />
+                <Script src="https://pl30447197.effectivecpmnetwork.com/ab/10/60/ab10605a2fad0bc1c4cf2c27c1f27978.js" />
             </head>
             <body
                 className={`${fontManrope.variable} ${fontSans.variable} ${fontMono.variable} font-(family-name:--font-manrope) antialiased `}
