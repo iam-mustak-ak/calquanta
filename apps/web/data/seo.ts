@@ -48,6 +48,19 @@ function getCategoryMapping(domain: string) {
 
 import { Metadata } from "next";
 
+export function generateBreadcrumbJsonLd(items: { name: string; url: string }[]) {
+    return {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: items.map((item, index) => ({
+            "@type": "ListItem",
+            position: index + 1,
+            name: item.name,
+            item: item.url.startsWith("http") ? item.url : `https://www.calquanta.com${item.url}`,
+        })),
+    };
+}
+
 export function getBaseSeoTags(toolItem: Tool | undefined): Metadata {
     if (!toolItem) return {};
 
@@ -58,19 +71,21 @@ export function getBaseSeoTags(toolItem: Tool | undefined): Metadata {
         "online " + toolItem.title.toLowerCase(),
         toolItem.domain.toLowerCase() + " calculator",
         toolItem.category.toLowerCase() + " tools",
+        "2026 calculator",
     ].join(", ");
 
     const canonicalUrl = toolItem.href;
+    const pageTitle = `${toolItem.title} 2026 | Free Online Calculator | CalQuanta`;
 
     return {
-        title: `${toolItem.title} | Free Online Calculator | CalQuanta`,
+        title: pageTitle,
         description: toolItem.description,
         keywords: keywordsList,
         alternates: {
             canonical: canonicalUrl,
         },
         openGraph: {
-            title: `${toolItem.title} | CalQuanta`,
+            title: pageTitle,
             description: toolItem.description,
             type: "website",
             url: `https://www.calquanta.com${toolItem.href}`,
@@ -86,7 +101,7 @@ export function getBaseSeoTags(toolItem: Tool | undefined): Metadata {
         },
         twitter: {
             card: "summary_large_image",
-            title: `${toolItem.title} | CalQuanta`,
+            title: pageTitle,
             description: toolItem.description,
             images: ["https://www.calquanta.com/og-image.png"],
         },
