@@ -1,4 +1,3 @@
-import { AdsterraResponsive } from "@/components/ads/AdsterraResponsive";
 import { CronJobScheduler } from "@/components/calculators/CronJobScheduler";
 import { CronJobSchedulerContent } from "@/components/calculators/CronJobSchedulerContent";
 import { Footer } from "@/components/landing/Footer";
@@ -7,7 +6,6 @@ import { RelatedTools } from "@/components/tools/RelatedTools";
 import { Metadata } from "next";
 import { toolsData } from "@/data/tools";
 import { getBaseSeoTags, generateSecureJsonLdSchema } from "@/data/seo";
-
 
 const toolItem = toolsData.find((t) => t.href.includes("/cron-job-scheduler"));
 export const metadata = getBaseSeoTags(toolItem);
@@ -39,18 +37,11 @@ export default function CronJobSchedulerPage() {
             <main className="flex-1">
                 <CronJobScheduler />
 
-                <div className="max-w-4xl mx-auto px-6 mt-12 print:hidden">
-                    <AdsterraResponsive />
-                </div>
-
                 <RelatedTools currentPath="/tools/cron-job-scheduler" />
 
                 <CronJobSchedulerContent />
             </main>
-            <div className="max-w-4xl mx-auto px-6">
-                <AdsterraResponsive />
-            </div>
-            <div className="max-w-4xl mx-auto px-6 mb-8"><AdsterraResponsive /></div>
+
             <Footer />
         </div>
     );

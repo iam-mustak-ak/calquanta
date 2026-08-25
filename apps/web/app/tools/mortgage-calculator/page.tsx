@@ -1,4 +1,3 @@
-import { AdsterraResponsive } from "@/components/ads/AdsterraResponsive";
 import { MortgageCalculator } from "@/components/calculators/MortgageCalculator";
 import { MortgageCalculatorContent } from "@/components/calculators/MortgageCalculatorContent";
 import { Footer } from "@/components/landing/Footer";
@@ -8,7 +7,6 @@ import { mortgageFaqs } from "@/data/mortgage-faqs";
 import { Metadata } from "next";
 import { toolsData } from "@/data/tools";
 import { getBaseSeoTags, generateSecureJsonLdSchema } from "@/data/seo";
-
 
 const toolItem = toolsData.find((t) => t.href.includes("/mortgage-calculator"));
 export const metadata = getBaseSeoTags(toolItem);
@@ -67,7 +65,7 @@ export default function Page() {
                 </div>
             </main>
             <div className="print:hidden">
-                <div className="max-w-4xl mx-auto px-6 mb-8"><AdsterraResponsive /></div>
+                
                 <Footer />
             </div>
         </div>

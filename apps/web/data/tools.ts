@@ -32,7 +32,6 @@ import {
     Barcode,
 } from "lucide-react";
 
-
 export type ToolDomain =
     | "Personal Finance"
     | "Health & Fitness"

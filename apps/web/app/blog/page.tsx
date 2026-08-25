@@ -1,4 +1,3 @@
-import { AdsterraResponsive } from "@/components/ads/AdsterraResponsive";
 import { Footer } from "@/components/landing/Footer";
 import { Header } from "@/components/landing/Header";
 import { blogPosts } from "@/data/posts";
@@ -27,7 +26,7 @@ export default function BlogIndex() {
         <div className="bg-bg-light dark:bg-bg-dark min-h-screen flex flex-col font-sans text-slate-900 dark:text-slate-100">
             <Header />
             <main className="flex-1">
-                <div className="max-w-4xl mx-auto px-6 pt-8"><AdsterraResponsive /></div>
+                
                 {/* Hero Section */}
                 <section className="bg-brand/5 dark:bg-brand/10 border-b border-brand/10">
                     <div className="max-w-6xl mx-auto px-6 py-20 text-center">
@@ -41,10 +40,6 @@ export default function BlogIndex() {
                         </p>
                     </div>
                 </section>
-
-                <div className="max-w-4xl mx-auto px-6">
-                    <AdsterraResponsive />
-                </div>
 
                 {/* Blog Grid */}
                 <section className="max-w-6xl mx-auto px-6 py-16">
@@ -98,9 +93,6 @@ export default function BlogIndex() {
                     )}
                 </section>
 
-                <div className="max-w-4xl mx-auto px-6">
-                    <AdsterraResponsive />
-                </div>
             </main>
             <Footer />
         </div>

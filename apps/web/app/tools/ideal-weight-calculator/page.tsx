@@ -1,4 +1,3 @@
-import { AdsterraResponsive } from "@/components/ads/AdsterraResponsive";
 import { IdealWeightCalculator } from "@/components/calculators/IdealWeightCalculator";
 import { IdealWeightCalculatorContent } from "@/components/calculators/IdealWeightCalculatorContent";
 import { Footer } from "@/components/landing/Footer";
@@ -17,16 +16,11 @@ export default function Page() {
             <Header />
             <main className="flex-1">
                 <IdealWeightCalculator />
-                <div className="max-w-4xl mx-auto px-6 mt-12">
-                    <AdsterraResponsive />
-                </div>
+                
                 <RelatedTools currentPath="/tools/ideal-weight-calculator" />
                 <IdealWeightCalculatorContent />
             </main>
-            <div className="max-w-4xl mx-auto px-6">
-                <AdsterraResponsive />
-            </div>
-            <div className="max-w-4xl mx-auto px-6 mb-8"><AdsterraResponsive /></div>
+
             <Footer />
         </div>
     );

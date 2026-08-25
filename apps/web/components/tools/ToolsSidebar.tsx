@@ -237,7 +237,6 @@ export function ToolsSidebar({
                             </nav>
                         </div>
 
-
                         {/* Dynamic Category Filters */}
                         {availableCategories.length > 0 && (
                             <div className="mt-8 border-t border-slate-100 dark:border-slate-800 pt-8">

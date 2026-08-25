@@ -1,4 +1,3 @@
-import { AdsterraResponsive } from "@/components/ads/AdsterraResponsive";
 import { Footer } from "@/components/landing/Footer";
 import { Header } from "@/components/landing/Header";
 import { Calculator, CheckCircle, Globe, Shield, Users } from "lucide-react";
@@ -54,10 +53,6 @@ export default function AboutPage() {
                     </div>
                 </section>
 
-                <div className="max-w-4xl mx-auto px-6">
-                    <AdsterraResponsive />
-                </div>
-
                 {/* Our Mission */}
                 <section className="py-24 px-6">
                     <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center">
@@ -103,7 +98,7 @@ export default function AboutPage() {
                             <p className="text-slate-600 dark:text-slate-300 leading-relaxed text-lg font-medium">
                                 CalQuanta was engineered to be the web&apos;s
                                 most trusted open-access calculator
-                                hub—completely free, ad-minimal, and obsessively
+                                hub—completely free, 100% ad-free, and obsessively
                                 accurate.
                             </p>
                         </div>
@@ -159,10 +154,6 @@ export default function AboutPage() {
                         </div>
                     </div>
                 </section>
-
-                <div className="max-w-4xl mx-auto px-6">
-                    <AdsterraResponsive />
-                </div>
 
                 {/* Why Choose Us */}
                 <section className="py-24 px-6 bg-slate-50 dark:bg-slate-900/50">

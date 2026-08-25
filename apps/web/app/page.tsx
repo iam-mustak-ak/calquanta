@@ -1,4 +1,3 @@
-import { AdsterraResponsive } from "@/components/ads/AdsterraResponsive";
 import { FAQSection } from "@/components/landing/FAQSection";
 import { Footer } from "@/components/landing/Footer";
 import { Header } from "@/components/landing/Header";
@@ -47,17 +46,11 @@ export default function Page() {
             <main>
                 <HeroSection />
                 <TrustStats />
-                <div className="max-w-4xl mx-auto px-6">
-                    <AdsterraResponsive />
-                </div>
+                
                 <PopularTools />
-                <div className="max-w-4xl mx-auto px-6">
-                    <AdsterraResponsive />
-                </div>
+                
                 <HowItWorks />
-                <div className="max-w-4xl mx-auto px-6">
-                    <AdsterraResponsive />
-                </div>
+                
                 <FAQSection />
             </main>
             <Footer />
