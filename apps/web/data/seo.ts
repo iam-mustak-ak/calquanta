@@ -6,10 +6,11 @@ export function generateSecureJsonLdSchema(toolItem: Tool | undefined) {
     return {
         "@context": "https://schema.org",
         "@type": "SoftwareApplication",
-        name: toolItem.title,
+        name: `${toolItem.title} - CalQuanta`,
         description: toolItem.description,
         applicationCategory: getCategoryMapping(toolItem.domain),
-        operatingSystem: "Web",
+        operatingSystem: "All Modern Web Browsers",
+        softwareVersion: "2026.1",
         offers: {
             "@type": "Offer",
             price: "0",
@@ -18,7 +19,12 @@ export function generateSecureJsonLdSchema(toolItem: Tool | undefined) {
         url: `https://www.calquanta.com${toolItem.href}`,
         author: {
             "@type": "Organization",
-            name: "CalQuanta",
+            name: "CalQuanta Systems Inc.",
+            url: "https://www.calquanta.com",
+        },
+        publisher: {
+            "@type": "Organization",
+            name: "CalQuanta Systems Inc.",
             url: "https://www.calquanta.com",
         },
     };
@@ -54,12 +60,14 @@ export function getBaseSeoTags(toolItem: Tool | undefined): Metadata {
         toolItem.category.toLowerCase() + " tools",
     ].join(", ");
 
+    const canonicalUrl = toolItem.href;
+
     return {
         title: `${toolItem.title} | Free Online Calculator | CalQuanta`,
         description: toolItem.description,
         keywords: keywordsList,
         alternates: {
-            canonical: toolItem.href,
+            canonical: canonicalUrl,
         },
         openGraph: {
             title: `${toolItem.title} | CalQuanta`,
@@ -67,11 +75,20 @@ export function getBaseSeoTags(toolItem: Tool | undefined): Metadata {
             type: "website",
             url: `https://www.calquanta.com${toolItem.href}`,
             siteName: "CalQuanta",
+            images: [
+                {
+                    url: "https://www.calquanta.com/og-image.png",
+                    width: 1200,
+                    height: 630,
+                    alt: `${toolItem.title} - CalQuanta`,
+                },
+            ],
         },
         twitter: {
             card: "summary_large_image",
             title: `${toolItem.title} | CalQuanta`,
             description: toolItem.description,
+            images: ["https://www.calquanta.com/og-image.png"],
         },
     };
 }

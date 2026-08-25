@@ -23,15 +23,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     const toolRoutes = toolsData.map((tool) => ({
         url: `${baseUrl}${tool.href}`,
         lastModified: new Date(),
-        changeFrequency: "weekly" as const,
+        changeFrequency: "daily" as const,
         priority: 0.9,
     }));
 
     const blogRoutes = blogPosts.map((post) => ({
         url: `${baseUrl}/blog/${post.slug}`,
         lastModified: new Date(post.date),
-        changeFrequency: "monthly" as const,
-        priority: 0.7,
+        changeFrequency: "weekly" as const,
+        priority: 0.8,
     }));
 
     const stateMortgageRoutes = statesData.map((state) => ({

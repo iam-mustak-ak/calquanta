@@ -59,6 +59,9 @@ export const metadata: Metadata = {
         telephone: false,
     },
     metadataBase: new URL("https://www.calquanta.com"),
+    alternates: {
+        canonical: "./",
+    },
     openGraph: {
         title: "CalQuanta - Calculations Made Simple",
         description:
@@ -67,13 +70,22 @@ export const metadata: Metadata = {
         siteName: "CalQuanta",
         locale: "en_US",
         type: "website",
+        images: [
+            {
+                url: "https://www.calquanta.com/og-image.png",
+                width: 1200,
+                height: 630,
+                alt: "CalQuanta - Universal Calculator & Modern Financial Tools",
+            },
+        ],
     },
     twitter: {
         card: "summary_large_image",
         title: "CalQuanta | Universal Calculators",
         description:
             "Make smarter moves with our free, professional-grade calculators for finance, health, and beyond.",
-        creator: "@CalQuanta", // Placeholder handle
+        creator: "@CalQuanta",
+        images: ["https://www.calquanta.com/og-image.png"],
     },
     robots: {
         index: true,
