@@ -1,3 +1,5 @@
+import newGuides from "./new-guides.json";
+
 export interface BlogPost {
     title: string;
     description: string;
@@ -11,6 +13,7 @@ export interface BlogPost {
 }
 
 export const blogPosts: BlogPost[] = [
+    ...newGuides,
     {
         title: "2026 401(k) Contribution Limits: How Much Can You Save?",
         description:

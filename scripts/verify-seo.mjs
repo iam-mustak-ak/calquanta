@@ -56,6 +56,16 @@ const expected = JSON.parse(
 const baseline = expected.results.filter(
   (r) => r.status === 200 && r.title && !r.url.endsWith("/bookmarks"),
 );
+const newGuides = JSON.parse(
+  await fs.readFile(path.join(root, "apps/web/data/new-guides.json"), "utf8"),
+);
+const pages = [
+  ...baseline,
+  ...newGuides.map((post) => ({
+    url: `${production}/blog/${post.slug}`,
+    canonical: `${production}/blog/${post.slug}`,
+  })),
+];
 const htmlByPath = new Map();
 for (const file of await walk(app)) {
   const route =
@@ -75,7 +85,7 @@ if (origin) {
   assert.equal(response.status, 200);
   htmlByPath.set("/tools", await response.text());
 }
-for (const before of baseline) {
+for (const before of pages) {
   const route = new URL(before.url).pathname.replace(/\/$/, "") || "/";
   const html = htmlByPath.get(route);
   test(route, () => {
@@ -152,6 +162,27 @@ for (const before of baseline) {
   });
 }
 const directory = htmlByPath.get("/tools") ?? "";
+for (const post of newGuides) {
+  test(`New guide ${post.slug}`, () => {
+    const route = `/blog/${post.slug}`;
+    const html = htmlByPath.get(route) ?? "";
+    assert.equal(metadata(html).description, post.description);
+    assert.ok(html.includes('"@type":"BlogPosting"'));
+    assert.ok(html.includes(`"datePublished":"${post.date}"`));
+    assert.ok(
+      htmlByPath.get("/blog")?.includes(`href="${route}"`),
+      "New guide missing from blog index",
+    );
+    assert.ok(
+      [...htmlByPath.entries()].some(
+        ([path, page]) =>
+          path.startsWith("/tools/") && page.includes(`href="${route}"`),
+      ),
+      "New guide missing from calculator pages",
+    );
+    assert.ok(html.includes("<table"), "Expected a worked-example table");
+  });
+}
 test("Server directory", () => {
   assert.ok(!directory.includes("BAILOUT_TO_CLIENT_SIDE_RENDERING"));
   for (const before of baseline.filter((r) =>
@@ -184,7 +215,7 @@ if (origin) {
     const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) =>
       decode(m[1]),
     );
-    assert.deepEqual([...urls].sort(), baseline.map((r) => r.url).sort());
+    assert.deepEqual([...urls].sort(), pages.map((r) => r.url).sort());
     assert.ok(
       !sitemap.includes(
         "<lastmod>" + new Date().toISOString().slice(0, 10) + "T",
@@ -214,5 +245,5 @@ if (errors.length) {
   process.exitCode = 1;
 } else
   console.log(
-    `SEO checks passed for ${checked} existing sitemap pages, directory links, schema, titles, headings, dates, and canonical preservation.`,
+    `SEO checks passed for ${checked} existing and added sitemap pages, directory links, schema, titles, headings, dates, and canonical preservation.`,
   );

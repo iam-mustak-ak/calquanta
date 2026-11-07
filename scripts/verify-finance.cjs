@@ -72,3 +72,53 @@ assert.ok(
   Math.abs(calculateHistoricalInflation(100, 1970, 2025) - 829.75) < 0.01,
 );
 console.log("2026 salary/estate and historical CPI regression checks passed.");
+
+// Keep published worked examples aligned with the actual calculator engines.
+const { calculateMortgage } = require(
+  path.join(engines, "mortgage-calculator.ts"),
+);
+const { calculateStudentLoan } = require(
+  path.join(engines, "student-loan-calculator.ts"),
+);
+const { calculateTransferTime } = require(
+  path.join(__dirname, "../packages/computing-engines/src/bandwidth.ts"),
+);
+const mortgageExample = calculateMortgage({
+  loanAmount: 300000,
+  interestRate: 6.5,
+  loanTermYears: 30,
+  propertyTax: 3600,
+  homeInsurance: 1500,
+  pmi: 90,
+  hoaFees: 75,
+  startDate: new Date("2026-11-08T12:00:00Z"),
+});
+assert.equal(mortgageExample.monthlyPrincipalAndInterest, 1896.2);
+assert.equal(mortgageExample.totalMonthlyPayment, 2486.2);
+const standardLoan = calculateStudentLoan({
+  loanAmount: 30000,
+  interestRate: 5.5,
+  loanTermYears: 10,
+});
+const extraLoan = calculateStudentLoan({
+  loanAmount: 30000,
+  interestRate: 5.5,
+  loanTermYears: 10,
+  extraPayment: 100,
+});
+const cents = (value) => Math.round(value * 100) / 100;
+assert.equal(cents(standardLoan.monthlyPayment), 325.58);
+assert.equal(cents(standardLoan.totalInterest), 9069.46);
+assert.equal(cents(extraLoan.totalInterest), 6316.14);
+assert.equal(extraLoan.schedule.length, 86);
+assert.equal(
+  cents(standardLoan.totalInterest - extraLoan.totalInterest),
+  2753.32,
+);
+assert.equal(calculateTransferTime(1000000000, "byte", 100, "mbps"), 80);
+assert.ok(
+  Math.abs(calculateTransferTime(1, "gb", 100, "mbps") - 85.89934592) < 1e-8,
+);
+console.log(
+  "Published mortgage, extra-payment, and download-time examples verified.",
+);

@@ -1,0 +1,5 @@
+
+> calquanta@0.0.1 test:seo C:\Users\musta\Workspace\projects\calquanta
+> node scripts/verify-seo.mjs
+
+SEO checks passed for 138 existing and added sitemap pages, directory links, schema, titles, headings, dates, and canonical preservation.

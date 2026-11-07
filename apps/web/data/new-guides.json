@@ -1,0 +1,38 @@
+[
+  {
+    "title": "Mortgage Payment vs. Principal and Interest: A Worked Example",
+    "description": "See why a mortgage payment can exceed principal and interest. A worked example adds property tax, insurance, PMI, and HOA costs to a monthly budget.",
+    "slug": "mortgage-payment-vs-principal-interest-example",
+    "date": "2026-11-08",
+    "author": "CalQuanta Team",
+    "category": "Mortgage Planning",
+    "readTime": "5 min read"
+  },
+  {
+    "title": "An Extra $100 on a Student Loan: Payment and Interest Example",
+    "description": "Compare a $30,000 student loan with and without an extra $100 monthly payment. See modeled interest savings, payoff time, and payment-allocation questions.",
+    "slug": "extra-100-student-loan-payment-example",
+    "date": "2026-11-08",
+    "author": "CalQuanta Team",
+    "category": "Student Loans",
+    "readTime": "6 min read"
+  },
+  {
+    "title": "Cron Every 15 Minutes: Expressions, Time Zones and Examples",
+    "description": "Understand */15 * * * *, compare common five-field cron schedules, and check time zones, missed runs, and overlap before scheduling a job.",
+    "slug": "cron-every-15-minutes-examples-time-zones",
+    "date": "2026-11-08",
+    "author": "CalQuanta Team",
+    "category": "Developer Tools",
+    "readTime": "6 min read"
+  },
+  {
+    "title": "Mbps vs. MB/s: Calculate Download Time for a 1 GB File",
+    "description": "Convert Mbps to megabytes per second and calculate ideal download times. Compare decimal GB with binary GiB using clear 100 Mbps examples.",
+    "slug": "mbps-vs-mb-per-second-download-time",
+    "date": "2026-11-08",
+    "author": "CalQuanta Team",
+    "category": "Internet and Networking",
+    "readTime": "5 min read"
+  }
+]

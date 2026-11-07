@@ -13,9 +13,9 @@ export const metadata: Metadata = {
         canonical: "/blog",
     },
     openGraph: {
-        title: "CalQuanta Blog - Financial Wisdom for Everyone",
+        title: "CalQuanta Calculator Guides and Worked Examples",
         description:
-            "Read our latest articles on personal finance, investment strategies, and how to use our tools to build wealth.",
+            "Practical calculation examples for finance, internet speeds, developer tools, health, and everyday math.",
         url: "https://www.calquanta.com/blog",
         type: "website",
     },
@@ -31,12 +31,12 @@ export default function BlogIndex() {
                 <section className="bg-brand/5 dark:bg-brand/10 border-b border-brand/10">
                     <div className="max-w-6xl mx-auto px-6 py-20 text-center">
                         <h1 className="text-4xl md:text-5xl font-black mb-6">
-                            Financial{" "}
-                            <span className="text-brand">Insights</span>
+                            Calculator{" "}
+                            <span className="text-brand">Guides</span>
                         </h1>
                         <p className="text-xl text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
-                            Practical guides and strategies to help you make
-                            smarter financial decisions with our calculators.
+                            Worked examples and clear explanations to help you
+                            use our calculators for practical decisions.
                         </p>
                     </div>
                 </section>

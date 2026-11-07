@@ -3,7 +3,10 @@ import { blogPosts } from "./posts";
 // Explicit relationships keep contextual links relevant and use existing URLs.
 export const toolGuideSlugs: Record<string, string[]> = {
   "salary-calculator": ["ultimate-salary-paycheck-math-guide"],
-  "mortgage-calculator": ["ultimate-mortgage-calculator-guide"],
+  "mortgage-calculator": [
+    "ultimate-mortgage-calculator-guide",
+    "mortgage-payment-vs-principal-interest-example",
+  ],
   "auto-loan-estimator": ["ultimate-auto-loan-estimator-guide"],
   "amortization-schedule": ["understanding-amortization-schedules-guide"],
   "compound-interest-calculator": ["ultimate-compound-interest-guide"],
@@ -17,9 +20,13 @@ export const toolGuideSlugs: Record<string, string[]> = {
   "emergency-fund-calculator": ["ultimate-emergency-fund-calculator-guide"],
   "estate-tax-calculator": ["ultimate-estate-tax-calculator-guide"],
   "finance-calculator": ["ultimate-finance-tvm-calculator-guide"],
-  "student-loan-calculator": ["ultimate-student-loan-repayment-guide"],
+  "student-loan-calculator": [
+    "ultimate-student-loan-repayment-guide",
+    "extra-100-student-loan-payment-example",
+  ],
   "student-loan-repayment-calculator": [
     "ultimate-student-loan-repayment-guide",
+    "extra-100-student-loan-payment-example",
   ],
   "credit-card-payoff-calculator": ["ultimate-credit-card-payoff-guide"],
   "inflation-calculator": ["ultimate-inflation-purchasing-power-guide"],
@@ -37,7 +44,11 @@ export const toolGuideSlugs: Record<string, string[]> = {
   "age-calculator": ["ultimate-age-calculator-guide"],
   "date-calculator": ["ultimate-date-calculator-guide"],
   "day-of-week-calculator": ["ultimate-date-calculator-guide"],
-  "bandwidth-calculator": ["understanding-bandwidth-internet-speed-guide"],
+  "bandwidth-calculator": [
+    "understanding-bandwidth-internet-speed-guide",
+    "mbps-vs-mb-per-second-download-time",
+  ],
+  "cron-job-scheduler": ["cron-every-15-minutes-examples-time-zones"],
   "binary-converter": ["ultimate-binary-converter-guide"],
   "ip-subnet-calculator": ["ultimate-ip-subnet-mask-guide"],
   "speed-calculator": ["ultimate-speed-distance-time-guide"],
