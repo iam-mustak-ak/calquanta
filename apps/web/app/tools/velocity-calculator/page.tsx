@@ -1,3 +1,4 @@
+import { ToolBreadcrumbs } from "@/components/tools/ToolBreadcrumbs";
 import { VelocityCalculator } from "@/components/calculators/VelocityCalculator";
 import { VelocityCalculatorContent } from "@/components/calculators/VelocityCalculatorContent";
 import { Footer } from "@/components/landing/Footer";
@@ -12,6 +13,7 @@ export const metadata = getBaseSeoTags(toolItem);
 
 export default function VelocityCalculatorPage() {
     const jsonLd = {
+        ...generateSecureJsonLdSchema(toolItem),
         "@context": "https://schema.org",
         "@type": "WebApplication",
         name: "Velocity & Kinematic Calculator",
@@ -30,13 +32,13 @@ export default function VelocityCalculatorPage() {
 
     return (
         <div className="bg-bg-light dark:bg-bg-dark min-h-screen flex flex-col font-sans">
-            <script dangerouslySetInnerHTML={{ __html: JSON.stringify(generateSecureJsonLdSchema(toolItem)) }} type="application/ld+json" />
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
             />
             <Header />
             <main>
+                <ToolBreadcrumbs path="/tools/velocity-calculator" title={toolItem?.title ?? "Calculator"} />
                 <VelocityCalculator />
                 <div className="print:hidden">
                     <RelatedTools currentPath="/tools/velocity-calculator" />

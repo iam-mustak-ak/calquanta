@@ -5,7 +5,7 @@ import { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-    title: "About Us | CalQuanta",
+    title: "About Us",
     description:
         "Learn about CalQuanta's mission to provide professional-grade financial tools for everyone. Meet our team and discover our values.",
     alternates: {
@@ -163,7 +163,7 @@ export default function AboutPage() {
                                 The CalQuanta Advantage
                             </h2>
                             <p className="text-slate-500 dark:text-slate-400 font-medium">
-                                Why millions trust our calculations every day.
+                                Understand the assumptions behind your results.
                             </p>
                         </div>
                         <div className="grid sm:grid-cols-2 gap-4">
@@ -172,7 +172,7 @@ export default function AboutPage() {
                                 "Zero registration required for any functionality.",
                                 "Client-side processing for maximum privacy.",
                                 "Fully responsive design for mobile planning.",
-                                "Regularly updated logic based on latest science & law.",
+                                "Visible assumptions and links to supporting guidance.",
                                 "Open-access hub for community knowledge.",
                             ].map((item, index) => (
                                 <div
@@ -189,6 +189,30 @@ export default function AboutPage() {
                             ))}
                         </div>
                     </div>
+                </section>
+                <section id="methodology" className="max-w-4xl mx-auto px-6 py-16 space-y-6 scroll-mt-24">
+                    <h2 className="text-3xl font-bold">How our calculators and guides work</h2>
+                    <p>
+                        CalQuanta provides interactive calculation tools and educational guides.
+                        Results depend on the values you enter and the assumptions shown beside each tool.
+                        For example, loan estimates use a fixed interest rate and monthly payments;
+                        investment projections assume a constant return, not a forecast of market performance.
+                    </p>
+                    <p>
+                        Tax figures are specific to the year displayed. Salary estimates simplify state and local taxes,
+                        and do not model every credit, deduction, or payroll rule. State mortgage defaults are illustrative
+                        inputs, not current market surveys. Replace them with lender quotes, tax bills, and insurance estimates.
+                        Health tools provide general estimates and do not establish an individual diagnosis.
+                    </p>
+                    <h3 className="text-xl font-semibold">Sources and publication dates</h3>
+                    <p>
+                        Guides identify the CalQuanta team as publisher and show publication dates.
+                        A separate update date appears when an article receives a substantive revision.
+                        Financial references include the <a className="text-brand underline" href="https://www.irs.gov/publications/p505">IRS tax guidance</a>,
+                        {" "}<a className="text-brand underline" href="https://www.ssa.gov/oact/cola/cbb.html">Social Security wage limits</a>,
+                        and <a className="text-brand underline" href="https://www.consumerfinance.gov/owning-a-home/loan-estimate/">CFPB mortgage guidance</a>.
+                        Check the linked source and the tool&apos;s assumptions before using a result for a financial decision.
+                    </p>
                 </section>
             </main>
             <Footer />

@@ -1,3 +1,4 @@
+import { ToolBreadcrumbs } from "@/components/tools/ToolBreadcrumbs";
 import { GpaCalculator } from "@/components/calculators/GpaCalculator";
 import { GpaCalculatorContent } from "@/components/calculators/GpaCalculatorContent";
 import { Footer } from "@/components/landing/Footer";
@@ -12,6 +13,7 @@ export const metadata = getBaseSeoTags(toolItem);
 
 export default function GpaCalculatorPage() {
     const jsonLd = {
+        ...generateSecureJsonLdSchema(toolItem),
         "@context": "https://schema.org",
         "@type": "WebApplication",
         name: "GPA Calculator",
@@ -28,13 +30,13 @@ export default function GpaCalculatorPage() {
 
     return (
         <div className="bg-bg-light dark:bg-bg-dark text-slate-900 dark:text-slate-100 font-sans min-h-screen flex flex-col">
-            <script dangerouslySetInnerHTML={{ __html: JSON.stringify(generateSecureJsonLdSchema(toolItem)) }} type="application/ld+json" />
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
             />
             <Header />
             <main className="flex-1">
+                <ToolBreadcrumbs path="/tools/gpa-calculator" title={toolItem?.title ?? "Calculator"} />
                 <GpaCalculator />
 
                 <RelatedTools currentPath="/tools/gpa-calculator" />

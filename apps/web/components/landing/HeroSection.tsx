@@ -31,8 +31,8 @@ export function HeroSection() {
                     Calculations Made Simple
                 </h2>
                 <h1 className="text-4xl md:text-6xl font-black leading-[1.1] tracking-tight text-[#0d141b] dark:text-white mb-8">
-                    Smart Decisions Start with{" "}
-                    <span className="text-brand">Precise Tools</span>
+                    Free Online Calculators for{" "}
+                    <span className="text-brand">Everyday Decisions</span>
                 </h1>
                 <p className="text-lg md:text-xl text-[#4c739a] dark:text-slate-400 mb-10 max-w-2xl mx-auto">
                     Access professional-grade calculators for finance, health,

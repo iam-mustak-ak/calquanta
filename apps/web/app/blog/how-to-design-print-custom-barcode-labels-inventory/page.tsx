@@ -1,3 +1,5 @@
+import { ArticleDetails } from "@/components/tools/ArticleDetails";
+import { getArticleDates } from "@/data/seo";
 import { Footer } from "@/components/landing/Footer";
 import { Header } from "@/components/landing/Header";
 import {
@@ -47,7 +49,7 @@ export default function DesignPrintBarcodeBlog() {
             "@type": "Organization",
             name: "CalQuanta Team",
         },
-        datePublished: "2026-06-24",
+        ...getArticleDates("how-to-design-print-custom-barcode-labels-inventory"),
         mainEntityOfPage: {
             "@type": "WebPage",
             "@id": "https://www.calquanta.com/blog/how-to-design-print-custom-barcode-labels-inventory",
@@ -183,7 +185,8 @@ export default function DesignPrintBarcodeBlog() {
                             </div>
                         </section>
                     </div>
-                </article>
+                <ArticleDetails slug="how-to-design-print-custom-barcode-labels-inventory" />
+                    </article>
                 
             </main>
             <Footer />

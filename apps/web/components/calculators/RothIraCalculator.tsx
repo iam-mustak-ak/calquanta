@@ -38,7 +38,7 @@ export function RothIraCalculator() {
     const [retirementAge, setRetirementAge] = useState<string>("65");
     const [startingBalance, setStartingBalance] = useState<string>("5000");
     const [annualContribution, setAnnualContribution] =
-        useState<string>("7000");
+        useState<string>("7500");
     const [expectedReturn, setExpectedReturn] = useState<string>("7");
     const [marginalTaxRate, setMarginalTaxRate] = useState<string>("22");
 
@@ -84,7 +84,7 @@ export function RothIraCalculator() {
         setCurrentAge("30");
         setRetirementAge("65");
         setStartingBalance("5000");
-        setAnnualContribution("7000");
+        setAnnualContribution("7500");
         setExpectedReturn("7");
         setMarginalTaxRate("22");
     };

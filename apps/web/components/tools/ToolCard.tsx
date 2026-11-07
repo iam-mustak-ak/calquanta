@@ -58,7 +58,8 @@ export function ToolCard({
                     className="text-sm font-bold text-brand flex items-center gap-1 group/btn"
                     href={href}
                 >
-                    Open Tool
+                    <span className="sr-only">Open {title}</span>
+                    <span aria-hidden="true">Open Tool</span>
                     <ArrowRight className="w-4 h-4 transform group-hover/btn:translate-x-1 transition-transform" />
                 </Link>
             </div>

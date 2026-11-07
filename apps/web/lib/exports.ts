@@ -1,6 +1,3 @@
-import jsPDF from "jspdf";
-import autoTable from "jspdf-autotable";
-
 export function exportToCSV<T>(
     filename: string,
     headers: string[],
@@ -25,7 +22,7 @@ export function exportToCSV<T>(
     }
 }
 
-export function exportToPDF<T>(
+export async function exportToPDF<T>(
     filename: string,
     title: string,
     headers: string[],
@@ -33,6 +30,10 @@ export function exportToPDF<T>(
     mapper: (item: T) => (string | number)[],
     summary?: { label: string; value: string }[],
 ) {
+    const [{ default: jsPDF }, { default: autoTable }] = await Promise.all([
+        import("jspdf"),
+        import("jspdf-autotable"),
+    ]);
     const doc = new jsPDF();
 
     // Title

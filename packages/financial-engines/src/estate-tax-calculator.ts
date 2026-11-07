@@ -17,7 +17,7 @@ export interface EstateTaxInput {
 
     // Exemption
     lifetimeExemptionUsed: number;
-    year: "2023" | "2024" | "2025" | "2026" | "2027";
+    year: "2023" | "2024" | "2025" | "2026";
 }
 
 export interface EstateTaxResult {
@@ -36,8 +36,7 @@ const FEDERAL_EXEMPTIONS: Record<EstateTaxInput["year"], number> = {
     "2023": 12920000,
     "2024": 13610000,
     "2025": 13990000,
-    "2026": 13610000,
-    "2027": 13990000,
+    "2026": 15000000,
 };
 
 const TAX_RATE = 0.4; // 40% on amount over exemption

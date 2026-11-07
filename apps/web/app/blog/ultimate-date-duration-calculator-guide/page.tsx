@@ -1,3 +1,5 @@
+import { ArticleDetails } from "@/components/tools/ArticleDetails";
+import { getArticleDates } from "@/data/seo";
 import { Footer } from "@/components/landing/Footer";
 import { Header } from "@/components/landing/Header";
 import {
@@ -52,7 +54,7 @@ export default function DateDurationBlog() {
             "@type": "Organization",
             name: "CalQuanta Strategy Team",
         },
-        datePublished: "2026-02-20",
+        ...getArticleDates("ultimate-date-duration-calculator-guide"),
         mainEntityOfPage: {
             "@type": "WebPage",
             "@id": "https://www.calquanta.com/blog/ultimate-date-duration-calculator-guide",
@@ -436,7 +438,8 @@ export default function DateDurationBlog() {
                             </div>
                         </div>
                     </footer>
-                </article>
+                <ArticleDetails slug="ultimate-date-duration-calculator-guide" />
+                    </article>
                 
             </main>
             <Footer />

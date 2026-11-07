@@ -1,3 +1,5 @@
+import { ArticleDetails } from "@/components/tools/ArticleDetails";
+import { getArticleDates } from "@/data/seo";
 import { Footer } from "@/components/landing/Footer";
 import { Header } from "@/components/landing/Header";
 import {
@@ -11,7 +13,7 @@ import { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-    title: "2026 401(k) Contribution Limits: How Much Can You Save? | CalQuanta",
+    title: "2026 401(k) Contribution Limits: How Much Can You Save?",
     description:
         "The IRS has increased 401(k) contribution limits for 2026. Learn the new maximums, catch-up contributions, and strategies to maximize your tax-advantaged savings.",
     keywords: [
@@ -27,7 +29,7 @@ export const metadata: Metadata = {
     openGraph: {
         title: "2026 401(k) Limits Explained: Save More for Retirement",
         description:
-            "The IRS raised the limit to $23,000. Find out what this means for your paycheck and your retirement timeline.",
+            "The IRS raised the limit to $24,500. Find out what this means for your paycheck and your retirement timeline.",
         type: "article",
         url: "https://www.calquanta.com/blog/2026-401k-contribution-limits",
     },
@@ -44,7 +46,7 @@ export default function BlogPost() {
             "@type": "Organization",
             name: "CalQuanta Systems Inc.",
         },
-        datePublished: new Date().toISOString(),
+        ...getArticleDates("2026-401k-contribution-limits"),
         mainEntityOfPage: {
             "@type": "WebPage",
             "@id": "https://www.calquanta.com/blog/2026-401k-contribution-limits",
@@ -101,10 +103,10 @@ export default function BlogPost() {
                                     </h3>
                                 </div>
                                 <div className="text-4xl font-black text-slate-900 dark:text-white mb-2">
-                                    $23,000
+                                    $24,500
                                 </div>
                                 <p className="text-slate-500 text-sm">
-                                    Up from $22,500 in 2023. This applies to
+                                    Up from $23,500 in 2025. This applies to
                                     employees under age 50.
                                 </p>
                             </div>
@@ -119,14 +121,20 @@ export default function BlogPost() {
                                     </h3>
                                 </div>
                                 <div className="text-4xl font-black text-slate-900 dark:text-white mb-2">
-                                    $30,500
+                                    $32,500
                                 </div>
                                 <p className="text-slate-500 text-sm">
-                                    Includes the standard $23,000 + a $7,500
+                                    Includes the standard $24,500 + an $8,000
                                     catch-up contribution.
                                 </p>
                             </div>
                         </div>
+
+                        <p>
+                            If you turn 60, 61, 62, or 63 during 2026, an enhanced $11,250 catch-up
+                            may apply instead of $8,000, allowing $35,750 in employee contributions.
+                            Check your plan eligibility. The annual-additions limit below excludes catch-up contributions.
+                        </p>
 
                         <h2 className="text-3xl font-bold mt-12 mb-6 text-slate-900 dark:text-white">
                             Why This Increase Matters
@@ -170,11 +178,11 @@ export default function BlogPost() {
                         </ul>
                         <p>
                             <strong>
-                                For 2026, the total limit is $69,000
+                                For 2026, the total limit is $72,000
                             </strong>{" "}
-                            (or $76,500 if you are 50+). This means if you
-                            contribute $23,000, your employer can technically
-                            contribute up to $46,000 on your behalf, though this
+                            (or $80,000 if you are 50+). This means if you
+                            contribute $24,500, your employer can technically
+                            contribute up to $47,500 on your behalf, though this
                             is rare outside of self-employed plans or generous
                             profit-sharing agreements.
                         </p>
@@ -189,9 +197,9 @@ export default function BlogPost() {
                         </h3>
                         <p>
                             Don&apos;t wait until December to realize you
-                            haven&apos;t maxed out. To hit $23,000 over 26 pay
+                            haven&apos;t maxed out. To hit $24,500 over 26 pay
                             periods (bi-weekly), you need to contribute roughly{" "}
-                            <strong>$885 per paycheck</strong>.
+                            <strong>$942.31 per paycheck</strong>.
                         </p>
                         <p>
                             Use our{" "}
@@ -204,7 +212,7 @@ export default function BlogPost() {
                             to see how this deduction affects your net take-home
                             pay. Since standard 401(k) contributions are
                             pre-tax, your paycheck won&apos;t drop by the full
-                            $885.
+                            $942.31.
                         </p>
 
                         <h3 className="text-2xl font-bold mt-8 mb-4 text-slate-800 dark:text-slate-200">
@@ -231,7 +239,7 @@ export default function BlogPost() {
                             Some employers offer a &quot;true-up&quot; provision
                             where they make you whole at the end of the year,
                             but many don&apos;t. To be safe, calculate your
-                            contribution percentage so that you hit the $23,000
+                            contribution percentage so that you hit the $24,500
                             limit exactly on your final paycheck of the year.
                         </p>
 
@@ -247,7 +255,7 @@ export default function BlogPost() {
                                         compensation that can be taken into
                                         account when determining employer and
                                         employee contributions. For 2026, this
-                                        limit is <strong>$345,000</strong>.
+                                        limit is <strong>$360,000</strong>.
                                     </p>
                                 </div>
                             </div>
@@ -309,7 +317,8 @@ export default function BlogPost() {
                             </Link>
                         </div>
                     </div>
-                </article>
+                <ArticleDetails slug="2026-401k-contribution-limits" />
+                    </article>
                 
             </main>
             <Footer />

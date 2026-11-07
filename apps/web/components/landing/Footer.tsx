@@ -11,9 +11,9 @@ export function Footer() {
                         <div className="bg-brand p-1.5 rounded-lg text-white">
                             <Calculator className="w-6 h-6" />
                         </div>
-                        <h1 className="text-xl font-extrabold tracking-tight text-[#0d141b] dark:text-white">
+                        <span className="text-xl font-extrabold tracking-tight text-[#0d141b] dark:text-white">
                             CalQuanta
-                        </h1>
+                        </span>
                     </Link>
                     <p className="text-[#4c739a] dark:text-slate-400 text-sm leading-relaxed mb-6">
                         Professional-grade financial tools for individuals,

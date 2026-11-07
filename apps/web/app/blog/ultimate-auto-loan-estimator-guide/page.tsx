@@ -1,3 +1,5 @@
+import { ArticleDetails } from "@/components/tools/ArticleDetails";
+import { getArticleDates } from "@/data/seo";
 import { Footer } from "@/components/landing/Footer";
 import { Header } from "@/components/landing/Header";
 import {
@@ -52,7 +54,7 @@ export default function AutoLoanBlog() {
             "@type": "Organization",
             name: "CalQuanta Team",
         },
-        datePublished: "2026-02-20",
+        ...getArticleDates("ultimate-auto-loan-estimator-guide"),
         mainEntityOfPage: {
             "@type": "WebPage",
             "@id": "https://www.calquanta.com/blog/ultimate-auto-loan-estimator-guide",
@@ -572,14 +574,15 @@ export default function AutoLoanBlog() {
                                     Written by CalQuanta Editorial Team
                                 </h4>
                                 <p className="text-slate-500 max-w-md">
-                                    Helping millions make smarter financial
+                                    Helping you compare financial
                                     decisions through quantitative analysis and
                                     transparent tools.
                                 </p>
                             </div>
                         </div>
                     </footer>
-                </article>
+                <ArticleDetails slug="ultimate-auto-loan-estimator-guide" />
+                    </article>
                 
             </main>
             <Footer />

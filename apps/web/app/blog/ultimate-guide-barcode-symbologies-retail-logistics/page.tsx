@@ -1,3 +1,5 @@
+import { ArticleDetails } from "@/components/tools/ArticleDetails";
+import { getArticleDates } from "@/data/seo";
 import { Footer } from "@/components/landing/Footer";
 import { Header } from "@/components/landing/Header";
 import {
@@ -47,7 +49,7 @@ export default function BarcodeSymbologyBlog() {
             "@type": "Organization",
             name: "CalQuanta Team",
         },
-        datePublished: "2026-06-24",
+        ...getArticleDates("ultimate-guide-barcode-symbologies-retail-logistics"),
         mainEntityOfPage: {
             "@type": "WebPage",
             "@id": "https://www.calquanta.com/blog/ultimate-guide-barcode-symbologies-retail-logistics",
@@ -230,7 +232,8 @@ export default function BarcodeSymbologyBlog() {
                             </div>
                         </section>
                     </div>
-                </article>
+                <ArticleDetails slug="ultimate-guide-barcode-symbologies-retail-logistics" />
+                    </article>
                 
             </main>
             <Footer />

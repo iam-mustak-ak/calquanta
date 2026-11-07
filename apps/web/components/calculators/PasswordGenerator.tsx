@@ -82,11 +82,8 @@ export function PasswordGenerator() {
         excludeAmbiguous: false,
     });
 
-    const [passwords, setPasswords] = useState<string[]>(() =>
-        Array.from({ length: 5 }, () => generatePassword({
-            length: 16, uppercase: true, lowercase: true, numbers: true, symbols: true, excludeAmbiguous: false,
-        }))
-    );
+    // Generate only on user action; static HTML must never contain shared passwords.
+    const [passwords, setPasswords] = useState<string[]>([]);
     const [copied, setCopied] = useState<number | null>(null);
 
     const generate = useCallback(() => {
@@ -217,6 +214,7 @@ export function PasswordGenerator() {
                             </p>
                         </div>
                         <div className="divide-y divide-slate-50 dark:divide-slate-800">
+                            {passwords.length === 0 && <p className="px-6 py-6 text-slate-500">Choose your settings, then select Generate Passwords to create fresh passwords in your browser.</p>}
                             {passwords.map((pwd, idx) => (
                                 <div
                                     key={idx}

@@ -1,0 +1,377 @@
+• turbo 2.8.10
+• Packages in scope: @workspace/computing-engines, @workspace/date-time-engines, @workspace/eslint-config, @workspace/financial-engines, @workspace/health-fitness-engines, @workspace/physics-engines, @workspace/typescript-config, @workspace/ui, web
+• Running build in 9 packages
+• Remote caching disabled
+web:build: cache bypass, force executing 42ede92aa2b9168b
+web:build: 
+web:build: > web@0.0.1 build C:\Users\musta\Workspace\projects\calquanta\apps\web
+web:build: > next build
+web:build: 
+web:build: ▲ Next.js 16.1.6 (Turbopack)
+web:build: 
+web:build:   Creating an optimized production build ...
+web:build: ✓ Compiled successfully in 18.1s
+web:build:   Running TypeScript ...
+web:build:   Collecting page data using 15 workers ...
+web:build:   Generating static pages using 15 workers (0/140) ...
+web:build: The width(-1) and height(-1) of chart should be greater than 0,
+web:build:        please check the style of container, or the props width(100%) and height(100%),
+web:build:        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+web:build:        height and width.
+web:build: The width(-1) and height(-1) of chart should be greater than 0,
+web:build:        please check the style of container, or the props width(100%) and height(100%),
+web:build:        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+web:build:        height and width.
+web:build: The width(-1) and height(-1) of chart should be greater than 0,
+web:build:        please check the style of container, or the props width(100%) and height(100%),
+web:build:        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+web:build:        height and width.
+web:build: The width(-1) and height(-1) of chart should be greater than 0,
+web:build:        please check the style of container, or the props width(100%) and height(100%),
+web:build:        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+web:build:        height and width.
+web:build: The width(-1) and height(-1) of chart should be greater than 0,
+web:build:        please check the style of container, or the props width(100%) and height(100%),
+web:build:        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+web:build:        height and width.
+web:build: The width(-1) and height(-1) of chart should be greater than 0,
+web:build:        please check the style of container, or the props width(100%) and height(100%),
+web:build:        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+web:build:        height and width.
+web:build: The width(-1) and height(-1) of chart should be greater than 0,
+web:build:        please check the style of container, or the props width(100%) and height(100%),
+web:build:        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+web:build:        height and width.
+web:build: The width(-1) and height(-1) of chart should be greater than 0,
+web:build:        please check the style of container, or the props width(100%) and height(100%),
+web:build:        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+web:build:        height and width.
+web:build: The width(-1) and height(-1) of chart should be greater than 0,
+web:build:        please check the style of container, or the props width(100%) and height(100%),
+web:build:        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+web:build:        height and width.
+web:build: The width(-1) and height(-1) of chart should be greater than 0,
+web:build:        please check the style of container, or the props width(100%) and height(100%),
+web:build:        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+web:build:        height and width.
+web:build: The width(-1) and height(-1) of chart should be greater than 0,
+web:build:        please check the style of container, or the props width(100%) and height(100%),
+web:build:        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+web:build:        height and width.
+web:build: The width(-1) and height(-1) of chart should be greater than 0,
+web:build:        please check the style of container, or the props width(100%) and height(100%),
+web:build:        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+web:build:        height and width.
+web:build: The width(-1) and height(-1) of chart should be greater than 0,
+web:build:        please check the style of container, or the props width(100%) and height(100%),
+web:build:        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+web:build:        height and width.
+web:build: The width(-1) and height(-1) of chart should be greater than 0,
+web:build:        please check the style of container, or the props width(100%) and height(100%),
+web:build:        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+web:build:        height and width.
+web:build: The width(-1) and height(-1) of chart should be greater than 0,
+web:build:        please check the style of container, or the props width(100%) and height(100%),
+web:build:        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+web:build:        height and width.
+web:build: The width(-1) and height(-1) of chart should be greater than 0,
+web:build:        please check the style of container, or the props width(100%) and height(100%),
+web:build:        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+web:build:        height and width.
+web:build: The width(-1) and height(-1) of chart should be greater than 0,
+web:build:        please check the style of container, or the props width(100%) and height(100%),
+web:build:        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+web:build:        height and width.
+web:build: The width(-1) and height(-1) of chart should be greater than 0,
+web:build:        please check the style of container, or the props width(100%) and height(100%),
+web:build:        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+web:build:        height and width.
+web:build: The width(-1) and height(-1) of chart should be greater than 0,
+web:build:        please check the style of container, or the props width(100%) and height(100%),
+web:build:        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+web:build:        height and width.
+web:build: The width(-1) and height(-1) of chart should be greater than 0,
+web:build:        please check the style of container, or the props width(100%) and height(100%),
+web:build:        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+web:build:        height and width.
+web:build: The width(-1) and height(-1) of chart should be greater than 0,
+web:build:        please check the style of container, or the props width(100%) and height(100%),
+web:build:        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+web:build:        height and width.
+web:build: The width(-1) and height(-1) of chart should be greater than 0,
+web:build:        please check the style of container, or the props width(100%) and height(100%),
+web:build:        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+web:build:        height and width.
+web:build: The width(-1) and height(-1) of chart should be greater than 0,
+web:build:        please check the style of container, or the props width(100%) and height(100%),
+web:build:        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+web:build:        height and width.
+web:build:   Generating static pages using 15 workers (35/140) 
+web:build: The width(-1) and height(-1) of chart should be greater than 0,
+web:build:        please check the style of container, or the props width(100%) and height(100%),
+web:build:        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+web:build:        height and width.
+web:build: The width(-1) and height(-1) of chart should be greater than 0,
+web:build:        please check the style of container, or the props width(100%) and height(100%),
+web:build:        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+web:build:        height and width.
+web:build: The width(-1) and height(-1) of chart should be greater than 0,
+web:build:        please check the style of container, or the props width(100%) and height(100%),
+web:build:        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+web:build:        height and width.
+web:build: The width(-1) and height(-1) of chart should be greater than 0,
+web:build:        please check the style of container, or the props width(100%) and height(100%),
+web:build:        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+web:build:        height and width.
+web:build: The width(-1) and height(-1) of chart should be greater than 0,
+web:build:        please check the style of container, or the props width(100%) and height(100%),
+web:build:        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+web:build:        height and width.
+web:build: The width(-1) and height(-1) of chart should be greater than 0,
+web:build:        please check the style of container, or the props width(100%) and height(100%),
+web:build:        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+web:build:        height and width.
+web:build: The width(-1) and height(-1) of chart should be greater than 0,
+web:build:        please check the style of container, or the props width(100%) and height(100%),
+web:build:        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+web:build:        height and width.
+web:build: The width(-1) and height(-1) of chart should be greater than 0,
+web:build:        please check the style of container, or the props width(100%) and height(100%),
+web:build:        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+web:build:        height and width.
+web:build: The width(-1) and height(-1) of chart should be greater than 0,
+web:build:        please check the style of container, or the props width(100%) and height(100%),
+web:build:        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+web:build:        height and width.
+web:build: The width(-1) and height(-1) of chart should be greater than 0,
+web:build:        please check the style of container, or the props width(100%) and height(100%),
+web:build:        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+web:build:        height and width.
+web:build: The width(-1) and height(-1) of chart should be greater than 0,
+web:build:        please check the style of container, or the props width(100%) and height(100%),
+web:build:        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+web:build:        height and width.
+web:build: The width(-1) and height(-1) of chart should be greater than 0,
+web:build:        please check the style of container, or the props width(100%) and height(100%),
+web:build:        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+web:build:        height and width.
+web:build: The width(-1) and height(-1) of chart should be greater than 0,
+web:build:        please check the style of container, or the props width(100%) and height(100%),
+web:build:        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+web:build:        height and width.
+web:build: The width(-1) and height(-1) of chart should be greater than 0,
+web:build:        please check the style of container, or the props width(100%) and height(100%),
+web:build:        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+web:build:        height and width.
+web:build: The width(-1) and height(-1) of chart should be greater than 0,
+web:build:        please check the style of container, or the props width(100%) and height(100%),
+web:build:        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+web:build:        height and width.
+web:build: The width(-1) and height(-1) of chart should be greater than 0,
+web:build:        please check the style of container, or the props width(100%) and height(100%),
+web:build:        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+web:build:        height and width.
+web:build: The width(-1) and height(-1) of chart should be greater than 0,
+web:build:        please check the style of container, or the props width(100%) and height(100%),
+web:build:        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+web:build:        height and width.
+web:build: The width(-1) and height(-1) of chart should be greater than 0,
+web:build:        please check the style of container, or the props width(100%) and height(100%),
+web:build:        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+web:build:        height and width.
+web:build: The width(-1) and height(-1) of chart should be greater than 0,
+web:build:        please check the style of container, or the props width(100%) and height(100%),
+web:build:        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+web:build:        height and width.
+web:build: The width(-1) and height(-1) of chart should be greater than 0,
+web:build:        please check the style of container, or the props width(100%) and height(100%),
+web:build:        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+web:build:        height and width.
+web:build:   Generating static pages using 15 workers (70/140) 
+web:build: The width(-1) and height(-1) of chart should be greater than 0,
+web:build:        please check the style of container, or the props width(100%) and height(100%),
+web:build:        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+web:build:        height and width.
+web:build: The width(-1) and height(-1) of chart should be greater than 0,
+web:build:        please check the style of container, or the props width(100%) and height(100%),
+web:build:        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+web:build:        height and width.
+web:build:   Generating static pages using 15 workers (105/140) 
+web:build: The width(-1) and height(-1) of chart should be greater than 0,
+web:build:        please check the style of container, or the props width(100%) and height(100%),
+web:build:        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+web:build:        height and width.
+web:build: The width(-1) and height(-1) of chart should be greater than 0,
+web:build:        please check the style of container, or the props width(100%) and height(100%),
+web:build:        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+web:build:        height and width.
+web:build: The width(-1) and height(-1) of chart should be greater than 0,
+web:build:        please check the style of container, or the props width(100%) and height(100%),
+web:build:        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+web:build:        height and width.
+web:build: The width(-1) and height(-1) of chart should be greater than 0,
+web:build:        please check the style of container, or the props width(100%) and height(100%),
+web:build:        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+web:build:        height and width.
+web:build: The width(-1) and height(-1) of chart should be greater than 0,
+web:build:        please check the style of container, or the props width(100%) and height(100%),
+web:build:        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+web:build:        height and width.
+web:build: The width(-1) and height(-1) of chart should be greater than 0,
+web:build:        please check the style of container, or the props width(100%) and height(100%),
+web:build:        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+web:build:        height and width.
+web:build: The width(-1) and height(-1) of chart should be greater than 0,
+web:build:        please check the style of container, or the props width(100%) and height(100%),
+web:build:        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+web:build:        height and width.
+web:build: The width(-1) and height(-1) of chart should be greater than 0,
+web:build:        please check the style of container, or the props width(100%) and height(100%),
+web:build:        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+web:build:        height and width.
+web:build: The width(-1) and height(-1) of chart should be greater than 0,
+web:build:        please check the style of container, or the props width(100%) and height(100%),
+web:build:        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+web:build:        height and width.
+web:build: The width(-1) and height(-1) of chart should be greater than 0,
+web:build:        please check the style of container, or the props width(100%) and height(100%),
+web:build:        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+web:build:        height and width.
+web:build: The width(-1) and height(-1) of chart should be greater than 0,
+web:build:        please check the style of container, or the props width(100%) and height(100%),
+web:build:        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+web:build:        height and width.
+web:build: The width(-1) and height(-1) of chart should be greater than 0,
+web:build:        please check the style of container, or the props width(100%) and height(100%),
+web:build:        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+web:build:        height and width.
+web:build: The width(-1) and height(-1) of chart should be greater than 0,
+web:build:        please check the style of container, or the props width(100%) and height(100%),
+web:build:        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+web:build:        height and width.
+web:build: The width(-1) and height(-1) of chart should be greater than 0,
+web:build:        please check the style of container, or the props width(100%) and height(100%),
+web:build:        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+web:build:        height and width.
+web:build: The width(-1) and height(-1) of chart should be greater than 0,
+web:build:        please check the style of container, or the props width(100%) and height(100%),
+web:build:        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+web:build:        height and width.
+web:build: The width(-1) and height(-1) of chart should be greater than 0,
+web:build:        please check the style of container, or the props width(100%) and height(100%),
+web:build:        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+web:build:        height and width.
+web:build: The width(-1) and height(-1) of chart should be greater than 0,
+web:build:        please check the style of container, or the props width(100%) and height(100%),
+web:build:        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+web:build:        height and width.
+web:build: The width(-1) and height(-1) of chart should be greater than 0,
+web:build:        please check the style of container, or the props width(100%) and height(100%),
+web:build:        or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+web:build:        height and width.
+web:build: ✓ Generating static pages using 15 workers (140/140) in 12.6s
+web:build:   Finalizing page optimization ...
+web:build: 
+web:build: Route (app)
+web:build: ┌ ○ /
+web:build: ├ ○ /_not-found
+web:build: ├ ○ /about
+web:build: ├ ○ /blog
+web:build: ├ ○ /blog/2026-401k-contribution-limits
+web:build: ├ ○ /blog/401k-retirement-calculator-guide
+web:build: ├ ○ /blog/5-steps-to-retire-millionaire-with-401k-calculator
+web:build: ├ ○ /blog/how-to-create-qr-code-business-guide
+web:build: ├ ○ /blog/how-to-design-print-custom-barcode-labels-inventory
+web:build: ├ ○ /blog/ideal-body-weight-vs-healthy-bmi-comparison
+web:build: ├ ○ /blog/importance-custom-fields-product-barcode-tagging-business
+web:build: ├ ○ /blog/qr-code-best-practices-scanning-guide
+web:build: ├ ○ /blog/static-vs-dynamic-qr-codes-business-guide
+web:build: ├ ○ /blog/ultimate-age-calculator-guide
+web:build: ├ ○ /blog/ultimate-auto-loan-estimator-guide
+web:build: ├ ○ /blog/ultimate-binary-converter-guide
+web:build: ├ ○ /blog/ultimate-body-fat-percentage-guide
+web:build: ├ ○ /blog/ultimate-calorie-tdee-nutrition-guide
+web:build: ├ ○ /blog/ultimate-compound-interest-guide
+web:build: ├ ○ /blog/ultimate-credit-card-payoff-guide
+web:build: ├ ○ /blog/ultimate-date-calculator-guide
+web:build: ├ ○ /blog/ultimate-date-duration-calculator-guide
+web:build: ├ ○ /blog/ultimate-emergency-fund-calculator-guide
+web:build: ├ ○ /blog/ultimate-estate-tax-calculator-guide
+web:build: ├ ○ /blog/ultimate-finance-tvm-calculator-guide
+web:build: ├ ○ /blog/ultimate-gpa-calculator-guide
+web:build: ├ ○ /blog/ultimate-guide-barcode-symbologies-retail-logistics
+web:build: ├ ○ /blog/ultimate-guide-ideal-body-weight-formulas
+web:build: ├ ○ /blog/ultimate-guide-qr-code-design-branding
+web:build: ├ ○ /blog/ultimate-inflation-purchasing-power-guide
+web:build: ├ ○ /blog/ultimate-ip-subnet-mask-guide
+web:build: ├ ○ /blog/ultimate-mortgage-calculator-guide
+web:build: ├ ○ /blog/ultimate-password-security-guide
+web:build: ├ ○ /blog/ultimate-roth-ira-calculator-guide
+web:build: ├ ○ /blog/ultimate-salary-paycheck-math-guide
+web:build: ├ ○ /blog/ultimate-speed-distance-time-guide
+web:build: ├ ○ /blog/ultimate-stock-profit-calculator-guide
+web:build: ├ ○ /blog/ultimate-student-loan-repayment-guide
+web:build: ├ ○ /blog/ultimate-tip-calculator-guide
+web:build: ├ ○ /blog/ultimate-velocity-kinematics-guide
+web:build: ├ ○ /blog/understanding-amortization-schedules-guide
+web:build: ├ ○ /blog/understanding-bandwidth-internet-speed-guide
+web:build: ├ ○ /blog/understanding-bmi-health-metrics-guide
+web:build: ├ ○ /blog/watch-fifa-world-cup-2026-live-free-streaming-guide
+web:build: ├ ○ /blog/why-body-frame-size-matters-ideal-weight-wrist
+web:build: ├ ○ /bookmarks
+web:build: ├ ○ /privacy-policy
+web:build: ├ ○ /robots.txt
+web:build: ├ ○ /sitemap.xml
+web:build: ├ ○ /terms-of-service
+web:build: ├ ○ /tools
+web:build: ├ ○ /tools/401k-retirement-calculator
+web:build: ├ ○ /tools/age-calculator
+web:build: ├ ○ /tools/amortization-schedule
+web:build: ├ ○ /tools/auto-loan-estimator
+web:build: ├ ○ /tools/bandwidth-calculator
+web:build: ├ ○ /tools/barcode-generator
+web:build: ├ ○ /tools/binary-converter
+web:build: ├ ○ /tools/bmi-calculator
+web:build: ├ ○ /tools/body-fat-calculator
+web:build: ├ ○ /tools/calorie-calculator
+web:build: ├ ○ /tools/compound-interest-calculator
+web:build: ├ ○ /tools/credit-card-payoff-calculator
+web:build: ├ ○ /tools/cron-job-scheduler
+web:build: ├ ○ /tools/date-calculator
+web:build: ├ ○ /tools/date-duration-calculator
+web:build: ├ ○ /tools/day-of-week-calculator
+web:build: ├ ○ /tools/emergency-fund-calculator
+web:build: ├ ○ /tools/estate-tax-calculator
+web:build: ├ ○ /tools/finance-calculator
+web:build: ├ ○ /tools/gpa-calculator
+web:build: ├ ○ /tools/ideal-weight-calculator
+web:build: ├ ○ /tools/inflation-calculator
+web:build: ├ ○ /tools/ip-subnet-calculator
+web:build: ├ ○ /tools/mortgage-calculator
+web:build: ├ ● /tools/mortgage-calculator/[state]
+web:build: │ ├ /tools/mortgage-calculator/alabama
+web:build: │ ├ /tools/mortgage-calculator/alaska
+web:build: │ ├ /tools/mortgage-calculator/arizona
+web:build: │ └ [+48 more paths]
+web:build: ├ ○ /tools/password-generator
+web:build: ├ ○ /tools/qr-code-generator
+web:build: ├ ○ /tools/roth-ira-calculator
+web:build: ├ ○ /tools/salary-calculator
+web:build: ├ ○ /tools/speed-calculator
+web:build: ├ ○ /tools/stock-profit-calculator
+web:build: ├ ○ /tools/student-loan-calculator
+web:build: ├ ○ /tools/student-loan-repayment-calculator
+web:build: ├ ○ /tools/temperature-calculator
+web:build: ├ ○ /tools/time-calculator
+web:build: ├ ○ /tools/tip-calculator
+web:build: └ ○ /tools/velocity-calculator
+web:build: 
+web:build: 
+web:build: ○  (Static)  prerendered as static content
+web:build: ●  (SSG)     prerendered as static HTML (uses generateStaticParams)
+web:build: 
+
+ Tasks:    1 successful, 1 total
+Cached:    0 cached, 1 total
+  Time:    57.604s 
+

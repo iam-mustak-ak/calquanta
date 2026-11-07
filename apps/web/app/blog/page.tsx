@@ -6,9 +6,9 @@ import { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-    title: "Financial Insights & Guides | CalQuanta Blog",
+    title: "Calculator Guides: Finance, Health & Everyday Math",
     description:
-        "Expert financial advice, calculator guides, and money management strategies to help you reach your financial goals.",
+        "Practical calculator guides, worked examples, and explanations for finance, health, date calculations, and everyday tools.",
     alternates: {
         canonical: "/blog",
     },

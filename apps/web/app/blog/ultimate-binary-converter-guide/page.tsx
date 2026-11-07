@@ -1,3 +1,5 @@
+import { ArticleDetails } from "@/components/tools/ArticleDetails";
+import { getArticleDates } from "@/data/seo";
 import { Footer } from "@/components/landing/Footer";
 import { Header } from "@/components/landing/Header";
 import {
@@ -54,7 +56,7 @@ export default function BinaryBlog() {
             "@type": "Organization",
             name: "CalQuanta Team",
         },
-        datePublished: "2026-02-20",
+        ...getArticleDates("ultimate-binary-converter-guide"),
         mainEntityOfPage: {
             "@type": "WebPage",
             "@id": "https://www.calquanta.com/blog/ultimate-binary-converter-guide",
@@ -493,7 +495,8 @@ export default function BinaryBlog() {
                             </div>
                         </div>
                     </footer>
-                </article>
+                <ArticleDetails slug="ultimate-binary-converter-guide" />
+                    </article>
                 
             </main>
             <Footer />

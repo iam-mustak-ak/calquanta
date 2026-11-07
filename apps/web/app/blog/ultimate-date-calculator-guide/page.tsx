@@ -1,3 +1,5 @@
+import { ArticleDetails } from "@/components/tools/ArticleDetails";
+import { getArticleDates } from "@/data/seo";
 import { Footer } from "@/components/landing/Footer";
 import { Header } from "@/components/landing/Header";
 import {
@@ -48,7 +50,7 @@ export default function DateCalculatorBlog() {
             "@type": "Organization",
             name: "CalQuanta Analytics Lab",
         },
-        datePublished: "2026-02-21",
+        ...getArticleDates("ultimate-date-calculator-guide"),
         mainEntityOfPage: {
             "@type": "WebPage",
             "@id": "https://www.calquanta.com/blog/ultimate-date-calculator-guide",
@@ -403,7 +405,8 @@ export default function DateCalculatorBlog() {
                             </div>
                         </div>
                     </footer>
-                </article>
+                <ArticleDetails slug="ultimate-date-calculator-guide" />
+                    </article>
                 
             </main>
             <Footer />

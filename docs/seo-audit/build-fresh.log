@@ -1,0 +1,57 @@
+• turbo 2.8.10
+• Packages in scope: @workspace/computing-engines, @workspace/date-time-engines, @workspace/eslint-config, @workspace/financial-engines, @workspace/health-fitness-engines, @workspace/physics-engines, @workspace/typescript-config, @workspace/ui, web
+• Running build in 9 packages
+• Remote caching disabled
+web:build: cache bypass, force executing 42ede92aa2b9168b
+web:build: 
+web:build: > web@0.0.1 build C:\Users\musta\Workspace\projects\calquanta\apps\web
+web:build: > next build
+web:build: 
+web:build: ▲ Next.js 16.1.6 (Turbopack)
+web:build: 
+web:build:   Creating an optimized production build ...
+web:build: Turbopack build encountered 3 warnings:
+web:build: [next]/internal/font/google/geist_e193ce59.module.css
+web:build: Error while requesting resource
+web:build: There was an issue establishing a connection while requesting https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap
+web:build: 
+web:build: 
+web:build: [next]/internal/font/google/geist_mono_b4d4e0d7.module.css
+web:build: Error while requesting resource
+web:build: There was an issue establishing a connection while requesting https://fonts.googleapis.com/css2?family=Geist+Mono:wght@100..900&display=swap
+web:build: 
+web:build: 
+web:build: [next]/internal/font/google/manrope_9d04b5be.module.css
+web:build: Error while requesting resource
+web:build: There was an issue establishing a connection while requesting https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap
+web:build: 
+web:build: 
+web:build: 
+web:build: > Build error occurred
+web:build: Error: Turbopack build failed with 3 errors:
+web:build: [next]/internal/font/google/geist_e193ce59.module.css
+web:build: next/font: error:
+web:build: Failed to fetch `Geist` from Google Fonts.
+web:build: 
+web:build: 
+web:build: [next]/internal/font/google/geist_mono_b4d4e0d7.module.css
+web:build: next/font: error:
+web:build: Failed to fetch `Geist Mono` from Google Fonts.
+web:build: 
+web:build: 
+web:build: [next]/internal/font/google/manrope_9d04b5be.module.css
+web:build: next/font: error:
+web:build: Failed to fetch `Manrope` from Google Fonts.
+web:build: 
+web:build: 
+web:build:     at ignore-listed frames
+web:build:  ELIFECYCLE  Command failed with exit code 1.
+web:build: ERROR: command finished with error: command (C:\Users\musta\Workspace\projects\calquanta\apps\web) C:\Users\musta\AppData\Local\pnpm\.tools\@pnpm+win-x64\10.4.1\bin\pnpm.CMD run build exited (1)
+web#build: command (C:\Users\musta\Workspace\projects\calquanta\apps\web) C:\Users\musta\AppData\Local\pnpm\.tools\@pnpm+win-x64\10.4.1\bin\pnpm.CMD run build exited (1)
+
+ Tasks:    0 successful, 1 total
+Cached:    0 cached, 1 total
+  Time:    49.731s 
+Failed:    web#build
+
+ ERROR  run failed: command  exited (1)

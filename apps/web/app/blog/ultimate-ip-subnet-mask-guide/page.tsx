@@ -1,3 +1,5 @@
+import { ArticleDetails } from "@/components/tools/ArticleDetails";
+import { getArticleDates } from "@/data/seo";
 import { Footer } from "@/components/landing/Footer";
 import { Header } from "@/components/landing/Header";
 import {
@@ -53,7 +55,7 @@ export default function IpSubnetBlog() {
             "@type": "Organization",
             name: "CalQuanta Network Engineering Lab",
         },
-        datePublished: "2026-02-20",
+        ...getArticleDates("ultimate-ip-subnet-mask-guide"),
         mainEntityOfPage: {
             "@type": "WebPage",
             "@id": "https://www.calquanta.com/blog/ultimate-ip-subnet-mask-guide",
@@ -467,7 +469,8 @@ export default function IpSubnetBlog() {
                             </div>
                         </div>
                     </footer>
-                </article>
+                <ArticleDetails slug="ultimate-ip-subnet-mask-guide" />
+                    </article>
                 
             </main>
             <Footer />

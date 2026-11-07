@@ -4,7 +4,7 @@ import { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-    title: "Privacy Policy | CalQuanta",
+    title: "Privacy Policy",
     description:
         "Learn how CalQuanta collects, uses, and protects your personal information. Read our Privacy Policy.",
     alternates: {

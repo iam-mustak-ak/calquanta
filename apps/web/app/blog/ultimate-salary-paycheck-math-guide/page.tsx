@@ -1,3 +1,5 @@
+import { ArticleDetails } from "@/components/tools/ArticleDetails";
+import { getArticleDates } from "@/data/seo";
 import { Footer } from "@/components/landing/Footer";
 import { Header } from "@/components/landing/Header";
 import {
@@ -55,7 +57,7 @@ export default function SalaryBlog() {
             "@type": "Organization",
             name: "CalQuanta Career Strategy Lab",
         },
-        datePublished: "2026-02-20",
+        ...getArticleDates("ultimate-salary-paycheck-math-guide"),
         mainEntityOfPage: {
             "@type": "WebPage",
             "@id": "https://www.calquanta.com/blog/ultimate-salary-paycheck-math-guide",
@@ -253,7 +255,7 @@ export default function SalaryBlog() {
                                     </h4>
                                     <p className="text-sm opacity-70">
                                         This tax only applies to the first
-                                        **$168,600** (for 2026). Once you earn a
+                                        **$184,500** (for 2026). Once you earn a
                                         dollar more than that, your take-home
                                         pay actually increases for the rest of
                                         the year.
@@ -433,7 +435,8 @@ export default function SalaryBlog() {
                             </div>
                         </div>
                     </footer>
-                </article>
+                <ArticleDetails slug="ultimate-salary-paycheck-math-guide" />
+                    </article>
                 
             </main>
             <Footer />

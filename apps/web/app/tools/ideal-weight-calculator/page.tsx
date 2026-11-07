@@ -1,3 +1,4 @@
+import { ToolBreadcrumbs } from "@/components/tools/ToolBreadcrumbs";
 import { IdealWeightCalculator } from "@/components/calculators/IdealWeightCalculator";
 import { IdealWeightCalculatorContent } from "@/components/calculators/IdealWeightCalculatorContent";
 import { Footer } from "@/components/landing/Footer";
@@ -15,6 +16,7 @@ export default function Page() {
             <script dangerouslySetInnerHTML={{ __html: JSON.stringify(generateSecureJsonLdSchema(toolItem)) }} type="application/ld+json" />
             <Header />
             <main className="flex-1">
+                <ToolBreadcrumbs path="/tools/ideal-weight-calculator" title={toolItem?.title ?? "Calculator"} />
                 <IdealWeightCalculator />
                 
                 <RelatedTools currentPath="/tools/ideal-weight-calculator" />

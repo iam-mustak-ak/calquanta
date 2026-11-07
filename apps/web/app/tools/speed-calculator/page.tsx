@@ -1,3 +1,4 @@
+import { ToolBreadcrumbs } from "@/components/tools/ToolBreadcrumbs";
 import { SpeedCalculator } from "@/components/calculators/SpeedCalculator";
 import { SpeedCalculatorContent } from "@/components/calculators/SpeedCalculatorContent";
 import { Footer } from "@/components/landing/Footer";
@@ -16,6 +17,7 @@ export default function SpeedCalculatorPage() {
             <script dangerouslySetInnerHTML={{ __html: JSON.stringify(generateSecureJsonLdSchema(toolItem)) }} type="application/ld+json" />
             <Header />
             <main className="flex-1">
+                <ToolBreadcrumbs path="/tools/speed-calculator" title={toolItem?.title ?? "Calculator"} />
                 <SpeedCalculator />
                 
                 <RelatedTools currentPath="/tools/speed-calculator" />

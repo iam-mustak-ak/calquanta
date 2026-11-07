@@ -1,3 +1,4 @@
+import { ToolBreadcrumbs } from "@/components/tools/ToolBreadcrumbs";
 import { DateCalculator } from "@/components/calculators/DateCalculator";
 import { DateCalculatorContent } from "@/components/calculators/DateCalculatorContent";
 import { Footer } from "@/components/landing/Footer";
@@ -12,6 +13,7 @@ export const metadata = getBaseSeoTags(toolItem);
 
 export default function DateCalculatorPage() {
     const jsonLd = {
+        ...generateSecureJsonLdSchema(toolItem),
         "@context": "https://schema.org",
         "@type": "SoftwareApplication",
         name: "Date Calculator",
@@ -24,13 +26,13 @@ export default function DateCalculatorPage() {
 
     return (
         <div className="bg-bg-light dark:bg-bg-dark min-h-screen flex flex-col font-sans">
-            <script dangerouslySetInnerHTML={{ __html: JSON.stringify(generateSecureJsonLdSchema(toolItem)) }} type="application/ld+json" />
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
             />
             <Header />
             <main>
+                <ToolBreadcrumbs path="/tools/date-calculator" title={toolItem?.title ?? "Calculator"} />
                 <DateCalculator />
 
                 <div className="print:hidden">

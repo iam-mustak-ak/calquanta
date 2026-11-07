@@ -1,3 +1,4 @@
+import { ToolBreadcrumbs } from "@/components/tools/ToolBreadcrumbs";
 import { BodyFatCalculator } from "@/components/calculators/BodyFatCalculator";
 import { BodyFatCalculatorContent } from "@/components/calculators/BodyFatCalculatorContent";
 import { Footer } from "@/components/landing/Footer";
@@ -16,6 +17,7 @@ export default function BodyFatCalculatorPage() {
             <script dangerouslySetInnerHTML={{ __html: JSON.stringify(generateSecureJsonLdSchema(toolItem)) }} type="application/ld+json" />
             <Header />
             <main className="flex-1">
+                <ToolBreadcrumbs path="/tools/body-fat-calculator" title={toolItem?.title ?? "Calculator"} />
                 <BodyFatCalculator />
 
                 <RelatedTools currentPath="/tools/body-fat-calculator" />

@@ -54,8 +54,9 @@ export const US_CPI_DATA: Record<number, number> = {
     2020: 258.811,
     2021: 270.97,
     2022: 292.655,
-    2025: 304.702,
-    2026: 312.3, // Estimate
+    2023: 304.702,
+    2024: 313.689,
+    2025: 321.943,
 };
 
 export function calculateHistoricalInflation(

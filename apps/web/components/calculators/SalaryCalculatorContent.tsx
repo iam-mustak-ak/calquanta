@@ -171,7 +171,7 @@ export function SalaryCalculatorContent() {
                             Federal Insurance Contributions Act (FICA) taxes
                             fund Social Security and Medicare.
                             <strong>Social Security</strong> takes 6.2% of your
-                            earnings up to a specific wage base limit ($168,600
+                            earnings up to a specific wage base limit ($184,500
                             in 2026).
                             <strong>Medicare</strong> takes 1.45% of all
                             earnings, with no limit. High earners (single filers
@@ -253,13 +253,14 @@ export function SalaryCalculatorContent() {
                             a year. This means two months out of the year you
                             will receive three paychecks instead of two.
                             Additionally, once you reach the Social Security
-                            wage base limit ($168,600 for 2026), Social Security
+                            wage base limit ($184,500 for 2026), Social Security
                             tax will stop being deducted, resulting in a sudden
                             increase in your net pay for the rest of the year.
                         </AccordionContent>
                     </AccordionItem>
                 </Accordion>
             </section>
+            <p className="text-sm">2026 figures checked on <time dateTime="2026-11-08">November 8, 2026</time>. Source: <a className="text-brand underline" href="https://www.irs.gov/publications/p505">IRS 2026 tax guidance</a>. Results remain estimates based on the assumptions shown.</p>
         </div>
     );
 }

@@ -52,15 +52,15 @@ export function MortgageCalculatorContent({ stateName }: { stateName?: string } 
             {activeState && (
                 <section className="bg-brand/5 dark:bg-brand/10 border border-brand/20 p-6 rounded-2xl space-y-4">
                     <h3 className="text-xl font-bold text-slate-900 dark:text-white">
-                        {stateName} Mortgage & Housing Averages
+                        {stateName} Mortgage Planning Assumptions
                     </h3>
                     <p className="text-slate-600 dark:text-slate-400 text-sm">
-                        Here are the average state-level metrics dynamically pre-configured for your calculation in {stateName}:
+                        These illustrative defaults are pre-configured for your calculation in {stateName}:
                     </p>
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-2">
                         <div className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm text-center">
                             <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-1">
-                                Average Home Price
+                                Example Home Price
                             </span>
                             <span className="text-2xl font-black text-slate-900 dark:text-white">
                                 {formatCurrency(activeState.avgHomePrice)}
@@ -76,7 +76,7 @@ export function MortgageCalculatorContent({ stateName }: { stateName?: string } 
                         </div>
                         <div className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm text-center">
                             <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-1">
-                                Annual Insurance (Avg)
+                                Annual Insurance Assumption
                             </span>
                             <span className="text-2xl font-black text-slate-900 dark:text-white">
                                 {formatCurrency(activeState.avgInsurance)}
@@ -84,7 +84,7 @@ export function MortgageCalculatorContent({ stateName }: { stateName?: string } 
                         </div>
                     </div>
                     <p className="text-xs text-slate-500 dark:text-slate-400 pt-2 leading-relaxed">
-                        * Property tax rate is the statewide average. Your actual tax liability will depend on your specific county and municipal tax rates. Home insurance premiums can vary based on coverage levels and regional risk factors.
+                        These defaults are illustrative inputs, not verified current statewide averages. Replace them with a property-specific tax bill and insurance quote. Your actual tax liability will depend on your specific county and municipal tax rates. Home insurance premiums can vary based on coverage levels and regional risk factors.
                     </p>
                 </section>
             )}

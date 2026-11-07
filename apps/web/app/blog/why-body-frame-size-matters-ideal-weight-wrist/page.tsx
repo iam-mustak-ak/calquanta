@@ -1,3 +1,5 @@
+import { ArticleDetails } from "@/components/tools/ArticleDetails";
+import { getArticleDates } from "@/data/seo";
 import { Footer } from "@/components/landing/Footer";
 import { Header } from "@/components/landing/Header";
 import {
@@ -13,7 +15,7 @@ import { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-    title: "How to Determine Your Body Frame Size: Wrist Circumference Method | CalQuanta",
+    title: "How to Determine Your Body Frame Size: Wrist Circumference Method",
     description:
         "Learn how to measure and calculate your body frame size using the height-to-wrist ratio. Discover how skeletal structure impacts your ideal weight targets.",
     keywords: [
@@ -48,7 +50,7 @@ export default function FrameSizeBlog() {
             "@type": "Organization",
             name: "CalQuanta Health Team",
         },
-        datePublished: "2026-06-24",
+        ...getArticleDates("why-body-frame-size-matters-ideal-weight-wrist"),
         mainEntityOfPage: {
             "@type": "WebPage",
             "@id": "https://www.calquanta.com/blog/why-body-frame-size-matters-ideal-weight-wrist",
@@ -234,7 +236,8 @@ export default function FrameSizeBlog() {
                             </p>
                         </section>
                     </div>
-                </article>
+                <ArticleDetails slug="why-body-frame-size-matters-ideal-weight-wrist" />
+                    </article>
                 
             </main>
             <Footer />

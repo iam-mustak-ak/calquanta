@@ -1,3 +1,5 @@
+import { ArticleDetails } from "@/components/tools/ArticleDetails";
+import { getArticleDates } from "@/data/seo";
 import { Footer } from "@/components/landing/Footer";
 import { Header } from "@/components/landing/Header";
 import {
@@ -50,7 +52,7 @@ export default function GpaCalculatorBlog() {
             "@type": "Organization",
             name: "CalQuanta Education Team",
         },
-        datePublished: "2026-03-19",
+        ...getArticleDates("ultimate-gpa-calculator-guide"),
         mainEntityOfPage: {
             "@type": "WebPage",
             "@id": "https://www.calquanta.com/blog/ultimate-gpa-calculator-guide",
@@ -462,7 +464,8 @@ export default function GpaCalculatorBlog() {
                             </div>
                         </div>
                     </footer>
-                </article>
+                <ArticleDetails slug="ultimate-gpa-calculator-guide" />
+                    </article>
                 
             </main>
             <Footer />

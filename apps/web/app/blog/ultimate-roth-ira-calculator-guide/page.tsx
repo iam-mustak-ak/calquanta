@@ -1,3 +1,5 @@
+import { ArticleDetails } from "@/components/tools/ArticleDetails";
+import { getArticleDates } from "@/data/seo";
 import { Footer } from "@/components/landing/Footer";
 import { Header } from "@/components/landing/Header";
 import {
@@ -19,7 +21,7 @@ import { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-    title: "The Ultimate Guide to Roth IRA: Tax-Free Wealth Building | CalQuanta",
+    title: "The Ultimate Guide to Roth IRA: Tax-Free Wealth Building",
     description:
         "Master the power of the Roth IRA. Learn about contribution limits, tax-free growth, income phase-outs, and strategies like the 'Backdoor Roth' to secure your future.",
     keywords: [
@@ -56,7 +58,7 @@ export default function RothIraBlog() {
             "@type": "Organization",
             name: "CalQuanta Retirement Strategy Lab",
         },
-        datePublished: "2026-02-20",
+        ...getArticleDates("ultimate-roth-ira-calculator-guide"),
         mainEntityOfPage: {
             "@type": "WebPage",
             "@id": "https://www.calquanta.com/blog/ultimate-roth-ira-calculator-guide",
@@ -197,7 +199,7 @@ export default function RothIraBlog() {
                         <section className="mt-16 space-y-8">
                             <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
                                 <BadgeDollarSign className="text-emerald-500 w-8 h-8" />{" "}
-                                2. Contribution Rules (2026 - 2027)
+                                2. Contribution Rules (2026)
                             </h2>
                             <p>
                                 The IRS heavily regulates who can contribute to
@@ -212,7 +214,7 @@ export default function RothIraBlog() {
                                             Standard Limit (Under 50)
                                         </span>
                                         <span className="text-xl font-black text-emerald-400">
-                                            $7,000 / year
+                                            $7,500 / year
                                         </span>
                                     </div>
                                     <div className="flex justify-between items-center border-b border-white/10 pb-4">
@@ -220,7 +222,7 @@ export default function RothIraBlog() {
                                             Catch-up Limit (50+)
                                         </span>
                                         <span className="text-xl font-black text-emerald-400">
-                                            $8,000 / year
+                                            $8,600 / year
                                         </span>
                                     </div>
                                     <div className="flex justify-between items-center">
@@ -308,7 +310,7 @@ export default function RothIraBlog() {
                             <p>
                                 What if you make &quot;too much money&quot;? For
                                 2026, the ability to contribute to a Roth IRA
-                                starts to phase out at **$146,000** for single
+                                starts to phase out at **$153,000** for single
                                 filers. But high-earners have a secret weapon:
                                 The **Backdoor Roth IRA**.
                             </p>
@@ -322,7 +324,7 @@ export default function RothIraBlog() {
                                             <li>
                                                 Open a{" "}
                                                 <strong>Traditional IRA</strong>{" "}
-                                                and contribute the maximum ($7k)
+                                                and contribute the maximum ($7,500)
                                                 with after-tax money
                                                 (non-deductible).
                                             </li>
@@ -449,7 +451,8 @@ export default function RothIraBlog() {
                             </div>
                         </div>
                     </footer>
-                </article>
+                <ArticleDetails slug="ultimate-roth-ira-calculator-guide" />
+                    </article>
                 
             </main>
             <Footer />

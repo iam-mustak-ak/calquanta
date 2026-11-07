@@ -1,3 +1,5 @@
+import { ArticleDetails } from "@/components/tools/ArticleDetails";
+import { getArticleDates } from "@/data/seo";
 import { Footer } from "@/components/landing/Footer";
 import { Header } from "@/components/landing/Header";
 import {
@@ -56,7 +58,7 @@ export default function EstateTaxBlog() {
             "@type": "Organization",
             name: "CalQuanta Wealth Management Team",
         },
-        datePublished: "2026-02-20",
+        ...getArticleDates("ultimate-estate-tax-calculator-guide"),
         mainEntityOfPage: {
             "@type": "WebPage",
             "@id": "https://www.calquanta.com/blog/ultimate-estate-tax-calculator-guide",
@@ -219,7 +221,7 @@ export default function EstateTaxBlog() {
                                             Single Person (2026)
                                         </h4>
                                         <div className="text-3xl font-black text-amber-500">
-                                            $13,610,000
+                                            $15,000,000
                                         </div>
                                         <p className="text-xs opacity-60">
                                             Threshold for initial tax exposure
@@ -231,7 +233,7 @@ export default function EstateTaxBlog() {
                                             Married Couple (Combined)
                                         </h4>
                                         <div className="text-3xl font-black text-amber-500">
-                                            $27,220,000
+                                            $30,000,000
                                         </div>
                                         <p className="text-xs opacity-60">
                                             Via Portability (DSUE)
@@ -239,22 +241,10 @@ export default function EstateTaxBlog() {
                                     </div>
                                 </div>
                             </div>
-                            <p>
-                                **Important Note on &quot;The Sunset&quot;:**
-                                Without Congressional action, these historically
-                                high limits are scheduled to expire at the end
-                                of 2027—potentially dropping the exemption back
-                                down to roughly <strong>$7 million</strong>. If
-                                your net worth is in the &quot;danger zone&quot;
-                                ($5-$15M), use our
-                                <Link
-                                    href="/tools/estate-tax-calculator"
-                                    className="text-brand font-bold hover:underline mx-1"
-                                >
-                                    estate simulation tool
-                                </Link>
-                                to see how your liability changes under
-                                different legislative scenarios.
+                            <p className="text-sm text-slate-600 dark:text-slate-400">
+                                The federal basic exclusion is $15 million per person for 2026 under current law.
+                                Do not use older sunset projections as the current exemption. Future years can change with
+                                inflation adjustments or legislation; check the IRS source for the year of death.
                             </p>
                         </section>
 
@@ -301,7 +291,7 @@ export default function EstateTaxBlog() {
                                         Annual Gifting
                                     </h4>
                                     <p className="text-sm opacity-70">
-                                        In 2026, you can give **$18,000** to as
+                                        In 2026, you can give **$19,000** to as
                                         many people as you want without it
                                         counting toward your lifetime limit. A
                                         married couple could give $36,000 to
@@ -334,7 +324,7 @@ export default function EstateTaxBlog() {
                                 The &quot;State Tax Tripwire&quot;
                             </h2>
                             <p>
-                                Even if you fall safely under the $13.61 million
+                                Even if you fall safely under the $15 million
                                 federal limit, you may still owe **State Estate
                                 Tax**.
                             </p>
@@ -464,7 +454,8 @@ export default function EstateTaxBlog() {
                             </div>
                         </div>
                     </footer>
-                </article>
+                <ArticleDetails slug="ultimate-estate-tax-calculator-guide" />
+                    </article>
                 
             </main>
             <Footer />

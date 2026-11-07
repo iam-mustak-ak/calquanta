@@ -6,6 +6,9 @@
         "build": "turbo build",
         "dev": "turbo dev",
         "lint": "turbo lint",
+        "check-types": "turbo run check-types",
+        "test:seo": "node scripts/verify-seo.mjs",
+        "test:finance": "node scripts/verify-finance.cjs",
         "format": "prettier --write \"**/*.{ts,tsx,md}\""
     },
     "devDependencies": {

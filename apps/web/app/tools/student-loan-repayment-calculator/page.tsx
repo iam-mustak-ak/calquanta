@@ -1,3 +1,4 @@
+import { ToolBreadcrumbs } from "@/components/tools/ToolBreadcrumbs";
 import { StudentLoanRepaymentCalculator } from "@/components/calculators/StudentLoanRepaymentCalculator";
 import { StudentLoanRepaymentCalculatorContent } from "@/components/calculators/StudentLoanRepaymentCalculatorContent";
 import { Footer } from "@/components/landing/Footer";
@@ -12,8 +13,9 @@ export const metadata = getBaseSeoTags(toolItem);
 
 export default function StudentLoanRepaymentCalculatorPage() {
     const jsonLd = {
+        ...generateSecureJsonLdSchema(toolItem),
         "@context": "https://schema.org",
-        "@type": "FinancialProduct",
+        "@type": "SoftwareApplication",
         name: "Student Loan Repayment Calculator",
         description:
             "A calculator to estimate time to payoff for student loans based on monthly payment.",
@@ -30,13 +32,13 @@ export default function StudentLoanRepaymentCalculatorPage() {
 
     return (
         <div className="bg-bg-light dark:bg-bg-dark min-h-screen flex flex-col font-sans">
-            <script dangerouslySetInnerHTML={{ __html: JSON.stringify(generateSecureJsonLdSchema(toolItem)) }} type="application/ld+json" />
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
             />
             <Header />
             <main>
+                <ToolBreadcrumbs path="/tools/student-loan-repayment-calculator" title={toolItem?.title ?? "Calculator"} />
                 <StudentLoanRepaymentCalculator />
                 <div className="print:hidden">
                     <RelatedTools currentPath="/tools/student-loan-repayment-calculator" />

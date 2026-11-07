@@ -1,3 +1,5 @@
+import { ArticleDetails } from "@/components/tools/ArticleDetails";
+import { getArticleDates } from "@/data/seo";
 import { Footer } from "@/components/landing/Footer";
 import { Header } from "@/components/landing/Header";
 import {
@@ -19,7 +21,7 @@ import { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-    title: "The Ultimate Guide to Inflation & Purchasing Power | CalQuanta",
+    title: "The Ultimate Guide to Inflation & Purchasing Power",
     description:
         "Master the economics of inflation. Learn how the CPI tracks price changes, why the dollar loses value over time, and strategies to protect your wealth from the 'invisible thief'.",
     keywords: [
@@ -56,7 +58,7 @@ export default function InflationBlog() {
             "@type": "Organization",
             name: "CalQuanta Economic Intelligence Unit",
         },
-        datePublished: "2026-02-20",
+        ...getArticleDates("ultimate-inflation-purchasing-power-guide"),
         mainEntityOfPage: {
             "@type": "WebPage",
             "@id": "https://www.calquanta.com/blog/ultimate-inflation-purchasing-power-guide",
@@ -204,15 +206,15 @@ export default function InflationBlog() {
                                     </div>
                                     <div className="flex justify-between items-center">
                                         <span className="font-bold opacity-60">
-                                            Year: 2026
+                                            Year: 2025
                                         </span>
                                         <span className="text-2xl font-black text-emerald-500">
-                                            $812.45+
+                                            $829.75
                                         </span>
                                     </div>
                                 </div>
                                 <p className="mt-8 text-xs opacity-50 text-center uppercase tracking-widest font-bold">
-                                    *Based on average US CPI Data
+                                    Based on BLS CPI-U annual averages: 38.8 in 1970 and 321.943 in 2025.
                                 </p>
                             </div>
                             <p>
@@ -453,7 +455,8 @@ export default function InflationBlog() {
                             </div>
                         </div>
                     </footer>
-                </article>
+                <ArticleDetails slug="ultimate-inflation-purchasing-power-guide" />
+                    </article>
                 
             </main>
             <Footer />

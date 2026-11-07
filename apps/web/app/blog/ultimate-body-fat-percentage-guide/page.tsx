@@ -1,3 +1,5 @@
+import { ArticleDetails } from "@/components/tools/ArticleDetails";
+import { getArticleDates } from "@/data/seo";
 import { Footer } from "@/components/landing/Footer";
 import { Header } from "@/components/landing/Header";
 import {
@@ -52,7 +54,7 @@ export default function BodyFatBlog() {
             "@type": "Organization",
             name: "CalQuanta Performance Team",
         },
-        datePublished: "2026-02-20",
+        ...getArticleDates("ultimate-body-fat-percentage-guide"),
         mainEntityOfPage: {
             "@type": "WebPage",
             "@id": "https://www.calquanta.com/blog/ultimate-body-fat-percentage-guide",
@@ -530,7 +532,8 @@ export default function BodyFatBlog() {
                             </div>
                         </div>
                     </footer>
-                </article>
+                <ArticleDetails slug="ultimate-body-fat-percentage-guide" />
+                    </article>
                 
             </main>
             <Footer />

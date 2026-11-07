@@ -1,3 +1,4 @@
+import { ToolBreadcrumbs } from "@/components/tools/ToolBreadcrumbs";
 import { CalorieCalculator } from "@/components/calculators/CalorieCalculator";
 import { CalorieCalculatorContent } from "@/components/calculators/CalorieCalculatorContent";
 import { Footer } from "@/components/landing/Footer";
@@ -16,6 +17,7 @@ export default function Page() {
             <script dangerouslySetInnerHTML={{ __html: JSON.stringify(generateSecureJsonLdSchema(toolItem)) }} type="application/ld+json" />
             <Header />
             <main className="flex-1">
+                <ToolBreadcrumbs path="/tools/calorie-calculator" title={toolItem?.title ?? "Calculator"} />
                 <CalorieCalculator />
                 
                 <RelatedTools currentPath="/tools/calorie-calculator" />

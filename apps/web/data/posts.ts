@@ -3,6 +3,7 @@ export interface BlogPost {
     description: string;
     slug: string; // The URL part: /blog/[slug] - in this case '401k-retirement-calculator-guide'
     date: string;
+    updatedAt?: string;
     author: string;
     category: string;
     readTime: string;
@@ -16,6 +17,7 @@ export const blogPosts: BlogPost[] = [
             "The IRS has increased 401(k) contribution limits for 2026. Learn the new maximums, catch-up contributions, and strategies to maximize your tax-advantaged savings.",
         slug: "2026-401k-contribution-limits",
         date: "2026-02-19",
+        updatedAt: "2026-11-08",
         author: "CalQuanta Team",
         category: "Retirement Planning",
         readTime: "5 min read",
@@ -26,6 +28,7 @@ export const blogPosts: BlogPost[] = [
             "Learn how to use our 401(k) calculator to plan your retirement. Understand employer matching, compound interest, and strategies to grow your nest egg.",
         slug: "401k-retirement-calculator-guide",
         date: "2026-02-19",
+        updatedAt: "2026-11-08",
         author: "CalQuanta Team",
         category: "Retirement Planning",
         readTime: "8 min read",
@@ -46,6 +49,7 @@ export const blogPosts: BlogPost[] = [
             "How old are you exactly? Beyond years and months, learn about chronological age, the impact of leap years, and how to track your life milestones with precision.",
         slug: "ultimate-age-calculator-guide",
         date: "2026-02-20",
+        updatedAt: "2026-11-08",
         author: "CalQuanta Team",
         category: "Personal Productivity",
         readTime: "12 min read",
@@ -66,6 +70,7 @@ export const blogPosts: BlogPost[] = [
             "Don't walk into a dealership blind. Learn how to use data and mathematics to negotiate the best car loan and save thousands in hidden interest costs.",
         slug: "ultimate-auto-loan-estimator-guide",
         date: "2026-02-20",
+        updatedAt: "2026-11-08",
         author: "CalQuanta Team",
         category: "Personal Finance",
         readTime: "18 min read",
@@ -166,6 +171,7 @@ export const blogPosts: BlogPost[] = [
             "The Federal Estate Tax doesn't have to consume your life's work. Master the rules of the 2026 exemptions and preserve your multi-generational wealth.",
         slug: "ultimate-estate-tax-calculator-guide",
         date: "2026-02-20",
+        updatedAt: "2026-11-08",
         author: "CalQuanta Team",
         category: "Finance",
         readTime: "16 min read",
@@ -186,6 +192,7 @@ export const blogPosts: BlogPost[] = [
             "A dollar today isn't a dollar tomorrow. Master the economics of inflation, learn how CPI works, and discover how to protect your purchasing power.",
         slug: "ultimate-inflation-purchasing-power-guide",
         date: "2026-02-20",
+        updatedAt: "2026-11-08",
         author: "CalQuanta Team",
         category: "Strategy",
         readTime: "14 min read",
@@ -216,6 +223,7 @@ export const blogPosts: BlogPost[] = [
             "Don't let taxes eat your retirement. Master the rules of Roth IRAs, from contribution limits to the 'backdoor' strategy for high earners.",
         slug: "ultimate-roth-ira-calculator-guide",
         date: "2026-02-20",
+        updatedAt: "2026-11-08",
         author: "CalQuanta Team",
         category: "Finance",
         readTime: "15 min read",
@@ -226,6 +234,7 @@ export const blogPosts: BlogPost[] = [
             "Your annual salary is only half the story. Master the mathematics of tax withholding, FICA, and pre-tax deductions to maximize your take-home pay.",
         slug: "ultimate-salary-paycheck-math-guide",
         date: "2026-02-20",
+        updatedAt: "2026-11-08",
         author: "CalQuanta Team",
         category: "Career",
         readTime: "15 min read",

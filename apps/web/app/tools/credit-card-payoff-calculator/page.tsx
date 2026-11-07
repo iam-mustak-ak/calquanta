@@ -1,3 +1,4 @@
+import { ToolBreadcrumbs } from "@/components/tools/ToolBreadcrumbs";
 import { CreditCardPayoffCalculator } from "@/components/calculators/CreditCardPayoffCalculator";
 import { CreditCardPayoffCalculatorContent } from "@/components/calculators/CreditCardPayoffCalculatorContent";
 import { Footer } from "@/components/landing/Footer";
@@ -16,6 +17,7 @@ export default function CreditCardPayoffCalculatorPage() {
             <script dangerouslySetInnerHTML={{ __html: JSON.stringify(generateSecureJsonLdSchema(toolItem)) }} type="application/ld+json" />
             <Header />
             <main className="flex-1">
+                <ToolBreadcrumbs path="/tools/credit-card-payoff-calculator" title={toolItem?.title ?? "Calculator"} />
                 <CreditCardPayoffCalculator />
 
                 <RelatedTools currentPath="/tools/credit-card-payoff-calculator" />

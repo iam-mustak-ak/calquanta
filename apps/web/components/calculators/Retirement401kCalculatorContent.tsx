@@ -56,10 +56,13 @@ export function Retirement401kCalculatorContent() {
                         </h3>
                         <p>
                             The IRS sets annual contribution limits for 401(k)
-                            plans. For 2026, the limit is $23,000 for employees
+                            plans. For 2026, the limit is $24,500 for employees
                             under 50. Those aged 50 and older can make
                             additional &quot;catch-up&quot; contributions of
-                            $7,500, totaling $30,500.
+                            $8,000, totaling $32,500. For ages 60–63, a higher
+                            $11,250 catch-up can apply, for a total of $35,750.
+                            The projection does not enforce annual IRS caps;
+                            choose a contribution amount consistent with your plan and eligibility.
                         </p>
                     </div>
                     <div>
@@ -146,6 +149,7 @@ export function Retirement401kCalculatorContent() {
                     </AccordionItem>
                 </Accordion>
             </section>
+            <p className="text-sm">2026 figures checked on <time dateTime="2026-11-08">November 8, 2026</time>. Source: <a className="text-brand underline" href="https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500">IRS 2026 retirement contribution limits</a>. Results remain estimates based on the assumptions shown.</p>
         </div>
     );
 }

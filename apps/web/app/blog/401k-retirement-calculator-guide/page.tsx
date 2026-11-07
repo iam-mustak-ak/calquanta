@@ -1,3 +1,5 @@
+import { ArticleDetails } from "@/components/tools/ArticleDetails";
+import { getArticleDates } from "@/data/seo";
 import { Footer } from "@/components/landing/Footer";
 import { Header } from "@/components/landing/Header";
 import {
@@ -11,7 +13,7 @@ import { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-    title: "How to Use a 401(k) Calculator to Maximize Retirement Savings | CalQuanta",
+    title: "How to Use a 401(k) Calculator to Maximize Retirement Savings",
     description:
         "Learn how to use our 401(k) calculator to plan your retirement. Understand employer matching, compound interest, and strategies to grow your nest egg.",
     keywords: [
@@ -46,7 +48,7 @@ export default function BlogPost() {
             "@type": "Organization",
             name: "CalQuanta Systems Inc.",
         },
-        datePublished: new Date().toISOString(),
+        ...getArticleDates("401k-retirement-calculator-guide"),
         mainEntityOfPage: {
             "@type": "WebPage",
             "@id": "https://www.calquanta.com/blog/401k-retirement-calculator-guide",
@@ -380,7 +382,7 @@ export default function BlogPost() {
                         </h3>
                         <p>
                             The IRS sets annual contribution limits for 401(k)s
-                            (e.g., $23,000 for 2026). If you are a high earner
+                            (e.g., $24,500 for 2026). If you are a high earner
                             or have low expenses, strive to hit this maximum.
                             The tax advantages are significant. Traditional
                             401(k) contributions lower your taxable income
@@ -395,7 +397,7 @@ export default function BlogPost() {
                         <p>
                             If you are age 50 or older, the IRS allows you to
                             make additional &quot;catch-up&quot; contributions
-                            (an extra $7,500 in 2026). This is a vital feature
+                            (an extra $8,000 in 2026). This is a vital feature
                             for those who may have started saving later in life
                             or paused contributions for major life events like
                             buying a home. Speaking of homes, if you are
@@ -501,7 +503,8 @@ export default function BlogPost() {
                             </Link>
                         </div>
                     </div>
-                </article>
+                <ArticleDetails slug="401k-retirement-calculator-guide" />
+                    </article>
                 
             </main>
             <Footer />

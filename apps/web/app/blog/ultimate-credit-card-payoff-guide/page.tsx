@@ -1,3 +1,5 @@
+import { ArticleDetails } from "@/components/tools/ArticleDetails";
+import { getArticleDates } from "@/data/seo";
 import { Footer } from "@/components/landing/Footer";
 import { Header } from "@/components/landing/Header";
 import {
@@ -53,7 +55,7 @@ export default function CreditCardBlog() {
             "@type": "Organization",
             name: "CalQuanta Finance Team",
         },
-        datePublished: "2026-02-20",
+        ...getArticleDates("ultimate-credit-card-payoff-guide"),
         mainEntityOfPage: {
             "@type": "WebPage",
             "@id": "https://www.calquanta.com/blog/ultimate-credit-card-payoff-guide",
@@ -474,7 +476,8 @@ export default function CreditCardBlog() {
                             </div>
                         </div>
                     </footer>
-                </article>
+                <ArticleDetails slug="ultimate-credit-card-payoff-guide" />
+                    </article>
                 
             </main>
             <Footer />

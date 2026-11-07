@@ -1,3 +1,5 @@
+import { ArticleDetails } from "@/components/tools/ArticleDetails";
+import { getArticleDates } from "@/data/seo";
 import { Footer } from "@/components/landing/Footer";
 import { Header } from "@/components/landing/Header";
 import {
@@ -49,7 +51,7 @@ export default function StaticVsDynamicBlog() {
             "@type": "Organization",
             name: "CalQuanta Team",
         },
-        datePublished: "2026-06-23",
+        ...getArticleDates("static-vs-dynamic-qr-codes-business-guide"),
         mainEntityOfPage: {
             "@type": "WebPage",
             "@id": "https://www.calquanta.com/blog/static-vs-dynamic-qr-codes-business-guide",
@@ -266,7 +268,8 @@ export default function StaticVsDynamicBlog() {
                             </div>
                         </section>
                     </div>
-                </article>
+                <ArticleDetails slug="static-vs-dynamic-qr-codes-business-guide" />
+                    </article>
                 
             </main>
             <Footer />

@@ -1,3 +1,5 @@
+import { ArticleDetails } from "@/components/tools/ArticleDetails";
+import { getArticleDates } from "@/data/seo";
 import { Footer } from "@/components/landing/Footer";
 import { Header } from "@/components/landing/Header";
 import {
@@ -57,8 +59,8 @@ export default function FifaWorldCupStreamingBlog() {
             "@type": "Organization",
             name: "CalQuanta Team",
         },
-        datePublished: "2026-07-15",
-        dateModified: "2026-07-15",
+        ...getArticleDates("watch-fifa-world-cup-2026-live-free-streaming-guide"),
+
         mainEntityOfPage: {
             "@type": "WebPage",
             "@id": "https://www.calquanta.com/blog/watch-fifa-world-cup-2026-live-free-streaming-guide",
@@ -1183,7 +1185,8 @@ export default function FifaWorldCupStreamingBlog() {
                             </div>
                         </div>
                     </footer>
-                </article>
+                <ArticleDetails slug="watch-fifa-world-cup-2026-live-free-streaming-guide" />
+                    </article>
                 
             </main>
             <Footer />

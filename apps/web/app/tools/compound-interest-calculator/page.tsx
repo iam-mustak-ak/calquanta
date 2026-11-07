@@ -1,3 +1,4 @@
+import { ToolBreadcrumbs } from "@/components/tools/ToolBreadcrumbs";
 import { CompoundInterestCalculator } from "@/components/calculators/CompoundInterestCalculator";
 import { CompoundInterestCalculatorContent } from "@/components/calculators/CompoundInterestCalculatorContent";
 import { Footer } from "@/components/landing/Footer";
@@ -12,6 +13,7 @@ export const metadata = getBaseSeoTags(toolItem);
 
 export default function Page() {
     const jsonLd = {
+        ...generateSecureJsonLdSchema(toolItem),
         "@context": "https://schema.org",
         "@type": "SoftwareApplication",
         name: "CalQuanta Compound Interest Calculator",
@@ -34,7 +36,6 @@ export default function Page() {
 
     return (
         <div className="bg-bg-light dark:bg-bg-dark text-slate-900 dark:text-slate-100 font-sans min-h-screen flex flex-col">
-            <script dangerouslySetInnerHTML={{ __html: JSON.stringify(generateSecureJsonLdSchema(toolItem)) }} type="application/ld+json" />
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -43,6 +44,7 @@ export default function Page() {
                 <Header />
             </div>
             <main className="flex-1">
+                <ToolBreadcrumbs path="/tools/compound-interest-calculator" title={toolItem?.title ?? "Calculator"} />
                 <CompoundInterestCalculator />
 
                 <div className="print:hidden">

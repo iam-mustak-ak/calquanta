@@ -1,0 +1,48 @@
+
+> calquanta@0.0.1 check-types C:\Users\musta\Workspace\projects\calquanta
+> turbo run check-types
+
+• turbo 2.8.10
+• Packages in scope: @workspace/computing-engines, @workspace/date-time-engines, @workspace/eslint-config, @workspace/financial-engines, @workspace/health-fitness-engines, @workspace/physics-engines, @workspace/typescript-config, @workspace/ui, web
+• Running check-types in 9 packages
+• Remote caching disabled
+@workspace/computing-engines:check-types: cache miss, executing d525fc35ea92f508
+@workspace/financial-engines:check-types: cache miss, executing c258c317aab48908
+@workspace/date-time-engines:check-types: cache miss, executing 0d3d9f7728c5a8b7
+@workspace/ui:check-types: cache miss, executing 7b760744b6b0cb41
+@workspace/physics-engines:check-types: cache miss, executing 5087f5795a64e53e
+@workspace/health-fitness-engines:check-types: cache miss, executing ffe9d72532df0cd2
+@workspace/date-time-engines:check-types: 
+@workspace/date-time-engines:check-types: > @workspace/date-time-engines@0.0.0 check-types C:\Users\musta\Workspace\projects\calquanta\packages\date-time-engines
+@workspace/date-time-engines:check-types: > tsc --noEmit
+@workspace/date-time-engines:check-types: 
+@workspace/physics-engines:check-types: 
+@workspace/physics-engines:check-types: > @workspace/physics-engines@0.0.0 check-types C:\Users\musta\Workspace\projects\calquanta\packages\physics-engines
+@workspace/physics-engines:check-types: > tsc --noEmit
+@workspace/physics-engines:check-types: 
+@workspace/computing-engines:check-types: 
+@workspace/computing-engines:check-types: > @workspace/computing-engines@0.0.0 check-types C:\Users\musta\Workspace\projects\calquanta\packages\computing-engines
+@workspace/computing-engines:check-types: > tsc --noEmit
+@workspace/computing-engines:check-types: 
+@workspace/ui:check-types: 
+@workspace/ui:check-types: > @workspace/ui@0.0.0 check-types C:\Users\musta\Workspace\projects\calquanta\packages\ui
+@workspace/ui:check-types: > tsc --noEmit
+@workspace/ui:check-types: 
+@workspace/financial-engines:check-types: 
+@workspace/financial-engines:check-types: > @workspace/financial-engines@0.0.0 check-types C:\Users\musta\Workspace\projects\calquanta\packages\financial-engines
+@workspace/financial-engines:check-types: > tsc --noEmit
+@workspace/financial-engines:check-types: 
+@workspace/health-fitness-engines:check-types: 
+@workspace/health-fitness-engines:check-types: > @workspace/health-fitness-engines@0.0.0 check-types C:\Users\musta\Workspace\projects\calquanta\packages\health-fitness-engines
+@workspace/health-fitness-engines:check-types: > tsc --noEmit
+@workspace/health-fitness-engines:check-types: 
+web:check-types: cache miss, executing 50ade76616bfe695
+web:check-types: 
+web:check-types: > web@0.0.1 check-types C:\Users\musta\Workspace\projects\calquanta\apps\web
+web:check-types: > tsc --noEmit
+web:check-types: 
+
+ Tasks:    7 successful, 7 total
+Cached:    0 cached, 7 total
+  Time:    1m1.601s 
+

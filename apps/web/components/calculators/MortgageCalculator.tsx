@@ -230,8 +230,8 @@ export function MortgageCalculator({ initialStateSlug }: { initialStateSlug?: st
                 </h1>
                 <p className="text-slate-600 dark:text-slate-400 max-w-2xl">
                     {activeState
-                        ? `Estimate your monthly mortgage payments in ${activeState.name} based on local average home prices, property taxes, and current interest rates.`
-                        : "Estimate your monthly mortgage payments based on home price, down payment, and current interest rates."}
+                        ? `Estimate your monthly mortgage payments in ${activeState.name} with editable home-price, tax, insurance, and interest-rate assumptions.`
+                        : "Estimate your monthly mortgage payments using your home price, down payment, interest rate, taxes, and insurance."}
                 </p>
             </header>
 

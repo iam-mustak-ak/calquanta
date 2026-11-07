@@ -11,8 +11,7 @@ export function FinalCTA() {
                         Ready to take control of your finances?
                     </h2>
                     <p className="text-blue-100 text-lg mb-10">
-                        Join 50,000+ users making smarter financial decisions
-                        every day with CalQuanta.
+                        Explore free calculators and compare scenarios with your own numbers.
                     </p>
                     <div className="flex flex-col sm:flex-row gap-4 justify-center">
                         <button className="px-8 py-4 bg-white text-brand font-black rounded-xl hover:bg-blue-50 transition-all shadow-xl shadow-black/10">

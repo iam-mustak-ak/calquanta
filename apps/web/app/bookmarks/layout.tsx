@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-    title: "My Bookmarks | CalQuanta",
+    title: "My Bookmarks",
     description: "Access your bookmarked calculators and tools on CalQuanta.",
     robots: {
         index: false,

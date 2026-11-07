@@ -1,3 +1,4 @@
+import { ToolBreadcrumbs } from "@/components/tools/ToolBreadcrumbs";
 import { TemperatureCalculator } from "@/components/calculators/TemperatureCalculator";
 import { TemperatureCalculatorContent } from "@/components/calculators/TemperatureCalculatorContent";
 import { Footer } from "@/components/landing/Footer";
@@ -16,6 +17,7 @@ export default function TemperatureCalculatorPage() {
             <script dangerouslySetInnerHTML={{ __html: JSON.stringify(generateSecureJsonLdSchema(toolItem)) }} type="application/ld+json" />
             <Header />
             <main className="flex-1">
+                <ToolBreadcrumbs path="/tools/temperature-calculator" title={toolItem?.title ?? "Calculator"} />
                 <TemperatureCalculator />
 
                 <RelatedTools currentPath="/tools/temperature-calculator" />

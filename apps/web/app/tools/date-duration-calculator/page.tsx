@@ -1,3 +1,4 @@
+import { ToolBreadcrumbs } from "@/components/tools/ToolBreadcrumbs";
 import { DateDurationCalculator } from "@/components/calculators/DateDurationCalculator";
 import { DateDurationContent } from "@/components/calculators/DateDurationContent";
 import { Footer } from "@/components/landing/Footer";
@@ -16,6 +17,7 @@ export default function Page() {
             <script dangerouslySetInnerHTML={{ __html: JSON.stringify(generateSecureJsonLdSchema(toolItem)) }} type="application/ld+json" />
             <Header />
             <main className="flex-1">
+                <ToolBreadcrumbs path="/tools/date-duration-calculator" title={toolItem?.title ?? "Calculator"} />
                 <DateDurationCalculator />
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
                     

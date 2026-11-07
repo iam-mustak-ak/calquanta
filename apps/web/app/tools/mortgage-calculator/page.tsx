@@ -1,9 +1,9 @@
+import { ToolBreadcrumbs } from "@/components/tools/ToolBreadcrumbs";
 import { MortgageCalculator } from "@/components/calculators/MortgageCalculator";
 import { MortgageCalculatorContent } from "@/components/calculators/MortgageCalculatorContent";
 import { Footer } from "@/components/landing/Footer";
 import { Header } from "@/components/landing/Header";
 import { RelatedTools } from "@/components/tools/RelatedTools";
-import { mortgageFaqs } from "@/data/mortgage-faqs";
 import { Metadata } from "next";
 import { toolsData } from "@/data/tools";
 import { getBaseSeoTags, generateSecureJsonLdSchema } from "@/data/seo";
@@ -13,6 +13,7 @@ export const metadata = getBaseSeoTags(toolItem);
 
 export default function Page() {
     const jsonLd = {
+        ...generateSecureJsonLdSchema(toolItem),
         "@context": "https://schema.org",
         "@type": "SoftwareApplication",
         name: "CalQuanta Mortgage Calculator",
@@ -31,22 +32,11 @@ export default function Page() {
             "Tax and Insurance Estimation",
             "PMI Calculation",
         ],
-        mainEntity: {
-            "@type": "FAQPage",
-            mainEntity: mortgageFaqs.map((faq) => ({
-                "@type": "Question",
-                name: faq.question,
-                acceptedAnswer: {
-                    "@type": "Answer",
-                    text: faq.answer,
-                },
-            })),
-        },
+
     };
 
     return (
         <div className="bg-bg-light dark:bg-bg-dark text-slate-900 dark:text-slate-100 font-sans min-h-screen flex flex-col">
-            <script dangerouslySetInnerHTML={{ __html: JSON.stringify(generateSecureJsonLdSchema(toolItem)) }} type="application/ld+json" />
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -55,6 +45,7 @@ export default function Page() {
                 <Header />
             </div>
             <main className="flex-1">
+                <ToolBreadcrumbs path="/tools/mortgage-calculator" title={toolItem?.title ?? "Calculator"} />
                 <MortgageCalculator />
 
                 <div className="print:hidden">

@@ -61,22 +61,21 @@ export function RothIraCalculatorContent() {
             <section className="space-y-6">
                 <h2 className="text-2xl font-black text-slate-900 dark:text-white flex items-center gap-3">
                     <Info className="w-6 h-6 text-brand" />
-                    Rules and Limits (2026 - 2027)
+                    Rules and Limits (2026)
                 </h2>
                 <div className="prose dark:prose-invert max-w-none">
                     <ul className="list-disc pl-6 space-y-3">
                         <li>
                             <strong>Contribution Limit:</strong> For 2026, you
-                            can contribute up to **$7,000** ($8,000 if you are
-                            age 50 or older). In 2027, these limits typically
-                            adjust for inflation.
+                            can contribute up to <strong>$7,500</strong> ($8,600 if you are
+                            age 50 or older). The combined contribution to traditional and Roth IRAs is also limited by eligible earned income.
                         </li>
                         <li>
                             <strong>Income Limits:</strong> Your ability to
                             contribute to a Roth IRA &quot;phases out&quot;
                             based on your Modified Adjusted Gross Income (MAGI).
-                            For 2026, the phase-out starts at **$146,000** for
-                            single filers and **$230,000** for married couples
+                            For 2026, the phase-out starts at <strong>$153,000</strong> for
+                            single filers and <strong>$242,000</strong> for married couples
                             filing jointly.
                         </li>
                         <li>
@@ -210,6 +209,7 @@ export function RothIraCalculatorContent() {
                     </span>
                 </div>
             </section>
+            <p className="text-sm">2026 figures checked on <time dateTime="2026-11-08">November 8, 2026</time>. Source: <a className="text-brand underline" href="https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500">IRS 2026 IRA limits and income ranges</a>. Results remain estimates based on the assumptions shown.</p>
         </div>
     );
 }

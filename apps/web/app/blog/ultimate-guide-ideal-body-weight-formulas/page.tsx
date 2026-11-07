@@ -1,3 +1,5 @@
+import { ArticleDetails } from "@/components/tools/ArticleDetails";
+import { getArticleDates } from "@/data/seo";
 import { Footer } from "@/components/landing/Footer";
 import { Header } from "@/components/landing/Header";
 import {
@@ -13,7 +15,7 @@ import { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-    title: "The Ultimate Guide to Ideal Body Weight: Formulas, Frame Sizes, and Healthy Targets | CalQuanta",
+    title: "The Ultimate Guide to Ideal Body Weight: Formulas, Frame Sizes, and Healthy Targets",
     description:
         "Learn how ideal body weight is calculated using Devine, Robinson, Miller, and Hamwi formulas. Discover how skeletal frame size affects your healthy target weight and how to calculate yours.",
     keywords: [
@@ -51,7 +53,7 @@ export default function IdealWeightGuideBlog() {
             "@type": "Organization",
             name: "CalQuanta Health Team",
         },
-        datePublished: "2026-06-24",
+        ...getArticleDates("ultimate-guide-ideal-body-weight-formulas"),
         mainEntityOfPage: {
             "@type": "WebPage",
             "@id": "https://www.calquanta.com/blog/ultimate-guide-ideal-body-weight-formulas",
@@ -260,7 +262,8 @@ export default function IdealWeightGuideBlog() {
                             </ol>
                         </section>
                     </div>
-                </article>
+                <ArticleDetails slug="ultimate-guide-ideal-body-weight-formulas" />
+                    </article>
                 
             </main>
             <Footer />

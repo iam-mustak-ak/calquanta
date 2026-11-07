@@ -1,3 +1,4 @@
+import { ToolBreadcrumbs } from "@/components/tools/ToolBreadcrumbs";
 import { EstateTaxCalculator } from "@/components/calculators/EstateTaxCalculator";
 import { EstateTaxCalculatorContent } from "@/components/calculators/EstateTaxCalculatorContent";
 import { Footer } from "@/components/landing/Footer";
@@ -12,6 +13,7 @@ export const metadata = getBaseSeoTags(toolItem);
 
 export default function EstateTaxCalculatorPage() {
     const jsonLd = {
+        ...generateSecureJsonLdSchema(toolItem),
         "@context": "https://schema.org",
         "@type": "SoftwareApplication",
         name: "CalQuanta Estate Tax Calculator",
@@ -26,7 +28,7 @@ export default function EstateTaxCalculatorPage() {
             "A free tool to estimate Federal Estate Tax based on gross assets, deductions, and exemptions for the current tax year.",
         featureList: [
             "Federal Estate Tax Estimation",
-            "Exemption Adjustment (2026/2027)",
+            "Year-specific Exemption (2023–2026)",
             "Deduction Handling (Debts, Charity, Spouse)",
             "Inheritance Visualization",
             "Effective Tax Rate Calculation",
@@ -35,7 +37,6 @@ export default function EstateTaxCalculatorPage() {
 
     return (
         <div className="bg-bg-light dark:bg-bg-dark text-slate-900 dark:text-slate-100 font-sans min-h-screen flex flex-col">
-            <script dangerouslySetInnerHTML={{ __html: JSON.stringify(generateSecureJsonLdSchema(toolItem)) }} type="application/ld+json" />
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -44,6 +45,7 @@ export default function EstateTaxCalculatorPage() {
                 <Header />
             </div>
             <main className="flex-1">
+                <ToolBreadcrumbs path="/tools/estate-tax-calculator" title={toolItem?.title ?? "Calculator"} />
                 <EstateTaxCalculator />
 
                 <div className="print:hidden">

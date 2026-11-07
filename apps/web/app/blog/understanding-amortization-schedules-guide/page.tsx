@@ -1,3 +1,5 @@
+import { ArticleDetails } from "@/components/tools/ArticleDetails";
+import { getArticleDates } from "@/data/seo";
 import { Footer } from "@/components/landing/Footer";
 import { Header } from "@/components/landing/Header";
 import {
@@ -53,7 +55,7 @@ export default function AmortizationBlog() {
             "@type": "Organization",
             name: "CalQuanta Team",
         },
-        datePublished: "2026-02-20",
+        ...getArticleDates("understanding-amortization-schedules-guide"),
         mainEntityOfPage: {
             "@type": "WebPage",
             "@id": "https://www.calquanta.com/blog/understanding-amortization-schedules-guide",
@@ -548,7 +550,8 @@ export default function AmortizationBlog() {
                             </div>
                         </div>
                     </footer>
-                </article>
+                <ArticleDetails slug="understanding-amortization-schedules-guide" />
+                    </article>
                 
             </main>
             <Footer />

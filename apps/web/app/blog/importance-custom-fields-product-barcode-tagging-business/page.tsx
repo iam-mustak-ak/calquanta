@@ -1,3 +1,5 @@
+import { ArticleDetails } from "@/components/tools/ArticleDetails";
+import { getArticleDates } from "@/data/seo";
 import { Footer } from "@/components/landing/Footer";
 import { Header } from "@/components/landing/Header";
 import {
@@ -47,7 +49,7 @@ export default function CustomFieldsLogisticsBlog() {
             "@type": "Organization",
             name: "CalQuanta Team",
         },
-        datePublished: "2026-06-24",
+        ...getArticleDates("importance-custom-fields-product-barcode-tagging-business"),
         mainEntityOfPage: {
             "@type": "WebPage",
             "@id": "https://www.calquanta.com/blog/importance-custom-fields-product-barcode-tagging-business",
@@ -176,7 +178,8 @@ export default function CustomFieldsLogisticsBlog() {
                             </p>
                         </section>
                     </div>
-                </article>
+                <ArticleDetails slug="importance-custom-fields-product-barcode-tagging-business" />
+                    </article>
                 
             </main>
             <Footer />

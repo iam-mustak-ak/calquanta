@@ -1,3 +1,5 @@
+import { ArticleDetails } from "@/components/tools/ArticleDetails";
+import { getArticleDates } from "@/data/seo";
 import { Footer } from "@/components/landing/Footer";
 import { Header } from "@/components/landing/Header";
 import {
@@ -13,7 +15,7 @@ import { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-    title: "Ideal Body Weight vs. BMI: Which Health Metric Actually Matters? | CalQuanta",
+    title: "Ideal Body Weight vs. BMI: Which Health Metric Actually Matters?",
     description:
         "Understand the differences between Ideal Body Weight (IBW) and Body Mass Index (BMI). Learn which metric is better for tracking your fitness progress and health.",
     keywords: [
@@ -48,7 +50,7 @@ export default function IdealWeightVsBmiBlog() {
             "@type": "Organization",
             name: "CalQuanta Health Team",
         },
-        datePublished: "2026-06-24",
+        ...getArticleDates("ideal-body-weight-vs-healthy-bmi-comparison"),
         mainEntityOfPage: {
             "@type": "WebPage",
             "@id": "https://www.calquanta.com/blog/ideal-body-weight-vs-healthy-bmi-comparison",
@@ -232,7 +234,8 @@ export default function IdealWeightVsBmiBlog() {
                             </ul>
                         </section>
                     </div>
-                </article>
+                <ArticleDetails slug="ideal-body-weight-vs-healthy-bmi-comparison" />
+                    </article>
                 
             </main>
             <Footer />

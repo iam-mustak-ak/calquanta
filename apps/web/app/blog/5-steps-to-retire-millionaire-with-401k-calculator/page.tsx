@@ -1,3 +1,5 @@
+import { ArticleDetails } from "@/components/tools/ArticleDetails";
+import { getArticleDates } from "@/data/seo";
 import { Footer } from "@/components/landing/Footer";
 import { Header } from "@/components/landing/Header";
 import {
@@ -12,7 +14,7 @@ import { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-    title: "5 Steps to Retire a Millionaire Using a 401(k) Calculator | CalQuanta",
+    title: "5 Steps to Retire a Millionaire Using a 401(k) Calculator",
     description:
         "Becoming a 401(k) millionaire is math, not magic. Follow these 5 proven steps and use our calculator to map your path to financial independence.",
     keywords: [
@@ -45,7 +47,7 @@ export default function BlogPost() {
             "@type": "Organization",
             name: "CalQuanta Systems Inc.",
         },
-        datePublished: new Date().toISOString(),
+        ...getArticleDates("5-steps-to-retire-millionaire-with-401k-calculator"),
         mainEntityOfPage: {
             "@type": "WebPage",
             "@id": "https://www.calquanta.com/blog/5-steps-to-retire-millionaire-with-401k-calculator",
@@ -301,7 +303,8 @@ export default function BlogPost() {
                             </Link>
                         </div>
                     </div>
-                </article>
+                <ArticleDetails slug="5-steps-to-retire-millionaire-with-401k-calculator" />
+                    </article>
                 
             </main>
             <Footer />

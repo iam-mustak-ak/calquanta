@@ -1,3 +1,4 @@
+import { ToolBreadcrumbs } from "@/components/tools/ToolBreadcrumbs";
 import { BandwidthCalculator } from "@/components/calculators/BandwidthCalculator";
 import { BandwidthCalculatorContent } from "@/components/calculators/BandwidthCalculatorContent";
 import { Footer } from "@/components/landing/Footer";
@@ -16,6 +17,7 @@ export default function Page() {
             <script dangerouslySetInnerHTML={{ __html: JSON.stringify(generateSecureJsonLdSchema(toolItem)) }} type="application/ld+json" />
             <Header />
             <main className="flex-1">
+                <ToolBreadcrumbs path="/tools/bandwidth-calculator" title={toolItem?.title ?? "Calculator"} />
                 <BandwidthCalculator />
                 
                 <RelatedTools currentPath="/tools/bandwidth-calculator" />

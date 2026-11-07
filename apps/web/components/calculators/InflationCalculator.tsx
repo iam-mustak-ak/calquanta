@@ -417,6 +417,11 @@ export function InflationCalculator() {
                     )}
                 </div>
             </div>
+            <p className="mt-8 text-sm text-slate-500">
+                Historical mode uses selected completed-year CPI-U annual averages, not projections.
+                Source: <a className="text-brand underline" href="https://www.bls.gov/regions/northeast/data/consumerpriceindex_us_table.htm">Bureau of Labor Statistics CPI-U table</a>.
+                Future-year scenarios belong in projection mode.
+            </p>
         </div>
     );
 }

@@ -1,3 +1,5 @@
+import { ArticleDetails } from "@/components/tools/ArticleDetails";
+import { getArticleDates } from "@/data/seo";
 import { Footer } from "@/components/landing/Footer";
 import { Header } from "@/components/landing/Header";
 import {
@@ -51,7 +53,7 @@ export default function PasswordSecurityBlog() {
             "@type": "Organization",
             name: "CalQuanta Security Team",
         },
-        datePublished: "2026-03-19",
+        ...getArticleDates("ultimate-password-security-guide"),
         mainEntityOfPage: {
             "@type": "WebPage",
             "@id": "https://www.calquanta.com/blog/ultimate-password-security-guide",
@@ -541,7 +543,8 @@ export default function PasswordSecurityBlog() {
                             </div>
                         </div>
                     </footer>
-                </article>
+                <ArticleDetails slug="ultimate-password-security-guide" />
+                    </article>
                 
             </main>
             <Footer />

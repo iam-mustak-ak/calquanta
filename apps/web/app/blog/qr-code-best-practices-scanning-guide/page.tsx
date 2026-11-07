@@ -1,3 +1,5 @@
+import { ArticleDetails } from "@/components/tools/ArticleDetails";
+import { getArticleDates } from "@/data/seo";
 import { Footer } from "@/components/landing/Footer";
 import { Header } from "@/components/landing/Header";
 import {
@@ -48,7 +50,7 @@ export default function QrCodeBestPracticesBlog() {
             "@type": "Organization",
             name: "CalQuanta Team",
         },
-        datePublished: "2026-06-23",
+        ...getArticleDates("qr-code-best-practices-scanning-guide"),
         mainEntityOfPage: {
             "@type": "WebPage",
             "@id": "https://www.calquanta.com/blog/qr-code-best-practices-scanning-guide",
@@ -283,7 +285,8 @@ export default function QrCodeBestPracticesBlog() {
                             </div>
                         </section>
                     </div>
-                </article>
+                <ArticleDetails slug="qr-code-best-practices-scanning-guide" />
+                    </article>
                 
             </main>
             <Footer />

@@ -1,3 +1,4 @@
+import { ToolBreadcrumbs } from "@/components/tools/ToolBreadcrumbs";
 import { InflationCalculator } from "@/components/calculators/InflationCalculator";
 import { InflationCalculatorContent } from "@/components/calculators/InflationCalculatorContent";
 import { Footer } from "@/components/landing/Footer";
@@ -16,6 +17,7 @@ export default function InflationCalculatorPage() {
             <script dangerouslySetInnerHTML={{ __html: JSON.stringify(generateSecureJsonLdSchema(toolItem)) }} type="application/ld+json" />
             <Header />
             <main className="flex-1">
+                <ToolBreadcrumbs path="/tools/inflation-calculator" title={toolItem?.title ?? "Calculator"} />
                 <InflationCalculator />
 
                 <RelatedTools currentPath="/tools/inflation-calculator" />

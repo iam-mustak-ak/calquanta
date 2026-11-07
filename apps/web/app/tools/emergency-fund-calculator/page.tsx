@@ -1,3 +1,4 @@
+import { ToolBreadcrumbs } from "@/components/tools/ToolBreadcrumbs";
 import { EmergencyFundCalculator } from "@/components/calculators/EmergencyFundCalculator";
 import { EmergencyFundCalculatorContent } from "@/components/calculators/EmergencyFundCalculatorContent";
 import { Footer } from "@/components/landing/Footer";
@@ -12,6 +13,7 @@ export const metadata = getBaseSeoTags(toolItem);
 
 export default function EmergencyFundCalculatorPage() {
     const jsonLd = {
+        ...generateSecureJsonLdSchema(toolItem),
         "@context": "https://schema.org",
         "@type": "SoftwareApplication",
         name: "CalQuanta Emergency Fund Calculator",
@@ -35,7 +37,6 @@ export default function EmergencyFundCalculatorPage() {
 
     return (
         <div className="bg-bg-light dark:bg-bg-dark text-slate-900 dark:text-slate-100 font-sans min-h-screen flex flex-col">
-            <script dangerouslySetInnerHTML={{ __html: JSON.stringify(generateSecureJsonLdSchema(toolItem)) }} type="application/ld+json" />
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -44,6 +45,7 @@ export default function EmergencyFundCalculatorPage() {
                 <Header />
             </div>
             <main className="flex-1">
+                <ToolBreadcrumbs path="/tools/emergency-fund-calculator" title={toolItem?.title ?? "Calculator"} />
                 <EmergencyFundCalculator />
                 <div className="print:hidden">
                     <RelatedTools currentPath="/tools/emergency-fund-calculator" />

@@ -1,3 +1,5 @@
+import { ArticleDetails } from "@/components/tools/ArticleDetails";
+import { getArticleDates } from "@/data/seo";
 import { Footer } from "@/components/landing/Footer";
 import { Header } from "@/components/landing/Header";
 import {
@@ -54,7 +56,7 @@ export default function CalorieBlog() {
             "@type": "Organization",
             name: "CalQuanta Nutrition Team",
         },
-        datePublished: "2026-02-20",
+        ...getArticleDates("ultimate-calorie-tdee-nutrition-guide"),
         mainEntityOfPage: {
             "@type": "WebPage",
             "@id": "https://www.calquanta.com/blog/ultimate-calorie-tdee-nutrition-guide",
@@ -512,7 +514,8 @@ export default function CalorieBlog() {
                             </div>
                         </div>
                     </footer>
-                </article>
+                <ArticleDetails slug="ultimate-calorie-tdee-nutrition-guide" />
+                    </article>
                 
             </main>
             <Footer />

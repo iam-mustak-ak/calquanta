@@ -4,7 +4,7 @@ import { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-    title: "Terms of Service | CalQuanta",
+    title: "Terms of Service",
     description:
         "Read CalQuanta's Terms of Service. Understand the rules and regulations for using our financial calculators and tools.",
     alternates: {
