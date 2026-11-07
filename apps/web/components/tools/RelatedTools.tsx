@@ -3,6 +3,7 @@
 import { ToolCard } from "@/components/tools/ToolCard";
 import { toolsData } from "@/data/tools";
 import { getToolGuides } from "@/data/guides";
+import { ToolIntentGuide } from "@/components/tools/ToolIntentGuide";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 
@@ -36,6 +37,7 @@ export function RelatedTools({ currentPath }: RelatedToolsProps) {
   return (
     <section className="py-12 border-t border-slate-200 dark:border-slate-800">
       <div className="max-w-4xl mx-auto px-6">
+        <ToolIntentGuide path={currentPath} />
         <div className="flex items-center justify-between mb-8">
           <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
             Related Tools

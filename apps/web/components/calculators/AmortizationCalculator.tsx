@@ -129,7 +129,7 @@ export function AmortizationCalculator() {
                     <ArrowLeft className="w-4 h-4 mr-1" /> Back to Tools
                 </Link>
                 <h1 className="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white mb-3">
-                    Amortization Schedule
+                    Loan Amortization Schedule Calculator
                 </h1>
                 <p className="text-slate-600 dark:text-slate-400 max-w-2xl">
                     Visualize your loan repayment timeline. See exactly how much

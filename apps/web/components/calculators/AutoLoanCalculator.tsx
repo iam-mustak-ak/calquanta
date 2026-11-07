@@ -137,7 +137,7 @@ export function AutoLoanCalculator() {
                     <ArrowLeft className="w-4 h-4 mr-1" /> Back to Tools
                 </Link>
                 <h1 className="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white mb-3">
-                    Auto Loan Estimator
+                    Auto Loan Calculator with Tax and Trade-In
                 </h1>
                 <p className="text-slate-600 dark:text-slate-400 max-w-2xl">
                     Calculate your monthly car payment and see how much interest

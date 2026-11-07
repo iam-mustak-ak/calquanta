@@ -97,7 +97,7 @@ export function StockProfitCalculator() {
                         )}
                     </div>
                     <h1 className="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white">
-                        Stock Profit Calculator
+                        Stock Profit Calculator After Commissions
                     </h1>
                 </div>
                 <p className="text-slate-600 dark:text-slate-400 max-w-2xl">

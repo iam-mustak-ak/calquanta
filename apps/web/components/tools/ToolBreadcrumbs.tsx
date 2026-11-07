@@ -27,6 +27,7 @@ export function ToolBreadcrumbs({
         }}
       />
       <nav
+        id="calculator"
         aria-label="Breadcrumb"
         className="max-w-7xl mx-auto px-6 pt-6 text-sm text-slate-500 print:hidden"
       >

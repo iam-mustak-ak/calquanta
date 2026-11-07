@@ -3,6 +3,7 @@
 import { ToolCard } from "@/components/tools/ToolCard";
 import { ToolsSidebar } from "@/components/tools/ToolsSidebar";
 import { ToolDomain, toolsData } from "@/data/tools";
+import { getToolSearchIntent } from "@/data/search-intent";
 import {
   BookOpen,
   Clock,
@@ -81,9 +82,16 @@ export function ToolsBrowser({
   };
 
   const filteredTools = toolsData.filter((tool) => {
-    const matchesSearch =
-      tool.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      tool.description.toLowerCase().includes(searchTerm.toLowerCase());
+    const intent = getToolSearchIntent(tool.href);
+    const searchText = [
+      tool.title,
+      tool.description,
+      intent?.primaryKeyword,
+      ...(intent?.secondaryKeywords ?? []),
+    ]
+      .join(" ")
+      .toLowerCase();
+    const matchesSearch = searchText.includes(searchTerm.toLowerCase());
 
     const matchesSector =
       searchSector === "All" || tool.domain === searchSector;

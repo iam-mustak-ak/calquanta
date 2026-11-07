@@ -1,3 +1,4 @@
+import { getToolSearchIntent } from "./search-intent";
 import {
     Activity,
     Banknote,
@@ -67,7 +68,7 @@ export interface Tool {
     rating?: boolean;
 }
 
-export const toolsData: Tool[] = [
+const baseToolsData: Tool[] = [
     // --- Personal Finance ---
     {
         title: "Salary Calculator",
@@ -407,3 +408,9 @@ export const toolsData: Tool[] = [
     },
 ];
 
+
+// Directory cards and tool metadata describe the same supported task.
+export const toolsData: Tool[] = baseToolsData.map((tool) => ({
+    ...tool,
+    description: getToolSearchIntent(tool.href)?.description ?? tool.description,
+}));

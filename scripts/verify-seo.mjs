@@ -7,6 +7,12 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const app = path.join(root, "apps/web/.next/server/app");
 const origin = process.env.SEO_TEST_ORIGIN;
 const production = "https://www.calquanta.com";
+const intents = JSON.parse(
+  await fs.readFile(
+    path.join(root, "apps/web/data/tool-search-intent.json"),
+    "utf8",
+  ),
+);
 const decode = (s) =>
   s
     .replace(/&amp;/g, "&")
@@ -84,6 +90,29 @@ for (const before of baseline) {
       "Existing canonical changed",
     );
     assert.ok(meta.title && meta.description, "Missing title or description");
+    const toolSlug = /^\/tools\/([^/]+)$/.exec(route)?.[1];
+    if (toolSlug) {
+      const intent = intents[toolSlug];
+      assert.ok(intent, "Missing search-intent profile");
+      assert.equal(
+        meta.title,
+        `${intent.title} | CalQuanta`,
+        "Tool title differs from the approved intent",
+      );
+      assert.equal(
+        meta.description,
+        intent.description,
+        "Tool description differs from the approved intent",
+      );
+      assert.ok(
+        decode(html).includes(intent.question),
+        "Task-specific question missing from visible page markup",
+      );
+      assert.ok(
+        html.includes('id="calculator"') && html.includes('href="#calculator"'),
+        "Missing return-to-tool navigation",
+      );
+    }
     assert.equal(
       (meta.title.match(/CalQuanta/g) ?? []).length,
       1,
@@ -168,6 +197,14 @@ if (origin) {
     assert.ok(filtered.includes('href="/tools/mortgage-calculator"'));
     assert.ok(!filtered.includes('href="/tools/cron-job-scheduler"'));
     assert.equal(metadata(filtered).canonical, `${production}/tools`);
+  });
+  const aliasSearch = await (
+    await fetch(`${origin}/tools?q=take-home%20pay`)
+  ).text();
+  test("Search by task phrase", () => {
+    assert.ok(aliasSearch.includes('href="/tools/salary-calculator"'));
+    assert.ok(!aliasSearch.includes('href="/tools/cron-job-scheduler"'));
+    assert.equal(metadata(aliasSearch).canonical, `${production}/tools`);
   });
   const missing = await fetch(`${origin}/seo-verification-missing-page`);
   test("404 status", () => assert.equal(missing.status, 404));

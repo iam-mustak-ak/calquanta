@@ -226,7 +226,7 @@ export function MortgageCalculator({ initialStateSlug }: { initialStateSlug?: st
                     <ArrowLeft className="w-4 h-4 mr-1" /> Back to Tools
                 </Link>
                 <h1 className="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white mb-3">
-                    {activeState ? `${activeState.name} Mortgage Calculator` : "Mortgage Calculator"}
+                    {activeState ? `${activeState.name} Mortgage Calculator` : "Mortgage Calculator with Taxes and Insurance"}
                 </h1>
                 <p className="text-slate-600 dark:text-slate-400 max-w-2xl">
                     {activeState

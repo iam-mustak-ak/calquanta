@@ -77,7 +77,7 @@ export function AgeCalculator() {
                     <ArrowLeft className="w-4 h-4 mr-1" /> Back to Tools
                 </Link>
                 <h1 className="text-3xl md:text-4xl font-extrabold text-[#0d141b] dark:text-white mb-3 tracking-tight">
-                    Age Calculator
+                    Age Calculator by Date of Birth
                 </h1>
                 <p className="text-[#4c739a] dark:text-slate-400 max-w-2xl font-medium">
                     Determine your exact age down to the day, see your next

@@ -71,7 +71,7 @@ export function DateDurationCalculator() {
                     <ArrowLeft className="w-4 h-4 mr-1" /> Back to Tools
                 </Link>
                 <h1 className="text-3xl md:text-4xl font-extrabold text-[#0d141b] dark:text-white mb-3">
-                    Date Duration Calculator
+                    Days Between Dates Calculator
                 </h1>
                 <p className="text-[#4c739a] dark:text-slate-400 max-w-2xl">
                     Calculate the exact time difference between two dates in

@@ -1,35 +1,6 @@
 import { Tool } from "./tools";
 import { blogPosts } from "./posts";
-
-const toolTitles: Record<string, string> = {
-  "/tools/finance-calculator":
-    "TVM Calculator: Present Value, Future Value & Payments",
-  "/tools/mortgage-calculator":
-    "Mortgage Calculator with Taxes, Insurance & PMI",
-  "/tools/auto-loan-estimator":
-    "Auto Loan Calculator: Payments, Tax & Trade-In",
-  "/tools/amortization-schedule":
-    "Amortization Calculator & Loan Payment Schedule",
-  "/tools/compound-interest-calculator":
-    "Compound Interest Calculator with Monthly Contributions",
-  "/tools/401k-retirement-calculator":
-    "401(k) Calculator: Retirement Savings & Employer Match",
-  "/tools/student-loan-repayment-calculator":
-    "Student Loan Repayment Calculator: Extra Payments",
-  "/tools/credit-card-payoff-calculator":
-    "Credit Card Payoff Calculator: Payment & Payoff Date",
-  "/tools/emergency-fund-calculator":
-    "Emergency Fund Calculator: Savings Goal & Shortfall",
-  "/tools/date-duration-calculator":
-    "Date Duration Calculator: Days Between Two Dates",
-  "/tools/ip-subnet-calculator":
-    "IP Subnet Calculator: IPv4, IPv6 & CIDR Ranges",
-  "/tools/calorie-calculator": "Calorie Calculator: Daily Calories, BMR & TDEE",
-  "/tools/bmi-calculator": "BMI Calculator: Metric & US Units",
-  "/tools/roth-ira-calculator": "Roth IRA Calculator: Contributions & Growth",
-  "/tools/estate-tax-calculator":
-    "Estate Tax Calculator: Federal Exemption & Estimate",
-};
+import { getToolSearchIntent } from "./search-intent";
 
 export function getArticleDates(slug: string) {
   const post = blogPosts.find((item) => item.slug === slug);
@@ -108,29 +79,20 @@ export function generateBreadcrumbJsonLd(
 export function getBaseSeoTags(toolItem: Tool | undefined): Metadata {
   if (!toolItem) return {};
 
-  const keywordsList = [
-    toolItem.title.toLowerCase(),
-    "calculator",
-    "free " + toolItem.title.toLowerCase(),
-    "online " + toolItem.title.toLowerCase(),
-    toolItem.domain.toLowerCase() + " calculator",
-    toolItem.category.toLowerCase() + " tools",
-  ].join(", ");
-
+  const intent = getToolSearchIntent(toolItem.href);
   const canonicalUrl = toolItem.href;
-  const pageTitle =
-    toolTitles[toolItem.href] ?? `${toolItem.title} | Free Online Tool`;
+  const pageTitle = intent?.title ?? `${toolItem.title} | Free Online Tool`;
+  const description = intent?.description ?? toolItem.description;
 
   return {
     title: pageTitle,
-    description: toolItem.description,
-    keywords: keywordsList,
+    description,
     alternates: {
       canonical: canonicalUrl,
     },
     openGraph: {
       title: `${pageTitle} | CalQuanta`,
-      description: toolItem.description,
+      description,
       type: "website",
       url: `https://www.calquanta.com${toolItem.href}`,
       siteName: "CalQuanta",
@@ -146,7 +108,7 @@ export function getBaseSeoTags(toolItem: Tool | undefined): Metadata {
     twitter: {
       card: "summary_large_image",
       title: `${pageTitle} | CalQuanta`,
-      description: toolItem.description,
+      description,
       images: ["https://www.calquanta.com/og-image.png"],
     },
   };

@@ -170,7 +170,7 @@ export function IdealWeightCalculator() {
                 <div className="flex flex-col md:flex-row items-center justify-between gap-4">
                     <div>
                         <h1 className="text-3xl md:text-4xl font-extrabold text-[#0d141b] dark:text-white mb-3">
-                            Ideal Weight Calculator
+                            Ideal Body Weight Calculator
                         </h1>
                         <p className="text-[#4c739a] dark:text-slate-400 max-w-2xl">
                             Compute your ideal body weight based on scientific formulas (Devine, Robinson, Miller, and Hamwi) and customize results according to your frame size.

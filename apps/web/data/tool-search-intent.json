@@ -1,0 +1,471 @@
+{
+  "salary-calculator": {
+    "primaryKeyword": "US take-home pay calculator",
+    "secondaryKeywords": [
+      "salary after tax calculator",
+      "gross to net salary",
+      "hourly to annual salary",
+      "US paycheck calculator"
+    ],
+    "title": "US Take-Home Pay Calculator | Salary After Tax",
+    "description": "Estimate US take-home pay from hourly, monthly, or annual salary. See federal tax, FICA, and adjustable state tax deductions with 2026 assumptions.",
+    "heading": "US Take-Home Pay Calculator",
+    "question": "How much of my salary will I take home after tax?",
+    "answer": "Enter your pay amount and frequency, filing status, deductions, and an assumed state tax rate. The estimate breaks gross salary into federal tax, FICA, and take-home pay. State tax is a simplified input, not a complete state-specific tax return."
+  },
+  "mortgage-calculator": {
+    "primaryKeyword": "mortgage calculator with taxes and insurance",
+    "secondaryKeywords": [
+      "mortgage payment calculator with PMI",
+      "monthly home loan payment",
+      "mortgage amortization schedule"
+    ],
+    "title": "Mortgage Calculator with Taxes, Insurance & PMI",
+    "description": "Estimate monthly mortgage payments with property tax, insurance, PMI, and HOA fees. Adjust your down payment and interest rate, then view amortization.",
+    "heading": "Mortgage Calculator with Taxes and Insurance",
+    "question": "What is included in my monthly mortgage payment?",
+    "answer": "Start with the home price, down payment, rate, and loan term. Add annual property tax and homeowners insurance, plus monthly PMI or HOA fees when applicable. Compare the total housing payment with principal and interest alone using the breakdown above."
+  },
+  "auto-loan-estimator": {
+    "primaryKeyword": "auto loan calculator with tax and trade-in",
+    "secondaryKeywords": [
+      "car payment calculator",
+      "vehicle loan monthly payment",
+      "car loan interest calculator"
+    ],
+    "title": "Auto Loan Calculator | Tax, Trade-In & Car Payments",
+    "description": "Calculate monthly car payments with vehicle price, sales tax, fees, down payment, and trade-in value. View loan interest and an amortization schedule.",
+    "heading": "Auto Loan Calculator with Tax and Trade-In",
+    "question": "How do a trade-in and down payment change my car payment?",
+    "answer": "Enter the vehicle price, trade-in value, cash down payment, fees, and sales-tax assumption. The tool estimates the amount financed and monthly payment. Its tax calculation assumes the trade-in reduces the taxable price; confirm whether that treatment applies to your purchase."
+  },
+  "amortization-schedule": {
+    "primaryKeyword": "loan amortization schedule calculator",
+    "secondaryKeywords": [
+      "monthly loan payment schedule",
+      "principal and interest calculator",
+      "amortization table"
+    ],
+    "title": "Loan Amortization Calculator | Payment Schedule",
+    "description": "Create a monthly loan amortization schedule from your loan amount, interest rate, term, and start date. See principal, interest, and remaining balance.",
+    "heading": "Loan Amortization Schedule Calculator",
+    "question": "How much of each loan payment goes toward principal?",
+    "answer": "Use the payment schedule to follow the split between interest and principal each month. A fixed-rate loan typically pays more interest early because the balance is larger. Change the amount, rate, or term to compare a different repayment scenario."
+  },
+  "compound-interest-calculator": {
+    "primaryKeyword": "compound interest calculator with monthly contributions",
+    "secondaryKeywords": [
+      "investment growth calculator",
+      "monthly savings calculator",
+      "compound savings calculator"
+    ],
+    "title": "Compound Interest Calculator | Monthly Contributions",
+    "description": "Estimate investment growth with an initial deposit and monthly contributions. Compare years, assumed return, total contributions, and compound interest.",
+    "heading": "Compound Interest Calculator with Monthly Contributions",
+    "question": "How much could monthly contributions grow over time?",
+    "answer": "Enter a starting deposit, monthly contribution, assumed annual return, and number of years. This projection compounds monthly and adds contributions at month end. Compare contributions with interest in the yearly breakdown; actual investment returns will vary."
+  },
+  "401k-retirement-calculator": {
+    "primaryKeyword": "401k calculator with employer match",
+    "secondaryKeywords": [
+      "401k retirement savings calculator",
+      "retirement balance projection",
+      "401k contribution calculator"
+    ],
+    "title": "401(k) Calculator with Employer Match | Savings Growth",
+    "description": "Project 401(k) retirement savings with employee contributions, employer matching, salary growth, and assumed returns. See an inflation-adjusted balance.",
+    "heading": "401(k) Calculator with Employer Match",
+    "question": "How does an employer match affect my retirement savings?",
+    "answer": "Set your contribution percentage, the employer match percentage, and the salary percentage eligible for matching. Compare the projected balance at retirement with its inflation-adjusted value. The projection does not enforce IRS contribution caps; check the current limits and your plan rules."
+  },
+  "roth-ira-calculator": {
+    "primaryKeyword": "Roth IRA growth calculator",
+    "secondaryKeywords": [
+      "Roth IRA retirement calculator",
+      "annual IRA contributions calculator",
+      "Roth IRA future balance"
+    ],
+    "title": "Roth IRA Growth Calculator | Contributions & Retirement",
+    "description": "Estimate a future Roth IRA balance from your starting savings, annual contributions, expected return, and retirement age. Explore contribution scenarios.",
+    "heading": "Roth IRA Growth Calculator",
+    "question": "What could my Roth IRA balance be at retirement?",
+    "answer": "Use your current balance, annual contribution, assumed return, and years until retirement to estimate growth. The projection adds contributions at year end. Select a contribution consistent with your earned income, eligibility, and the applicable combined traditional and Roth IRA limit."
+  },
+  "stock-profit-calculator": {
+    "primaryKeyword": "stock profit calculator after commissions",
+    "secondaryKeywords": [
+      "stock return on investment calculator",
+      "share profit loss calculator",
+      "stock break-even price"
+    ],
+    "title": "Stock Profit Calculator | ROI, Fees & Break-Even",
+    "description": "Calculate stock profit or loss after buying and selling commissions. Enter share prices and quantity to estimate ROI and a break-even sale price.",
+    "heading": "Stock Profit Calculator After Commissions",
+    "question": "How much profit did my stock trade make after fees?",
+    "answer": "Enter buy and sell prices, the number of shares, and commissions on both sides of the trade. The result shows net profit or loss, percentage return, and break-even price. It excludes income taxes, dividends, and currency changes."
+  },
+  "emergency-fund-calculator": {
+    "primaryKeyword": "emergency fund calculator",
+    "secondaryKeywords": [
+      "3 to 6 month emergency fund",
+      "emergency savings goal calculator",
+      "months of expenses saved"
+    ],
+    "title": "Emergency Fund Calculator | Months of Expenses",
+    "description": "Set an emergency savings goal using monthly expenses and your target months of coverage. See your savings shortfall and how many months you can cover.",
+    "heading": "Emergency Fund Calculator",
+    "question": "How much should I save for three to six months of expenses?",
+    "answer": "Enter essential monthly costs, choose a target number of months, and add your current savings. The result shows the target amount, shortfall, and months already covered. Choose a target suited to your income stability and obligations rather than treating one number as universal."
+  },
+  "estate-tax-calculator": {
+    "primaryKeyword": "federal estate tax calculator",
+    "secondaryKeywords": [
+      "2026 estate tax exemption calculator",
+      "estate tax estimate",
+      "estate value after federal tax"
+    ],
+    "title": "Federal Estate Tax Calculator | Exemption Estimate",
+    "description": "Estimate federal estate tax from assets, deductions, and lifetime exemption used. Select a supported year, including the $15 million 2026 exclusion.",
+    "heading": "Federal Estate Tax Calculator",
+    "question": "Could my estate exceed the federal exemption?",
+    "answer": "Add the modeled assets and deductions, choose the year, and enter exemption already used. The calculator applies a simplified 40% estimate to the modeled excess. It is not a full estate-tax return and does not automatically determine state taxes or portability eligibility."
+  },
+  "finance-calculator": {
+    "primaryKeyword": "time value of money calculator",
+    "secondaryKeywords": [
+      "TVM calculator",
+      "present value calculator",
+      "future value payment calculator"
+    ],
+    "title": "Time Value of Money Calculator | PV, FV, PMT & Rate",
+    "description": "Solve time value of money problems for present value, future value, payment, interest rate, or periods. Choose beginning- or end-of-period payments.",
+    "heading": "Time Value of Money Calculator",
+    "question": "How do I solve for present value, future value, or payment?",
+    "answer": "Choose the variable to solve for and enter the other TVM values. Use consistent interest-rate and payment periods and the correct cash-flow signs. Beginning mode models payments at the start of a period; end mode places them at the end."
+  },
+  "student-loan-calculator": {
+    "primaryKeyword": "student loan calculator with extra payments",
+    "secondaryKeywords": [
+      "student loan monthly payment calculator",
+      "student loan interest savings",
+      "extra student loan payment"
+    ],
+    "title": "Student Loan Calculator | Payments & Extra Payments",
+    "description": "Estimate student loan payments from balance, rate, and term. Add an extra monthly payment to compare payoff time, total interest, and interest savings.",
+    "heading": "Student Loan Calculator with Extra Payments",
+    "question": "How much interest could extra student loan payments save?",
+    "answer": "Enter the loan amount, annual rate, repayment term, and optional extra monthly payment. Compare the modeled payoff date and total interest with the standard schedule. This is a fixed-rate loan model, not an income-driven repayment or forgiveness eligibility calculator."
+  },
+  "student-loan-repayment-calculator": {
+    "primaryKeyword": "student loan payoff calculator",
+    "secondaryKeywords": [
+      "student loan payoff date",
+      "student loan repayment calculator by monthly payment",
+      "how long to pay off student loans"
+    ],
+    "title": "Student Loan Payoff Calculator | Monthly Budget",
+    "description": "Find a student loan payoff date from your balance, interest rate, and monthly payment budget. Estimate the repayment timeline and total interest cost.",
+    "heading": "Student Loan Payoff Calculator",
+    "question": "When will I pay off my student loan on my current budget?",
+    "answer": "Enter the remaining balance, annual interest rate, and the amount you can pay each month. The tool estimates time to payoff and interest cost, and flags payments that cannot cover modeled interest. For a payment based on a chosen loan term, use the separate student loan calculator."
+  },
+  "credit-card-payoff-calculator": {
+    "primaryKeyword": "credit card payoff calculator",
+    "secondaryKeywords": [
+      "credit card debt payment calculator",
+      "credit card payoff time",
+      "payment to pay off credit card"
+    ],
+    "title": "Credit Card Payoff Calculator | Time & Interest",
+    "description": "Estimate how long it takes to pay off a credit card or find a payment for your target payoff date. See interest costs and a monthly repayment schedule.",
+    "heading": "Credit Card Payoff Calculator",
+    "question": "How long will it take to pay off my credit card?",
+    "answer": "Choose a fixed monthly payment to estimate payoff time, or a target number of months to estimate the required payment. The model uses a constant APR and no new charges. Promotional rates, fees, and your issuer's daily-interest rules can change the actual result."
+  },
+  "inflation-calculator": {
+    "primaryKeyword": "inflation purchasing power calculator",
+    "secondaryKeywords": [
+      "CPI inflation calculator",
+      "future cost calculator",
+      "dollar purchasing power"
+    ],
+    "title": "Inflation Calculator | CPI & Purchasing Power",
+    "description": "Compare purchasing power using selected historical US CPI annual averages, or project future costs with your own assumed inflation rate and time period.",
+    "heading": "Inflation and Purchasing Power Calculator",
+    "question": "What is the difference between historical and projected inflation?",
+    "answer": "Historical mode compares the completed-year CPI averages available in the tool. Projection mode applies an inflation rate you choose over a future period. Use the latter for scenarios, not as a claim that future inflation is known."
+  },
+  "tip-calculator": {
+    "primaryKeyword": "tip and bill split calculator",
+    "secondaryKeywords": [
+      "restaurant tip calculator",
+      "split bill with tip",
+      "tip per person"
+    ],
+    "title": "Tip Calculator & Bill Splitter | Amount Per Person",
+    "description": "Calculate a restaurant tip and split the bill among your group. Adjust the tip percentage and number of people to see each person's share.",
+    "heading": "Tip and Bill Split Calculator",
+    "question": "How much does each person pay when splitting a bill with tip?",
+    "answer": "Enter the bill amount, choose the tip percentage, and set the number of people. The result separates the tip from the total and shows the equal share per person. Check whether the bill already includes a service charge before adding another tip."
+  },
+  "bmi-calculator": {
+    "primaryKeyword": "adult BMI calculator",
+    "secondaryKeywords": [
+      "body mass index calculator",
+      "BMI calculator kg cm",
+      "BMI calculator pounds feet"
+    ],
+    "title": "Adult BMI Calculator | kg/cm & Pounds/Feet",
+    "description": "Calculate adult body mass index using metric or US units. Enter height and weight to see a BMI estimate, category, and corresponding weight range.",
+    "heading": "Adult BMI Calculator",
+    "question": "Can I calculate BMI in kilograms or pounds?",
+    "answer": "Select metric for kilograms and centimeters or US units for pounds and feet/inches. BMI relates weight to height and is a general screening estimate, not an individual diagnosis. Adult categories should not be applied to children as if they were age-specific growth charts."
+  },
+  "calorie-calculator": {
+    "primaryKeyword": "maintenance calorie calculator",
+    "secondaryKeywords": [
+      "TDEE calculator",
+      "BMR calculator",
+      "daily calorie needs calculator"
+    ],
+    "title": "Calorie Calculator | Maintenance Calories, TDEE & BMR",
+    "description": "Estimate daily maintenance calories, TDEE, and BMR from age, height, weight, and activity. Compare the tool's calorie scenarios with your own needs.",
+    "heading": "Calorie Calculator: Maintenance Calories and TDEE",
+    "question": "How do I estimate my maintenance calories?",
+    "answer": "Enter your measurements, age, and activity level to estimate BMR and total daily energy expenditure. The maintenance estimate includes the selected activity multiplier. It is a starting estimate rather than a measured metabolism or a personalized nutrition prescription."
+  },
+  "body-fat-calculator": {
+    "primaryKeyword": "Navy body fat calculator",
+    "secondaryKeywords": [
+      "body fat percentage calculator",
+      "body fat tape measurement",
+      "body fat calculator metric"
+    ],
+    "title": "Navy Body Fat Calculator | Body Fat Percentage",
+    "description": "Estimate body fat percentage using the Navy circumference method. Enter the requested height, neck, waist, and hip measurements in metric or US units.",
+    "heading": "Navy Body Fat Percentage Calculator",
+    "question": "Which measurements does the Navy body fat method use?",
+    "answer": "The tool uses height and circumference measurements, including neck and waist, with hip measurement in the female formula. Follow the input labels and use one unit system consistently. This is an estimate from a tape-measure method, not a clinical body-composition measurement."
+  },
+  "ideal-weight-calculator": {
+    "primaryKeyword": "ideal body weight calculator",
+    "secondaryKeywords": [
+      "ideal weight by height",
+      "body frame size calculator",
+      "Devine ideal weight formula"
+    ],
+    "title": "Ideal Weight Calculator | Height & Body Frame",
+    "description": "Compare ideal body weight estimates from Devine, Robinson, Miller, and Hamwi formulas. Adjust height and frame size, and view the adult BMI weight range.",
+    "heading": "Ideal Body Weight Calculator",
+    "question": "Why do ideal weight formulas give different results?",
+    "answer": "Each formula uses different coefficients and assumptions. The tool displays several estimates so you can see that variation, alongside a height-based BMI range. These reference values do not determine an individual's healthiest weight or account for every body-composition difference."
+  },
+  "gpa-calculator": {
+    "primaryKeyword": "credit weighted GPA calculator",
+    "secondaryKeywords": [
+      "college GPA calculator",
+      "GPA calculator 4.0 scale",
+      "GPA calculator 4.33 scale"
+    ],
+    "title": "GPA Calculator | Credit-Weighted 4.0 & 4.33 Scales",
+    "description": "Calculate credit-weighted GPA from course grades and credits. Choose a 4.0, 4.33, or percentage scale and adjust courses to compare your results.",
+    "heading": "Credit-Weighted GPA Calculator",
+    "question": "How do course credits affect my GPA?",
+    "answer": "A course with more credits contributes more to a credit-weighted average. Enter each course's credits and grade using the selected scale. This weighting is by course credits; it is not an automatic AP or honors bonus, and your institution's grading rules may differ."
+  },
+  "date-duration-calculator": {
+    "primaryKeyword": "days between dates calculator",
+    "secondaryKeywords": [
+      "date duration calculator",
+      "date difference in months and days",
+      "include end date calculator"
+    ],
+    "title": "Days Between Dates Calculator | Date Duration",
+    "description": "Count calendar days, weeks, months, and years between two dates. Choose whether to include the end date and compare the date-duration breakdown.",
+    "heading": "Days Between Dates Calculator",
+    "question": "Does the days-between-dates result include the end date?",
+    "answer": "Use the include-end-date option when the final calendar day should count. Without it, a date compared with itself has a zero-day difference. This tool counts calendar days; it does not remove weekends or public holidays."
+  },
+  "age-calculator": {
+    "primaryKeyword": "age calculator by date of birth",
+    "secondaryKeywords": [
+      "exact age in years months days",
+      "age on a specific date",
+      "next birthday calculator"
+    ],
+    "title": "Age Calculator by Date of Birth | Years, Months, Days",
+    "description": "Calculate age from a date of birth to today or a chosen date. See years, months, days, total days, and the next birthday countdown.",
+    "heading": "Age Calculator by Date of Birth",
+    "question": "How old will I be on a specific date?",
+    "answer": "Enter your date of birth and change the target date to the date you want to check. The calculator shows calendar age in years, months, and days, as well as totals. Use the birthday section to see the next birthday relative to that target date."
+  },
+  "time-calculator": {
+    "primaryKeyword": "time duration calculator",
+    "secondaryKeywords": [
+      "hours and minutes calculator",
+      "time difference calculator",
+      "add subtract time"
+    ],
+    "title": "Time Calculator | Duration, Add or Subtract Time",
+    "description": "Find the duration between clock times or add and subtract hours and minutes. Compare start and end times, including a modeled crossing of midnight.",
+    "heading": "Time Duration Calculator",
+    "question": "Can I calculate hours between times that cross midnight?",
+    "answer": "In difference mode, an end time earlier than the start time is treated as the following day. Use add/subtract mode to shift a clock time by hours and minutes. This is clock arithmetic, not a time-zone, payroll, or daylight-saving calculator."
+  },
+  "date-calculator": {
+    "primaryKeyword": "add or subtract days from a date",
+    "secondaryKeywords": [
+      "date calculator",
+      "date plus days calculator",
+      "weeks months from a date"
+    ],
+    "title": "Date Calculator | Add or Subtract Days, Months, Years",
+    "description": "Add or subtract days, weeks, months, and years from a calendar date. Find a future or past date using the interval you choose.",
+    "heading": "Date Calculator: Add or Subtract Days",
+    "question": "What date is a chosen number of days from my start date?",
+    "answer": "Choose a start date, select add or subtract, and enter the interval. You can combine years, months, weeks, and days. These are calendar intervals, not business days; use the separate duration calculator when you already have both dates."
+  },
+  "day-of-week-calculator": {
+    "primaryKeyword": "day of the week calculator",
+    "secondaryKeywords": [
+      "what day was I born",
+      "weekday for a date",
+      "leap year date calculator"
+    ],
+    "title": "Day of the Week Calculator | Weekday for Any Date",
+    "description": "Find the weekday for a chosen date, including a birthday or future event. See additional date details such as day of year and leap-year status.",
+    "heading": "Day of the Week Calculator",
+    "question": "What day of the week was I born?",
+    "answer": "Enter your birth date to see the modeled weekday, or choose another date to check an event. Historical results follow the calculator's calendar conventions and may not match a location that used a different calendar at the time."
+  },
+  "cron-job-scheduler": {
+    "primaryKeyword": "cron expression generator",
+    "secondaryKeywords": [
+      "crontab expression builder",
+      "cron expression explainer",
+      "cron next run calculator"
+    ],
+    "title": "Cron Expression Generator | Builder & Next Runs",
+    "description": "Build and validate five-field cron expressions. Read a plain-language schedule explanation and preview upcoming runs with the visual crontab builder.",
+    "heading": "Cron Expression Generator",
+    "question": "How do I build a cron expression and check its next runs?",
+    "answer": "Set minute, hour, day of month, month, and day of week, or paste an expression into the editor. Review its explanation and next-run previews before using it. The tool uses five-field cron syntax; it is not a Quartz, cloud-scheduler, or live job-monitoring service."
+  },
+  "bandwidth-calculator": {
+    "primaryKeyword": "file download time calculator",
+    "secondaryKeywords": [
+      "bandwidth calculator",
+      "Mbps to MB per second",
+      "file transfer time calculator"
+    ],
+    "title": "Download Time Calculator | Bandwidth & File Size",
+    "description": "Estimate file transfer time from file size and connection speed. Convert bandwidth units, including Mbps and bytes, to compare download scenarios.",
+    "heading": "Bandwidth and Download Time Calculator",
+    "question": "How long will a file take to download at my internet speed?",
+    "answer": "Enter file size and connection speed with their units. Bits and bytes differ by a factor of eight, so check the unit labels carefully. The result is an idealized transfer estimate; network overhead and changing speeds can make a real download take longer."
+  },
+  "binary-converter": {
+    "primaryKeyword": "text to binary converter",
+    "secondaryKeywords": [
+      "binary to text converter",
+      "decimal to binary converter",
+      "binary to hexadecimal"
+    ],
+    "title": "Binary Converter | Text, Decimal & Hexadecimal",
+    "description": "Convert text and numbers between binary, decimal, and hexadecimal modes. Explore binary-to-text conversion and supported number-base conversions.",
+    "heading": "Binary Converter: Text, Decimal and Hex",
+    "question": "Which binary conversion mode should I use?",
+    "answer": "Choose text mode for basic character-code examples or a number mode for decimal, binary, and hexadecimal values. Use a supported base when converting numbers. Do not assume the current text converter handles every Unicode character or arbitrary encoded file data."
+  },
+  "ip-subnet-calculator": {
+    "primaryKeyword": "IP subnet calculator",
+    "secondaryKeywords": [
+      "IPv4 CIDR calculator",
+      "IPv6 subnet calculator",
+      "subnet mask and host range"
+    ],
+    "title": "IP Subnet Calculator | IPv4, IPv6 & CIDR",
+    "description": "Calculate network addresses and host ranges from an IP address and CIDR prefix. View IPv4 subnet masks, wildcard masks, and supported IPv6 ranges.",
+    "heading": "IP Subnet Calculator: IPv4, IPv6 and CIDR",
+    "question": "How do I find a subnet mask and usable host range?",
+    "answer": "Choose IPv4 or IPv6, enter the address, and select an integer CIDR prefix. For IPv4, inspect the network, broadcast address, mask, and host range. Use standard colon-separated IPv6 notation; embedded dotted-IPv4 IPv6 addresses are a known limitation of the current parser."
+  },
+  "speed-calculator": {
+    "primaryKeyword": "speed distance time calculator",
+    "secondaryKeywords": [
+      "average speed calculator",
+      "distance from speed and time",
+      "travel time calculator"
+    ],
+    "title": "Speed, Distance & Time Calculator | mph & km/h",
+    "description": "Calculate average speed, distance, or travel time from the other two values. Compare supported units such as mph, km/h, meters per second, and knots.",
+    "heading": "Speed, Distance and Time Calculator",
+    "question": "How do I calculate speed from distance and time?",
+    "answer": "Choose the quantity to solve for and enter the other two values with matching units. Average speed is distance divided by elapsed time. The tool can also solve for distance or time, but it does not model traffic, stops, or a changing travel speed."
+  },
+  "temperature-calculator": {
+    "primaryKeyword": "Celsius to Fahrenheit converter",
+    "secondaryKeywords": [
+      "Fahrenheit to Celsius calculator",
+      "Kelvin temperature converter",
+      "Rankine converter"
+    ],
+    "title": "Temperature Converter | Celsius, Fahrenheit & Kelvin",
+    "description": "Convert temperatures between Celsius, Fahrenheit, Kelvin, and Rankine. Enter a value and its scale to see equivalent temperatures instantly.",
+    "heading": "Temperature Converter",
+    "question": "How do I convert Celsius to Fahrenheit or Kelvin?",
+    "answer": "Enter the temperature and select its original scale. The converter shows equivalent values on the supported scales. Check that you are converting an absolute temperature rather than a temperature difference, since the offset rules are different."
+  },
+  "velocity-calculator": {
+    "primaryKeyword": "kinematics velocity calculator",
+    "secondaryKeywords": [
+      "initial and final velocity calculator",
+      "acceleration displacement calculator",
+      "SUVAT calculator"
+    ],
+    "title": "Velocity Calculator | Constant-Acceleration Kinematics",
+    "description": "Solve constant-acceleration kinematics for velocity, acceleration, time, or displacement. Enter known values and review the equations used.",
+    "heading": "Velocity and Kinematics Calculator",
+    "question": "Which values do I need to solve a kinematics problem?",
+    "answer": "Provide at least three compatible known quantities from initial velocity, final velocity, acceleration, time, and displacement. The solver uses constant-acceleration equations. Some inputs are inconsistent or ambiguous, so review the units, signs, and reported solution rather than assuming every combination has one answer."
+  },
+  "password-generator": {
+    "primaryKeyword": "random password generator",
+    "secondaryKeywords": [
+      "strong password generator",
+      "password generator with symbols",
+      "browser password generator"
+    ],
+    "title": "Random Password Generator | Length & Character Options",
+    "description": "Generate random passwords in your browser with your chosen length, letters, numbers, and symbols. Create a fresh set and copy the password you choose.",
+    "heading": "Random Password Generator",
+    "question": "How do I generate a password with my chosen settings?",
+    "answer": "Set the length and allowed character types, then select Generate Passwords to create a fresh set in your browser. Selecting a character type makes it available to the generator; it does not guarantee each password includes every selected type. Generate again if a site's requirements are not met."
+  },
+  "qr-code-generator": {
+    "primaryKeyword": "free QR code generator with logo",
+    "secondaryKeywords": [
+      "QR code generator PNG SVG",
+      "WiFi QR code generator",
+      "custom QR code maker"
+    ],
+    "title": "Free QR Code Generator with Logo | PNG & SVG",
+    "description": "Create a custom QR code with your logo and colors, then download PNG or SVG. Generate codes for links, text, Wi-Fi, email, or SMS without an account.",
+    "heading": "Free QR Code Generator with Logo",
+    "question": "Can I create a QR code with my logo and download it?",
+    "answer": "Choose a supported content type, enter the details, and customize the colors and logo. Download PNG for raster use or SVG for vector artwork, then test the code at its intended print size. These are static codes; changing the encoded content requires generating a new code."
+  },
+  "barcode-generator": {
+    "primaryKeyword": "free barcode label generator",
+    "secondaryKeywords": [
+      "Code 128 barcode generator",
+      "product barcode label maker",
+      "barcode generator PNG SVG"
+    ],
+    "title": "Free Barcode Generator | Code 128 & Product Labels",
+    "description": "Create barcode labels for products and inventory. Choose a supported format, customize label fields, and download or print your barcode artwork.",
+    "heading": "Free Barcode Label Generator",
+    "question": "Can I create barcode labels for products or inventory?",
+    "answer": "Choose a supported barcode format such as Code 128 and enter data that meets that format's rules. Add label fields for your inventory workflow, then export or print and test the result. Drawing a barcode does not assign an official GS1 product identifier or register a retail product."
+  }
+}

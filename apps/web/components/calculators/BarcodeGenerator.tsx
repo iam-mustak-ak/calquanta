@@ -794,7 +794,7 @@ export function BarcodeGenerator() {
                     <div>
                         <h1 className="text-3xl md:text-4xl font-extrabold text-[#0d141b] dark:text-white mb-2 tracking-tight flex items-center gap-3 justify-center md:justify-start">
                             <Barcode className="w-8 h-8 text-[#4f46e5]" />
-                            Barcode Label Generator
+                            Free Barcode Label Generator
                         </h1>
                         <p className="text-slate-500 dark:text-slate-400 max-w-2xl font-medium">
                             Create customizable barcodes for your inventory,

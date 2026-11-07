@@ -87,7 +87,7 @@ export function StudentLoanCalculator() {
                         <BookOpen className="w-8 h-8 text-brand" />
                     </div>
                     <h1 className="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white">
-                        Student Loan Calculator
+                        Student Loan Calculator with Extra Payments
                     </h1>
                 </div>
                 <p className="text-slate-600 dark:text-slate-400 max-w-2xl">

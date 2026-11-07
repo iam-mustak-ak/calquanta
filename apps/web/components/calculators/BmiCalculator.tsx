@@ -102,7 +102,7 @@ export function BmiCalculator() {
                 <div className="flex flex-col md:flex-row items-center justify-between gap-4">
                     <div>
                         <h1 className="text-3xl md:text-4xl font-extrabold text-[#0d141b] dark:text-white mb-3">
-                            BMI Calculator
+                            Adult BMI Calculator
                         </h1>
                         <p className="text-[#4c739a] dark:text-slate-400 max-w-2xl">
                             Calculate your Body Mass Index (BMI) to check if you

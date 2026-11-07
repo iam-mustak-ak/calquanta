@@ -81,7 +81,7 @@ export function TimeCalculator() {
                         <Clock className="w-8 h-8 text-brand" />
                     </div>
                     <h1 className="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white mb-3 tracking-tight">
-                        Time Calculator
+                        Time Duration Calculator
                     </h1>
                 </div>
                 <p className="text-[#4c739a] dark:text-slate-400 max-w-2xl font-medium">

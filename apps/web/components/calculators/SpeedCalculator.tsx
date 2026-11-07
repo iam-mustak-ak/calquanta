@@ -91,7 +91,7 @@ export function SpeedCalculator() {
                     <ArrowLeft className="w-4 h-4 mr-1" /> Back to Tools
                 </Link>
                 <h1 className="text-3xl md:text-4xl font-black text-slate-900 dark:text-white mb-3 tracking-tight">
-                    Speed, Distance & Time Calculator
+                    Speed, Distance and Time Calculator
                 </h1>
                 <p className="text-[#4c739a] dark:text-slate-400 max-w-2xl font-medium">
                     Solve for any variable in the motion equation. Convert
