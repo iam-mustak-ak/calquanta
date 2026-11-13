@@ -19,7 +19,7 @@ import { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-    title: "How Amortization Works | Ultimate Guide to Amortization Schedules",
+    title: "How Amortization Works: Schedule Guide",
     description:
         "Master your loan repayment. Learn exactly how amortization interest is calculated, how to read a schedule, and how to pay off your debt years early.",
     keywords: [
