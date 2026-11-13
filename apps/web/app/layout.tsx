@@ -128,7 +128,7 @@ export default function RootLayout({
     };
 
     return (
-        <html lang="en" suppressHydrationWarning>
+        <html lang="en" className="light" style={{ colorScheme: "light" }}>
             <head>
                 <link rel="describedby" href="/llms.txt" type="text/plain" />
                 <script

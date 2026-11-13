@@ -28,13 +28,13 @@ export function TrustStats() {
                 </li>
                 <li className="group p-8 bg-white dark:bg-slate-800/50 border border-[#cfdbe7] dark:border-white/5 rounded-xl hover:border-brand/30 transition-all">
                     <p className="text-[#4c739a] text-sm font-bold uppercase tracking-wider mb-2">
-                        Adjustable Inputs
+                        Everyday Planning
                     </p>
                     <p className="text-4xl font-black text-[#0d141b] dark:text-white group-hover:text-brand transition-colors">
-                        Your Numbers
+                        Plan Smarter
                     </p>
                     <p className="mt-2 text-xs text-[#4c739a]">
-                        Compare scenarios before deciding
+                        Compare payments, savings and everyday costs
                     </p>
                 </li>
             </ul>
