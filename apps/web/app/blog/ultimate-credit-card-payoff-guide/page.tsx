@@ -13,7 +13,7 @@ import {
     Scale,
     TrendingDown,
     Zap,
-} from "lucide-react";
+} from "@/components/content-icons";
 import { Metadata } from "next";
 import Link from "next/link";
 
@@ -63,7 +63,7 @@ export default function CreditCardBlog() {
     };
 
     return (
-        <div className="bg-bg-light dark:bg-bg-dark text-slate-900 dark:text-slate-100 font-sans min-h-screen flex flex-col">
+        <div className="cq-page">
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -77,11 +77,11 @@ export default function CreditCardBlog() {
                         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/10 text-rose-600 dark:text-rose-400 text-sm font-bold mb-6 uppercase tracking-wider">
                             <Rocket className="w-4 h-4" /> Financial Liberation
                         </div>
-                        <h1 className="text-4xl md:text-5xl lg:text-7xl font-black text-slate-900 dark:text-white mb-8 leading-tight tracking-tighter text-balance">
+                        <h1 className="cq-article-title">
                             Escape the{" "}
                             <span className="text-rose-500">Debt Trap</span>
                         </h1>
-                        <p className="text-xl text-slate-600 dark:text-slate-400 max-w-3xl mx-auto leading-relaxed font-medium">
+                        <p className="cq-article-intro">
                             High-interest credit card debt is a mathematical
                             anchor on your future. Learn how to cut the chain,
                             stop the compounding, and claim your financial
@@ -128,7 +128,7 @@ export default function CreditCardBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <BadgePercent className="text-rose-500 w-8 h-8" />{" "}
                                 1. The Math of APR: Why Debt &quot;Breeds&quot;
                             </h2>
@@ -173,7 +173,7 @@ export default function CreditCardBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Scale className="text-rose-500 w-8 h-8" /> 2.
                                 Avalanche vs. Snowball: Choose Your Weapon
                             </h2>
@@ -249,7 +249,7 @@ export default function CreditCardBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Zap className="text-rose-500 w-8 h-8" /> 3. The
                                 Power of the &quot;Extra $100&quot;
                             </h2>
@@ -314,7 +314,7 @@ export default function CreditCardBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Info className="text-rose-500 w-8 h-8" /> 4.
                                 Should You Consolidate?
                             </h2>
@@ -342,7 +342,7 @@ export default function CreditCardBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <AlertCircle className="text-rose-500 w-8 h-8" />{" "}
                                 5. Common Pitfalls to Avoid
                             </h2>

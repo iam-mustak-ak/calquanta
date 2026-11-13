@@ -1,13 +1,6 @@
-import {
-    Accordion,
-    AccordionContent,
-    AccordionItem,
-    AccordionTrigger,
-} from "@workspace/ui/components/accordion";
-
 export function Retirement401kCalculatorContent() {
     return (
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12 text-slate-700 dark:text-slate-300">
+        <div className="cq-content">
             <section className="space-y-6">
                 <h2 className="text-3xl font-bold text-slate-900 dark:text-white">
                     Secure Your Golden Years
@@ -33,7 +26,7 @@ export function Retirement401kCalculatorContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+                <h2 className="cq-heading">
                     Key Features of a 401(k)
                 </h2>
                 <div className="grid md:grid-cols-2 gap-8 prose dark:prose-invert max-w-none">
@@ -93,61 +86,61 @@ export function Retirement401kCalculatorContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+                <h2 className="cq-heading">
                     Frequently Asked Questions
                 </h2>
-                <Accordion type="single" collapsible className="w-full">
-                    <AccordionItem value="item-1">
-                        <AccordionTrigger>
+                <div className="content-faq w-full">
+                    <details className="content-faq-item">
+                        <summary className="content-faq-question">
                             How much should I contribute to my 401(k)?
-                        </AccordionTrigger>
-                        <AccordionContent>
+                        </summary>
+                        <div className="content-faq-answer">
                             Financial experts generally recommend saving 15% of
                             your gross income for retirement. If that is not
                             possible yet, start by contributing enough to get
                             your full employer match, then increase your
                             contribution rate by 1% each year or whenever you
                             get a raise.
-                        </AccordionContent>
-                    </AccordionItem>
-                    <AccordionItem value="item-2">
-                        <AccordionTrigger>
+                        </div>
+                    </details>
+                    <details className="content-faq-item">
+                        <summary className="content-faq-question">
                             What happens to my 401(k) if I change jobs?
-                        </AccordionTrigger>
-                        <AccordionContent>
+                        </summary>
+                        <div className="content-faq-answer">
                             You have four main options: 1. Leave it in your old
                             employer&apos;s plan (if allowed). 2. Roll it over
                             into your new employer&apos;s 401(k). 3. Roll it
                             over into an IRA (Individual Retirement Account),
                             offering more investment choices. 4. Cash it out
                             (strongly discouraged due to taxes and penalties).
-                        </AccordionContent>
-                    </AccordionItem>
-                    <AccordionItem value="item-3">
-                        <AccordionTrigger>
+                        </div>
+                    </details>
+                    <details className="content-faq-item">
+                        <summary className="content-faq-question">
                             Can I withdraw money before retirement?
-                        </AccordionTrigger>
-                        <AccordionContent>
+                        </summary>
+                        <div className="content-faq-answer">
                             Generally, withdrawing funds before age 59&frac12;
                             triggers a 10% early withdrawal penalty plus income
                             taxes. Some exceptions apply for hardships, or you
                             might consider a 401(k) loan, though this risks your
                             retirement security.
-                        </AccordionContent>
-                    </AccordionItem>
-                    <AccordionItem value="item-4">
-                        <AccordionTrigger>
+                        </div>
+                    </details>
+                    <details className="content-faq-item">
+                        <summary className="content-faq-question">
                             What annual return should I expect?
-                        </AccordionTrigger>
-                        <AccordionContent>
+                        </summary>
+                        <div className="content-faq-answer">
                             Historically, the stock market (S&amp;P 500) has
                             returned about 10% annually before inflation. A
                             diversified portfolio often assumes a conservative
                             estimate of 6-8% annual growth for long-term
                             planning purposes.
-                        </AccordionContent>
-                    </AccordionItem>
-                </Accordion>
+                        </div>
+                    </details>
+                </div>
             </section>
             <p className="text-sm">2026 figures checked on <time dateTime="2026-11-08">November 8, 2026</time>. Source: <a className="text-brand underline" href="https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500">IRS 2026 retirement contribution limits</a>. Results remain estimates based on the assumptions shown.</p>
         </div>

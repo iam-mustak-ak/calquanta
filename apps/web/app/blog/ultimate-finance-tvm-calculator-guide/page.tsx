@@ -14,7 +14,7 @@ import {
     Target,
     TrendingUp,
     Zap,
-} from "lucide-react";
+} from "@/components/content-icons";
 import { Metadata } from "next";
 import Link from "next/link";
 
@@ -64,7 +64,7 @@ export default function TVMBlog() {
     };
 
     return (
-        <div className="bg-bg-light dark:bg-bg-dark text-slate-900 dark:text-slate-100 font-sans min-h-screen flex flex-col">
+        <div className="cq-page">
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -79,11 +79,11 @@ export default function TVMBlog() {
                             <Calculator className="w-4 h-4" /> Quantitative
                             Finance
                         </div>
-                        <h1 className="text-4xl md:text-5xl lg:text-7xl font-black text-slate-900 dark:text-white mb-8 leading-tight tracking-tighter text-balance">
+                        <h1 className="cq-article-title">
                             The Architecture of{" "}
                             <span className="text-blue-500">Value</span>
                         </h1>
-                        <p className="text-xl text-slate-600 dark:text-slate-400 max-w-3xl mx-auto leading-relaxed font-medium">
+                        <p className="cq-article-intro">
                             The Time Value of Money (TVM) is the DNA of finance.
                             From mortgage rates to stock valuations, everything
                             relies on one simple truth: money today is worth
@@ -129,7 +129,7 @@ export default function TVMBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Zap className="text-blue-500 w-8 h-8" /> 1. The
                                 Five Pillars of TVM
                             </h2>
@@ -196,7 +196,7 @@ export default function TVMBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Scale className="text-blue-500 w-8 h-8" /> 2.
                                 The Cash Flow Sign Convention
                             </h2>
@@ -243,7 +243,7 @@ export default function TVMBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <DollarSign className="text-blue-500 w-8 h-8" />{" "}
                                 3. Solving Real-World Problems
                             </h2>
@@ -321,7 +321,7 @@ export default function TVMBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Info className="text-blue-500 w-8 h-8" /> 4.
                                 &quot;End&quot; vs &quot;Begin&quot; Mode: When
                                 it Matters
@@ -355,7 +355,7 @@ export default function TVMBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <LineChart className="text-blue-500 w-8 h-8" />{" "}
                                 5. Integrating TVM into your Dashboard
                             </h2>

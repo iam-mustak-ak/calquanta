@@ -15,7 +15,7 @@ import {
     Sparkles,
     Terminal,
     Zap,
-} from "lucide-react";
+} from "@/components/content-icons";
 import Link from "next/link";
 import { useCallback, useMemo, useState } from "react";
 

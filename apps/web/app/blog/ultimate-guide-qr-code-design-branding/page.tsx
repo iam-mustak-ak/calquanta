@@ -10,7 +10,7 @@ import {
     Sliders,
     Sparkles,
     ShieldAlert,
-} from "lucide-react";
+} from "@/components/content-icons";
 import { Metadata } from "next";
 import Link from "next/link";
 
@@ -58,7 +58,7 @@ export default function QrCodeDesignBlog() {
     };
 
     return (
-        <div className="bg-bg-light dark:bg-bg-dark text-slate-900 dark:text-slate-100 font-sans min-h-screen flex flex-col">
+        <div className="cq-page">
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -77,7 +77,7 @@ export default function QrCodeDesignBlog() {
                             <span className="text-brand">Boring Barcodes</span> into{" "}
                             <span className="text-brand">Branded Assets</span>
                         </h1>
-                        <p className="text-xl text-slate-600 dark:text-slate-400 max-w-3xl mx-auto leading-relaxed font-medium">
+                        <p className="cq-article-intro">
                             Standard black-and-white QR codes are a missed opportunity.
                             Discover how module shapes, eye styles, custom gradients, and center logos
                             can skyrocket your brand recognition while maintaining flawless scan rates.
@@ -102,7 +102,7 @@ export default function QrCodeDesignBlog() {
                                 can also decrease user trust due to security concerns like phishing. Our free{" "}
                                 <Link
                                     href="/tools/qr-code-generator"
-                                    className="text-brand font-bold hover:underline"
+                                    className="cq-text-link"
                                 >
                                     QR Code Generator
                                 </Link>{" "}
@@ -112,7 +112,7 @@ export default function QrCodeDesignBlog() {
 
                         {/* Section 1 — The Anatomy */}
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <QrCode className="text-brand w-8 h-8" />{" "}
                                 1. The Anatomy of a Customizable QR Code
                             </h2>
@@ -162,7 +162,7 @@ export default function QrCodeDesignBlog() {
 
                         {/* Section 2 — Designing with Colors and Gradients */}
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Paintbrush className="text-brand w-8 h-8" /> 2. Designing with Colors & Gradients
                             </h2>
                             <p>
@@ -184,7 +184,7 @@ export default function QrCodeDesignBlog() {
 
                         {/* Section 3 — Adding a Custom Logo and Error Correction */}
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Image className="text-brand w-8 h-8" /> 3. Embedding Your Logo: The Math Behind the Magic
                             </h2>
                             <p>
@@ -226,7 +226,7 @@ export default function QrCodeDesignBlog() {
 
                         {/* Section 4 — Step by step optimization tips */}
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Sliders className="text-brand w-8 h-8" /> 4. Design Checklist for High Conversion Rates
                             </h2>
                             <p>

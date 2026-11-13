@@ -1,12 +1,12 @@
 "use client";
 
-import { Calendar, CalendarClock, History, Target } from "lucide-react";
+import { Calendar, CalendarClock, History, Target } from "@/components/content-icons";
 import Link from "next/link";
 import { memo } from "react";
 
 export const DateCalculatorContent = memo(function DateCalculatorContent() {
     return (
-        <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12 text-slate-700 dark:text-slate-300">
+        <section className="cq-content">
             <div className="mt-16 bg-white dark:bg-[#0b131e] rounded-3xl p-8 md:p-12 shadow-sm border border-slate-200 dark:border-slate-800 text-left">
                 <header className="mb-10">
                     <h2 className="text-3xl font-extrabold text-slate-900 dark:text-white mb-4 tracking-tight">

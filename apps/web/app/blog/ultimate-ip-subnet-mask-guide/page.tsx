@@ -13,7 +13,7 @@ import {
     Network,
     Server,
     Terminal,
-} from "lucide-react";
+} from "@/components/content-icons";
 import { Metadata } from "next";
 import Link from "next/link";
 
@@ -77,7 +77,7 @@ export default function IpSubnetBlog() {
                         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 text-sm font-bold mb-6 uppercase tracking-wider">
                             <Terminal className="w-4 h-4" /> Systems Engineering
                         </div>
-                        <h1 className="text-4xl md:text-5xl lg:text-7xl font-black text-slate-900 dark:text-white mb-8 leading-tight tracking-tighter text-balance">
+                        <h1 className="cq-article-title">
                             The Math of{" "}
                             <span className="text-indigo-500">
                                 Connectivity
@@ -128,7 +128,7 @@ export default function IpSubnetBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Binary className="text-indigo-500 w-8 h-8" />{" "}
                                 1. The Binary Foundation
                             </h2>
@@ -170,7 +170,7 @@ export default function IpSubnetBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Layers className="text-indigo-500 w-8 h-8" />{" "}
                                 2. CIDR vs. Dotted Decimal
                             </h2>
@@ -183,7 +183,7 @@ export default function IpSubnetBlog() {
                             </p>
 
                             <div className="grid md:grid-cols-2 gap-8 my-10">
-                                <div className="p-8 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-4xl">
+                                <div className="cq-panel">
                                     <h4 className="font-bold mb-4 flex items-center gap-2">
                                         <Terminal className="text-indigo-500" />{" "}
                                         CIDR Notation
@@ -197,7 +197,7 @@ export default function IpSubnetBlog() {
                                         &quot;locked&quot; network bits.
                                     </p>
                                 </div>
-                                <div className="p-8 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-4xl">
+                                <div className="cq-panel">
                                     <h4 className="font-bold mb-4 flex items-center gap-2">
                                         <Layout className="text-blue-500" />{" "}
                                         Dotted Decimal
@@ -225,7 +225,7 @@ export default function IpSubnetBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Server className="text-indigo-500 w-8 h-8" />{" "}
                                 3. The &quot;Subtract 2&quot; Rule
                             </h2>
@@ -271,7 +271,7 @@ export default function IpSubnetBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Lock className="text-indigo-500 w-8 h-8" /> 4.
                                 Private Ranges: RFC 1918
                             </h2>
@@ -337,7 +337,7 @@ export default function IpSubnetBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Globe className="text-indigo-500 w-8 h-8" /> 5.
                                 The IPv6 Revolution
                             </h2>

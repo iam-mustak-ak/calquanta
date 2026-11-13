@@ -1,0 +1,1126 @@
+{
+  "measuredAt": "2026-11-13T20:48:21.630Z",
+  "method": "Approximate text bytes divided by decompressed HTML bytes; not Semrush's proprietary parser. Closed details text is included; script/style/SVG content is excluded. Dynamic routes require a separate HTTP check.",
+  "pages": [
+    {
+      "route": "/",
+      "htmlBytes": 59943,
+      "textBytes": 4613,
+      "textHtmlRatio": 0.07695644195318886,
+      "inlineSvgBytes": 3837,
+      "inlineScriptBytes": 35201
+    },
+    {
+      "route": "/_global-error",
+      "htmlBytes": 17981,
+      "textBytes": 109,
+      "textHtmlRatio": 0.006061954285078694,
+      "inlineSvgBytes": 658,
+      "inlineScriptBytes": 15069
+    },
+    {
+      "route": "/_not-found",
+      "htmlBytes": 34552,
+      "textBytes": 533,
+      "textHtmlRatio": 0.015426024542718221,
+      "inlineSvgBytes": 1175,
+      "inlineScriptBytes": 26003
+    },
+    {
+      "route": "/about",
+      "htmlBytes": 55732,
+      "textBytes": 2987,
+      "textHtmlRatio": 0.053595779803344575,
+      "inlineSvgBytes": 3198,
+      "inlineScriptBytes": 38023
+    },
+    {
+      "route": "/blog",
+      "htmlBytes": 240245,
+      "textBytes": 12884,
+      "textHtmlRatio": 0.05362858748361048,
+      "inlineSvgBytes": 31700,
+      "inlineScriptBytes": 144938
+    },
+    {
+      "route": "/blog/2026-401k-contribution-limits",
+      "htmlBytes": 53781,
+      "textBytes": 4385,
+      "textHtmlRatio": 0.08153437087447239,
+      "inlineSvgBytes": 1930,
+      "inlineScriptBytes": 38082
+    },
+    {
+      "route": "/blog/401k-retirement-calculator-guide",
+      "htmlBytes": 67468,
+      "textBytes": 9352,
+      "textHtmlRatio": 0.13861386138613863,
+      "inlineSvgBytes": 2368,
+      "inlineScriptBytes": 45736
+    },
+    {
+      "route": "/blog/5-steps-to-retire-millionaire-with-401k-calculator",
+      "htmlBytes": 52889,
+      "textBytes": 4174,
+      "textHtmlRatio": 0.07892000226890279,
+      "inlineSvgBytes": 2118,
+      "inlineScriptBytes": 37692
+    },
+    {
+      "route": "/blog/cron-every-15-minutes-examples-time-zones",
+      "htmlBytes": 55090,
+      "textBytes": 4918,
+      "textHtmlRatio": 0.08927210019967326,
+      "inlineSvgBytes": 470,
+      "inlineScriptBytes": 39824
+    },
+    {
+      "route": "/blog/extra-100-student-loan-payment-example",
+      "htmlBytes": 52927,
+      "textBytes": 4887,
+      "textHtmlRatio": 0.09233472518752243,
+      "inlineSvgBytes": 470,
+      "inlineScriptBytes": 38282
+    },
+    {
+      "route": "/blog/how-to-create-qr-code-business-guide",
+      "htmlBytes": 55278,
+      "textBytes": 5010,
+      "textHtmlRatio": 0.09063280147617497,
+      "inlineSvgBytes": 1436,
+      "inlineScriptBytes": 38839
+    },
+    {
+      "route": "/blog/how-to-design-print-custom-barcode-labels-inventory",
+      "htmlBytes": 50462,
+      "textBytes": 4762,
+      "textHtmlRatio": 0.09436803931671357,
+      "inlineSvgBytes": 1435,
+      "inlineScriptBytes": 36017
+    },
+    {
+      "route": "/blog/ideal-body-weight-vs-healthy-bmi-comparison",
+      "htmlBytes": 51348,
+      "textBytes": 4594,
+      "textHtmlRatio": 0.08946794422372828,
+      "inlineSvgBytes": 1707,
+      "inlineScriptBytes": 36747
+    },
+    {
+      "route": "/blog/importance-custom-fields-product-barcode-tagging-business",
+      "htmlBytes": 49150,
+      "textBytes": 4066,
+      "textHtmlRatio": 0.0827263479145473,
+      "inlineSvgBytes": 2153,
+      "inlineScriptBytes": 35215
+    },
+    {
+      "route": "/blog/mbps-vs-mb-per-second-download-time",
+      "htmlBytes": 52998,
+      "textBytes": 4672,
+      "textHtmlRatio": 0.0881542699724518,
+      "inlineSvgBytes": 470,
+      "inlineScriptBytes": 38407
+    },
+    {
+      "route": "/blog/mortgage-payment-vs-principal-interest-example",
+      "htmlBytes": 54000,
+      "textBytes": 5019,
+      "textHtmlRatio": 0.09294444444444444,
+      "inlineSvgBytes": 470,
+      "inlineScriptBytes": 38968
+    },
+    {
+      "route": "/blog/qr-code-best-practices-scanning-guide",
+      "htmlBytes": 61053,
+      "textBytes": 5677,
+      "textHtmlRatio": 0.09298478371251208,
+      "inlineSvgBytes": 1919,
+      "inlineScriptBytes": 42235
+    },
+    {
+      "route": "/blog/static-vs-dynamic-qr-codes-business-guide",
+      "htmlBytes": 58823,
+      "textBytes": 5343,
+      "textHtmlRatio": 0.09083181748635738,
+      "inlineSvgBytes": 1925,
+      "inlineScriptBytes": 41039
+    },
+    {
+      "route": "/blog/ultimate-age-calculator-guide",
+      "htmlBytes": 75562,
+      "textBytes": 11492,
+      "textHtmlRatio": 0.15208702787115216,
+      "inlineSvgBytes": 2875,
+      "inlineScriptBytes": 50016
+    },
+    {
+      "route": "/blog/ultimate-auto-loan-estimator-guide",
+      "htmlBytes": 68599,
+      "textBytes": 8484,
+      "textHtmlRatio": 0.12367527223428913,
+      "inlineSvgBytes": 2651,
+      "inlineScriptBytes": 46464
+    },
+    {
+      "route": "/blog/ultimate-binary-converter-guide",
+      "htmlBytes": 69077,
+      "textBytes": 7232,
+      "textHtmlRatio": 0.10469476091897448,
+      "inlineSvgBytes": 3567,
+      "inlineScriptBytes": 46750
+    },
+    {
+      "route": "/blog/ultimate-body-fat-percentage-guide",
+      "htmlBytes": 66817,
+      "textBytes": 6880,
+      "textHtmlRatio": 0.1029678075938758,
+      "inlineSvgBytes": 3131,
+      "inlineScriptBytes": 45564
+    },
+    {
+      "route": "/blog/ultimate-calorie-tdee-nutrition-guide",
+      "htmlBytes": 68164,
+      "textBytes": 7385,
+      "textHtmlRatio": 0.10834164661698258,
+      "inlineSvgBytes": 3881,
+      "inlineScriptBytes": 46081
+    },
+    {
+      "route": "/blog/ultimate-compound-interest-guide",
+      "htmlBytes": 67654,
+      "textBytes": 6428,
+      "textHtmlRatio": 0.09501285955006356,
+      "inlineSvgBytes": 3858,
+      "inlineScriptBytes": 45759
+    },
+    {
+      "route": "/blog/ultimate-credit-card-payoff-guide",
+      "htmlBytes": 65721,
+      "textBytes": 6243,
+      "textHtmlRatio": 0.09499246816086182,
+      "inlineSvgBytes": 3145,
+      "inlineScriptBytes": 44786
+    },
+    {
+      "route": "/blog/ultimate-date-calculator-guide",
+      "htmlBytes": 61318,
+      "textBytes": 5413,
+      "textHtmlRatio": 0.08827750415864835,
+      "inlineSvgBytes": 2420,
+      "inlineScriptBytes": 42140
+    },
+    {
+      "route": "/blog/ultimate-date-duration-calculator-guide",
+      "htmlBytes": 62830,
+      "textBytes": 5225,
+      "textHtmlRatio": 0.0831609103931243,
+      "inlineSvgBytes": 3157,
+      "inlineScriptBytes": 43185
+    },
+    {
+      "route": "/blog/ultimate-emergency-fund-calculator-guide",
+      "htmlBytes": 75146,
+      "textBytes": 6190,
+      "textHtmlRatio": 0.08237298059776968,
+      "inlineSvgBytes": 4802,
+      "inlineScriptBytes": 50268
+    },
+    {
+      "route": "/blog/ultimate-estate-tax-calculator-guide",
+      "htmlBytes": 65270,
+      "textBytes": 6256,
+      "textHtmlRatio": 0.0958480159338134,
+      "inlineSvgBytes": 3606,
+      "inlineScriptBytes": 44554
+    },
+    {
+      "route": "/blog/ultimate-finance-tvm-calculator-guide",
+      "htmlBytes": 68012,
+      "textBytes": 5813,
+      "textHtmlRatio": 0.08547021113921073,
+      "inlineSvgBytes": 3611,
+      "inlineScriptBytes": 46376
+    },
+    {
+      "route": "/blog/ultimate-gpa-calculator-guide",
+      "htmlBytes": 69475,
+      "textBytes": 4918,
+      "textHtmlRatio": 0.0707880532565671,
+      "inlineSvgBytes": 2667,
+      "inlineScriptBytes": 47642
+    },
+    {
+      "route": "/blog/ultimate-guide-barcode-symbologies-retail-logistics",
+      "htmlBytes": 55421,
+      "textBytes": 4816,
+      "textHtmlRatio": 0.08689846808971328,
+      "inlineSvgBytes": 1925,
+      "inlineScriptBytes": 39334
+    },
+    {
+      "route": "/blog/ultimate-guide-ideal-body-weight-formulas",
+      "htmlBytes": 59769,
+      "textBytes": 6575,
+      "textHtmlRatio": 0.11000685974334522,
+      "inlineSvgBytes": 2487,
+      "inlineScriptBytes": 41262
+    },
+    {
+      "route": "/blog/ultimate-guide-qr-code-design-branding",
+      "htmlBytes": 58396,
+      "textBytes": 5543,
+      "textHtmlRatio": 0.09492088499212274,
+      "inlineSvgBytes": 2978,
+      "inlineScriptBytes": 40539
+    },
+    {
+      "route": "/blog/ultimate-inflation-purchasing-power-guide",
+      "htmlBytes": 67601,
+      "textBytes": 5499,
+      "textHtmlRatio": 0.08134495051848345,
+      "inlineSvgBytes": 4081,
+      "inlineScriptBytes": 46050
+    },
+    {
+      "route": "/blog/ultimate-ip-subnet-mask-guide",
+      "htmlBytes": 63901,
+      "textBytes": 5490,
+      "textHtmlRatio": 0.08591414844838109,
+      "inlineSvgBytes": 3133,
+      "inlineScriptBytes": 43962
+    },
+    {
+      "route": "/blog/ultimate-mortgage-calculator-guide",
+      "htmlBytes": 72867,
+      "textBytes": 5665,
+      "textHtmlRatio": 0.07774438360300273,
+      "inlineSvgBytes": 5940,
+      "inlineScriptBytes": 48984
+    },
+    {
+      "route": "/blog/ultimate-password-security-guide",
+      "htmlBytes": 70886,
+      "textBytes": 6320,
+      "textHtmlRatio": 0.08915723838275541,
+      "inlineSvgBytes": 3159,
+      "inlineScriptBytes": 48116
+    },
+    {
+      "route": "/blog/ultimate-roth-ira-calculator-guide",
+      "htmlBytes": 70973,
+      "textBytes": 5279,
+      "textHtmlRatio": 0.07438039817958943,
+      "inlineSvgBytes": 5326,
+      "inlineScriptBytes": 47883
+    },
+    {
+      "route": "/blog/ultimate-salary-paycheck-math-guide",
+      "htmlBytes": 65662,
+      "textBytes": 5744,
+      "textHtmlRatio": 0.08747829795010813,
+      "inlineSvgBytes": 3988,
+      "inlineScriptBytes": 44808
+    },
+    {
+      "route": "/blog/ultimate-speed-distance-time-guide",
+      "htmlBytes": 63888,
+      "textBytes": 4401,
+      "textHtmlRatio": 0.06888617580766342,
+      "inlineSvgBytes": 3585,
+      "inlineScriptBytes": 43849
+    },
+    {
+      "route": "/blog/ultimate-stock-profit-calculator-guide",
+      "htmlBytes": 65532,
+      "textBytes": 5121,
+      "textHtmlRatio": 0.07814502838308002,
+      "inlineSvgBytes": 4127,
+      "inlineScriptBytes": 44690
+    },
+    {
+      "route": "/blog/ultimate-student-loan-repayment-guide",
+      "htmlBytes": 63416,
+      "textBytes": 5387,
+      "textHtmlRatio": 0.0849470165257979,
+      "inlineSvgBytes": 3642,
+      "inlineScriptBytes": 43376
+    },
+    {
+      "route": "/blog/ultimate-tip-calculator-guide",
+      "htmlBytes": 69411,
+      "textBytes": 5315,
+      "textHtmlRatio": 0.07657287749780294,
+      "inlineSvgBytes": 2897,
+      "inlineScriptBytes": 47466
+    },
+    {
+      "route": "/blog/ultimate-velocity-kinematics-guide",
+      "htmlBytes": 74189,
+      "textBytes": 7758,
+      "textHtmlRatio": 0.10457075846823653,
+      "inlineSvgBytes": 2663,
+      "inlineScriptBytes": 49703
+    },
+    {
+      "route": "/blog/understanding-amortization-schedules-guide",
+      "htmlBytes": 69294,
+      "textBytes": 8941,
+      "textHtmlRatio": 0.12902993044130806,
+      "inlineSvgBytes": 3642,
+      "inlineScriptBytes": 46579
+    },
+    {
+      "route": "/blog/understanding-bandwidth-internet-speed-guide",
+      "htmlBytes": 69388,
+      "textBytes": 7925,
+      "textHtmlRatio": 0.11421283219000404,
+      "inlineSvgBytes": 3330,
+      "inlineScriptBytes": 46985
+    },
+    {
+      "route": "/blog/understanding-bmi-health-metrics-guide",
+      "htmlBytes": 69995,
+      "textBytes": 6646,
+      "textHtmlRatio": 0.09494963925994714,
+      "inlineSvgBytes": 3640,
+      "inlineScriptBytes": 47285
+    },
+    {
+      "route": "/blog/watch-fifa-world-cup-2026-live-free-streaming-guide",
+      "htmlBytes": 136009,
+      "textBytes": 9066,
+      "textHtmlRatio": 0.06665735355748517,
+      "inlineSvgBytes": 9505,
+      "inlineScriptBytes": 89354
+    },
+    {
+      "route": "/blog/why-body-frame-size-matters-ideal-weight-wrist",
+      "htmlBytes": 54268,
+      "textBytes": 4382,
+      "textHtmlRatio": 0.08074740178373996,
+      "inlineSvgBytes": 2232,
+      "inlineScriptBytes": 38288
+    },
+    {
+      "route": "/bookmarks",
+      "htmlBytes": 25661,
+      "textBytes": 527,
+      "textHtmlRatio": 0.020537001675694635,
+      "inlineSvgBytes": 869,
+      "inlineScriptBytes": 18261
+    },
+    {
+      "route": "/privacy-policy",
+      "htmlBytes": 38449,
+      "textBytes": 2092,
+      "textHtmlRatio": 0.05440973757444927,
+      "inlineSvgBytes": 470,
+      "inlineScriptBytes": 28161
+    },
+    {
+      "route": "/terms-of-service",
+      "htmlBytes": 38483,
+      "textBytes": 2313,
+      "textHtmlRatio": 0.06010446171036562,
+      "inlineSvgBytes": 470,
+      "inlineScriptBytes": 28150
+    },
+    {
+      "route": "/tools/401k-retirement-calculator",
+      "htmlBytes": 67988,
+      "textBytes": 5808,
+      "textHtmlRatio": 0.08542684003059363,
+      "inlineSvgBytes": 4800,
+      "inlineScriptBytes": 35411
+    },
+    {
+      "route": "/tools/age-calculator",
+      "htmlBytes": 59384,
+      "textBytes": 4297,
+      "textHtmlRatio": 0.07235955813013606,
+      "inlineSvgBytes": 5203,
+      "inlineScriptBytes": 33219
+    },
+    {
+      "route": "/tools/amortization-schedule",
+      "htmlBytes": 64828,
+      "textBytes": 4878,
+      "textHtmlRatio": 0.07524526439192941,
+      "inlineSvgBytes": 4701,
+      "inlineScriptBytes": 34381
+    },
+    {
+      "route": "/tools/auto-loan-estimator",
+      "htmlBytes": 66821,
+      "textBytes": 5643,
+      "textHtmlRatio": 0.08444949940886846,
+      "inlineSvgBytes": 4674,
+      "inlineScriptBytes": 35485
+    },
+    {
+      "route": "/tools/bandwidth-calculator",
+      "htmlBytes": 64689,
+      "textBytes": 5584,
+      "textHtmlRatio": 0.08632070367450416,
+      "inlineSvgBytes": 5827,
+      "inlineScriptBytes": 34240
+    },
+    {
+      "route": "/tools/barcode-generator",
+      "htmlBytes": 76793,
+      "textBytes": 6797,
+      "textHtmlRatio": 0.08851067154558358,
+      "inlineSvgBytes": 7203,
+      "inlineScriptBytes": 37883
+    },
+    {
+      "route": "/tools/binary-converter",
+      "htmlBytes": 56005,
+      "textBytes": 3360,
+      "textHtmlRatio": 0.05999464333541648,
+      "inlineSvgBytes": 4726,
+      "inlineScriptBytes": 33758
+    },
+    {
+      "route": "/tools/bmi-calculator",
+      "htmlBytes": 64632,
+      "textBytes": 6298,
+      "textHtmlRatio": 0.09744399059289516,
+      "inlineSvgBytes": 5015,
+      "inlineScriptBytes": 36504
+    },
+    {
+      "route": "/tools/body-fat-calculator",
+      "htmlBytes": 70179,
+      "textBytes": 5009,
+      "textHtmlRatio": 0.07137462773764232,
+      "inlineSvgBytes": 6668,
+      "inlineScriptBytes": 36934
+    },
+    {
+      "route": "/tools/calorie-calculator",
+      "htmlBytes": 66713,
+      "textBytes": 6488,
+      "textHtmlRatio": 0.09725240957534513,
+      "inlineSvgBytes": 5003,
+      "inlineScriptBytes": 36712
+    },
+    {
+      "route": "/tools/compound-interest-calculator",
+      "htmlBytes": 61624,
+      "textBytes": 4418,
+      "textHtmlRatio": 0.07169284694274958,
+      "inlineSvgBytes": 4793,
+      "inlineScriptBytes": 33916
+    },
+    {
+      "route": "/tools/credit-card-payoff-calculator",
+      "htmlBytes": 69698,
+      "textBytes": 4552,
+      "textHtmlRatio": 0.06531033889064249,
+      "inlineSvgBytes": 7667,
+      "inlineScriptBytes": 37247
+    },
+    {
+      "route": "/tools/cron-job-scheduler",
+      "htmlBytes": 88772,
+      "textBytes": 6091,
+      "textHtmlRatio": 0.06861397738025503,
+      "inlineSvgBytes": 8172,
+      "inlineScriptBytes": 45747
+    },
+    {
+      "route": "/tools/date-calculator",
+      "htmlBytes": 53908,
+      "textBytes": 3284,
+      "textHtmlRatio": 0.060918602062773615,
+      "inlineSvgBytes": 5635,
+      "inlineScriptBytes": 28574
+    },
+    {
+      "route": "/tools/date-duration-calculator",
+      "htmlBytes": 53957,
+      "textBytes": 3225,
+      "textHtmlRatio": 0.059769816705895436,
+      "inlineSvgBytes": 4392,
+      "inlineScriptBytes": 32072
+    },
+    {
+      "route": "/tools/day-of-week-calculator",
+      "htmlBytes": 51738,
+      "textBytes": 3455,
+      "textHtmlRatio": 0.06677876995631837,
+      "inlineSvgBytes": 5401,
+      "inlineScriptBytes": 28801
+    },
+    {
+      "route": "/tools/emergency-fund-calculator",
+      "htmlBytes": 62615,
+      "textBytes": 4722,
+      "textHtmlRatio": 0.07541323963906413,
+      "inlineSvgBytes": 4465,
+      "inlineScriptBytes": 34787
+    },
+    {
+      "route": "/tools/estate-tax-calculator",
+      "htmlBytes": 68558,
+      "textBytes": 5682,
+      "textHtmlRatio": 0.0828787304180402,
+      "inlineSvgBytes": 4755,
+      "inlineScriptBytes": 35926
+    },
+    {
+      "route": "/tools/finance-calculator",
+      "htmlBytes": 59093,
+      "textBytes": 4725,
+      "textHtmlRatio": 0.07995870915336842,
+      "inlineSvgBytes": 4049,
+      "inlineScriptBytes": 34402
+    },
+    {
+      "route": "/tools/gpa-calculator",
+      "htmlBytes": 78573,
+      "textBytes": 4955,
+      "textHtmlRatio": 0.06306237511613404,
+      "inlineSvgBytes": 5475,
+      "inlineScriptBytes": 41567
+    },
+    {
+      "route": "/tools/ideal-weight-calculator",
+      "htmlBytes": 70564,
+      "textBytes": 8194,
+      "textHtmlRatio": 0.11612153506037073,
+      "inlineSvgBytes": 4730,
+      "inlineScriptBytes": 40350
+    },
+    {
+      "route": "/tools/inflation-calculator",
+      "htmlBytes": 68440,
+      "textBytes": 5220,
+      "textHtmlRatio": 0.07627118644067797,
+      "inlineSvgBytes": 6708,
+      "inlineScriptBytes": 37294
+    },
+    {
+      "route": "/tools/ip-subnet-calculator",
+      "htmlBytes": 65295,
+      "textBytes": 4647,
+      "textHtmlRatio": 0.0711693085228578,
+      "inlineSvgBytes": 5219,
+      "inlineScriptBytes": 37967
+    },
+    {
+      "route": "/tools/mortgage-calculator",
+      "htmlBytes": 120289,
+      "textBytes": 9599,
+      "textHtmlRatio": 0.07979948291198696,
+      "inlineSvgBytes": 4783,
+      "inlineScriptBytes": 60528
+    },
+    {
+      "route": "/tools/mortgage-calculator/alabama",
+      "htmlBytes": 130813,
+      "textBytes": 11629,
+      "textHtmlRatio": 0.08889789241130469,
+      "inlineSvgBytes": 4783,
+      "inlineScriptBytes": 67078
+    },
+    {
+      "route": "/tools/mortgage-calculator/alaska",
+      "htmlBytes": 130757,
+      "textBytes": 11624,
+      "textHtmlRatio": 0.08889772631675551,
+      "inlineSvgBytes": 4783,
+      "inlineScriptBytes": 67037
+    },
+    {
+      "route": "/tools/mortgage-calculator/arizona",
+      "htmlBytes": 130827,
+      "textBytes": 11641,
+      "textHtmlRatio": 0.08898010349545583,
+      "inlineSvgBytes": 4783,
+      "inlineScriptBytes": 67079
+    },
+    {
+      "route": "/tools/mortgage-calculator/arkansas",
+      "htmlBytes": 130887,
+      "textBytes": 11648,
+      "textHtmlRatio": 0.08899279531198667,
+      "inlineSvgBytes": 4783,
+      "inlineScriptBytes": 67121
+    },
+    {
+      "route": "/tools/mortgage-calculator/california",
+      "htmlBytes": 131055,
+      "textBytes": 11694,
+      "textHtmlRatio": 0.08922971271603525,
+      "inlineSvgBytes": 4783,
+      "inlineScriptBytes": 67220
+    },
+    {
+      "route": "/tools/mortgage-calculator/colorado",
+      "htmlBytes": 130902,
+      "textBytes": 11660,
+      "textHtmlRatio": 0.08907426930069823,
+      "inlineSvgBytes": 4783,
+      "inlineScriptBytes": 67123
+    },
+    {
+      "route": "/tools/mortgage-calculator/connecticut",
+      "htmlBytes": 131120,
+      "textBytes": 11709,
+      "textHtmlRatio": 0.08929987797437462,
+      "inlineSvgBytes": 4783,
+      "inlineScriptBytes": 67260
+    },
+    {
+      "route": "/tools/mortgage-calculator/delaware",
+      "htmlBytes": 130893,
+      "textBytes": 11656,
+      "textHtmlRatio": 0.08904983459772486,
+      "inlineSvgBytes": 4783,
+      "inlineScriptBytes": 67120
+    },
+    {
+      "route": "/tools/mortgage-calculator/district-of-columbia",
+      "htmlBytes": 131742,
+      "textBytes": 11864,
+      "textHtmlRatio": 0.09005480408677567,
+      "inlineSvgBytes": 4783,
+      "inlineScriptBytes": 67627
+    },
+    {
+      "route": "/tools/mortgage-calculator/florida",
+      "htmlBytes": 130827,
+      "textBytes": 11641,
+      "textHtmlRatio": 0.08898010349545583,
+      "inlineSvgBytes": 4783,
+      "inlineScriptBytes": 67079
+    },
+    {
+      "route": "/tools/mortgage-calculator/georgia",
+      "htmlBytes": 130823,
+      "textBytes": 11639,
+      "textHtmlRatio": 0.08896753628949038,
+      "inlineSvgBytes": 4783,
+      "inlineScriptBytes": 67077
+    },
+    {
+      "route": "/tools/mortgage-calculator/hawaii",
+      "htmlBytes": 130758,
+      "textBytes": 11624,
+      "textHtmlRatio": 0.08889704645222472,
+      "inlineSvgBytes": 4783,
+      "inlineScriptBytes": 67038
+    },
+    {
+      "route": "/tools/mortgage-calculator/idaho",
+      "htmlBytes": 130683,
+      "textBytes": 11605,
+      "textHtmlRatio": 0.0888026751758071,
+      "inlineSvgBytes": 4783,
+      "inlineScriptBytes": 66994
+    },
+    {
+      "route": "/tools/mortgage-calculator/illinois",
+      "htmlBytes": 130897,
+      "textBytes": 11658,
+      "textHtmlRatio": 0.08906239256820248,
+      "inlineSvgBytes": 4783,
+      "inlineScriptBytes": 67121
+    },
+    {
+      "route": "/tools/mortgage-calculator/indiana",
+      "htmlBytes": 130817,
+      "textBytes": 11631,
+      "textHtmlRatio": 0.08891046270744628,
+      "inlineSvgBytes": 4783,
+      "inlineScriptBytes": 67079
+    },
+    {
+      "route": "/tools/mortgage-calculator/iowa",
+      "htmlBytes": 130607,
+      "textBytes": 11580,
+      "textHtmlRatio": 0.0886629353709985,
+      "inlineSvgBytes": 4783,
+      "inlineScriptBytes": 66953
+    },
+    {
+      "route": "/tools/mortgage-calculator/kansas",
+      "htmlBytes": 130747,
+      "textBytes": 11614,
+      "textHtmlRatio": 0.088828041943601,
+      "inlineSvgBytes": 4783,
+      "inlineScriptBytes": 67037
+    },
+    {
+      "route": "/tools/mortgage-calculator/kentucky",
+      "htmlBytes": 130887,
+      "textBytes": 11648,
+      "textHtmlRatio": 0.08899279531198667,
+      "inlineSvgBytes": 4783,
+      "inlineScriptBytes": 67121
+    },
+    {
+      "route": "/tools/mortgage-calculator/louisiana",
+      "htmlBytes": 130966,
+      "textBytes": 11663,
+      "textHtmlRatio": 0.08905364751156788,
+      "inlineSvgBytes": 4783,
+      "inlineScriptBytes": 67175
+    },
+    {
+      "route": "/tools/mortgage-calculator/maine",
+      "htmlBytes": 130687,
+      "textBytes": 11607,
+      "textHtmlRatio": 0.08881526089052469,
+      "inlineSvgBytes": 4783,
+      "inlineScriptBytes": 66995
+    },
+    {
+      "route": "/tools/mortgage-calculator/maryland",
+      "htmlBytes": 130897,
+      "textBytes": 11658,
+      "textHtmlRatio": 0.08906239256820248,
+      "inlineSvgBytes": 4783,
+      "inlineScriptBytes": 67121
+    },
+    {
+      "route": "/tools/mortgage-calculator/massachusetts",
+      "htmlBytes": 131261,
+      "textBytes": 11743,
+      "textHtmlRatio": 0.08946297834086286,
+      "inlineSvgBytes": 4783,
+      "inlineScriptBytes": 67344
+    },
+    {
+      "route": "/tools/mortgage-calculator/michigan",
+      "htmlBytes": 130887,
+      "textBytes": 11648,
+      "textHtmlRatio": 0.08899279531198667,
+      "inlineSvgBytes": 4783,
+      "inlineScriptBytes": 67121
+    },
+    {
+      "route": "/tools/mortgage-calculator/minnesota",
+      "htmlBytes": 130980,
+      "textBytes": 11675,
+      "textHtmlRatio": 0.08913574591540693,
+      "inlineSvgBytes": 4783,
+      "inlineScriptBytes": 67176
+    },
+    {
+      "route": "/tools/mortgage-calculator/mississippi",
+      "htmlBytes": 131098,
+      "textBytes": 11692,
+      "textHtmlRatio": 0.08918518970541121,
+      "inlineSvgBytes": 4783,
+      "inlineScriptBytes": 67255
+    },
+    {
+      "route": "/tools/mortgage-calculator/missouri",
+      "htmlBytes": 130897,
+      "textBytes": 11658,
+      "textHtmlRatio": 0.08906239256820248,
+      "inlineSvgBytes": 4783,
+      "inlineScriptBytes": 67121
+    },
+    {
+      "route": "/tools/mortgage-calculator/montana",
+      "htmlBytes": 130827,
+      "textBytes": 11641,
+      "textHtmlRatio": 0.08898010349545583,
+      "inlineSvgBytes": 4783,
+      "inlineScriptBytes": 67079
+    },
+    {
+      "route": "/tools/mortgage-calculator/nebraska",
+      "htmlBytes": 130897,
+      "textBytes": 11658,
+      "textHtmlRatio": 0.08906239256820248,
+      "inlineSvgBytes": 4783,
+      "inlineScriptBytes": 67121
+    },
+    {
+      "route": "/tools/mortgage-calculator/nevada",
+      "htmlBytes": 130757,
+      "textBytes": 11624,
+      "textHtmlRatio": 0.08889772631675551,
+      "inlineSvgBytes": 4783,
+      "inlineScriptBytes": 67037
+    },
+    {
+      "route": "/tools/mortgage-calculator/new-hampshire",
+      "htmlBytes": 131256,
+      "textBytes": 11741,
+      "textHtmlRatio": 0.08945114889985982,
+      "inlineSvgBytes": 4783,
+      "inlineScriptBytes": 67343
+    },
+    {
+      "route": "/tools/mortgage-calculator/new-jersey",
+      "htmlBytes": 131059,
+      "textBytes": 11697,
+      "textHtmlRatio": 0.08924987982511694,
+      "inlineSvgBytes": 4783,
+      "inlineScriptBytes": 67221
+    },
+    {
+      "route": "/tools/mortgage-calculator/new-mexico",
+      "htmlBytes": 131046,
+      "textBytes": 11690,
+      "textHtmlRatio": 0.08920531721685515,
+      "inlineSvgBytes": 4783,
+      "inlineScriptBytes": 67216
+    },
+    {
+      "route": "/tools/mortgage-calculator/new-york",
+      "htmlBytes": 130897,
+      "textBytes": 11658,
+      "textHtmlRatio": 0.08906239256820248,
+      "inlineSvgBytes": 4783,
+      "inlineScriptBytes": 67121
+    },
+    {
+      "route": "/tools/mortgage-calculator/north-carolina",
+      "htmlBytes": 131326,
+      "textBytes": 11758,
+      "textHtmlRatio": 0.0895329180817203,
+      "inlineSvgBytes": 4783,
+      "inlineScriptBytes": 67384
+    },
+    {
+      "route": "/tools/mortgage-calculator/north-dakota",
+      "htmlBytes": 131190,
+      "textBytes": 11726,
+      "textHtmlRatio": 0.08938181263815839,
+      "inlineSvgBytes": 4783,
+      "inlineScriptBytes": 67302
+    },
+    {
+      "route": "/tools/mortgage-calculator/ohio",
+      "htmlBytes": 130607,
+      "textBytes": 11580,
+      "textHtmlRatio": 0.0886629353709985,
+      "inlineSvgBytes": 4783,
+      "inlineScriptBytes": 66953
+    },
+    {
+      "route": "/tools/mortgage-calculator/oklahoma",
+      "htmlBytes": 130873,
+      "textBytes": 11640,
+      "textHtmlRatio": 0.08894118725787596,
+      "inlineSvgBytes": 4783,
+      "inlineScriptBytes": 67115
+    },
+    {
+      "route": "/tools/mortgage-calculator/oregon",
+      "htmlBytes": 130755,
+      "textBytes": 11623,
+      "textHtmlRatio": 0.08889143818592023,
+      "inlineSvgBytes": 4783,
+      "inlineScriptBytes": 67037
+    },
+    {
+      "route": "/tools/mortgage-calculator/pennsylvania",
+      "htmlBytes": 131186,
+      "textBytes": 11724,
+      "textHtmlRatio": 0.08936929245498758,
+      "inlineSvgBytes": 4783,
+      "inlineScriptBytes": 67300
+    },
+    {
+      "route": "/tools/mortgage-calculator/rhode-island",
+      "htmlBytes": 131190,
+      "textBytes": 11726,
+      "textHtmlRatio": 0.08938181263815839,
+      "inlineSvgBytes": 4783,
+      "inlineScriptBytes": 67302
+    },
+    {
+      "route": "/tools/mortgage-calculator/south-carolina",
+      "htmlBytes": 131330,
+      "textBytes": 11760,
+      "textHtmlRatio": 0.0895454199345161,
+      "inlineSvgBytes": 4783,
+      "inlineScriptBytes": 67386
+    },
+    {
+      "route": "/tools/mortgage-calculator/south-dakota",
+      "htmlBytes": 131190,
+      "textBytes": 11726,
+      "textHtmlRatio": 0.08938181263815839,
+      "inlineSvgBytes": 4783,
+      "inlineScriptBytes": 67302
+    },
+    {
+      "route": "/tools/mortgage-calculator/tennessee",
+      "htmlBytes": 130980,
+      "textBytes": 11675,
+      "textHtmlRatio": 0.08913574591540693,
+      "inlineSvgBytes": 4783,
+      "inlineScriptBytes": 67176
+    },
+    {
+      "route": "/tools/mortgage-calculator/texas",
+      "htmlBytes": 130687,
+      "textBytes": 11607,
+      "textHtmlRatio": 0.08881526089052469,
+      "inlineSvgBytes": 4783,
+      "inlineScriptBytes": 66995
+    },
+    {
+      "route": "/tools/mortgage-calculator/utah",
+      "htmlBytes": 130618,
+      "textBytes": 11590,
+      "textHtmlRatio": 0.08873202774502749,
+      "inlineSvgBytes": 4783,
+      "inlineScriptBytes": 66954
+    },
+    {
+      "route": "/tools/mortgage-calculator/vermont",
+      "htmlBytes": 130819,
+      "textBytes": 11637,
+      "textHtmlRatio": 0.08895496831500012,
+      "inlineSvgBytes": 4783,
+      "inlineScriptBytes": 67076
+    },
+    {
+      "route": "/tools/mortgage-calculator/virginia",
+      "htmlBytes": 130897,
+      "textBytes": 11658,
+      "textHtmlRatio": 0.08906239256820248,
+      "inlineSvgBytes": 4783,
+      "inlineScriptBytes": 67121
+    },
+    {
+      "route": "/tools/mortgage-calculator/washington",
+      "htmlBytes": 131055,
+      "textBytes": 11694,
+      "textHtmlRatio": 0.08922971271603525,
+      "inlineSvgBytes": 4783,
+      "inlineScriptBytes": 67220
+    },
+    {
+      "route": "/tools/mortgage-calculator/west-virginia",
+      "htmlBytes": 131228,
+      "textBytes": 11720,
+      "textHtmlRatio": 0.0893102081872771,
+      "inlineSvgBytes": 4783,
+      "inlineScriptBytes": 67336
+    },
+    {
+      "route": "/tools/mortgage-calculator/wisconsin",
+      "htmlBytes": 130980,
+      "textBytes": 11675,
+      "textHtmlRatio": 0.08913574591540693,
+      "inlineSvgBytes": 4783,
+      "inlineScriptBytes": 67176
+    },
+    {
+      "route": "/tools/mortgage-calculator/wyoming",
+      "htmlBytes": 130827,
+      "textBytes": 11641,
+      "textHtmlRatio": 0.08898010349545583,
+      "inlineSvgBytes": 4783,
+      "inlineScriptBytes": 67079
+    },
+    {
+      "route": "/tools/password-generator",
+      "htmlBytes": 63694,
+      "textBytes": 5849,
+      "textHtmlRatio": 0.09182968568467988,
+      "inlineSvgBytes": 4431,
+      "inlineScriptBytes": 36198
+    },
+    {
+      "route": "/tools/qr-code-generator",
+      "htmlBytes": 74470,
+      "textBytes": 6345,
+      "textHtmlRatio": 0.08520209480327649,
+      "inlineSvgBytes": 5435,
+      "inlineScriptBytes": 37190
+    },
+    {
+      "route": "/tools/roth-ira-calculator",
+      "htmlBytes": 75996,
+      "textBytes": 4987,
+      "textHtmlRatio": 0.06562187483551767,
+      "inlineSvgBytes": 10051,
+      "inlineScriptBytes": 40021
+    },
+    {
+      "route": "/tools/salary-calculator",
+      "htmlBytes": 75485,
+      "textBytes": 8747,
+      "textHtmlRatio": 0.11587732662118301,
+      "inlineSvgBytes": 4568,
+      "inlineScriptBytes": 40090
+    },
+    {
+      "route": "/tools/speed-calculator",
+      "htmlBytes": 58735,
+      "textBytes": 4279,
+      "textHtmlRatio": 0.07285264322805823,
+      "inlineSvgBytes": 4630,
+      "inlineScriptBytes": 33284
+    },
+    {
+      "route": "/tools/stock-profit-calculator",
+      "htmlBytes": 58516,
+      "textBytes": 4005,
+      "textHtmlRatio": 0.06844281905803541,
+      "inlineSvgBytes": 4561,
+      "inlineScriptBytes": 33738
+    },
+    {
+      "route": "/tools/student-loan-calculator",
+      "htmlBytes": 66691,
+      "textBytes": 7320,
+      "textHtmlRatio": 0.10975993762276769,
+      "inlineSvgBytes": 4559,
+      "inlineScriptBytes": 38256
+    },
+    {
+      "route": "/tools/student-loan-repayment-calculator",
+      "htmlBytes": 63955,
+      "textBytes": 6342,
+      "textHtmlRatio": 0.09916347431787977,
+      "inlineSvgBytes": 4603,
+      "inlineScriptBytes": 37342
+    },
+    {
+      "route": "/tools/temperature-calculator",
+      "htmlBytes": 71010,
+      "textBytes": 4260,
+      "textHtmlRatio": 0.05999155048584706,
+      "inlineSvgBytes": 6040,
+      "inlineScriptBytes": 39052
+    },
+    {
+      "route": "/tools/time-calculator",
+      "htmlBytes": 52851,
+      "textBytes": 3296,
+      "textHtmlRatio": 0.062364004465383815,
+      "inlineSvgBytes": 5982,
+      "inlineScriptBytes": 28284
+    },
+    {
+      "route": "/tools/tip-calculator",
+      "htmlBytes": 63484,
+      "textBytes": 4733,
+      "textHtmlRatio": 0.07455421838573499,
+      "inlineSvgBytes": 4814,
+      "inlineScriptBytes": 35181
+    },
+    {
+      "route": "/tools/velocity-calculator",
+      "htmlBytes": 53724,
+      "textBytes": 3799,
+      "textHtmlRatio": 0.07071327525872981,
+      "inlineSvgBytes": 5896,
+      "inlineScriptBytes": 28332
+    }
+  ]
+}

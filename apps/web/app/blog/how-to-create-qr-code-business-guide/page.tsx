@@ -10,7 +10,7 @@ import {
     Sliders,
     Smartphone,
     Sparkles,
-} from "lucide-react";
+} from "@/components/content-icons";
 import { Metadata } from "next";
 import Link from "next/link";
 
@@ -58,7 +58,7 @@ export default function CreateQrCodeBusinessBlog() {
     };
 
     return (
-        <div className="bg-bg-light dark:bg-bg-dark text-slate-900 dark:text-slate-100 font-sans min-h-screen flex flex-col">
+        <div className="cq-page">
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -75,7 +75,7 @@ export default function CreateQrCodeBusinessBlog() {
                         <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-slate-900 dark:text-white mb-8 leading-tight tracking-tighter text-balance">
                             How to Create a Branded QR Code: <span className="text-brand">Step-by-Step Guide</span>
                         </h1>
-                        <p className="text-xl text-slate-600 dark:text-slate-400 max-w-3xl mx-auto leading-relaxed font-medium">
+                        <p className="cq-article-intro">
                             Generate beautiful, customized, and permanent QR codes for your business in minutes. 
                             Follow our comprehensive step-by-step walkthrough to customize your code with a logo.
                         </p>
@@ -99,7 +99,7 @@ export default function CreateQrCodeBusinessBlog() {
                                 Our free browser-based{" "}
                                 <Link
                                     href="/tools/qr-code-generator"
-                                    className="text-brand font-bold hover:underline"
+                                    className="cq-text-link"
                                 >
                                     QR Code Generator
                                 </Link>{" "}
@@ -109,7 +109,7 @@ export default function CreateQrCodeBusinessBlog() {
 
                         {/* Step-by-Step Guide */}
                         <section className="mt-16 space-y-12">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Sliders className="text-brand w-8 h-8" />{" "}
                                 Creating Your Custom QR Code: Step-by-Step
                             </h2>
@@ -147,7 +147,7 @@ export default function CreateQrCodeBusinessBlog() {
                                 </ul>
                                 <p className="text-sm">
                                     Learn how shapes impact scanner recognition in our{" "}
-                                    <Link href="/blog/ultimate-guide-qr-code-design-branding" className="text-brand font-bold hover:underline">
+                                    <Link href="/blog/ultimate-guide-qr-code-design-branding" className="cq-text-link">
                                         QR Code Design Guide
                                     </Link>.
                                 </p>
@@ -205,7 +205,7 @@ export default function CreateQrCodeBusinessBlog() {
                                 </ul>
                                 <p className="text-sm">
                                     For detailed sizing, distance rules, and resolution advice, check out our{" "}
-                                    <Link href="/blog/qr-code-best-practices-scanning-guide" className="text-brand font-bold hover:underline">
+                                    <Link href="/blog/qr-code-best-practices-scanning-guide" className="cq-text-link">
                                         QR Code Best Practices & Sizing Guide
                                     </Link>.
                                 </p>
@@ -214,7 +214,7 @@ export default function CreateQrCodeBusinessBlog() {
 
                         {/* Section: Static vs Dynamic Warning */}
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Smartphone className="text-brand w-8 h-8" /> Keep it Free & Secure
                             </h2>
                             <p>
@@ -238,7 +238,7 @@ export default function CreateQrCodeBusinessBlog() {
                             </div>
                             <p>
                                 Learn more about the technology differences in our{" "}
-                                <Link href="/blog/static-vs-dynamic-qr-codes-business-guide" className="text-brand font-bold hover:underline">
+                                <Link href="/blog/static-vs-dynamic-qr-codes-business-guide" className="cq-text-link">
                                     Static vs. Dynamic QR Codes Guide
                                 </Link>.
                             </p>

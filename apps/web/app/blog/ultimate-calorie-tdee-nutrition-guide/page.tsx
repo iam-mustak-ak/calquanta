@@ -14,7 +14,7 @@ import {
     TrendingUp,
     Utensils,
     Zap,
-} from "lucide-react";
+} from "@/components/content-icons";
 import { Metadata } from "next";
 import Link from "next/link";
 
@@ -64,7 +64,7 @@ export default function CalorieBlog() {
     };
 
     return (
-        <div className="bg-bg-light dark:bg-bg-dark text-slate-900 dark:text-slate-100 font-sans min-h-screen flex flex-col">
+        <div className="cq-page">
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -78,11 +78,11 @@ export default function CalorieBlog() {
                         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-500/10 text-orange-600 dark:text-orange-400 text-sm font-bold mb-6 uppercase tracking-wider">
                             <Flame className="w-4 h-4" /> Metabolic Science
                         </div>
-                        <h1 className="text-4xl md:text-5xl lg:text-7xl font-black text-slate-900 dark:text-white mb-8 leading-tight tracking-tighter text-balance">
+                        <h1 className="cq-article-title">
                             Master Your{" "}
                             <span className="text-orange-500">Metabolism</span>
                         </h1>
-                        <p className="text-xl text-slate-600 dark:text-slate-400 max-w-3xl mx-auto leading-relaxed font-medium">
+                        <p className="cq-article-intro">
                             Nutrition isn&apos;t magic—it&apos;s math. Learn the
                             science of TDEE, BMR, and energy balance to finally
                             take control of your physical transformation.
@@ -126,7 +126,7 @@ export default function CalorieBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Zap className="text-orange-500 w-8 h-8" /> 1.
                                 The Components of TDEE
                             </h2>
@@ -138,7 +138,7 @@ export default function CalorieBlog() {
                             </p>
 
                             <div className="space-y-6 my-10">
-                                <div className="p-8 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-4xl">
+                                <div className="cq-panel">
                                     <h3 className="text-xl font-bold mb-4 flex items-center gap-2 text-brand">
                                         BMR: Basal Metabolic Rate (~70%)
                                     </h3>
@@ -152,7 +152,7 @@ export default function CalorieBlog() {
                                     </p>
                                 </div>
 
-                                <div className="p-8 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-4xl">
+                                <div className="cq-panel">
                                     <h3 className="text-xl font-bold mb-4 flex items-center gap-2 text-emerald-500">
                                         NEAT: Non-Exercise Activity
                                         Thermogenesis (~15%)
@@ -167,7 +167,7 @@ export default function CalorieBlog() {
                                     </p>
                                 </div>
 
-                                <div className="p-8 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-4xl">
+                                <div className="cq-panel">
                                     <h3 className="text-xl font-bold mb-4 flex items-center gap-2 text-indigo-500">
                                         TEF: Thermic Effect of Food (~10%)
                                     </h3>
@@ -180,7 +180,7 @@ export default function CalorieBlog() {
                                     </p>
                                 </div>
 
-                                <div className="p-8 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-4xl">
+                                <div className="cq-panel">
                                     <h3 className="text-xl font-bold mb-4 flex items-center gap-2 text-rose-500">
                                         EAT: Exercise Activity Thermogenesis
                                         (~5%)
@@ -197,7 +197,7 @@ export default function CalorieBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Calculator className="text-orange-500 w-8 h-8" />{" "}
                                 2. The Mifflin-St Jeor Formula
                             </h2>
@@ -237,7 +237,7 @@ export default function CalorieBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Target className="text-orange-500 w-8 h-8" />{" "}
                                 3. Defining Your Calorie Targets
                             </h2>
@@ -286,7 +286,7 @@ export default function CalorieBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Utensils className="text-orange-500 w-8 h-8" />{" "}
                                 4. Macros vs. Calories: Does Quality Matter?
                             </h2>
@@ -337,7 +337,7 @@ export default function CalorieBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Activity className="text-orange-500 w-8 h-8" />{" "}
                                 5. The Truth About &quot;Starvation Mode&quot;
                             </h2>
@@ -373,7 +373,7 @@ export default function CalorieBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Pizza className="text-orange-500 w-8 h-8" /> 6.
                                 Troubleshooting Your Progress
                             </h2>

@@ -8,7 +8,7 @@ import {
     SalaryFrequency,
     SalaryInput,
 } from "@workspace/financial-engines";
-import { ArrowLeft, Banknote, RotateCcw } from "lucide-react";
+import { ArrowLeft, Banknote, RotateCcw } from "@/components/content-icons";
 import Link from "next/link";
 import { useId, useMemo, useState } from "react";
 import {

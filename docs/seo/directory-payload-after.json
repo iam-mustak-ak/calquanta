@@ -1,0 +1,51 @@
+[
+  {
+    "sector": "all",
+    "status": 200,
+    "htmlBytes": 135438,
+    "textBytes": 8806,
+    "toolLinks": 36
+  },
+  {
+    "sector": "education",
+    "status": 200,
+    "htmlBytes": 51858,
+    "textBytes": 1101,
+    "toolLinks": 5
+  },
+  {
+    "sector": "finance",
+    "status": 200,
+    "htmlBytes": 87819,
+    "textBytes": 4522,
+    "toolLinks": 16
+  },
+  {
+    "sector": "health",
+    "status": 200,
+    "htmlBytes": 58459,
+    "textBytes": 1772,
+    "toolLinks": 8
+  },
+  {
+    "sector": "science",
+    "status": 200,
+    "htmlBytes": 55828,
+    "textBytes": 1512,
+    "toolLinks": 7
+  },
+  {
+    "sector": "tech",
+    "status": 200,
+    "htmlBytes": 65390,
+    "textBytes": 2404,
+    "toolLinks": 11
+  },
+  {
+    "sector": "time",
+    "status": 200,
+    "htmlBytes": 60095,
+    "textBytes": 1874,
+    "toolLinks": 9
+  }
+]

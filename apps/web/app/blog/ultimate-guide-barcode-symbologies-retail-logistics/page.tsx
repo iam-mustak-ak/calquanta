@@ -10,7 +10,7 @@ import {
     Sliders,
     Barcode,
     ListFilter,
-} from "lucide-react";
+} from "@/components/content-icons";
 import { Metadata } from "next";
 import Link from "next/link";
 
@@ -57,7 +57,7 @@ export default function BarcodeSymbologyBlog() {
     };
 
     return (
-        <div className="bg-bg-light dark:bg-bg-dark text-slate-900 dark:text-slate-100 font-sans min-h-screen flex flex-col">
+        <div className="cq-page">
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -74,7 +74,7 @@ export default function BarcodeSymbologyBlog() {
                         <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-slate-900 dark:text-white mb-8 leading-tight tracking-tighter text-balance">
                             The Ultimate Guide to <span className="text-brand">Barcode Symbologies</span>
                         </h1>
-                        <p className="text-xl text-slate-600 dark:text-slate-400 max-w-3xl mx-auto leading-relaxed font-medium">
+                        <p className="cq-article-intro">
                             Not all barcodes are created equal. Understand the structural differences between retail, shipping, and industrial formats to set up your tracking system correctly.
                         </p>
                     </header>
@@ -89,7 +89,7 @@ export default function BarcodeSymbologyBlog() {
                                 Barcodes are the unsung heroes of global trade. From scanning groceries at checkout to tracking shipping containers across oceans, these vertical lines translate physical assets into digital datasets instantly. However, if you are setting up a product database or inventory system for your business, you will quickly realize there are dozens of different barcode standards, also known as **symbologies**.
                             </p>
                             <p>
-                                Using our free online <Link href="/tools/barcode-generator" className="text-brand font-bold hover:underline">Barcode Generator</Link>, you can instantly generate and customize barcode labels. Let&apos;s dive into the major symbologies, their rules, and how to choose the right one.
+                                Using our free online <Link href="/tools/barcode-generator" className="cq-text-link">Barcode Generator</Link>, you can instantly generate and customize barcode labels. Let&apos;s dive into the major symbologies, their rules, and how to choose the right one.
                             </p>
                         </section>
 
@@ -150,7 +150,7 @@ export default function BarcodeSymbologyBlog() {
 
                         {/* Symbology Comparison Table */}
                         <section className="space-y-4">
-                            <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+                            <h2 className="cq-heading">
                                 Symbology Comparison Table
                             </h2>
                             <div className="overflow-x-auto border border-slate-205 dark:border-slate-800 rounded-xl">
@@ -200,14 +200,14 @@ export default function BarcodeSymbologyBlog() {
 
                         {/* Selecting Barcode vs QR Code */}
                         <section className="space-y-4">
-                            <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+                            <h2 className="cq-heading">
                                 Barcode vs. QR Code: Which is Best?
                             </h2>
                             <p>
                                 Traditional barcodes are one-dimensional (1D) and hold a single string of data, such as an alphanumeric serial key or SKU. In contrast, <strong>QR Codes</strong> are two-dimensional (2D) matrix codes that can store thousands of characters, including full URL addresses, vCard contact information, and entire paragraphs.
                             </p>
                             <p>
-                                If your goal is to direct customers to mobile web pages or display landing pages, a QR code is mandatory. You can use our <Link href="/tools/qr-code-generator" className="text-brand font-bold hover:underline">QR Code Generator</Link> to design custom codes with logos. However, for scanning warehouse locations, item barcodes on labels, or product tags, a standard 1D barcode generated via our barcode utility is much faster for handheld laser scanners to parse.
+                                If your goal is to direct customers to mobile web pages or display landing pages, a QR code is mandatory. You can use our <Link href="/tools/qr-code-generator" className="cq-text-link">QR Code Generator</Link> to design custom codes with logos. However, for scanning warehouse locations, item barcodes on labels, or product tags, a standard 1D barcode generated via our barcode utility is much faster for handheld laser scanners to parse.
                             </p>
                         </section>
 

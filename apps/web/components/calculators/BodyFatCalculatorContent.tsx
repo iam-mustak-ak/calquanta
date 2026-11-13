@@ -1,14 +1,8 @@
-import {
-    Accordion,
-    AccordionContent,
-    AccordionItem,
-    AccordionTrigger,
-} from "@workspace/ui/components/accordion";
-import { Ruler, ShieldCheck, TrendingDown, Users } from "lucide-react";
+import { Ruler, ShieldCheck, TrendingDown, Users } from "@/components/content-icons";
 
 export function BodyFatCalculatorContent() {
     return (
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12 text-slate-700 dark:text-slate-300">
+        <div className="cq-content">
             <section className="space-y-6">
                 <h2 className="text-3xl font-black text-slate-900 dark:text-white tracking-tight">
                     Understanding Body Fat Percentage
@@ -101,52 +95,52 @@ export function BodyFatCalculatorContent() {
                 <h2 className="text-2xl font-black text-slate-900 dark:text-white">
                     Frequently Asked Questions
                 </h2>
-                <Accordion type="single" collapsible className="w-full">
-                    <AccordionItem value="item-1">
-                        <AccordionTrigger className="text-left py-4 hover:no-underline font-bold">
+                <div className="content-faq w-full">
+                    <details className="content-faq-item">
+                        <summary className="content-faq-question text-left py-4 hover:no-underline font-bold">
                             How accurate is the U.S. Navy Method?
-                        </AccordionTrigger>
-                        <AccordionContent className="text-slate-500 leading-relaxed">
+                        </summary>
+                        <div className="content-faq-answer text-slate-500 leading-relaxed">
                             For most people, the Navy method is accurate within
                             3-4% of a DEXA scan (the gold standard). It is
                             significantly more reliable than BMI for people with
                             higher-than-average muscle mass.
-                        </AccordionContent>
-                    </AccordionItem>
-                    <AccordionItem value="item-2">
-                        <AccordionTrigger className="text-left py-4 hover:no-underline font-bold">
+                        </div>
+                    </details>
+                    <details className="content-faq-item">
+                        <summary className="content-faq-question text-left py-4 hover:no-underline font-bold">
                             What is a &quot;healthy&quot; body fat percentage?
-                        </AccordionTrigger>
-                        <AccordionContent className="text-slate-500 leading-relaxed">
+                        </summary>
+                        <div className="content-faq-answer text-slate-500 leading-relaxed">
                             Healthy ranges vary by age and gender. Generally,
                             for men, 14-24% is considered average/healthy, while
                             for women, 21-31% is considered healthy. Athletes
                             usually maintain lower percentages.
-                        </AccordionContent>
-                    </AccordionItem>
-                    <AccordionItem value="item-3">
-                        <AccordionTrigger className="text-left py-4 hover:no-underline font-bold">
+                        </div>
+                    </details>
+                    <details className="content-faq-item">
+                        <summary className="content-faq-question text-left py-4 hover:no-underline font-bold">
                             Can I lower my body fat without losing weight?
-                        </AccordionTrigger>
-                        <AccordionContent className="text-slate-500 leading-relaxed">
+                        </summary>
+                        <div className="content-faq-answer text-slate-500 leading-relaxed">
                             Yes, this is called &quot;Body Recomposition.&quot;
                             By focusing on resistance training and high protein
                             intake while eating at maintenance calories, you can
                             simultaneously build muscle and lose fat.
-                        </AccordionContent>
-                    </AccordionItem>
-                    <AccordionItem value="item-4">
-                        <AccordionTrigger className="text-left py-4 hover:no-underline font-bold">
+                        </div>
+                    </details>
+                    <details className="content-faq-item">
+                        <summary className="content-faq-question text-left py-4 hover:no-underline font-bold">
                             How often should I measure?
-                        </AccordionTrigger>
-                        <AccordionContent className="text-slate-500 leading-relaxed">
+                        </summary>
+                        <div className="content-faq-answer text-slate-500 leading-relaxed">
                             Because body fat changes slowly, measuring once
                             every 2-4 weeks is sufficient to see real trends.
                             Avoid measuring daily as water retention can
                             slightly affect tape measure readings.
-                        </AccordionContent>
-                    </AccordionItem>
-                </Accordion>
+                        </div>
+                    </details>
+                </div>
             </section>
 
             <section className="bg-slate-900 rounded-4xl p-10 md:p-16 text-center text-white relative overflow-hidden group">

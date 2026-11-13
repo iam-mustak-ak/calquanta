@@ -1,13 +1,6 @@
-import {
-    Accordion,
-    AccordionContent,
-    AccordionItem,
-    AccordionTrigger,
-} from "@workspace/ui/components/accordion";
-
 export function IdealWeightCalculatorContent() {
     return (
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12 text-slate-700 dark:text-slate-300">
+        <div className="cq-content">
             {/* Section 1: Intro */}
             <section className="space-y-6">
                 <h2 className="text-3xl font-bold text-slate-900 dark:text-white">
@@ -25,7 +18,7 @@ export function IdealWeightCalculatorContent() {
 
             {/* Section 2: How to Use */}
             <section className="space-y-6">
-                <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+                <h2 className="cq-heading">
                     How to Use the Ideal Weight Calculator
                 </h2>
                 <div className="prose dark:prose-invert max-w-none">
@@ -54,7 +47,7 @@ export function IdealWeightCalculatorContent() {
 
             {/* Section 3: The Formulas */}
             <section className="space-y-6">
-                <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+                <h2 className="cq-heading">
                     The Four Core Formulas Explained
                 </h2>
                 <div className="prose dark:prose-invert max-w-none">
@@ -104,7 +97,7 @@ export function IdealWeightCalculatorContent() {
 
             {/* Section 4: Frame Sizes */}
             <section className="space-y-6">
-                <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+                <h2 className="cq-heading">
                     The Importance of Body Frame Size
                 </h2>
                 <div className="prose dark:prose-invert max-w-none">
@@ -125,7 +118,7 @@ export function IdealWeightCalculatorContent() {
 
             {/* Section 5: Limitations */}
             <section className="space-y-6">
-                <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+                <h2 className="cq-heading">
                     Limitations of Ideal Weight Formulas
                 </h2>
                 <div className="prose dark:prose-invert max-w-none">
@@ -148,35 +141,35 @@ export function IdealWeightCalculatorContent() {
 
             {/* Section 6: FAQ */}
             <section className="space-y-6">
-                <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+                <h2 className="cq-heading">
                     Frequently Asked Questions
                 </h2>
-                <Accordion type="single" collapsible className="w-full">
-                    <AccordionItem value="item-1">
-                        <AccordionTrigger>
+                <div className="content-faq w-full">
+                    <details className="content-faq-item">
+                        <summary className="content-faq-question">
                             Which formula is the most accurate?
-                        </AccordionTrigger>
-                        <AccordionContent>
+                        </summary>
+                        <div className="content-faq-answer">
                             There is no single &quot;most accurate&quot; formula. The Devine formula is the most widely used in medical settings for drug dosing, whereas the Robinson and Miller formulas are empirical revisions designed to fit statistical averages better. Our calculator provides an average of all four to balance out the minor variations.
-                        </AccordionContent>
-                    </AccordionItem>
-                    <AccordionItem value="item-2">
-                        <AccordionTrigger>
+                        </div>
+                    </details>
+                    <details className="content-faq-item">
+                        <summary className="content-faq-question">
                             What if my weight is outside the ideal range?
-                        </AccordionTrigger>
-                        <AccordionContent>
+                        </summary>
+                        <div className="content-faq-answer">
                             Being slightly above or below your calculated ideal weight is normal and does not necessarily indicate a health issue. Focus on maintaining a weight that keeps you feeling energetic, active, and keeps your biological markers (like blood sugar and blood pressure) in healthy ranges. If you are far outside the healthy BMI range, consider speaking with a doctor or nutritionist.
-                        </AccordionContent>
-                    </AccordionItem>
-                    <AccordionItem value="item-3">
-                        <AccordionTrigger>
+                        </div>
+                    </details>
+                    <details className="content-faq-item">
+                        <summary className="content-faq-question">
                             Does age affect the ideal weight?
-                        </AccordionTrigger>
-                        <AccordionContent>
+                        </summary>
+                        <div className="content-faq-answer">
                             Standard IBW formulas do not take age into account. However, as people age, muscle mass naturally decreases and fat percentage may increase. Some geriatric guidelines suggest that a slightly higher BMI (25–27) can be protective for older adults, so older individuals may want to target the upper end of the healthy range.
-                        </AccordionContent>
-                    </AccordionItem>
-                </Accordion>
+                        </div>
+                    </details>
+                </div>
             </section>
         </div>
     );

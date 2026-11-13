@@ -7,7 +7,7 @@ import {
     LoanPayoffInput,
 } from "@workspace/financial-engines";
 import { format } from "date-fns";
-import { ArrowLeft, Banknote, RotateCcw } from "lucide-react";
+import { ArrowLeft, Banknote, RotateCcw } from "@/components/content-icons";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import {

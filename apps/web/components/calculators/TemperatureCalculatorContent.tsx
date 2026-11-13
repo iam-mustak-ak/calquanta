@@ -1,14 +1,8 @@
-import {
-    Accordion,
-    AccordionContent,
-    AccordionItem,
-    AccordionTrigger,
-} from "@workspace/ui/components/accordion";
-import { Activity, Beaker, Globe, Lightbulb, Thermometer } from "lucide-react";
+import { Activity, Beaker, Globe, Lightbulb, Thermometer } from "@/components/content-icons";
 
 export function TemperatureCalculatorContent() {
     return (
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12 text-slate-700 dark:text-slate-300">
+        <div className="cq-content">
             <section className="space-y-6">
                 <h2 className="text-3xl font-black text-slate-900 dark:text-white tracking-tight">
                     Understanding Temperature Scales
@@ -154,44 +148,44 @@ export function TemperatureCalculatorContent() {
                 <h2 className="text-2xl font-black text-slate-900 dark:text-white">
                     Frequently Asked Questions
                 </h2>
-                <Accordion type="single" collapsible className="w-full">
-                    <AccordionItem value="item-1">
-                        <AccordionTrigger className="text-left py-4 hover:no-underline font-bold">
+                <div className="content-faq w-full">
+                    <details className="content-faq-item">
+                        <summary className="content-faq-question text-left py-4 hover:no-underline font-bold">
                             What is Absolute Zero?
-                        </AccordionTrigger>
-                        <AccordionContent className="text-slate-500 leading-relaxed">
+                        </summary>
+                        <div className="content-faq-answer text-slate-500 leading-relaxed">
                             Absolute zero is the lowest possible temperature
                             where nothing could be colder and no heat energy
                             remains in a substance. It is defined as exactly 0
                             Kelvin, or -273.15° Celsius.
-                        </AccordionContent>
-                    </AccordionItem>
-                    <AccordionItem value="item-2">
-                        <AccordionTrigger className="text-left py-4 hover:no-underline font-bold">
+                        </div>
+                    </details>
+                    <details className="content-faq-item">
+                        <summary className="content-faq-question text-left py-4 hover:no-underline font-bold">
                             Why does the U.S. use Fahrenheit?
-                        </AccordionTrigger>
-                        <AccordionContent className="text-slate-500 leading-relaxed">
+                        </summary>
+                        <div className="content-faq-answer text-slate-500 leading-relaxed">
                             Historically, the Fahrenheit scale was developed in
                             the early 18th century and became the standard in
                             the British Empire. While most countries shifted to
                             metric in the late 20th century, the United States
                             maintained the system for customary and commercial
                             use.
-                        </AccordionContent>
-                    </AccordionItem>
-                    <AccordionItem value="item-3">
-                        <AccordionTrigger className="text-left py-4 hover:no-underline font-bold">
+                        </div>
+                    </details>
+                    <details className="content-faq-item">
+                        <summary className="content-faq-question text-left py-4 hover:no-underline font-bold">
                             Is Kelvin capitalized?
-                        </AccordionTrigger>
-                        <AccordionContent className="text-slate-500 leading-relaxed">
+                        </summary>
+                        <div className="content-faq-answer text-slate-500 leading-relaxed">
                             When referring to the unit of measurement,
                             &quot;kelvin&quot; is written in lowercase (unless
                             at the start of a sentence). However, the symbol
                             &quot;K&quot; is always capitalized, and it does not
                             use the degree (°) symbol.
-                        </AccordionContent>
-                    </AccordionItem>
-                </Accordion>
+                        </div>
+                    </details>
+                </div>
             </section>
 
             <section className="bg-slate-900 rounded-4xl p-10 md:p-16 text-center text-white relative overflow-hidden group">

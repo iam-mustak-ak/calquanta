@@ -1,13 +1,6 @@
-import {
-    Accordion,
-    AccordionContent,
-    AccordionItem,
-    AccordionTrigger,
-} from "@workspace/ui/components/accordion";
-
 export function TipCalculatorContent() {
     return (
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12 text-slate-700 dark:text-slate-300">
+        <div className="cq-content">
             <section className="space-y-6">
                 <h2 className="text-3xl font-bold text-slate-900 dark:text-white">
                     Tip Calculator — Split the Bill with Ease
@@ -30,7 +23,7 @@ export function TipCalculatorContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+                <h2 className="cq-heading">
                     How Much Should You Tip?
                 </h2>
                 <div className="prose dark:prose-invert max-w-none">
@@ -58,50 +51,50 @@ export function TipCalculatorContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+                <h2 className="cq-heading">
                     Frequently Asked Questions
                 </h2>
-                <Accordion type="single" collapsible className="w-full">
-                    <AccordionItem value="item-1">
-                        <AccordionTrigger>Should I tip on the pre-tax or post-tax amount?</AccordionTrigger>
-                        <AccordionContent>
+                <div className="content-faq w-full">
+                    <details className="content-faq-item">
+                        <summary className="content-faq-question">Should I tip on the pre-tax or post-tax amount?</summary>
+                        <div className="content-faq-answer">
                             Traditionally, tipping etiquette in the US calls for tipping based on the pre-tax
                             subtotal of your bill. However, many people choose to tip on the post-tax total as
                             a simpler approach, and in practice this results in only a small difference for
                             most bills. Our calculator uses the amount you enter, so you can type in either
                             the pre- or post-tax figure.
-                        </AccordionContent>
-                    </AccordionItem>
-                    <AccordionItem value="item-2">
-                        <AccordionTrigger>How do I split the bill unequally?</AccordionTrigger>
-                        <AccordionContent>
+                        </div>
+                    </details>
+                    <details className="content-faq-item">
+                        <summary className="content-faq-question">How do I split the bill unequally?</summary>
+                        <div className="content-faq-answer">
                             This calculator splits the total equally among all people. If your group ordered
                             very different amounts and wants to split proportionally, enter each
                             person&apos;s individual order total into the bill field and set Number of People
                             to 1 to get their personal tip and total.
-                        </AccordionContent>
-                    </AccordionItem>
-                    <AccordionItem value="item-3">
-                        <AccordionTrigger>Is tipping mandatory?</AccordionTrigger>
-                        <AccordionContent>
+                        </div>
+                    </details>
+                    <details className="content-faq-item">
+                        <summary className="content-faq-question">Is tipping mandatory?</summary>
+                        <div className="content-faq-answer">
                             In the United States, tipping for table-service restaurants is a strong cultural
                             norm and a critical part of many service workers&apos; income. While not legally
                             required (unless a restaurant adds an automatic gratuity, which is common for
                             large groups), not tipping is considered rude. In some other countries, tipping is
                             not expected or may even be considered offensive, so always check local customs.
-                        </AccordionContent>
-                    </AccordionItem>
-                    <AccordionItem value="item-4">
-                        <AccordionTrigger>What is an automatic gratuity?</AccordionTrigger>
-                        <AccordionContent>
+                        </div>
+                    </details>
+                    <details className="content-faq-item">
+                        <summary className="content-faq-question">What is an automatic gratuity?</summary>
+                        <div className="content-faq-answer">
                             Many restaurants automatically add a gratuity (often 18%–20%) to the bill for
                             large parties (typically 6 or more). Always check your bill before tipping
                             additionally — if a gratuity is already included, an extra tip is at your
                             discretion. Automatic gratuities are not optional; they are legally treated as a
                             service charge.
-                        </AccordionContent>
-                    </AccordionItem>
-                </Accordion>
+                        </div>
+                    </details>
+                </div>
             </section>
         </div>
     );

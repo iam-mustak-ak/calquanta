@@ -1,13 +1,6 @@
-import {
-    Accordion,
-    AccordionContent,
-    AccordionItem,
-    AccordionTrigger,
-} from "@workspace/ui/components/accordion";
-
 export function SalaryCalculatorContent() {
     return (
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12 text-slate-700 dark:text-slate-300">
+        <div className="cq-content">
             <section className="space-y-6">
                 <h2 className="text-3xl font-bold text-slate-900 dark:text-white">
                     Comprehensive Salary Paycheck Calculator
@@ -37,7 +30,7 @@ export function SalaryCalculatorContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+                <h2 className="cq-heading">
                     How This Salary Calculator Works
                 </h2>
                 <div className="prose dark:prose-invert max-w-none">
@@ -96,7 +89,7 @@ export function SalaryCalculatorContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+                <h2 className="cq-heading">
                     Why You Need a Paycheck Calculator
                 </h2>
                 <div className="prose dark:prose-invert max-w-none">
@@ -142,7 +135,7 @@ export function SalaryCalculatorContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+                <h2 className="cq-heading">
                     Understanding Tax Withholdings
                 </h2>
                 <div className="grid md:grid-cols-2 gap-8 prose dark:prose-invert max-w-none">
@@ -182,15 +175,15 @@ export function SalaryCalculatorContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+                <h2 className="cq-heading">
                     Frequently Asked Questions
                 </h2>
-                <Accordion type="single" collapsible className="w-full">
-                    <AccordionItem value="item-1">
-                        <AccordionTrigger>
+                <div className="content-faq w-full">
+                    <details className="content-faq-item">
+                        <summary className="content-faq-question">
                             How accurate is this salary calculator?
-                        </AccordionTrigger>
-                        <AccordionContent>
+                        </summary>
+                        <div className="content-faq-answer">
                             This calculator provides a highly accurate estimate
                             based on 2026 federal tax brackets and standard FICA
                             rates. However, actual paychecks can vary due to
@@ -198,14 +191,14 @@ export function SalaryCalculatorContent() {
                             deductions (like health insurance), and specific
                             local taxes. It is best used for planning and
                             estimation purposes.
-                        </AccordionContent>
-                    </AccordionItem>
-                    <AccordionItem value="item-2">
-                        <AccordionTrigger>
+                        </div>
+                    </details>
+                    <details className="content-faq-item">
+                        <summary className="content-faq-question">
                             What is the difference between specific Gross and
                             Net Pay?
-                        </AccordionTrigger>
-                        <AccordionContent>
+                        </summary>
+                        <div className="content-faq-answer">
                             <strong>Gross Pay</strong> is the total amount of
                             money you earn before any deductions are taken out.
                             <strong>Net Pay</strong> (or take-home pay) is the
@@ -213,13 +206,13 @@ export function SalaryCalculatorContent() {
                             bank account after federal taxes, state taxes,
                             Social Security, Medicare, and other deductions
                             (like 401k or health insurance) are removed.
-                        </AccordionContent>
-                    </AccordionItem>
-                    <AccordionItem value="item-3">
-                        <AccordionTrigger>
+                        </div>
+                    </details>
+                    <details className="content-faq-item">
+                        <summary className="content-faq-question">
                             Does this calculator include state taxes?
-                        </AccordionTrigger>
-                        <AccordionContent>
+                        </summary>
+                        <div className="content-faq-answer">
                             Yes, you can input an estimated state tax rate.
                             Since state income tax rules vary significantly
                             (some states have no income tax, others have
@@ -227,13 +220,13 @@ export function SalaryCalculatorContent() {
                             effective percentage to estimate this liability.
                             Consult your state&apos;s tax department for precise
                             rates.
-                        </AccordionContent>
-                    </AccordionItem>
-                    <AccordionItem value="item-4">
-                        <AccordionTrigger>
+                        </div>
+                    </details>
+                    <details className="content-faq-item">
+                        <summary className="content-faq-question">
                             How do pre-tax deductions affect my paycheck?
-                        </AccordionTrigger>
-                        <AccordionContent>
+                        </summary>
+                        <div className="content-faq-answer">
                             Pre-tax deductions, such as contributions to a
                             traditional 401(k) or HSA, are subtracted from your
                             gross pay
@@ -242,13 +235,13 @@ export function SalaryCalculatorContent() {
                             which means you pay less in income taxes, though
                             FICA taxes are usually still applied to the full
                             amount.
-                        </AccordionContent>
-                    </AccordionItem>
-                    <AccordionItem value="item-5">
-                        <AccordionTrigger>
+                        </div>
+                    </details>
+                    <details className="content-faq-item">
+                        <summary className="content-faq-question">
                             Why is my paycheck different in some months?
-                        </AccordionTrigger>
-                        <AccordionContent>
+                        </summary>
+                        <div className="content-faq-answer">
                             If you are paid bi-weekly, you receive 26 paychecks
                             a year. This means two months out of the year you
                             will receive three paychecks instead of two.
@@ -256,9 +249,9 @@ export function SalaryCalculatorContent() {
                             wage base limit ($184,500 for 2026), Social Security
                             tax will stop being deducted, resulting in a sudden
                             increase in your net pay for the rest of the year.
-                        </AccordionContent>
-                    </AccordionItem>
-                </Accordion>
+                        </div>
+                    </details>
+                </div>
             </section>
             <p className="text-sm">2026 figures checked on <time dateTime="2026-11-08">November 8, 2026</time>. Source: <a className="text-brand underline" href="https://www.irs.gov/publications/p505">IRS 2026 tax guidance</a>. Results remain estimates based on the assumptions shown.</p>
         </div>

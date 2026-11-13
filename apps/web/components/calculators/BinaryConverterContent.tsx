@@ -1,13 +1,6 @@
-import {
-    Accordion,
-    AccordionContent,
-    AccordionItem,
-    AccordionTrigger,
-} from "@workspace/ui/components/accordion";
-
 export function BinaryConverterContent() {
     return (
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12 text-slate-700 dark:text-slate-300">
+        <div className="cq-content">
             <section className="space-y-6">
                 <h2 className="text-3xl font-bold text-slate-900 dark:text-white">
                     Understanding Binary
@@ -37,7 +30,7 @@ export function BinaryConverterContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+                <h2 className="cq-heading">
                     Reference Table (ASCII)
                 </h2>
                 <div className="overflow-x-auto rounded-lg border border-slate-200 dark:border-slate-800">
@@ -97,46 +90,46 @@ export function BinaryConverterContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+                <h2 className="cq-heading">
                     Frequently Asked Questions
                 </h2>
-                <Accordion type="single" collapsible className="w-full">
-                    <AccordionItem value="item-1">
-                        <AccordionTrigger>
+                <div className="content-faq w-full">
+                    <details className="content-faq-item">
+                        <summary className="content-faq-question">
                             How do you read Binary?
-                        </AccordionTrigger>
-                        <AccordionContent>
+                        </summary>
+                        <div className="content-faq-answer">
                             Binary is read from right to left, with each
                             position representing a power of 2. The rightmost
                             bit is 2^0 (1), the next is 2^1 (2), then 2^2 (4),
                             and so on. For example, `1011` = (1*8) + (0*4) +
                             (1*2) + (1*1) = 8 + 2 + 1 = 11.
-                        </AccordionContent>
-                    </AccordionItem>
-                    <AccordionItem value="item-2">
-                        <AccordionTrigger>
+                        </div>
+                    </details>
+                    <details className="content-faq-item">
+                        <summary className="content-faq-question">
                             Why do computers use Binary?
-                        </AccordionTrigger>
-                        <AccordionContent>
+                        </summary>
+                        <div className="content-faq-answer">
                             Computers use binary because it&apos;s reliable and
                             simple to implement electronically. Transistors, the
                             building blocks of processors, have two distinct
                             states: on (conducting current) and off (blocking
                             current), perfectly matching the 1 and 0 of binary.
-                        </AccordionContent>
-                    </AccordionItem>
-                    <AccordionItem value="item-3">
-                        <AccordionTrigger>
+                        </div>
+                    </details>
+                    <details className="content-faq-item">
+                        <summary className="content-faq-question">
                             What is a Bit vs Byte?
-                        </AccordionTrigger>
-                        <AccordionContent>
+                        </summary>
+                        <div className="content-faq-answer">
                             A **bit** is a single binary digit (0 or 1). A
                             **byte** is a group of 8 bits, enough to represent
                             256 different values (0-255). This is standard for
                             encoding a single character of text.
-                        </AccordionContent>
-                    </AccordionItem>
-                </Accordion>
+                        </div>
+                    </details>
+                </div>
             </section>
         </div>
     );

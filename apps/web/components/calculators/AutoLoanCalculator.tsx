@@ -7,7 +7,7 @@ import {
     AutoLoanPayment,
     calculateAutoLoan,
 } from "@workspace/financial-engines";
-import { ArrowLeft, ChevronRight, Download, FileText, X } from "lucide-react";
+import { ArrowLeft, ChevronRight, Download, FileText, X } from "@/components/content-icons";
 import Link from "next/link";
 import { useId, useMemo, useState } from "react";
 import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from "recharts";

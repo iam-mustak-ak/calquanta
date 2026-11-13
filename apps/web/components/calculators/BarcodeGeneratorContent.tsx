@@ -1,13 +1,6 @@
-import {
-    Accordion,
-    AccordionContent,
-    AccordionItem,
-    AccordionTrigger,
-} from "@workspace/ui/components/accordion";
-
 export function BarcodeGeneratorContent() {
     return (
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12 text-slate-700 dark:text-slate-300">
+        <div className="cq-content">
             <section className="space-y-6">
                 <h2 className="text-3xl font-bold text-slate-900 dark:text-white">
                     Professional Barcode Generator — Free & Customizable
@@ -23,7 +16,7 @@ export function BarcodeGeneratorContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+                <h2 className="cq-heading">
                     Supported Barcode Formats (Symbologies)
                 </h2>
                 <div className="prose dark:prose-invert max-w-none">
@@ -74,7 +67,7 @@ export function BarcodeGeneratorContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+                <h2 className="cq-heading">
                     Designing & Printing Barcode Labels
                 </h2>
                 <div className="prose dark:prose-invert max-w-none">
@@ -91,40 +84,40 @@ export function BarcodeGeneratorContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+                <h2 className="cq-heading">
                     Frequently Asked Questions
                 </h2>
-                <Accordion type="single" collapsible className="w-full">
-                    <AccordionItem value="item-1">
-                        <AccordionTrigger>Are my business products or barcodes stored on a server?</AccordionTrigger>
-                        <AccordionContent>
+                <div className="content-faq w-full">
+                    <details className="content-faq-item">
+                        <summary className="content-faq-question">Are my business products or barcodes stored on a server?</summary>
+                        <div className="content-faq-answer">
                             No. Your privacy and business data are completely secure. All barcode rendering, customization, and local inventory saving happen locally inside your web browser. No product names, prices, or SKU data are ever uploaded to CalQuanta servers.
-                        </AccordionContent>
-                    </AccordionItem>
-                    <AccordionItem value="item-2">
-                        <AccordionTrigger>What format should I download for printing?</AccordionTrigger>
-                        <AccordionContent>
+                        </div>
+                    </details>
+                    <details className="content-faq-item">
+                        <summary className="content-faq-question">What format should I download for printing?</summary>
+                        <div className="content-faq-answer">
                             We support PNG, SVG, and PDF exports:
                             <ul className="list-disc pl-6 mt-2 space-y-1">
                                 <li><strong>SVG:</strong> Vector format. Highly recommended for graphic design or professional printing since it scales infinitely without losing sharpness.</li>
                                 <li><strong>PNG:</strong> Standard high-resolution raster image, suitable for embedding in documents or uploading to e-commerce platforms.</li>
                                 <li><strong>PDF:</strong> Optimized document layout. You can print directly from the browser to standard paper sheets or thermal label printers.</li>
                             </ul>
-                        </AccordionContent>
-                    </AccordionItem>
-                    <AccordionItem value="item-3">
-                        <AccordionTrigger>How do custom fields work?</AccordionTrigger>
-                        <AccordionContent>
+                        </div>
+                    </details>
+                    <details className="content-faq-item">
+                        <summary className="content-faq-question">How do custom fields work?</summary>
+                        <div className="content-faq-answer">
                             Custom fields allow you to extend the standard product template. You can add fields like &quot;Expiry Date&quot;, &quot;Bin Location&quot;, or &quot;Supplier Code&quot; in the Custom Fields tab. Once created, these fields are registered and will be available for every barcode label you design. They are saved in your browser&apos;s local storage so they remain available whenever you return.
-                        </AccordionContent>
-                    </AccordionItem>
-                    <AccordionItem value="item-4">
-                        <AccordionTrigger>Why is my barcode showing an error or invalid format?</AccordionTrigger>
-                        <AccordionContent>
+                        </div>
+                    </details>
+                    <details className="content-faq-item">
+                        <summary className="content-faq-question">Why is my barcode showing an error or invalid format?</summary>
+                        <div className="content-faq-answer">
                             Each barcode symbology has strict validation rules. For example, EAN-13 expects exactly 12 or 13 digits, UPC-A expects 11 or 12 digits, and ITF-14 expects an even number of digits. If you input letters or invalid lengths, the generator will show a warning. Switch the format to **CODE128** if you need to encode arbitrary alphanumeric text (both letters and numbers).
-                        </AccordionContent>
-                    </AccordionItem>
-                </Accordion>
+                        </div>
+                    </details>
+                </div>
             </section>
         </div>
     );

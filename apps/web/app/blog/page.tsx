@@ -1,7 +1,7 @@
 import { Footer } from "@/components/landing/Footer";
 import { Header } from "@/components/landing/Header";
 import { blogPosts } from "@/data/posts";
-import { ArrowRight, Clock, User } from "lucide-react";
+import { ArrowRight, Clock, User } from "@/components/content-icons";
 import { Metadata } from "next";
 import Link from "next/link";
 

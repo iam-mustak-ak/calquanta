@@ -1,13 +1,6 @@
-import {
-    Accordion,
-    AccordionContent,
-    AccordionItem,
-    AccordionTrigger,
-} from "@workspace/ui/components/accordion";
-
 export function StudentLoanRepaymentCalculatorContent() {
     return (
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12 text-slate-700 dark:text-slate-300">
+        <div className="cq-content">
             <section className="space-y-6">
                 <h2 className="text-3xl font-bold text-slate-900 dark:text-white">
                     Accelerate Your Journey to Debt-Free
@@ -34,7 +27,7 @@ export function StudentLoanRepaymentCalculatorContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+                <h2 className="cq-heading">
                     The Power of Increasing Your Monthly Payment
                 </h2>
                 <div className="prose dark:prose-invert max-w-none">
@@ -68,7 +61,7 @@ export function StudentLoanRepaymentCalculatorContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+                <h2 className="cq-heading">
                     Repayment Plans Explained
                 </h2>
                 <div className="prose dark:prose-invert max-w-none">
@@ -128,7 +121,7 @@ export function StudentLoanRepaymentCalculatorContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+                <h2 className="cq-heading">
                     Why Principal-Only Payments Matter
                 </h2>
                 <div className="prose dark:prose-invert max-w-none">
@@ -144,39 +137,39 @@ export function StudentLoanRepaymentCalculatorContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+                <h2 className="cq-heading">
                     Frequently Asked Questions
                 </h2>
-                <Accordion type="single" collapsible className="w-full">
-                    <AccordionItem value="item-1">
-                        <AccordionTrigger>
+                <div className="content-faq w-full">
+                    <details className="content-faq-item">
+                        <summary className="content-faq-question">
                             How do I find my payoff date?
-                        </AccordionTrigger>
-                        <AccordionContent>
+                        </summary>
+                        <div className="content-faq-answer">
                             Enter your current loan balance, interest rate, and
                             the amount you plan to pay each month into our
                             calculator. It will instantly project the exact
                             month and year you will be debt-free.
-                        </AccordionContent>
-                    </AccordionItem>
-                    <AccordionItem value="item-2">
-                        <AccordionTrigger>
+                        </div>
+                    </details>
+                    <details className="content-faq-item">
+                        <summary className="content-faq-question">
                             What is a good student loan interest rate?
-                        </AccordionTrigger>
-                        <AccordionContent>
+                        </summary>
+                        <div className="content-faq-answer">
                             Federal undergraduate loans typically have rates
                             between 3.7% and 5.5% (historically). Graduate and
                             PLUS loans are higher, often 6% to 8%. Private loans
                             vary widely from 3% to 12%+ depending on credit
                             score. Any rate below 5% is generally considered
                             &quot;good.&quot;
-                        </AccordionContent>
-                    </AccordionItem>
-                    <AccordionItem value="item-3">
-                        <AccordionTrigger>
+                        </div>
+                    </details>
+                    <details className="content-faq-item">
+                        <summary className="content-faq-question">
                             Should I prioritize student loans over investing?
-                        </AccordionTrigger>
-                        <AccordionContent>
+                        </summary>
+                        <div className="content-faq-answer">
                             It depends on the interest rate. If your loan
                             interest rate is high (e.g., above 6-7%), the
                             guaranteed &quot;return&quot; of paying it off often
@@ -185,34 +178,34 @@ export function StudentLoanRepaymentCalculatorContent() {
                             more by investing the extra money instead. However,
                             the psychological benefit of being debt-free is
                             invaluable.
-                        </AccordionContent>
-                    </AccordionItem>
-                    <AccordionItem value="item-4">
-                        <AccordionTrigger>
+                        </div>
+                    </details>
+                    <details className="content-faq-item">
+                        <summary className="content-faq-question">
                             Can I pay off my student loans early without
                             penalty?
-                        </AccordionTrigger>
-                        <AccordionContent>
+                        </summary>
+                        <div className="content-faq-answer">
                             Yes! Federal student loans and almost all private
                             student loans do not have prepayment penalties. You
                             can pay off your loan as fast as you want without
                             being charged extra fees.
-                        </AccordionContent>
-                    </AccordionItem>
-                    <AccordionItem value="item-5">
-                        <AccordionTrigger>
+                        </div>
+                    </details>
+                    <details className="content-faq-item">
+                        <summary className="content-faq-question">
                             What if my minimum payment is $0 on an IDR plan?
-                        </AccordionTrigger>
-                        <AccordionContent>
+                        </summary>
+                        <div className="content-faq-answer">
                             If your income is low enough, your required payment
                             on an Income-Driven Plan might be $0. This counts as
                             a &quot;payment&quot; for forgiveness purposes.
                             However, interest may still accrue, potentially
                             increasing your balance unless subsidized by the
                             government (like with the SAVE plan).
-                        </AccordionContent>
-                    </AccordionItem>
-                </Accordion>
+                        </div>
+                    </details>
+                </div>
             </section>
         </div>
     );

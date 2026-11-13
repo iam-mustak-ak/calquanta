@@ -4,7 +4,7 @@ import {
     calculateDateDuration,
     type DateDuration,
 } from "@workspace/date-time-engines";
-import { ArrowLeft, Calendar, CalendarClock, Copy } from "lucide-react";
+import { ArrowLeft, Calendar, CalendarClock, Copy } from "@/components/content-icons";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 

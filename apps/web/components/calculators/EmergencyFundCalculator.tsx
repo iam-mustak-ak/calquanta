@@ -6,7 +6,7 @@ import {
     EmergencyFundInput,
     EmergencyFundResult,
 } from "@workspace/financial-engines";
-import { ArrowLeft, Ban, CheckCircle, ShieldAlert } from "lucide-react";
+import { ArrowLeft, Ban, CheckCircle, ShieldAlert } from "@/components/content-icons";
 import Link from "next/link";
 import { useId, useMemo, useState } from "react";
 import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from "recharts";

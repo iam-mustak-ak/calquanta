@@ -10,7 +10,7 @@ import {
     HelpCircle,
     Maximize2,
     Printer,
-} from "lucide-react";
+} from "@/components/content-icons";
 import { Metadata } from "next";
 import Link from "next/link";
 
@@ -58,7 +58,7 @@ export default function QrCodeBestPracticesBlog() {
     };
 
     return (
-        <div className="bg-bg-light dark:bg-bg-dark text-slate-900 dark:text-slate-100 font-sans min-h-screen flex flex-col">
+        <div className="cq-page">
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -75,7 +75,7 @@ export default function QrCodeBestPracticesBlog() {
                         <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-slate-900 dark:text-white mb-8 leading-tight tracking-tighter text-balance">
                             Why Your QR Code Won&apos;t Scan: <span className="text-brand">Best Practices Guide</span>
                         </h1>
-                        <p className="text-xl text-slate-600 dark:text-slate-400 max-w-3xl mx-auto leading-relaxed font-medium">
+                        <p className="cq-article-intro">
                             Don&apos;t waste ad spend on un-scannable barcodes. Learn the exact physics, dimensions, 
                             contrast levels, and print formats required to guarantee a 100% scan success rate.
                         </p>
@@ -98,7 +98,7 @@ export default function QrCodeBestPracticesBlog() {
                                 Our free browser-based{" "}
                                 <Link
                                     href="/tools/qr-code-generator"
-                                    className="text-brand font-bold hover:underline"
+                                    className="cq-text-link"
                                 >
                                     QR Code Generator
                                 </Link>{" "}
@@ -108,7 +108,7 @@ export default function QrCodeBestPracticesBlog() {
 
                         {/* Section 1 — Sizing Formula */}
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Maximize2 className="text-brand w-8 h-8" />{" "}
                                 1. The 10:1 Sizing Rule
                             </h2>
@@ -163,7 +163,7 @@ export default function QrCodeBestPracticesBlog() {
 
                         {/* Section 2 — Contrast */}
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Contrast className="text-brand w-8 h-8" /> 2. Contrast & Color Rules
                             </h2>
                             <p>
@@ -183,7 +183,7 @@ export default function QrCodeBestPracticesBlog() {
                             </ul>
                             <p>
                                 Read our full guide on brand customization in the{" "}
-                                <Link href="/blog/ultimate-guide-qr-code-design-branding" className="text-brand font-bold hover:underline">
+                                <Link href="/blog/ultimate-guide-qr-code-design-branding" className="cq-text-link">
                                     QR Code Design & Branding Guide
                                 </Link>{" "}
                                 to learn how to pair colors safely.
@@ -192,7 +192,7 @@ export default function QrCodeBestPracticesBlog() {
 
                         {/* Section 3 — Data Density */}
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Compass className="text-brand w-8 h-8" /> 3. Data Density: Keep it Simple
                             </h2>
                             <p>
@@ -213,7 +213,7 @@ export default function QrCodeBestPracticesBlog() {
                             </div>
                             <p className="text-sm">
                                 QR code grids are mathematical arrays, similar to binary logic. To understand how computers convert raw binary data into blocks, read our{" "}
-                                <Link href="/blog/ultimate-binary-converter-guide" className="text-brand font-bold hover:underline">
+                                <Link href="/blog/ultimate-binary-converter-guide" className="cq-text-link">
                                     Ultimate Binary Conversion Guide
                                 </Link>.
                             </p>
@@ -221,7 +221,7 @@ export default function QrCodeBestPracticesBlog() {
 
                         {/* Section 4 — Print Formats */}
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Eye className="text-brand w-8 h-8" /> 4. File Formats: SVG vs. PNG
                             </h2>
                             <p>
@@ -247,7 +247,7 @@ export default function QrCodeBestPracticesBlog() {
 
                         {/* Section 5 — Troubleshooting FAQs */}
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <HelpCircle className="text-brand w-8 h-8" /> 5. Quick Troubleshooting Checklist
                             </h2>
                             <div className="space-y-4">

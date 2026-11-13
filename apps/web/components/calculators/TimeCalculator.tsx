@@ -6,7 +6,7 @@ import {
     shiftTime,
     TimeDuration,
 } from "@workspace/date-time-engines";
-import { ArrowLeft, Clock, History, RotateCcw } from "lucide-react";
+import { ArrowLeft, Clock, History, RotateCcw } from "@/components/content-icons";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 

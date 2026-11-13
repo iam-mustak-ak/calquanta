@@ -17,7 +17,7 @@ import {
     Target,
     TrendingUp,
     Wallet,
-} from "lucide-react";
+} from "@/components/content-icons";
 import { Metadata } from "next";
 import Link from "next/link";
 
@@ -82,7 +82,7 @@ export default function StockProfitBlog() {
                             <BarChart3 className="w-4 h-4" /> Quantitative
                             Finance
                         </div>
-                        <h1 className="text-4xl md:text-5xl lg:text-7xl font-black text-slate-900 dark:text-white mb-8 leading-tight tracking-tighter text-balance">
+                        <h1 className="cq-article-title">
                             The Math of{" "}
                             <span className="text-emerald-500">Alpha</span>
                         </h1>
@@ -129,7 +129,7 @@ export default function StockProfitBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Target className="text-emerald-500 w-8 h-8" />{" "}
                                 1. The Anatomy of a Trade
                             </h2>
@@ -191,7 +191,7 @@ export default function StockProfitBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Percent className="text-emerald-500 w-8 h-8" />{" "}
                                 2. ROI: The Efficiency Metric
                             </h2>
@@ -246,7 +246,7 @@ export default function StockProfitBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <AlertCircle className="text-emerald-500 w-8 h-8" />{" "}
                                 3. The Psychology of the Break-Even
                             </h2>
@@ -283,7 +283,7 @@ export default function StockProfitBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Landmark className="text-emerald-500 w-8 h-8" />{" "}
                                 4. Capital Gains: The Silent Partner
                             </h2>
@@ -294,7 +294,7 @@ export default function StockProfitBlog() {
                                 implications of your timing.
                             </p>
                             <div className="grid md:grid-cols-2 gap-8 my-10 font-sans">
-                                <div className="p-8 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-4xl">
+                                <div className="cq-panel">
                                     <h4 className="font-bold mb-4 flex items-center gap-2">
                                         <ArrowDownRight className="text-rose-500" />{" "}
                                         Short-Term Gains
@@ -309,7 +309,7 @@ export default function StockProfitBlog() {
                                         profits.
                                     </p>
                                 </div>
-                                <div className="p-8 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-4xl">
+                                <div className="cq-panel">
                                     <h4 className="font-bold mb-4 flex items-center gap-2">
                                         <ArrowUpRight className="text-emerald-500" />{" "}
                                         Long-Term Gains

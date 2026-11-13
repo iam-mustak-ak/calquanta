@@ -1,14 +1,8 @@
-import {
-    Accordion,
-    AccordionContent,
-    AccordionItem,
-    AccordionTrigger,
-} from "@workspace/ui/components/accordion";
-import { Clock, Code2, RefreshCw, Shield } from "lucide-react";
+import { Clock, Code2, RefreshCw, Shield } from "@/components/content-icons";
 
 export function CronJobSchedulerContent() {
     return (
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12 text-slate-700 dark:text-slate-300">
+        <div className="cq-content">
             <section className="space-y-6">
                 <h2 className="text-3xl font-black text-slate-900 dark:text-white tracking-tight">
                     What is a Cron Job?
@@ -181,7 +175,7 @@ export function CronJobSchedulerContent() {
                 <h2 className="text-2xl font-black text-slate-900 dark:text-white">
                     Frequently Asked Questions
                 </h2>
-                <Accordion type="single" collapsible className="w-full">
+                <div className="content-faq w-full">
                     {[
                         {
                             q: "What is the difference between cron and a cron job?",
@@ -208,16 +202,16 @@ export function CronJobSchedulerContent() {
                             a: "By default cron uses the system timezone of the server it runs on. Some systems (and cloud schedulers like GitHub Actions or AWS EventBridge) let you specify a timezone explicitly per job.",
                         },
                     ].map((item, i) => (
-                        <AccordionItem key={i} value={`item-${i}`}>
-                            <AccordionTrigger className="text-left py-4 hover:no-underline font-bold">
+                        <details key={i} className="content-faq-item">
+                            <summary className="content-faq-question text-left py-4 hover:no-underline font-bold">
                                 {item.q}
-                            </AccordionTrigger>
-                            <AccordionContent className="text-slate-500 leading-relaxed">
+                            </summary>
+                            <div className="content-faq-answer text-slate-500 leading-relaxed">
                                 {item.a}
-                            </AccordionContent>
-                        </AccordionItem>
+                            </div>
+                        </details>
                     ))}
-                </Accordion>
+                </div>
             </section>
 
             <section className="bg-slate-900 rounded-4xl p-10 md:p-16 text-center text-white relative overflow-hidden group">

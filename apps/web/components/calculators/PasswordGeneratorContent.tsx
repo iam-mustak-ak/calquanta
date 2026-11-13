@@ -1,13 +1,6 @@
-import {
-    Accordion,
-    AccordionContent,
-    AccordionItem,
-    AccordionTrigger,
-} from "@workspace/ui/components/accordion";
-
 export function PasswordGeneratorContent() {
     return (
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12 text-slate-700 dark:text-slate-300">
+        <div className="cq-content">
             <section className="space-y-6">
                 <h2 className="text-3xl font-bold text-slate-900 dark:text-white">
                     Secure Password Generator — Cryptographically Random
@@ -30,7 +23,7 @@ export function PasswordGeneratorContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+                <h2 className="cq-heading">
                     What Makes a Password Strong?
                 </h2>
                 <div className="prose dark:prose-invert max-w-none">
@@ -76,7 +69,7 @@ export function PasswordGeneratorContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+                <h2 className="cq-heading">
                     Password Security Best Practices
                 </h2>
                 <div className="prose dark:prose-invert max-w-none">
@@ -110,50 +103,50 @@ export function PasswordGeneratorContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+                <h2 className="cq-heading">
                     Frequently Asked Questions
                 </h2>
-                <Accordion type="single" collapsible className="w-full">
-                    <AccordionItem value="item-1">
-                        <AccordionTrigger>Is this password generator safe to use?</AccordionTrigger>
-                        <AccordionContent>
+                <div className="content-faq w-full">
+                    <details className="content-faq-item">
+                        <summary className="content-faq-question">Is this password generator safe to use?</summary>
+                        <div className="content-faq-answer">
                             Yes. All passwords are generated entirely on your device using the Web
                             Cryptography API&apos;s <code>crypto.getRandomValues()</code>. This is a
                             cryptographically secure pseudo-random number generator (CSPRNG) and is
                             suitable for generating cryptographic keys and passwords. No data is ever sent
                             to our servers.
-                        </AccordionContent>
-                    </AccordionItem>
-                    <AccordionItem value="item-2">
-                        <AccordionTrigger>How long should my password be?</AccordionTrigger>
-                        <AccordionContent>
+                        </div>
+                    </details>
+                    <details className="content-faq-item">
+                        <summary className="content-faq-question">How long should my password be?</summary>
+                        <div className="content-faq-answer">
                             Security experts and NIST guidelines recommend at least 12–16 characters for
                             general accounts, and 20+ characters for sensitive accounts like email, banking,
                             and password managers. If the service allows it, always go longer — an extra 4
                             characters multiplies the search space by millions.
-                        </AccordionContent>
-                    </AccordionItem>
-                    <AccordionItem value="item-3">
-                        <AccordionTrigger>What are ambiguous characters and should I exclude them?</AccordionTrigger>
-                        <AccordionContent>
+                        </div>
+                    </details>
+                    <details className="content-faq-item">
+                        <summary className="content-faq-question">What are ambiguous characters and should I exclude them?</summary>
+                        <div className="content-faq-answer">
                             Ambiguous characters are those that look similar in many fonts: the number{" "}
                             <code>0</code> vs the letter <code>O</code>, the number <code>1</code> vs the
                             letter <code>l</code> (lowercase L) vs the letter <code>I</code> (uppercase i).
                             Excluding them is useful when you need to read and type a password manually. If
                             you are using a password manager to autofill, you do not need to exclude them.
-                        </AccordionContent>
-                    </AccordionItem>
-                    <AccordionItem value="item-4">
-                        <AccordionTrigger>Are passphrases better than random passwords?</AccordionTrigger>
-                        <AccordionContent>
+                        </div>
+                    </details>
+                    <details className="content-faq-item">
+                        <summary className="content-faq-question">Are passphrases better than random passwords?</summary>
+                        <div className="content-faq-answer">
                             Passphrases (e.g., &quot;correct-horse-battery-staple&quot;) are excellent for passwords
                             you need to remember, as they are long (high entropy) while being human-readable.
                             Random character passwords generated by a tool like this offer similar or greater
                             security at shorter lengths, but are impractical to memorize — which is why a
                             password manager is recommended for both.
-                        </AccordionContent>
-                    </AccordionItem>
-                </Accordion>
+                        </div>
+                    </details>
+                </div>
             </section>
         </div>
     );

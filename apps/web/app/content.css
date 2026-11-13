@@ -1,0 +1,29 @@
+@reference "../../../packages/ui/src/styles/globals.css";
+
+/* Native editorial disclosures retain all answers in the server response. */
+@layer components {
+  .content-faq-item { border-bottom: 1px solid var(--border); }
+  .content-faq-question {
+    cursor: pointer;
+    display: list-item;
+    padding: 0.85rem 0;
+    font-weight: 600;
+    text-align: left;
+    border-radius: 0.25rem;
+  }
+  .content-faq-question::marker { color: var(--brand, currentColor); }
+  .content-faq-question:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  .content-faq-answer { padding: 0 0 1rem; line-height: 1.7; }
+}
+
+/* Shared utility groups live once in CSS instead of every HTML/RSC tree. */
+@layer components {
+  .cq-page { @apply bg-bg-light dark:bg-bg-dark text-slate-900 dark:text-slate-100 font-sans min-h-screen flex flex-col; }
+  .cq-content { @apply max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12 text-slate-700 dark:text-slate-300; }
+  .cq-section-heading { @apply text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3; }
+  .cq-heading { @apply text-2xl font-bold text-slate-900 dark:text-white; }
+  .cq-article-title { @apply text-4xl md:text-5xl lg:text-7xl font-black text-slate-900 dark:text-white mb-8 leading-tight tracking-tighter text-balance; }
+  .cq-panel { @apply p-8 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-4xl; }
+  .cq-article-intro { @apply text-xl text-slate-600 dark:text-slate-400 max-w-3xl mx-auto leading-relaxed font-medium; }
+  .cq-text-link { @apply text-brand font-bold hover:underline; }
+}

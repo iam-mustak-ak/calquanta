@@ -1,7 +1,7 @@
 "use client";
 
 import { solveKinematics } from "@workspace/physics-engines";
-import { Activity, ArrowLeft, ArrowRight, RotateCcw } from "lucide-react";
+import { Activity, ArrowLeft, ArrowRight, RotateCcw } from "@/components/content-icons";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 

@@ -14,7 +14,7 @@ import {
     Smartphone,
     Wifi,
     Zap,
-} from "lucide-react";
+} from "@/components/content-icons";
 import { Metadata } from "next";
 import Link from "next/link";
 
@@ -64,7 +64,7 @@ export default function BandwidthBlog() {
     };
 
     return (
-        <div className="bg-bg-light dark:bg-bg-dark text-slate-900 dark:text-slate-100 font-sans min-h-screen flex flex-col">
+        <div className="cq-page">
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -78,7 +78,7 @@ export default function BandwidthBlog() {
                         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand/10 text-brand text-sm font-bold mb-6 uppercase tracking-wider">
                             <Wifi className="w-4 h-4" /> Digital Infrastructure
                         </div>
-                        <h1 className="text-4xl md:text-5xl lg:text-7xl font-black text-slate-900 dark:text-white mb-8 leading-tight tracking-tighter text-balance">
+                        <h1 className="cq-article-title">
                             Understanding{" "}
                             <span className="text-brand">Bandwidth</span> &
                             Internet Speed
@@ -129,7 +129,7 @@ export default function BandwidthBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Activity className="text-brand w-8 h-8" /> 1.
                                 Bandwidth vs. Speed: The Ultimate Analogy
                             </h2>
@@ -184,7 +184,7 @@ export default function BandwidthBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Calculator className="text-brand w-8 h-8" /> 2.
                                 The Math of Mbps and MBps
                             </h2>
@@ -246,7 +246,7 @@ export default function BandwidthBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Smartphone className="text-brand w-8 h-8" /> 3.
                                 How Much Bandwidth Do You Actually Need?
                             </h2>
@@ -334,7 +334,7 @@ export default function BandwidthBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Server className="text-brand w-8 h-8" /> 4.
                                 Factors That &quot;Steal&quot; Your Bandwidth
                             </h2>
@@ -380,7 +380,7 @@ export default function BandwidthBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <ShieldCheck className="text-brand w-8 h-8" />{" "}
                                 5. Upload vs. Download: Why You Need Both
                             </h2>
@@ -412,7 +412,7 @@ export default function BandwidthBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Globe className="text-brand w-8 h-8" /> 6.
                                 Troubleshooting Slow Downloads
                             </h2>

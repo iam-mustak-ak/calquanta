@@ -12,7 +12,7 @@ import {
     TrendingUp,
     X,
     Zap,
-} from "lucide-react";
+} from "@/components/content-icons";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 

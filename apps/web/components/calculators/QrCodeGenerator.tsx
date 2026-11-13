@@ -10,7 +10,7 @@ import {
     Sparkles,
     Upload,
     X,
-} from "lucide-react";
+} from "@/components/content-icons";
 import Link from "next/link";
 import QRCode from "qrcode";
 import { useCallback, useEffect, useRef, useState } from "react";

@@ -7,7 +7,7 @@ import {
     StudentLoanInput,
 } from "@workspace/financial-engines";
 import { format } from "date-fns";
-import { ArrowLeft, BookOpen, RotateCcw } from "lucide-react";
+import { ArrowLeft, BookOpen, RotateCcw } from "@/components/content-icons";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import {

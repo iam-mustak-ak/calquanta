@@ -15,7 +15,7 @@ import {
     Sparkles,
     Target,
     TrendingUp,
-} from "lucide-react";
+} from "@/components/content-icons";
 import { Metadata } from "next";
 import Link from "next/link";
 
@@ -65,7 +65,7 @@ export default function CompoundInterestBlog() {
     };
 
     return (
-        <div className="bg-bg-light dark:bg-bg-dark text-slate-900 dark:text-slate-100 font-sans min-h-screen flex flex-col">
+        <div className="cq-page">
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -79,11 +79,11 @@ export default function CompoundInterestBlog() {
                         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 text-sm font-bold mb-6 uppercase tracking-wider">
                             <Sparkles className="w-4 h-4" /> Wealth Alchemy
                         </div>
-                        <h1 className="text-4xl md:text-5xl lg:text-7xl font-black text-slate-900 dark:text-white mb-8 leading-tight tracking-tighter text-balance">
+                        <h1 className="cq-article-title">
                             The Magic of{" "}
                             <span className="text-indigo-500">Compounding</span>
                         </h1>
-                        <p className="text-xl text-slate-600 dark:text-slate-400 max-w-3xl mx-auto leading-relaxed font-medium">
+                        <p className="cq-article-intro">
                             Albert Einstein called it the eighth wonder of the
                             world. Understand the math that turns modest savings
                             into legendary fortunes.
@@ -129,7 +129,7 @@ export default function CompoundInterestBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Gem className="text-indigo-500 w-8 h-8" /> 1.
                                 The Anatomy of an Investment
                             </h2>
@@ -205,7 +205,7 @@ export default function CompoundInterestBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Scale className="text-indigo-500 w-8 h-8" /> 2.
                                 Simple vs. Compound: A Tale of Two Futures
                             </h2>
@@ -258,7 +258,7 @@ export default function CompoundInterestBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Target className="text-indigo-500 w-8 h-8" />{" "}
                                 3. The Power of regular Contributions
                             </h2>
@@ -294,7 +294,7 @@ export default function CompoundInterestBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Banknote className="text-indigo-500 w-8 h-8" />{" "}
                                 4. The Rule of 72: High-Speed Planning
                             </h2>
@@ -330,7 +330,7 @@ export default function CompoundInterestBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <LineChart className="text-indigo-500 w-8 h-8" />{" "}
                                 5. The Real Enemy: Inflation
                             </h2>
@@ -361,7 +361,7 @@ export default function CompoundInterestBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Sparkles className="text-indigo-500 w-8 h-8" />{" "}
                                 6. Tax-Advantaged Compounding
                             </h2>

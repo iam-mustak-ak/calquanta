@@ -10,7 +10,7 @@ import {
     CheckCircle,
     Sliders,
     HelpCircle,
-} from "lucide-react";
+} from "@/components/content-icons";
 import { Metadata } from "next";
 import Link from "next/link";
 
@@ -58,7 +58,7 @@ export default function FrameSizeBlog() {
     };
 
     return (
-        <div className="bg-bg-light dark:bg-bg-dark text-slate-900 dark:text-slate-100 font-sans min-h-screen flex flex-col">
+        <div className="cq-page">
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -72,10 +72,10 @@ export default function FrameSizeBlog() {
                         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-sm font-bold mb-6 uppercase tracking-wider">
                             <Scale className="w-4 h-4" /> Skeletal Health
                         </div>
-                        <h1 className="text-4xl md:text-5xl lg:text-7xl font-black text-slate-900 dark:text-white mb-8 leading-tight tracking-tighter text-balance">
+                        <h1 className="cq-article-title">
                             Measure Your <span className="text-emerald-500">Frame Size</span>
                         </h1>
-                        <p className="text-xl text-slate-600 dark:text-slate-400 max-w-3xl mx-auto leading-relaxed font-medium">
+                        <p className="cq-article-intro">
                             Not all skeletons are built the same. Learn how to calculate your body frame size using the height-to-wrist ratio, and understand how it shapes your ideal body weight goals.
                         </p>
                     </header>
@@ -102,7 +102,7 @@ export default function FrameSizeBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Award className="text-emerald-500 w-8 h-8" />
                                 1. Why Skeletal Frame Matters
                             </h2>
@@ -118,7 +118,7 @@ export default function FrameSizeBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Sliders className="text-emerald-500 w-8 h-8" />
                                 2. How to Measure Your Frame Size
                             </h2>
@@ -141,7 +141,7 @@ export default function FrameSizeBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Info className="text-emerald-500 w-8 h-8" />
                                 3. Classification Thresholds
                             </h2>
@@ -195,7 +195,7 @@ export default function FrameSizeBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <HelpCircle className="text-emerald-500 w-8 h-8" />
                                 4. Adjusting Your Weight Targets
                             </h2>

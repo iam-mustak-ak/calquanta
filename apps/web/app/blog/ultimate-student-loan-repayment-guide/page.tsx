@@ -15,7 +15,7 @@ import {
     Scale,
     Target,
     Zap,
-} from "lucide-react";
+} from "@/components/content-icons";
 import { Metadata } from "next";
 import Link from "next/link";
 
@@ -80,7 +80,7 @@ export default function StudentLoanBlog() {
                             <GraduationCap className="w-4 h-4" /> Academic
                             Finance
                         </div>
-                        <h1 className="text-4xl md:text-5xl lg:text-7xl font-black text-slate-900 dark:text-white mb-8 leading-tight tracking-tighter text-balance">
+                        <h1 className="cq-article-title">
                             The Math of{" "}
                             <span className="text-indigo-500">Graduation</span>
                         </h1>
@@ -130,7 +130,7 @@ export default function StudentLoanBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <BadgePercent className="text-indigo-500 w-8 h-8" />{" "}
                                 1. The Physics of Student Interest
                             </h2>
@@ -171,7 +171,7 @@ export default function StudentLoanBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Target className="text-indigo-500 w-8 h-8" />{" "}
                                 2. Battle Royale: Avalanche vs. Snowball
                             </h2>
@@ -182,7 +182,7 @@ export default function StudentLoanBlog() {
                                 **Psychology**.
                             </p>
                             <div className="grid md:grid-cols-2 gap-8 my-10 font-sans">
-                                <div className="p-8 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-4xl">
+                                <div className="cq-panel">
                                     <h4 className="font-bold mb-4 flex items-center gap-2">
                                         <ArrowUpRight className="text-emerald-500" />{" "}
                                         The Avalanche (Efficiency)
@@ -198,7 +198,7 @@ export default function StudentLoanBlog() {
                                         Best for: The Logical Planner
                                     </div>
                                 </div>
-                                <div className="p-8 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-4xl">
+                                <div className="cq-panel">
                                     <h4 className="font-bold mb-4 flex items-center gap-2">
                                         <ArrowRight className="text-blue-500" />{" "}
                                         The Snowball (Momentum)
@@ -233,7 +233,7 @@ export default function StudentLoanBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Library className="text-indigo-500 w-8 h-8" />{" "}
                                 3. Federal Guardrails vs. Private Realities
                             </h2>
@@ -280,7 +280,7 @@ export default function StudentLoanBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Zap className="text-indigo-500 w-8 h-8" /> 4.
                                 The Power of One Extra Payment
                             </h2>

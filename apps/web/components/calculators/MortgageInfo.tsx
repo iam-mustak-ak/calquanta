@@ -1,7 +1,7 @@
 "use client";
 
 import { mortgageFaqs } from "@/data/mortgage-faqs";
-import { ChevronDown, ChevronUp } from "lucide-react";
+import { ChevronDown, ChevronUp } from "@/components/content-icons";
 import { useState } from "react";
 
 export function MortgageInfo() {

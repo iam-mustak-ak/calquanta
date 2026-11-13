@@ -1,13 +1,6 @@
-import {
-    Accordion,
-    AccordionContent,
-    AccordionItem,
-    AccordionTrigger,
-} from "@workspace/ui/components/accordion";
-
 export function StockProfitCalculatorContent() {
     return (
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12 text-slate-700 dark:text-slate-300">
+        <div className="cq-content">
             <section className="space-y-6">
                 <h2 className="text-3xl font-bold text-slate-900 dark:text-white">
                     Track Your Trading Performance
@@ -31,7 +24,7 @@ export function StockProfitCalculatorContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+                <h2 className="cq-heading">
                     Key Metrics for Traders
                 </h2>
                 <div className="grid md:grid-cols-2 gap-8 prose dark:prose-invert max-w-none">
@@ -78,48 +71,48 @@ export function StockProfitCalculatorContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+                <h2 className="cq-heading">
                     Frequently Asked Questions
                 </h2>
-                <Accordion type="single" collapsible className="w-full">
-                    <AccordionItem value="item-1">
-                        <AccordionTrigger>
+                <div className="content-faq w-full">
+                    <details className="content-faq-item">
+                        <summary className="content-faq-question">
                             How do commissions affect my profit?
-                        </AccordionTrigger>
-                        <AccordionContent>
+                        </summary>
+                        <div className="content-faq-answer">
                             Commissions eat into your profits from both ends.
                             You pay to buy and pay to sell. On small trades,
                             fixed commissions (e.g., $9.99/trade) can
                             significantly reduce your percentage return,
                             requiring a much larger stock move just to break
                             even.
-                        </AccordionContent>
-                    </AccordionItem>
-                    <AccordionItem value="item-2">
-                        <AccordionTrigger>
+                        </div>
+                    </details>
+                    <details className="content-faq-item">
+                        <summary className="content-faq-question">
                             Does this calculate capital gains tax?
-                        </AccordionTrigger>
-                        <AccordionContent>
+                        </summary>
+                        <div className="content-faq-answer">
                             No, this calculator determines your *gross* profit
                             before taxes. Short-term capital gains (held less
                             than a year) are taxed as ordinary income, while
                             long-term gains have lower tax rates. Consult a tax
                             professional for your specific liability.
-                        </AccordionContent>
-                    </AccordionItem>
-                    <AccordionItem value="item-3">
-                        <AccordionTrigger>
+                        </div>
+                    </details>
+                    <details className="content-faq-item">
+                        <summary className="content-faq-question">
                             What is a &quot;Stop Loss&quot;?
-                        </AccordionTrigger>
-                        <AccordionContent>
+                        </summary>
+                        <div className="content-faq-answer">
                             A stop loss is an order to sell a stock when it
                             reaches a certain price. It is a risk management
                             tool to limit your potential loss on a trade. You
                             can use this calculator to see how much you would
                             lose if your stop loss is triggered.
-                        </AccordionContent>
-                    </AccordionItem>
-                </Accordion>
+                        </div>
+                    </details>
+                </div>
             </section>
         </div>
     );

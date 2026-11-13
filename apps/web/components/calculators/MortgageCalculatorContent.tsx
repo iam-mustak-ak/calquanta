@@ -1,9 +1,3 @@
-import {
-    Accordion,
-    AccordionContent,
-    AccordionItem,
-    AccordionTrigger,
-} from "@workspace/ui/components/accordion";
 import { statesData } from "@/data/states";
 import Link from "next/link";
 
@@ -21,7 +15,7 @@ export function MortgageCalculatorContent({ stateName }: { stateName?: string } 
         : undefined;
 
     return (
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12 text-slate-700 dark:text-slate-300">
+        <div className="cq-content">
             <section className="space-y-6">
                 <h2 className="text-3xl font-bold text-slate-900 dark:text-white">
                     {stateName ? `${stateName} Mortgage Payment Estimator` : "Comprehensive Mortgage Payment Estimator"}
@@ -90,7 +84,7 @@ export function MortgageCalculatorContent({ stateName }: { stateName?: string } 
             )}
 
             <section className="space-y-6">
-                <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+                <h2 className="cq-heading">
                     How This {stateName ? `${stateName} ` : ""}Mortgage Calculator Works
                 </h2>
                 <div className="prose dark:prose-invert max-w-none">
@@ -134,7 +128,7 @@ export function MortgageCalculatorContent({ stateName }: { stateName?: string } 
             </section>
 
             <section className="space-y-6">
-                <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+                <h2 className="cq-heading">
                     Why Use a {stateName ? `${stateName} ` : ""}Mortgage Calculator?
                 </h2>
                 <div className="prose dark:prose-invert max-w-none">
@@ -177,7 +171,7 @@ export function MortgageCalculatorContent({ stateName }: { stateName?: string } 
             </section>
 
             <section className="space-y-6">
-                <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+                <h2 className="cq-heading">
                     Understanding Mortgage Terms
                 </h2>
                 <div className="grid md:grid-cols-2 gap-8 prose dark:prose-invert max-w-none">
@@ -231,77 +225,77 @@ export function MortgageCalculatorContent({ stateName }: { stateName?: string } 
             </section>
 
             <section className="space-y-6">
-                <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+                <h2 className="cq-heading">
                     Frequently Asked Questions
                 </h2>
-                <Accordion type="single" collapsible className="w-full">
-                    <AccordionItem value="item-1">
-                        <AccordionTrigger>
+                <div className="content-faq w-full">
+                    <details className="content-faq-item">
+                        <summary className="content-faq-question">
                             How is the monthly mortgage payment calculated?
-                        </AccordionTrigger>
-                        <AccordionContent>
+                        </summary>
+                        <div className="content-faq-answer">
                             We use the standard amortization formula to
                             calculate the principal and interest portion of your
                             payment. We then add estimated monthly property
                             taxes, homeowners insurance, and any HOA fees or PMI
                             to give you a total monthly payment estimate.
-                        </AccordionContent>
-                    </AccordionItem>
-                    <AccordionItem value="item-2">
-                        <AccordionTrigger>
+                        </div>
+                    </details>
+                    <details className="content-faq-item">
+                        <summary className="content-faq-question">
                             What is PMI and do I need to pay it?
-                        </AccordionTrigger>
-                        <AccordionContent>
+                        </summary>
+                        <div className="content-faq-answer">
                             PMI (Private Mortgage Insurance) is typically
                             required by lenders if your down payment is less
                             than 20% of the home&apos;s purchase price. It
                             protects the lender in case you default. Once you
                             build 20% equity in your home, you can typically
                             request to cancel PMI.
-                        </AccordionContent>
-                    </AccordionItem>
-                    <AccordionItem value="item-3">
-                        <AccordionTrigger>
+                        </div>
+                    </details>
+                    <details className="content-faq-item">
+                        <summary className="content-faq-question">
                             How do interest rates affect my mortgage?
-                        </AccordionTrigger>
-                        <AccordionContent>
+                        </summary>
+                        <div className="content-faq-answer">
                             Even a small difference in interest rates can
                             significantly impact your monthly payment and the
                             total interest paid over the life of the loan. A
                             lower rate reduces both your monthly obligation and
                             the total cost of borrowing.
-                        </AccordionContent>
-                    </AccordionItem>
-                    <AccordionItem value="item-4">
-                        <AccordionTrigger>
+                        </div>
+                    </details>
+                    <details className="content-faq-item">
+                        <summary className="content-faq-question">
                             Should I choose a 15-year or 30-year term?
-                        </AccordionTrigger>
-                        <AccordionContent>
+                        </summary>
+                        <div className="content-faq-answer">
                             A 30-year term offers lower monthly payments but
                             results in paying more interest over time. A 15-year
                             term has higher monthly payments but allows you to
                             pay off the debt faster and save significantly on
                             interest.
-                        </AccordionContent>
-                    </AccordionItem>
-                    <AccordionItem value="item-5">
-                        <AccordionTrigger>
+                        </div>
+                    </details>
+                    <details className="content-faq-item">
+                        <summary className="content-faq-question">
                             Do I need a 20% down payment?
-                        </AccordionTrigger>
-                        <AccordionContent>
+                        </summary>
+                        <div className="content-faq-answer">
                             No, you don&apos;t always need 20% down. Many
                             conventional loans allow as little as 3% down, and
                             FHA loans allow 3.5%. However, putting less than 20%
                             down often triggers the requirement for Private
                             Mortgage Insurance (PMI), which increases your
                             monthly cost.
-                        </AccordionContent>
-                    </AccordionItem>
-                </Accordion>
+                        </div>
+                    </details>
+                </div>
             </section>
 
             <section className="space-y-6 pt-8 border-t border-slate-200 dark:border-slate-800">
-                <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+                <h2 className="cq-heading">
                     Compare State Mortgage Calculators
                 </h2>
                 <p className="text-slate-600 dark:text-slate-400 text-sm">

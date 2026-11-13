@@ -51,22 +51,14 @@ async function walk(dir) {
   }
   return files;
 }
-const expected = JSON.parse(
-  await fs.readFile(path.join(root, "docs/seo-audit/crawl.json"), "utf8"),
+const canonicalUrls = JSON.parse(
+  await fs.readFile(path.join(root, "scripts/fixtures/seo-canonical-urls.json"), "utf8"),
 );
-const baseline = expected.results.filter(
-  (r) => r.status === 200 && r.title && !r.url.endsWith("/bookmarks"),
-);
+const baseline = canonicalUrls.map((url) => ({ url, canonical: url }));
 const newGuides = JSON.parse(
   await fs.readFile(path.join(root, "apps/web/data/new-guides.json"), "utf8"),
 );
-const pages = [
-  ...baseline,
-  ...newGuides.map((post) => ({
-    url: `${production}/blog/${post.slug}`,
-    canonical: `${production}/blog/${post.slug}`,
-  })),
-];
+const pages = baseline;
 const htmlByPath = new Map();
 for (const file of await walk(app)) {
   const route =

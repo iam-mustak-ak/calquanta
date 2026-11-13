@@ -1,13 +1,6 @@
-import {
-    Accordion,
-    AccordionContent,
-    AccordionItem,
-    AccordionTrigger,
-} from "@workspace/ui/components/accordion";
-
 export function QrCodeGeneratorContent() {
     return (
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12 text-slate-700 dark:text-slate-300">
+        <div className="cq-content">
             <section className="space-y-6">
                 <h2 className="text-3xl font-bold text-slate-900 dark:text-white">
                     Modern QR Code Generator — High-Quality & Customizable
@@ -27,7 +20,7 @@ export function QrCodeGeneratorContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+                <h2 className="cq-heading">
                     Design & Customization Options
                 </h2>
                 <div className="prose dark:prose-invert max-w-none">
@@ -72,7 +65,7 @@ export function QrCodeGeneratorContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+                <h2 className="cq-heading">
                     Understanding Error Correction Levels
                 </h2>
                 <div className="prose dark:prose-invert max-w-none">
@@ -93,45 +86,45 @@ export function QrCodeGeneratorContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+                <h2 className="cq-heading">
                     Frequently Asked Questions
                 </h2>
-                <Accordion type="single" collapsible className="w-full">
-                    <AccordionItem value="item-1">
-                        <AccordionTrigger>Is my logo or content uploaded to any server?</AccordionTrigger>
-                        <AccordionContent>
+                <div className="content-faq w-full">
+                    <details className="content-faq-item">
+                        <summary className="content-faq-question">Is my logo or content uploaded to any server?</summary>
+                        <div className="content-faq-answer">
                             No. Your privacy is fully protected. The QR code generation, styling, canvas drawing, logo masking, and file downloads are done entirely client-side using JavaScript in your web browser. No data is ever sent to CalQuanta servers.
-                        </AccordionContent>
-                    </AccordionItem>
-                    <AccordionItem value="item-2">
-                        <AccordionTrigger>Which file format should I download?</AccordionTrigger>
-                        <AccordionContent>
+                        </div>
+                    </details>
+                    <details className="content-faq-item">
+                        <summary className="content-faq-question">Which file format should I download?</summary>
+                        <div className="content-faq-answer">
                             It depends on your use case:
                             <ul className="list-disc pl-6 mt-2 space-y-1">
                                 <li><strong>PNG:</strong> Great for digital use, websites, social media, and quick documents.</li>
                                 <li><strong>SVG:</strong> Best for high-quality printing, graphic designers, packaging, and banners since vector paths scale infinitely without pixelation.</li>
                                 <li><strong>PDF:</strong> Perfect for standard document printing and distribution.</li>
                             </ul>
-                        </AccordionContent>
-                    </AccordionItem>
-                    <AccordionItem value="item-3">
-                        <AccordionTrigger>Why is my QR code not scanning?</AccordionTrigger>
-                        <AccordionContent>
+                        </div>
+                    </details>
+                    <details className="content-faq-item">
+                        <summary className="content-faq-question">Why is my QR code not scanning?</summary>
+                        <div className="content-faq-answer">
                             If your QR code fails to scan, verify:
                             <ul className="list-disc pl-6 mt-2 space-y-1">
                                 <li><strong>Contrast:</strong> Make sure there is enough contrast between the foreground color and the background. Avoid dark backgrounds with dark foreground modules.</li>
                                 <li><strong>Logo Size:</strong> If the logo is too large (over 30%), it might exceed the error correction capacity. Try reducing the logo size or changing the background shield shape.</li>
                                 <li><strong>Content Length:</strong> Very long URLs or paragraphs make the QR code details extremely dense, requiring higher camera resolution to scan. Use a URL shortener if necessary.</li>
                             </ul>
-                        </AccordionContent>
-                    </AccordionItem>
-                    <AccordionItem value="item-4">
-                        <AccordionTrigger>Can I edit the QR code content after printing?</AccordionTrigger>
-                        <AccordionContent>
+                        </div>
+                    </details>
+                    <details className="content-faq-item">
+                        <summary className="content-faq-question">Can I edit the QR code content after printing?</summary>
+                        <div className="content-faq-answer">
                             No, these are <strong>static</strong> QR codes. The encoded text is mathematically written directly into the grid modules. Once printed, the content cannot be modified. If you need editable QR codes, you would need a dynamic QR service which links to a redirect server.
-                        </AccordionContent>
-                    </AccordionItem>
-                </Accordion>
+                        </div>
+                    </details>
+                </div>
             </section>
         </div>
     );

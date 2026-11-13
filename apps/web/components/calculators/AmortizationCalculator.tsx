@@ -8,7 +8,7 @@ import {
     SimpleLoanPayment,
 } from "@workspace/financial-engines";
 import { format } from "date-fns";
-import { ArrowLeft, ChevronRight, Download, FileText, X } from "lucide-react";
+import { ArrowLeft, ChevronRight, Download, FileText, X } from "@/components/content-icons";
 import Link from "next/link";
 import { useId, useMemo, useState } from "react";
 import {

@@ -18,8 +18,8 @@ export function HowItWorks() {
                     </div>
                     <h3 className="text-lg font-bold mb-2">Select a Tool</h3>
                     <p className="text-sm text-[#4c739a] dark:text-slate-400 px-4">
-                        Browse our library of 40+ specialized financial
-                        calculators for any need.
+                        Browse calculators for finance, health, dates,
+                        science, technology and education.
                     </p>
                 </div>
                 <div className="relative z-10 flex flex-col items-center text-center">

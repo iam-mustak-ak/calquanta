@@ -16,7 +16,7 @@ import {
     Target,
     TrendingUp,
     Zap,
-} from "lucide-react";
+} from "@/components/content-icons";
 import { Metadata } from "next";
 import Link from "next/link";
 
@@ -80,7 +80,7 @@ export default function RothIraBlog() {
                         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-sm font-bold mb-6 uppercase tracking-wider">
                             <Target className="w-4 h-4" /> Retirement Excellence
                         </div>
-                        <h1 className="text-4xl md:text-5xl lg:text-7xl font-black text-slate-900 dark:text-white mb-8 leading-tight tracking-tighter text-balance">
+                        <h1 className="cq-article-title">
                             The Math of{" "}
                             <span className="text-emerald-500">Tax-Free</span>{" "}
                             Growth
@@ -131,7 +131,7 @@ export default function RothIraBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <ShieldCheck className="text-emerald-500 w-8 h-8" />{" "}
                                 1. The Roth Advantage
                             </h2>
@@ -197,7 +197,7 @@ export default function RothIraBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <BadgeDollarSign className="text-emerald-500 w-8 h-8" />{" "}
                                 2. Contribution Rules (2026)
                             </h2>
@@ -244,7 +244,7 @@ export default function RothIraBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Scale className="text-emerald-500 w-8 h-8" />{" "}
                                 3. Roth vs. Traditional: The Tax Bracket Math
                             </h2>
@@ -303,7 +303,7 @@ export default function RothIraBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Zap className="text-emerald-500 w-8 h-8" /> 4.
                                 The &quot;Backdoor Roth&quot; Strategy
                             </h2>

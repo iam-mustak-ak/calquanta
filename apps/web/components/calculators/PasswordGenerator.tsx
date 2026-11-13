@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, Check, Copy, RefreshCw, ShieldCheck } from "lucide-react";
+import { ArrowLeft, Check, Copy, RefreshCw, ShieldCheck } from "@/components/content-icons";
 import Link from "next/link";
 import { useCallback, useState } from "react";
 

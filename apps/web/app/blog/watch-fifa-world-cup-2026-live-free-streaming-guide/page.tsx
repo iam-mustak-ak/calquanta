@@ -13,7 +13,7 @@ import {
     Trophy,
     Tv,
     Zap,
-} from "lucide-react";
+} from "@/components/content-icons";
 import { Metadata } from "next";
 import Link from "next/link";
 
@@ -115,7 +115,7 @@ export default function FifaWorldCupStreamingBlog() {
     };
 
     return (
-        <div className="bg-bg-light dark:bg-bg-dark text-slate-900 dark:text-slate-100 font-sans min-h-screen flex flex-col">
+        <div className="cq-page">
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -139,7 +139,7 @@ export default function FifaWorldCupStreamingBlog() {
                                 Live &amp; Free
                             </span>
                         </h1>
-                        <p className="text-xl text-slate-600 dark:text-slate-400 max-w-3xl mx-auto leading-relaxed font-medium">
+                        <p className="cq-article-intro">
                             Don&apos;t miss a single goal. Stream every match in
                             HD — completely free — on{" "}
                             <strong>Camel Live</strong> and{" "}
@@ -183,7 +183,7 @@ export default function FifaWorldCupStreamingBlog() {
 
                         {/* Tournament Overview */}
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Trophy className="text-emerald-500 w-8 h-8" />{" "}
                                 FIFA World Cup 2026: Tournament at a Glance
                             </h2>
@@ -274,7 +274,7 @@ export default function FifaWorldCupStreamingBlog() {
 
                         {/* Option 1: Camel Live */}
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Globe className="text-emerald-500 w-8 h-8" />{" "}
                                 Option 1: Watch on Camel Live (camel1.tv)
                             </h2>
@@ -283,7 +283,7 @@ export default function FifaWorldCupStreamingBlog() {
                                     href="https://www.camel1.tv/"
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="text-brand font-bold hover:underline"
+                                    className="cq-text-link"
                                 >
                                     Camel Live
                                 </a>{" "}
@@ -361,7 +361,7 @@ export default function FifaWorldCupStreamingBlog() {
                                 </div>
                             </div>
 
-                            <h3 className="text-2xl font-bold text-slate-900 dark:text-white">
+                            <h3 className="cq-heading">
                                 📝 How to Watch World Cup 2026 on Camel Live
                             </h3>
                             <div className="space-y-4">
@@ -387,7 +387,7 @@ export default function FifaWorldCupStreamingBlog() {
                                                         href="https://www.camel1.tv/"
                                                         target="_blank"
                                                         rel="noopener noreferrer"
-                                                        className="text-brand font-bold hover:underline"
+                                                        className="cq-text-link"
                                                     >
                                                         https://www.camel1.tv/
                                                     </a>
@@ -408,7 +408,7 @@ export default function FifaWorldCupStreamingBlog() {
                                         href="https://www.camel1.tv/worldcup-2026"
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="text-brand font-bold hover:underline"
+                                        className="cq-text-link"
                                     >
                                         FIFA World Cup 2026 page
                                     </a>{" "}
@@ -417,7 +417,7 @@ export default function FifaWorldCupStreamingBlog() {
                                 </p>
                             </div>
 
-                            <h3 className="text-2xl font-bold text-slate-900 dark:text-white">
+                            <h3 className="cq-heading">
                                 🔥 Leagues &amp; Competitions on Camel Live
                             </h3>
                             <p>
@@ -447,7 +447,7 @@ export default function FifaWorldCupStreamingBlog() {
 
                         {/* Option 2: Sportzfy TV */}
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Smartphone className="text-emerald-500 w-8 h-8" />{" "}
                                 Option 2: Watch on Sportzfy TV App
                             </h2>
@@ -462,7 +462,7 @@ export default function FifaWorldCupStreamingBlog() {
                                     href="https://www.sportzfys.com/"
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="text-brand font-bold hover:underline"
+                                    className="cq-text-link"
                                 >
                                     Sportzfy TV
                                 </a>{" "}
@@ -549,7 +549,7 @@ export default function FifaWorldCupStreamingBlog() {
                                 </div>
                             </div>
 
-                            <h3 className="text-2xl font-bold text-slate-900 dark:text-white">
+                            <h3 className="cq-heading">
                                 📝 How to Download &amp; Install Sportzfy TV
                             </h3>
                             <div className="space-y-4">
@@ -577,7 +577,7 @@ export default function FifaWorldCupStreamingBlog() {
                                                         href="https://www.sportzfys.com/"
                                                         target="_blank"
                                                         rel="noopener noreferrer"
-                                                        className="text-brand font-bold hover:underline"
+                                                        className="cq-text-link"
                                                     >
                                                         https://www.sportzfys.com/
                                                     </a>{" "}
@@ -599,7 +599,7 @@ export default function FifaWorldCupStreamingBlog() {
                                         href="https://www.sportzfys.com/"
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="text-brand font-bold hover:underline"
+                                        className="cq-text-link"
                                     >
                                         official website (sportzfys.com)
                                     </a>{" "}
@@ -608,7 +608,7 @@ export default function FifaWorldCupStreamingBlog() {
                                 </p>
                             </div>
 
-                            <h3 className="text-2xl font-bold text-slate-900 dark:text-white">
+                            <h3 className="cq-heading">
                                 📺 Watch Sportzfy TV on a Bigger Screen
                             </h3>
                             <p>
@@ -661,7 +661,7 @@ export default function FifaWorldCupStreamingBlog() {
 
                         {/* Comparison Table */}
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Star className="text-emerald-500 w-8 h-8" />{" "}
                                 Camel Live vs Sportzfy TV — Which One Should You
                                 Choose?
@@ -852,7 +852,7 @@ export default function FifaWorldCupStreamingBlog() {
 
                         {/* Schedule */}
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Tv className="text-emerald-500 w-8 h-8" /> FIFA
                                 World Cup 2026 Match Schedule
                             </h2>
@@ -934,7 +934,7 @@ export default function FifaWorldCupStreamingBlog() {
 
                         {/* FAQ */}
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <HelpCircle className="text-emerald-500 w-8 h-8" />{" "}
                                 Frequently Asked Questions
                             </h2>
@@ -953,7 +953,7 @@ export default function FifaWorldCupStreamingBlog() {
                                                     href="https://www.camel1.tv/"
                                                     target="_blank"
                                                     rel="noopener noreferrer"
-                                                    className="text-brand font-bold hover:underline"
+                                                    className="cq-text-link"
                                                 >
                                                     camel1.tv
                                                 </a>{" "}
@@ -971,7 +971,7 @@ export default function FifaWorldCupStreamingBlog() {
                                                     href="https://www.sportzfys.com/"
                                                     target="_blank"
                                                     rel="noopener noreferrer"
-                                                    className="text-brand font-bold hover:underline"
+                                                    className="cq-text-link"
                                                 >
                                                     sportzfys.com
                                                 </a>
@@ -1050,7 +1050,7 @@ export default function FifaWorldCupStreamingBlog() {
 
                         {/* Final CTA */}
                         <section className="mt-16 space-y-6">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Zap className="text-emerald-500 w-8 h-8" />{" "}
                                 Don&apos;t Miss a Single World Cup Moment
                             </h2>
@@ -1152,14 +1152,14 @@ export default function FifaWorldCupStreamingBlog() {
                                 For more useful tools and guides, explore the{" "}
                                 <Link
                                     href="/blog"
-                                    className="text-brand font-bold hover:underline"
+                                    className="cq-text-link"
                                 >
                                     CalQuanta Blog
                                 </Link>{" "}
                                 or try our full suite of{" "}
                                 <Link
                                     href="/tools"
-                                    className="text-brand font-bold hover:underline"
+                                    className="cq-text-link"
                                 >
                                     free online calculators
                                 </Link>

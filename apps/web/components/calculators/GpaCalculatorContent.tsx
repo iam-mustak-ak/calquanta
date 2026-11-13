@@ -1,13 +1,6 @@
-import {
-    Accordion,
-    AccordionContent,
-    AccordionItem,
-    AccordionTrigger,
-} from "@workspace/ui/components/accordion";
-
 export function GpaCalculatorContent() {
     return (
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12 text-slate-700 dark:text-slate-300">
+        <div className="cq-content">
             <section className="space-y-6">
                 <h2 className="text-3xl font-bold text-slate-900 dark:text-white">
                     GPA Calculator — Weighted Grade Point Average
@@ -30,7 +23,7 @@ export function GpaCalculatorContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+                <h2 className="cq-heading">
                     How GPA is Calculated
                 </h2>
                 <div className="prose dark:prose-invert max-w-none">
@@ -49,7 +42,7 @@ export function GpaCalculatorContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+                <h2 className="cq-heading">
                     Letter Grade to GPA Conversion Table (4.0 Scale)
                 </h2>
                 <div className="overflow-x-auto">
@@ -91,48 +84,48 @@ export function GpaCalculatorContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+                <h2 className="cq-heading">
                     Frequently Asked Questions
                 </h2>
-                <Accordion type="single" collapsible className="w-full">
-                    <AccordionItem value="item-1">
-                        <AccordionTrigger>What GPA do I need for graduate school?</AccordionTrigger>
-                        <AccordionContent>
+                <div className="content-faq w-full">
+                    <details className="content-faq-item">
+                        <summary className="content-faq-question">What GPA do I need for graduate school?</summary>
+                        <div className="content-faq-answer">
                             Most graduate programs look for a minimum GPA of 3.0 on a 4.0 scale, though
                             competitive programs at top universities may expect 3.5 or higher. Professional
                             schools (law, medical) often require 3.5+. Keep in mind that GPA is just one
                             factor — research experience, test scores, and letters of recommendation also
                             weigh heavily.
-                        </AccordionContent>
-                    </AccordionItem>
-                    <AccordionItem value="item-2">
-                        <AccordionTrigger>Does an A+ affect your GPA on a 4.0 scale?</AccordionTrigger>
-                        <AccordionContent>
+                        </div>
+                    </details>
+                    <details className="content-faq-item">
+                        <summary className="content-faq-question">Does an A+ affect your GPA on a 4.0 scale?</summary>
+                        <div className="content-faq-answer">
                             On the standard 4.0 scale, an A+ is worth 4.0 — the same as a regular A. The
                             4.33 scale affords A+ a value of 4.33, rewarding exceptional performance. Which
                             scale your institution uses depends on their policy. Our calculator supports both.
-                        </AccordionContent>
-                    </AccordionItem>
-                    <AccordionItem value="item-3">
-                        <AccordionTrigger>How can I raise my GPA?</AccordionTrigger>
-                        <AccordionContent>
+                        </div>
+                    </details>
+                    <details className="content-faq-item">
+                        <summary className="content-faq-question">How can I raise my GPA?</summary>
+                        <div className="content-faq-answer">
                             Your GPA changes slowly because it is a cumulative weighted average. The most
                             impactful strategy is to focus on high-credit courses, as those contribute more
                             quality points. If your school allows grade replacement or academic renewal,
                             retaking a course where you did poorly can help. Maintaining consistent A/B
                             grades semester over semester is the most reliable long-term strategy.
-                        </AccordionContent>
-                    </AccordionItem>
-                    <AccordionItem value="item-4">
-                        <AccordionTrigger>What is the difference between GPA and CGPA?</AccordionTrigger>
-                        <AccordionContent>
+                        </div>
+                    </details>
+                    <details className="content-faq-item">
+                        <summary className="content-faq-question">What is the difference between GPA and CGPA?</summary>
+                        <div className="content-faq-answer">
                             GPA (Grade Point Average) typically refers to your average for a single semester,
                             while CGPA (Cumulative GPA) is the overall average across all semesters completed
                             to date. Employers and graduate schools almost always look at your CGPA, which is
                             what our calculator computes when you add courses from multiple terms.
-                        </AccordionContent>
-                    </AccordionItem>
-                </Accordion>
+                        </div>
+                    </details>
+                </div>
             </section>
         </div>
     );

@@ -12,7 +12,7 @@ import {
     ShieldCheck,
     TrendingUp,
     Wallet,
-} from "lucide-react";
+} from "@/components/content-icons";
 import { Metadata } from "next";
 import Link from "next/link";
 
@@ -62,7 +62,7 @@ export default function AutoLoanBlog() {
     };
 
     return (
-        <div className="bg-bg-light dark:bg-bg-dark text-slate-900 dark:text-slate-100 font-sans min-h-screen flex flex-col">
+        <div className="cq-page">
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -76,13 +76,13 @@ export default function AutoLoanBlog() {
                         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand/10 text-brand text-sm font-bold mb-6 uppercase tracking-wider">
                             <Car className="w-4 h-4" /> Smart Car Buying
                         </div>
-                        <h1 className="text-4xl md:text-5xl lg:text-7xl font-black text-slate-900 dark:text-white mb-8 leading-tight tracking-tighter text-balance">
+                        <h1 className="cq-article-title">
                             The Ultimate Guide to{" "}
                             <span className="text-brand">
                                 Auto Loan Estimators
                             </span>
                         </h1>
-                        <p className="text-xl text-slate-600 dark:text-slate-400 max-w-3xl mx-auto leading-relaxed font-medium">
+                        <p className="cq-article-intro">
                             Don&apos;t walk into a dealership blind. Learn how
                             to use data and mathematics to negotiate the best
                             car loan and save thousands in hidden interest
@@ -127,7 +127,7 @@ export default function AutoLoanBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Calculator className="text-brand w-8 h-8" /> 1.
                                 What is an Auto Loan Estimator?
                             </h2>
@@ -165,7 +165,7 @@ export default function AutoLoanBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Gauge className="text-brand w-8 h-8" /> 2. The
                                 Four Pillars of Car Financing
                             </h2>
@@ -176,7 +176,7 @@ export default function AutoLoanBlog() {
                             </p>
 
                             <div className="space-y-6">
-                                <div className="p-8 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-4xl">
+                                <div className="cq-panel">
                                     <h3 className="text-xl font-bold mb-4 flex items-center gap-2 text-brand">
                                         Pillar 1: Negotiated Price (The Base)
                                     </h3>
@@ -192,7 +192,7 @@ export default function AutoLoanBlog() {
                                     </p>
                                 </div>
 
-                                <div className="p-8 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-4xl">
+                                <div className="cq-panel">
                                     <h3 className="text-xl font-bold mb-4 flex items-center gap-2 text-emerald-500">
                                         Pillar 2: The Down Payment & Trade-In
                                     </h3>
@@ -209,7 +209,7 @@ export default function AutoLoanBlog() {
                                     </p>
                                 </div>
 
-                                <div className="p-8 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-4xl">
+                                <div className="cq-panel">
                                     <h3 className="text-xl font-bold mb-4 flex items-center gap-2 text-indigo-500">
                                         Pillar 3: The Interest Rate (APR)
                                     </h3>
@@ -231,7 +231,7 @@ export default function AutoLoanBlog() {
                                     </p>
                                 </div>
 
-                                <div className="p-8 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-4xl">
+                                <div className="cq-panel">
                                     <h3 className="text-xl font-bold mb-4 flex items-center gap-2 text-amber-500">
                                         Pillar 4: The Loan Term
                                     </h3>
@@ -250,7 +250,7 @@ export default function AutoLoanBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <TrendingUp className="text-brand w-8 h-8" /> 3.
                                 Why &quot;Total Cost&quot; Matters More Than
                                 &quot;Monthly Payment&quot;
@@ -297,7 +297,7 @@ export default function AutoLoanBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <ShieldCheck className="text-brand w-8 h-8" />{" "}
                                 4. The 20/4/10 Rule for Car Buying
                             </h2>
@@ -366,7 +366,7 @@ export default function AutoLoanBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Wallet className="text-brand w-8 h-8" /> 5.
                                 Hidden Costs Dealerships Won&apos;t Tell You
                             </h2>
@@ -415,7 +415,7 @@ export default function AutoLoanBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <LineChart className="text-brand w-8 h-8" /> 6.
                                 Negotiating Like a Pro
                             </h2>
@@ -462,7 +462,7 @@ export default function AutoLoanBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <MilestoneIcon className="text-brand w-8 h-8" />{" "}
                                 7. Is a 0% APR Loan a Good Deal?
                             </h2>

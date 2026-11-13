@@ -1,6 +1,6 @@
 import { Footer } from "@/components/landing/Footer";
 import { Header } from "@/components/landing/Header";
-import { Calculator, CheckCircle, Globe, Shield, Users } from "lucide-react";
+import { Calculator, CheckCircle, Globe, Shield, Users } from "@/components/content-icons";
 import { Metadata } from "next";
 import Link from "next/link";
 
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
     return (
-        <div className="bg-bg-light dark:bg-bg-dark text-slate-900 dark:text-slate-100 font-sans min-h-screen flex flex-col">
+        <div className="cq-page">
             <Header />
             <main className="flex-1">
                 {/* Hero Section */}

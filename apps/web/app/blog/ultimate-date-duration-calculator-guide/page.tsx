@@ -12,7 +12,7 @@ import {
     Milestone,
     RotateCcw,
     Timer,
-} from "lucide-react";
+} from "@/components/content-icons";
 import { Metadata } from "next";
 import Link from "next/link";
 
@@ -62,7 +62,7 @@ export default function DateDurationBlog() {
     };
 
     return (
-        <div className="bg-bg-light dark:bg-bg-dark text-slate-900 dark:text-slate-100 font-sans min-h-screen flex flex-col">
+        <div className="cq-page">
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -76,11 +76,11 @@ export default function DateDurationBlog() {
                         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 text-blue-600 dark:text-blue-400 text-sm font-bold mb-6 uppercase tracking-wider">
                             <Clock className="w-4 h-4" /> Temporal Analytics
                         </div>
-                        <h1 className="text-4xl md:text-5xl lg:text-7xl font-black text-slate-900 dark:text-white mb-8 leading-tight tracking-tighter text-balance">
+                        <h1 className="cq-article-title">
                             The Science of{" "}
                             <span className="text-blue-500">Duration</span>
                         </h1>
-                        <p className="text-xl text-slate-600 dark:text-slate-400 max-w-3xl mx-auto leading-relaxed font-medium">
+                        <p className="cq-article-intro">
                             Time is our most scarce resource. Mastering its
                             measurement is the first step toward reclaiming your
                             productivity and planning a future with precision.
@@ -122,7 +122,7 @@ export default function DateDurationBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Calendar className="text-blue-500 w-8 h-8" />{" "}
                                 1. The Geometry of the Calendar
                             </h2>
@@ -135,7 +135,7 @@ export default function DateDurationBlog() {
                             </p>
 
                             <div className="grid md:grid-cols-3 gap-6 my-10 font-sans">
-                                <div className="p-8 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-4xl">
+                                <div className="cq-panel">
                                     <div className="w-12 h-12 bg-blue-500/10 rounded-2xl flex items-center justify-center mb-6">
                                         <RotateCcw className="text-blue-500 w-6 h-6" />
                                     </div>
@@ -150,7 +150,7 @@ export default function DateDurationBlog() {
                                         within a lifetime.
                                     </p>
                                 </div>
-                                <div className="p-8 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-4xl">
+                                <div className="cq-panel">
                                     <div className="w-12 h-12 bg-emerald-500/10 rounded-2xl flex items-center justify-center mb-6">
                                         <LayoutGrid className="text-emerald-500 w-6 h-6" />
                                     </div>
@@ -165,7 +165,7 @@ export default function DateDurationBlog() {
                                         reflect the actual calendar structure.
                                     </p>
                                 </div>
-                                <div className="p-8 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-4xl">
+                                <div className="cq-panel">
                                     <div className="w-12 h-12 bg-indigo-500/10 rounded-2xl flex items-center justify-center mb-6">
                                         <Milestone className="text-indigo-500 w-6 h-6" />
                                     </div>
@@ -183,7 +183,7 @@ export default function DateDurationBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Hourglass className="text-blue-500 w-8 h-8" />{" "}
                                 2. Inclusive vs. Exclusive Counting
                             </h2>
@@ -237,7 +237,7 @@ export default function DateDurationBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Timer className="text-blue-500 w-8 h-8" /> 3.
                                 Practical Applications of Duration
                             </h2>
@@ -304,7 +304,7 @@ export default function DateDurationBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <LineChart className="text-blue-500 w-8 h-8" />{" "}
                                 4. Time Value of Money
                             </h2>

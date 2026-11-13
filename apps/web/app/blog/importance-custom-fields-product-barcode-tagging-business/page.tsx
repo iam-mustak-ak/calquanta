@@ -10,7 +10,7 @@ import {
     Settings,
     ShieldAlert,
     Trash2,
-} from "lucide-react";
+} from "@/components/content-icons";
 import { Metadata } from "next";
 import Link from "next/link";
 
@@ -57,7 +57,7 @@ export default function CustomFieldsLogisticsBlog() {
     };
 
     return (
-        <div className="bg-bg-light dark:bg-bg-dark text-slate-900 dark:text-slate-100 font-sans min-h-screen flex flex-col">
+        <div className="cq-page">
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -74,7 +74,7 @@ export default function CustomFieldsLogisticsBlog() {
                         <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-slate-900 dark:text-white mb-8 leading-tight tracking-tighter text-balance">
                             Streamlining Small Business Logistics with <span className="text-brand">Custom Barcode Fields</span>
                         </h1>
-                        <p className="text-xl text-slate-600 dark:text-slate-400 max-w-3xl mx-auto leading-relaxed font-medium">
+                        <p className="cq-article-intro">
                             Why off-the-shelf barcode templates limit your operations, and how custom local metadata fields can revolutionize warehouse flow, tracking, and shelf audits.
                         </p>
                     </header>
@@ -89,13 +89,13 @@ export default function CustomFieldsLogisticsBlog() {
                                 Every inventory system relies on barcodes to speed up scanning. However, standard barcode generator templates only offer fields like Name, SKU, and Price. In real-world business scenarios, products have unique data points. If you sell perishable items, you need an **Expiry Date**. If you operate a warehouse, you need **Aisle Bin Locations**. If you track electronics, you need **Supplier Codes** or **Serial Numbers**.
                             </p>
                             <p>
-                                Our advanced <Link href="/tools/barcode-generator" className="text-brand font-bold hover:underline">Barcode Generator</Link> gives you the power to define and configure custom fields on the fly. Let&apos;s explore how custom barcode metadata fields can transform your logistics flow.
+                                Our advanced <Link href="/tools/barcode-generator" className="cq-text-link">Barcode Generator</Link> gives you the power to define and configure custom fields on the fly. Let&apos;s explore how custom barcode metadata fields can transform your logistics flow.
                             </p>
                         </section>
 
                         {/* Why Standard Fields Limit You */}
                         <section className="space-y-4">
-                            <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+                            <h2 className="cq-heading">
                                 Why Standard Barcode Templates Limit Your Inventory
                             </h2>
                             <p>

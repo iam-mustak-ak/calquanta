@@ -1,7 +1,7 @@
 "use client";
 
 import { calculateIdealWeight, IdealWeightResult } from "@workspace/health-fitness-engines";
-import { ArrowLeft, RefreshCw, Ruler, Weight, Info, ShieldAlert } from "lucide-react";
+import { ArrowLeft, RefreshCw, Ruler, Weight, Info, ShieldAlert } from "@/components/content-icons";
 import Link from "next/link";
 import { useState, useEffect } from "react";
 

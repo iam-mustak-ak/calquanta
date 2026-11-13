@@ -2,7 +2,7 @@ import { ArticleDetails } from "@/components/tools/ArticleDetails";
 import { getArticleDates } from "@/data/seo";
 import { Footer } from "@/components/landing/Footer";
 import { Header } from "@/components/landing/Header";
-import { Clock, Hourglass, Milestone, Star, Zap } from "lucide-react";
+import { Clock, Hourglass, Milestone, Star, Zap } from "@/components/content-icons";
 import { Metadata } from "next";
 import Link from "next/link";
 
@@ -50,7 +50,7 @@ export default function AgeCalculatorBlog() {
     };
 
     return (
-        <div className="bg-bg-light dark:bg-bg-dark text-slate-900 dark:text-slate-100 font-sans min-h-screen flex flex-col">
+        <div className="cq-page">
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -68,7 +68,7 @@ export default function AgeCalculatorBlog() {
                             The Ultimate Guide to{" "}
                             <span className="text-brand">Age Calculation</span>
                         </h1>
-                        <p className="text-xl text-slate-600 dark:text-slate-400 max-w-3xl mx-auto leading-relaxed font-medium">
+                        <p className="cq-article-intro">
                             How old are you, really? While the answer seems
                             simple, the math behind our calendar is complex.
                             Discover how to track your life with precision—from
@@ -108,7 +108,7 @@ export default function AgeCalculatorBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Hourglass className="text-brand w-8 h-8" /> 1.
                                 What is Chronological Age?
                             </h2>
@@ -162,7 +162,7 @@ export default function AgeCalculatorBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Zap className="text-brand w-8 h-8" /> 2. The
                                 Complexity of the Calendar
                             </h2>
@@ -228,7 +228,7 @@ export default function AgeCalculatorBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Milestone className="text-brand w-8 h-8" /> 3.
                                 Historical and Cultural Approaches to Age
                             </h2>
@@ -285,7 +285,7 @@ export default function AgeCalculatorBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Star className="text-brand w-8 h-8" /> 4. Age
                                 and the Financial Journey
                             </h2>
@@ -355,7 +355,7 @@ export default function AgeCalculatorBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Zap className="text-brand w-8 h-8" /> 5.
                                 Generational Cohorts: Where Do You Fit?
                             </h2>
@@ -407,7 +407,7 @@ export default function AgeCalculatorBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Milestone className="text-brand w-8 h-8" /> 6.
                                 Precision Age in Modern Science
                             </h2>
@@ -441,7 +441,7 @@ export default function AgeCalculatorBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Star className="text-brand w-8 h-8" /> 7. Fun
                                 Facts: Measuring Life in Different Units
                             </h2>
@@ -490,7 +490,7 @@ export default function AgeCalculatorBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Clock className="text-brand w-8 h-8" /> 8.
                                 Step-by-Step Guide to the CalQuanta Age
                                 Calculator

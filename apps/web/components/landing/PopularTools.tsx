@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, Banknote, Home, TrendingUp } from "lucide-react";
+import { ArrowRight, Banknote, Home, TrendingUp } from "@/components/content-icons";
 import Link from "next/link";
 import { ToolCard } from "./ToolCard";
 

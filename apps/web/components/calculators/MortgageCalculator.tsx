@@ -7,7 +7,7 @@ import {
     calculateMortgage,
     MortgageInput,
 } from "@workspace/financial-engines";
-import { ArrowLeft, ChevronRight, Download, FileText, X } from "lucide-react";
+import { ArrowLeft, ChevronRight, Download, FileText, X } from "@/components/content-icons";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useId, useState, useEffect } from "react";

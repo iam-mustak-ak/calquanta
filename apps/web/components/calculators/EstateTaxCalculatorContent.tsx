@@ -1,13 +1,6 @@
-import {
-    Accordion,
-    AccordionContent,
-    AccordionItem,
-    AccordionTrigger,
-} from "@workspace/ui/components/accordion";
-
 export function EstateTaxCalculatorContent() {
     return (
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12 text-slate-700 dark:text-slate-300">
+        <div className="cq-content">
             <section className="space-y-6">
                 <h2 className="text-3xl font-bold text-slate-900 dark:text-white">
                     Understanding the Federal Estate Tax
@@ -33,7 +26,7 @@ export function EstateTaxCalculatorContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+                <h2 className="cq-heading">
                     What is Included in the Gross Estate?
                 </h2>
                 <div className="prose dark:prose-invert max-w-none">
@@ -59,7 +52,7 @@ export function EstateTaxCalculatorContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+                <h2 className="cq-heading">
                     Key Deductions & Strategies
                 </h2>
                 <div className="grid md:grid-cols-2 gap-8 prose dark:prose-invert max-w-none">
@@ -112,60 +105,60 @@ export function EstateTaxCalculatorContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+                <h2 className="cq-heading">
                     Frequently Asked Questions
                 </h2>
-                <Accordion type="single" collapsible className="w-full">
-                    <AccordionItem value="item-1">
-                        <AccordionTrigger>
+                <div className="content-faq w-full">
+                    <details className="content-faq-item">
+                        <summary className="content-faq-question">
                             What is the current Estate Tax exemption?
-                        </AccordionTrigger>
-                        <AccordionContent>
+                        </summary>
+                        <div className="content-faq-answer">
                             For 2026, the federal estate tax exemption is $15
                             million per individual. For a married couple, the
                             potential combined exemption is $30 million when the
                             applicable requirements, including portability where needed, are met. Estates
                             valued below this threshold generally owe $0 in
                             federal estate taxes.
-                        </AccordionContent>
-                    </AccordionItem>
-                    <AccordionItem value="item-2">
-                        <AccordionTrigger>
+                        </div>
+                    </details>
+                    <details className="content-faq-item">
+                        <summary className="content-faq-question">
                             Does my state have an estate tax?
-                        </AccordionTrigger>
-                        <AccordionContent>
+                        </summary>
+                        <div className="content-faq-answer">
                             Possibly. While the federal exemption is high, some
                             states (like Massachusetts, Oregon, and Washington)
                             have their own estate taxes with much lower
                             exemption limits (sometimes as low as $1 million).
                             This calculator focuses on *federal* taxes.
-                        </AccordionContent>
-                    </AccordionItem>
-                    <AccordionItem value="item-3">
-                        <AccordionTrigger>
+                        </div>
+                    </details>
+                    <details className="content-faq-item">
+                        <summary className="content-faq-question">
                             What is the estate tax rate?
-                        </AccordionTrigger>
-                        <AccordionContent>
+                        </summary>
+                        <div className="content-faq-answer">
                             The federal estate tax rate is effectively 40% on
                             taxable assets exceeding the exemption amount. It is
                             a graduated rate that starts lower, but quickly
                             reaches the 40% maximum bracket.
-                        </AccordionContent>
-                    </AccordionItem>
-                    <AccordionItem value="item-4">
-                        <AccordionTrigger>
+                        </div>
+                    </details>
+                    <details className="content-faq-item">
+                        <summary className="content-faq-question">
                             Is life insurance taxable?
-                        </AccordionTrigger>
-                        <AccordionContent>
+                        </summary>
+                        <div className="content-faq-answer">
                             Life insurance proceeds are generally
                             income-tax-free to the beneficiary, but the *value*
                             of the death benefit is included in your gross
                             estate if you owned the policy. Setting up an
                             Irrevocable Life Insurance Trust (ILIT) can remove
                             it from your estate.
-                        </AccordionContent>
-                    </AccordionItem>
-                </Accordion>
+                        </div>
+                    </details>
+                </div>
             </section>
             <p className="text-sm">2026 figures checked on <time dateTime="2026-11-08">November 8, 2026</time>. Source: <a className="text-brand underline" href="https://www.irs.gov/businesses/small-businesses-self-employed/whats-new-estate-and-gift-tax">IRS estate and gift tax updates</a>. Results remain estimates based on the assumptions shown.</p>
         </div>

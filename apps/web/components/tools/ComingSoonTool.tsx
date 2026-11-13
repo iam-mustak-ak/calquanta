@@ -1,4 +1,4 @@
-import { ArrowLeft, Construction } from "lucide-react";
+import { ArrowLeft, Construction } from "@/components/content-icons";
 import Link from "next/link";
 
 export function ComingSoonTool({ title }: { title: string }) {

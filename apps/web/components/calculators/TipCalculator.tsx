@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, DollarSign, RefreshCw, Users, Utensils } from "lucide-react";
+import { ArrowLeft, DollarSign, RefreshCw, Users, Utensils } from "@/components/content-icons";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 

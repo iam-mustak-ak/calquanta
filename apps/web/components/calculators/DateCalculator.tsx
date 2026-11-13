@@ -2,7 +2,7 @@
 
 import { DateShiftInput, shiftDate } from "@workspace/date-time-engines";
 import { format } from "date-fns";
-import { ArrowLeft, Calendar, CalendarPlus, RotateCcw } from "lucide-react";
+import { ArrowLeft, Calendar, CalendarPlus, RotateCcw } from "@/components/content-icons";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 

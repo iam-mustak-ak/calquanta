@@ -5,7 +5,7 @@ import {
     DayOfWeekResult,
 } from "@workspace/date-time-engines";
 import { format } from "date-fns";
-import { ArrowLeft, CalendarDays, RotateCcw } from "lucide-react";
+import { ArrowLeft, CalendarDays, RotateCcw } from "@/components/content-icons";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 

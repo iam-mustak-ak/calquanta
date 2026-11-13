@@ -1,13 +1,14 @@
 "use client";
 
-import { ChevronRight, LucideIcon, Star } from "lucide-react";
+import type { ComponentType } from "react";
+import { ChevronRight, Star } from "@/components/content-icons";
 import Link from "next/link";
 import { useBookmarks } from "@/context/BookmarksContext";
 
 interface ToolCardProps {
     title: string;
     description: string;
-    icon: LucideIcon;
+    icon: ComponentType<{ className?: string }>;
     badgeText: string;
     href: string;
 }

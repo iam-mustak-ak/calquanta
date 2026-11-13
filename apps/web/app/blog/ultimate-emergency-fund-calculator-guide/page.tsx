@@ -19,7 +19,7 @@ import {
     Target,
     TrendingUp,
     Zap,
-} from "lucide-react";
+} from "@/components/content-icons";
 import { Metadata } from "next";
 import Link from "next/link";
 
@@ -69,7 +69,7 @@ export default function EmergencyFundBlog() {
     };
 
     return (
-        <div className="bg-bg-light dark:bg-bg-dark text-slate-900 dark:text-slate-100 font-sans min-h-screen flex flex-col">
+        <div className="cq-page">
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -134,7 +134,7 @@ export default function EmergencyFundBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8 text-left">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <PiggyBank className="text-emerald-500 w-8 h-8" />{" "}
                                 1. The Stages of Financial Fortification
                             </h2>
@@ -206,7 +206,7 @@ export default function EmergencyFundBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8 text-left">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Banknote className="text-emerald-500 w-8 h-8" />{" "}
                                 2. Defining &quot;Essential&quot;: The Survival
                                 Budget
@@ -298,7 +298,7 @@ export default function EmergencyFundBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8 text-left">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Target className="text-emerald-500 w-8 h-8" />{" "}
                                 3. The Hierarchy: Save or Pay Debt?
                             </h2>
@@ -378,7 +378,7 @@ export default function EmergencyFundBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8 text-left">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <LineChart className="text-emerald-500 w-8 h-8" />{" "}
                                 4. Where to Park Your Fortress
                             </h2>
@@ -389,7 +389,7 @@ export default function EmergencyFundBlog() {
                                 remaining liquid.
                             </p>
                             <div className="grid md:grid-cols-2 gap-8 my-10">
-                                <div className="p-8 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-4xl">
+                                <div className="cq-panel">
                                     <h4 className="font-bold mb-4 flex items-center gap-2">
                                         <TrendingUp className="text-emerald-500" />{" "}
                                         High-Yield Savings (HYSA)
@@ -401,7 +401,7 @@ export default function EmergencyFundBlog() {
                                         business days.
                                     </p>
                                 </div>
-                                <div className="p-8 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-4xl">
+                                <div className="cq-panel">
                                     <h4 className="font-bold mb-4 flex items-center gap-2">
                                         <Coins className="text-blue-500" />{" "}
                                         Money Market Funds
@@ -423,7 +423,7 @@ export default function EmergencyFundBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8 text-left">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Info className="text-emerald-500 w-8 h-8" /> 5.
                                 The &quot;Is This an Emergency?&quot; Test
                             </h2>

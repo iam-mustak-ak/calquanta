@@ -15,7 +15,7 @@ import {
     Sparkles,
     Wallet,
     Zap,
-} from "lucide-react";
+} from "@/components/content-icons";
 import { Metadata } from "next";
 import Link from "next/link";
 
@@ -80,7 +80,7 @@ export default function SalaryBlog() {
                             <Briefcase className="w-4 h-4" /> Career
                             Intelligence
                         </div>
-                        <h1 className="text-4xl md:text-5xl lg:text-7xl font-black text-slate-900 dark:text-white mb-8 leading-tight tracking-tighter text-balance">
+                        <h1 className="cq-article-title">
                             The Math of your{" "}
                             <span className="text-indigo-500">Earnings</span>
                         </h1>
@@ -129,7 +129,7 @@ export default function SalaryBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Wallet className="text-indigo-500 w-8 h-8" />{" "}
                                 1. Gross vs. Net: The Disappearing Act
                             </h2>
@@ -169,7 +169,7 @@ export default function SalaryBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Scale className="text-indigo-500 w-8 h-8" /> 2.
                                 The Progressive Tax Myth
                             </h2>
@@ -237,7 +237,7 @@ export default function SalaryBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Zap className="text-indigo-500 w-8 h-8" /> 3.
                                 FICA: The Social Contract
                             </h2>
@@ -248,7 +248,7 @@ export default function SalaryBlog() {
                                 percentages.
                             </p>
                             <div className="grid md:grid-cols-2 gap-8 my-10">
-                                <div className="p-8 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-4xl">
+                                <div className="cq-panel">
                                     <h4 className="font-bold mb-4 flex items-center gap-2">
                                         <PieChart className="text-blue-500" />{" "}
                                         Social Security (6.2%)
@@ -261,7 +261,7 @@ export default function SalaryBlog() {
                                         the year.
                                     </p>
                                 </div>
-                                <div className="p-8 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-4xl">
+                                <div className="cq-panel">
                                     <h4 className="font-bold mb-4 flex items-center gap-2">
                                         <Activity className="text-rose-500" />{" "}
                                         Medicare (1.45%)
@@ -277,7 +277,7 @@ export default function SalaryBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Sparkles className="text-indigo-500 w-8 h-8" />{" "}
                                 4. Optimization: Pre-Tax Power
                             </h2>
@@ -314,7 +314,7 @@ export default function SalaryBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Handshake className="text-indigo-500 w-8 h-8" />{" "}
                                 5. The Negotiation Factor
                             </h2>

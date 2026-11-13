@@ -10,7 +10,7 @@ import {
     Star,
     Target,
     TrendingUp,
-} from "lucide-react";
+} from "@/components/content-icons";
 import { Metadata } from "next";
 import Link from "next/link";
 
@@ -60,7 +60,7 @@ export default function GpaCalculatorBlog() {
     };
 
     return (
-        <div className="bg-bg-light dark:bg-bg-dark text-slate-900 dark:text-slate-100 font-sans min-h-screen flex flex-col">
+        <div className="cq-page">
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -79,7 +79,7 @@ export default function GpaCalculatorBlog() {
                             Decode Your{" "}
                             <span className="text-indigo-500">GPA</span>
                         </h1>
-                        <p className="text-xl text-slate-600 dark:text-slate-400 max-w-3xl mx-auto leading-relaxed font-medium">
+                        <p className="cq-article-intro">
                             Your GPA is one of the most consequential numbers in
                             your academic career. Understanding the math behind
                             it — and how to move it — can open doors to
@@ -102,7 +102,7 @@ export default function GpaCalculatorBlog() {
                                 single, universally comparable number. Our{" "}
                                 <Link
                                     href="/tools/gpa-calculator"
-                                    className="text-brand font-bold hover:underline"
+                                    className="cq-text-link"
                                 >
                                     GPA Calculator
                                 </Link>{" "}
@@ -116,7 +116,7 @@ export default function GpaCalculatorBlog() {
 
                         {/* Section 1 */}
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <LineChart className="text-indigo-500 w-8 h-8" />{" "}
                                 1. How GPA Is Actually Calculated
                             </h2>
@@ -150,7 +150,7 @@ export default function GpaCalculatorBlog() {
                                 Try plugging this into{" "}
                                 <Link
                                     href="/tools/gpa-calculator"
-                                    className="text-brand font-bold hover:underline"
+                                    className="cq-text-link"
                                 >
                                     our calculator
                                 </Link>{" "}
@@ -160,7 +160,7 @@ export default function GpaCalculatorBlog() {
 
                         {/* Section 2 — Scales */}
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <BookOpen className="text-indigo-500 w-8 h-8" />{" "}
                                 2. The 4.0 vs 4.33 Scale — What&apos;s the
                                 Difference?
@@ -235,7 +235,7 @@ export default function GpaCalculatorBlog() {
                                 Our{" "}
                                 <Link
                                     href="/tools/gpa-calculator"
-                                    className="text-brand font-bold hover:underline"
+                                    className="cq-text-link"
                                 >
                                     GPA Calculator
                                 </Link>{" "}
@@ -247,7 +247,7 @@ export default function GpaCalculatorBlog() {
 
                         {/* Section 3 — Latin Honors */}
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Star className="text-indigo-500 w-8 h-8" /> 3.
                                 Latin Honors: Cum Laude, Magna, Summa
                             </h2>
@@ -308,7 +308,7 @@ export default function GpaCalculatorBlog() {
                                 Use it alongside our{" "}
                                 <Link
                                     href="/tools/student-loan-calculator"
-                                    className="text-brand font-bold hover:underline"
+                                    className="cq-text-link"
                                 >
                                     Student Loan Calculator
                                 </Link>{" "}
@@ -319,7 +319,7 @@ export default function GpaCalculatorBlog() {
 
                         {/* Section 4 — Strategies */}
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Target className="text-indigo-500 w-8 h-8" />{" "}
                                 4. Proven Strategies to Raise Your GPA
                             </h2>
@@ -425,7 +425,7 @@ export default function GpaCalculatorBlog() {
                                 directly to strategic action. Use the{" "}
                                 <Link
                                     href="/tools/gpa-calculator"
-                                    className="text-brand font-bold hover:underline"
+                                    className="cq-text-link"
                                 >
                                     GPA Calculator
                                 </Link>{" "}
@@ -438,7 +438,7 @@ export default function GpaCalculatorBlog() {
                                 tools on the{" "}
                                 <Link
                                     href="/blog"
-                                    className="text-brand font-bold hover:underline"
+                                    className="cq-text-link"
                                 >
                                     CalQuanta Blog
                                 </Link>

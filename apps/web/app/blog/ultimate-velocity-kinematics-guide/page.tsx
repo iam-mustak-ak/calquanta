@@ -11,7 +11,7 @@ import {
     Move,
     Rocket,
     Target,
-} from "lucide-react";
+} from "@/components/content-icons";
 import { Metadata } from "next";
 import Link from "next/link";
 
@@ -75,7 +75,7 @@ export default function VelocityBlog() {
                         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-sm font-bold mb-6 uppercase tracking-wider">
                             <Rocket className="w-4 h-4" /> Mechanics Lab
                         </div>
-                        <h1 className="text-4xl md:text-5xl lg:text-7xl font-black text-slate-900 dark:text-white mb-8 leading-tight tracking-tighter text-balance">
+                        <h1 className="cq-article-title">
                             The Architecture of{" "}
                             <span className="text-emerald-500">Kinematics</span>
                         </h1>
@@ -136,7 +136,7 @@ export default function VelocityBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Compass className="text-emerald-500 w-8 h-8" />{" "}
                                 1. Scalar vs. Vector: The Great Distinction
                             </h2>
@@ -229,7 +229,7 @@ export default function VelocityBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Activity className="text-emerald-500 w-8 h-8" />{" "}
                                 2. Constant Acceleration: The Prerequisite
                             </h2>
@@ -280,7 +280,7 @@ export default function VelocityBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Calculator className="text-emerald-500 w-8 h-8" />{" "}
                                 3. The &quot;Big Four&quot; Kinematic Equations
                             </h2>
@@ -328,7 +328,7 @@ export default function VelocityBlog() {
                                 Here are the four equations that our{" "}
                                 <Link
                                     href="/tools/velocity-calculator"
-                                    className="text-brand font-bold hover:underline"
+                                    className="cq-text-link"
                                 >
                                     Velocity Calculator
                                 </Link>{" "}
@@ -414,7 +414,7 @@ export default function VelocityBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Target className="text-emerald-500 w-8 h-8" />{" "}
                                 4. Real World Application: Solving a Crash
                                 Scenario

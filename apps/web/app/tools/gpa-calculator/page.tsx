@@ -15,7 +15,7 @@ export default function GpaCalculatorPage() {
     const jsonLd = generateToolPageJsonLd(toolItem);
 
     return (
-        <div className="bg-bg-light dark:bg-bg-dark text-slate-900 dark:text-slate-100 font-sans min-h-screen flex flex-col">
+        <div className="cq-page">
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

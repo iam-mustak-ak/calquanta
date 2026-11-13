@@ -1,13 +1,6 @@
-import {
-    Accordion,
-    AccordionContent,
-    AccordionItem,
-    AccordionTrigger,
-} from "@workspace/ui/components/accordion";
-
 export function SpeedCalculatorContent() {
     return (
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12 text-slate-700 dark:text-slate-300">
+        <div className="cq-content">
             <section className="space-y-6">
                 <h2 className="text-3xl font-black text-slate-900 dark:text-white tracking-tight">
                     Speed, Distance, & Time: The Fundamentals of Motion
@@ -68,12 +61,12 @@ export function SpeedCalculatorContent() {
                 <h2 className="text-2xl font-black text-slate-900 dark:text-white tracking-tight">
                     Frequently Asked Questions
                 </h2>
-                <Accordion type="single" collapsible className="w-full">
-                    <AccordionItem value="item-1">
-                        <AccordionTrigger className="font-bold text-left">
+                <div className="content-faq w-full">
+                    <details className="content-faq-item">
+                        <summary className="content-faq-question font-bold text-left">
                             What is the difference between Speed and Velocity?
-                        </AccordionTrigger>
-                        <AccordionContent className="text-slate-600 dark:text-slate-400 font-medium">
+                        </summary>
+                        <div className="content-faq-answer text-slate-600 dark:text-slate-400 font-medium">
                             Speed is a **scalar** quantity—it only has magnitude
                             (how fast). Velocity is a **vector** quantity, which
                             means it includes both speed and a specific
@@ -81,45 +74,45 @@ export function SpeedCalculatorContent() {
                             speed might be constant, but your velocity is
                             constantly changing because your direction is
                             changing.
-                        </AccordionContent>
-                    </AccordionItem>
-                    <AccordionItem value="item-2">
-                        <AccordionTrigger className="font-bold text-left">
+                        </div>
+                    </details>
+                    <details className="content-faq-item">
+                        <summary className="content-faq-question font-bold text-left">
                             Which unit should I use for scientific calculations?
-                        </AccordionTrigger>
-                        <AccordionContent className="text-slate-600 dark:text-slate-400 font-medium">
+                        </summary>
+                        <div className="content-faq-answer text-slate-600 dark:text-slate-400 font-medium">
                             For most scientific and engineering purposes,
                             **Meters per Second (m/s)** is the standard SI unit.
                             For automotive contexts, km/h or mph is more common,
                             while maritime and aviation contexts predominantly
                             use **Knots**.
-                        </AccordionContent>
-                    </AccordionItem>
-                    <AccordionItem value="item-3">
-                        <AccordionTrigger className="font-bold text-left">
+                        </div>
+                    </details>
+                    <details className="content-faq-item">
+                        <summary className="content-faq-question font-bold text-left">
                             How do I calculate speed with multiple stops?
-                        </AccordionTrigger>
-                        <AccordionContent className="text-slate-600 dark:text-slate-400 font-medium">
+                        </summary>
+                        <div className="content-faq-answer text-slate-600 dark:text-slate-400 font-medium">
                             To find your average speed including stops, use the
                             **Total Time spent** (including stop time) and the
                             **Total Distance traveled**. Note that your
                             &quot;moving speed&quot; will be higher than your
                             &quot;average speed&quot; if there were any idling
                             periods.
-                        </AccordionContent>
-                    </AccordionItem>
-                    <AccordionItem value="item-4">
-                        <AccordionTrigger className="font-bold text-left">
+                        </div>
+                    </details>
+                    <details className="content-faq-item">
+                        <summary className="content-faq-question font-bold text-left">
                             Is a Knot faster than a Mile per Hour?
-                        </AccordionTrigger>
-                        <AccordionContent className="text-slate-600 dark:text-slate-400 font-medium">
+                        </summary>
+                        <div className="content-faq-answer text-slate-600 dark:text-slate-400 font-medium">
                             Yes. One knot is equivalent to approximately **1.15
                             miles per hour**. This is because a nautical mile is
                             based on the Earth&apos;s circumference and is
                             longer than a standard statute mile.
-                        </AccordionContent>
-                    </AccordionItem>
-                </Accordion>
+                        </div>
+                    </details>
+                </div>
             </section>
         </div>
     );

@@ -1,13 +1,6 @@
-import {
-    Accordion,
-    AccordionContent,
-    AccordionItem,
-    AccordionTrigger,
-} from "@workspace/ui/components/accordion";
-
 export function AutoLoanCalculatorContent() {
     return (
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12 text-slate-700 dark:text-slate-300">
+        <div className="cq-content">
             <section className="space-y-6">
                 <h2 className="text-3xl font-bold text-slate-900 dark:text-white">
                     Smart Auto Loan Planning
@@ -34,7 +27,7 @@ export function AutoLoanCalculatorContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+                <h2 className="cq-heading">
                     Hidden Costs to Consider
                 </h2>
                 <div className="prose dark:prose-invert max-w-none">
@@ -76,7 +69,7 @@ export function AutoLoanCalculatorContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+                <h2 className="cq-heading">
                     Loan Term Strategies
                 </h2>
                 <div className="grid md:grid-cols-2 gap-8 prose dark:prose-invert max-w-none">
@@ -111,62 +104,62 @@ export function AutoLoanCalculatorContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+                <h2 className="cq-heading">
                     Frequently Asked Questions
                 </h2>
-                <Accordion type="single" collapsible className="w-full">
-                    <AccordionItem value="item-1">
-                        <AccordionTrigger>
+                <div className="content-faq w-full">
+                    <details className="content-faq-item">
+                        <summary className="content-faq-question">
                             How much should I put down on a car?
-                        </AccordionTrigger>
-                        <AccordionContent>
+                        </summary>
+                        <div className="content-faq-answer">
                             The general recommendation is at least 20% for a new
                             car and 10% for a used car. This helps offset the
                             immediate depreciation that occurs when you drive
                             off the lot, ensuring you don&apos;t immediately owe
                             more than the vehicle is worth (gap equity).
-                        </AccordionContent>
-                    </AccordionItem>
-                    <AccordionItem value="item-2">
-                        <AccordionTrigger>
+                        </div>
+                    </details>
+                    <details className="content-faq-item">
+                        <summary className="content-faq-question">
                             Does my credit score affect my auto loan rate?
-                        </AccordionTrigger>
-                        <AccordionContent>
+                        </summary>
+                        <div className="content-faq-answer">
                             Yes, heavily. Borrowers with excellent credit (720+)
                             qualify for the lowest advertised rates (often
                             0-5%). Those with lower scores may face rates of
                             10-20% or higher. It is often wise to get
                             pre-approved by a credit union before visiting a
                             dealership.
-                        </AccordionContent>
-                    </AccordionItem>
-                    <AccordionItem value="item-3">
-                        <AccordionTrigger>
+                        </div>
+                    </details>
+                    <details className="content-faq-item">
+                        <summary className="content-faq-question">
                             Should I trade in my car or sell it privately?
-                        </AccordionTrigger>
-                        <AccordionContent>
+                        </summary>
+                        <div className="content-faq-answer">
                             Selling privately usually nets you more money
                             (15-20% more) than a dealer trade-in. However,
                             trading in is more convenient and, in many states,
                             offers a sales tax benefit: you only pay tax on the
                             difference between the new car price and the
                             trade-in value.
-                        </AccordionContent>
-                    </AccordionItem>
-                    <AccordionItem value="item-4">
-                        <AccordionTrigger>
+                        </div>
+                    </details>
+                    <details className="content-faq-item">
+                        <summary className="content-faq-question">
                             What is &quot;Gap Insurance&quot; and do I need it?
-                        </AccordionTrigger>
-                        <AccordionContent>
+                        </summary>
+                        <div className="content-faq-answer">
                             Gap insurance covers the difference between what the
                             car is worth and what you owe on the loan if the car
                             is totaled. If you make a small down payment (less
                             than 20%) or take a long loan term (72+ months), gap
                             insurance is highly recommended to protect you
                             financially.
-                        </AccordionContent>
-                    </AccordionItem>
-                </Accordion>
+                        </div>
+                    </details>
+                </div>
             </section>
         </div>
     );

@@ -1,13 +1,6 @@
-import {
-    Accordion,
-    AccordionContent,
-    AccordionItem,
-    AccordionTrigger,
-} from "@workspace/ui/components/accordion";
-
 export function BmiCalculatorContent() {
     return (
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12 text-slate-700 dark:text-slate-300">
+        <div className="cq-content">
             <section className="space-y-6">
                 <h2 className="text-3xl font-bold text-slate-900 dark:text-white">
                     Comprehensive BMI Calculator & Weight Analysis
@@ -37,7 +30,7 @@ export function BmiCalculatorContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+                <h2 className="cq-heading">
                     Understanding BMI Categories
                 </h2>
                 <div className="prose dark:prose-invert max-w-none">
@@ -114,7 +107,7 @@ export function BmiCalculatorContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+                <h2 className="cq-heading">
                     Limitations of BMI
                 </h2>
                 <div className="prose dark:prose-invert max-w-none">
@@ -157,53 +150,53 @@ export function BmiCalculatorContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+                <h2 className="cq-heading">
                     Frequently Asked Questions
                 </h2>
-                <Accordion type="single" collapsible className="w-full">
-                    <AccordionItem value="item-1">
-                        <AccordionTrigger>
+                <div className="content-faq w-full">
+                    <details className="content-faq-item">
+                        <summary className="content-faq-question">
                             What is a healthy BMI for a woman vs. a man?
-                        </AccordionTrigger>
-                        <AccordionContent>
+                        </summary>
+                        <div className="content-faq-answer">
                             The standard BMI categories (Underweight, Normal,
                             Overweight, Obese) are the same for adult men and
                             women of all ages. However, women typically have
                             more body fat than men at the same BMI level. While
                             the categories are universal, individual body
                             composition goals may vary by gender.
-                        </AccordionContent>
-                    </AccordionItem>
-                    <AccordionItem value="item-2">
-                        <AccordionTrigger>
+                        </div>
+                    </details>
+                    <details className="content-faq-item">
+                        <summary className="content-faq-question">
                             Is BMI accurate for children?
-                        </AccordionTrigger>
-                        <AccordionContent>
+                        </summary>
+                        <div className="content-faq-answer">
                             No, standard adult BMI calculators should not be
                             used for children or teenagers. For ages 2 to 19,
                             BMI is interpreted relative to a child&apos;s age
                             and sex using growth charts (BMI-for-age
                             percentiles).
-                        </AccordionContent>
-                    </AccordionItem>
-                    <AccordionItem value="item-3">
-                        <AccordionTrigger>
+                        </div>
+                    </details>
+                    <details className="content-faq-item">
+                        <summary className="content-faq-question">
                             Does muscle weigh more than fat?
-                        </AccordionTrigger>
-                        <AccordionContent>
+                        </summary>
+                        <div className="content-faq-answer">
                             A pound of muscle weighs exactly the same as a pound
                             of fat, but muscle is much denser. This means muscle
                             takes up less space in the body than fat does. This
                             is why a muscular person might have a high BMI but
                             look lean, whereas a person with high body fat might
                             have the same BMI but appear larger.
-                        </AccordionContent>
-                    </AccordionItem>
-                    <AccordionItem value="item-4">
-                        <AccordionTrigger>
+                        </div>
+                    </details>
+                    <details className="content-faq-item">
+                        <summary className="content-faq-question">
                             How can I lower my BMI?
-                        </AccordionTrigger>
-                        <AccordionContent>
+                        </summary>
+                        <div className="content-faq-answer">
                             To lower your BMI into a healthy range, you
                             generally need to lose weight. The most effective
                             approach combines a balanced, calorie-controlled
@@ -211,9 +204,9 @@ export function BmiCalculatorContent() {
                             modest weight loss of 1-2 pounds per week for
                             sustainable results. Consult a doctor or dietitian
                             for a personalized plan.
-                        </AccordionContent>
-                    </AccordionItem>
-                </Accordion>
+                        </div>
+                    </details>
+                </div>
             </section>
         </div>
     );

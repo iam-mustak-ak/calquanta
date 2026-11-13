@@ -11,7 +11,7 @@ import {
     Server,
     Shield,
     ShieldCheck,
-} from "lucide-react";
+} from "@/components/content-icons";
 import { Metadata } from "next";
 import Link from "next/link";
 
@@ -61,7 +61,7 @@ export default function PasswordSecurityBlog() {
     };
 
     return (
-        <div className="bg-bg-light dark:bg-bg-dark text-slate-900 dark:text-slate-100 font-sans min-h-screen flex flex-col">
+        <div className="cq-page">
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -81,7 +81,7 @@ export default function PasswordSecurityBlog() {
                             <span className="text-green-500">Weaker</span> Than
                             You Think
                         </h1>
-                        <p className="text-xl text-slate-600 dark:text-slate-400 max-w-3xl mx-auto leading-relaxed font-medium">
+                        <p className="cq-article-intro">
                             A modern GPU cluster can test{" "}
                             <strong>350 billion passwords per second</strong>.
                             &quot;Fluffy123!&quot; wouldn&apos;t last a
@@ -106,7 +106,7 @@ export default function PasswordSecurityBlog() {
                                 this, and they exploit it systematically. Our{" "}
                                 <Link
                                     href="/tools/password-generator"
-                                    className="text-brand font-bold hover:underline"
+                                    className="cq-text-link"
                                 >
                                     Password Generator
                                 </Link>{" "}
@@ -119,7 +119,7 @@ export default function PasswordSecurityBlog() {
 
                         {/* Section 1 — How attacks work */}
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <AlertTriangle className="text-green-500 w-8 h-8" />{" "}
                                 1. How Hackers Actually Crack Passwords
                             </h2>
@@ -185,7 +185,7 @@ export default function PasswordSecurityBlog() {
 
                         {/* Section 2 — Entropy */}
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Lock className="text-green-500 w-8 h-8" /> 2.
                                 Password Entropy: The Math of Strength
                             </h2>
@@ -294,7 +294,7 @@ export default function PasswordSecurityBlog() {
                                 Our{" "}
                                 <Link
                                     href="/tools/password-generator"
-                                    className="text-brand font-bold hover:underline"
+                                    className="cq-text-link"
                                 >
                                     Password Generator
                                 </Link>{" "}
@@ -306,7 +306,7 @@ export default function PasswordSecurityBlog() {
 
                         {/* Section 3 — crypto.getRandomValues */}
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <ShieldCheck className="text-green-500 w-8 h-8" />{" "}
                                 3. Why &quot;Random&quot; Isn&apos;t Always
                                 Random
@@ -357,7 +357,7 @@ export default function PasswordSecurityBlog() {
 
                         {/* Section 4 — Password managers */}
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Server className="text-green-500 w-8 h-8" />{" "}
                                 4. The Case for Password Managers
                             </h2>
@@ -420,7 +420,7 @@ export default function PasswordSecurityBlog() {
 
                         {/* Section 5 — Passphrases */}
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Eye className="text-green-500 w-8 h-8" /> 5.
                                 Passphrases: The Human-Friendly Alternative
                             </h2>
@@ -445,7 +445,7 @@ export default function PasswordSecurityBlog() {
                                 Use our{" "}
                                 <Link
                                     href="/tools/password-generator"
-                                    className="text-brand font-bold hover:underline"
+                                    className="cq-text-link"
                                 >
                                     Password Generator
                                 </Link>{" "}
@@ -509,14 +509,14 @@ export default function PasswordSecurityBlog() {
                                 the{" "}
                                 <Link
                                     href="/blog"
-                                    className="text-brand font-bold hover:underline"
+                                    className="cq-text-link"
                                 >
                                     CalQuanta Blog
                                 </Link>
                                 . Start with our{" "}
                                 <Link
                                     href="/tools/password-generator"
-                                    className="text-brand font-bold hover:underline"
+                                    className="cq-text-link"
                                 >
                                     free Password Generator
                                 </Link>{" "}

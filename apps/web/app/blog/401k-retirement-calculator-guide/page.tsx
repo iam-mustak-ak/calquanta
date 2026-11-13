@@ -8,7 +8,7 @@ import {
     PieChart,
     ShieldCheck,
     TrendingUp,
-} from "lucide-react";
+} from "@/components/content-icons";
 import { Metadata } from "next";
 import Link from "next/link";
 
@@ -56,7 +56,7 @@ export default function BlogPost() {
     };
 
     return (
-        <div className="bg-bg-light dark:bg-bg-dark text-slate-900 dark:text-slate-100 font-sans min-h-screen flex flex-col">
+        <div className="cq-page">
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -100,7 +100,7 @@ export default function BlogPost() {
                             This is where the{" "}
                             <Link
                                 href="/tools/401k-retirement-calculator"
-                                className="text-brand font-bold hover:underline"
+                                className="cq-text-link"
                             >
                                 CalQuanta 401(k) Retirement Calculator
                             </Link>{" "}
@@ -151,7 +151,7 @@ export default function BlogPost() {
                             By using our{" "}
                             <Link
                                 href="/tools/compound-interest-calculator"
-                                className="text-brand font-bold hover:underline"
+                                className="cq-text-link"
                             >
                                 Compound Interest Calculator
                             </Link>
@@ -228,7 +228,7 @@ export default function BlogPost() {
                             Our{" "}
                             <Link
                                 href="/tools/salary-calculator"
-                                className="text-brand font-bold hover:underline"
+                                className="cq-text-link"
                             >
                                 Salary Calculator
                             </Link>{" "}
@@ -244,7 +244,7 @@ export default function BlogPost() {
                             To get the most accurate result from the{" "}
                             <Link
                                 href="/tools/401k-retirement-calculator"
-                                className="text-brand font-bold hover:underline"
+                                className="cq-text-link"
                             >
                                 401(k) Calculator
                             </Link>
@@ -272,7 +272,7 @@ export default function BlogPost() {
                             need to increase this to 20% or more. Use our{" "}
                             <Link
                                 href="/tools/salary-calculator"
-                                className="text-brand font-bold hover:underline"
+                                className="cq-text-link"
                             >
                                 Salary Calculator
                             </Link>{" "}
@@ -405,7 +405,7 @@ export default function BlogPost() {
                             verify your timeline with our{" "}
                             <Link
                                 href="/tools/mortgage-calculator"
-                                className="text-brand font-bold hover:underline"
+                                className="cq-text-link"
                             >
                                 Mortgage Calculator
                             </Link>

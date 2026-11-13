@@ -1,13 +1,14 @@
 "use client";
 
 import { useBookmarks } from "@/context/BookmarksContext";
-import { ArrowRight, LucideIcon, Star } from "lucide-react";
+import type { ComponentType } from "react";
+import { ArrowRight, Star } from "@/components/content-icons";
 import Link from "next/link";
 
 interface ToolCardProps {
     title: string;
     description: string;
-    icon: LucideIcon;
+    icon: ComponentType<{ className?: string }>;
     category: string;
     href: string;
     rating?: boolean;

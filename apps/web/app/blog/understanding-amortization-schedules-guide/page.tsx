@@ -14,7 +14,7 @@ import {
     ShieldCheck,
     TrendingDown,
     TrendingUp,
-} from "lucide-react";
+} from "@/components/content-icons";
 import { Metadata } from "next";
 import Link from "next/link";
 
@@ -63,7 +63,7 @@ export default function AmortizationBlog() {
     };
 
     return (
-        <div className="bg-bg-light dark:bg-bg-dark text-slate-900 dark:text-slate-100 font-sans min-h-screen flex flex-col">
+        <div className="cq-page">
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -78,11 +78,11 @@ export default function AmortizationBlog() {
                             <Banknote className="w-4 h-4" /> Personal Finance &
                             Debt
                         </div>
-                        <h1 className="text-4xl md:text-5xl lg:text-7xl font-black text-slate-900 dark:text-white mb-8 leading-tight tracking-tighter text-balance">
+                        <h1 className="cq-article-title">
                             The Comprehensive Guide to{" "}
                             <span className="text-brand">Amortization</span>
                         </h1>
-                        <p className="text-xl text-slate-600 dark:text-slate-400 max-w-3xl mx-auto leading-relaxed font-medium">
+                        <p className="cq-article-intro">
                             Ever wondered why your mortgage balance barely moves
                             in the first few years? Discover the hidden math of
                             amortization and learn how to save thousands in
@@ -127,7 +127,7 @@ export default function AmortizationBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Calculator className="text-brand w-8 h-8" /> 1.
                                 What is an Amortization Schedule?
                             </h2>
@@ -157,7 +157,7 @@ export default function AmortizationBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <PieChart className="text-brand w-8 h-8" /> 2.
                                 Anatomy of a Loan Payment
                             </h2>
@@ -211,7 +211,7 @@ export default function AmortizationBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <LineChart className="text-brand w-8 h-8" /> 3.
                                 The Math Behind the Table
                             </h2>
@@ -254,7 +254,7 @@ export default function AmortizationBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <MilestoneIcon className="text-brand w-8 h-8" />{" "}
                                 4. Strategy: How to Save Thousands
                             </h2>
@@ -306,7 +306,7 @@ export default function AmortizationBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <CircleDollarSign className="text-brand w-8 h-8" />{" "}
                                 5. Amortization and Taxes
                             </h2>
@@ -337,7 +337,7 @@ export default function AmortizationBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8 text-slate-700 dark:text-slate-300">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Info className="text-brand w-8 h-8" /> 6.
                                 Common Myths About Amortization
                             </h2>
@@ -370,7 +370,7 @@ export default function AmortizationBlog() {
                                         Check your car loan with our{" "}
                                         <Link
                                             href="/tools/auto-loan-estimator"
-                                            className="text-brand font-bold hover:underline"
+                                            className="cq-text-link"
                                         >
                                             Auto Loan Estimator
                                         </Link>
@@ -395,7 +395,7 @@ export default function AmortizationBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <TrendingUp className="text-brand w-8 h-8" /> 7.
                                 Amortization and Wealth Building
                             </h2>
@@ -444,7 +444,7 @@ export default function AmortizationBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <BookOpen className="text-brand w-8 h-8" /> 8.
                                 Historical Context: From Usury to Fintech
                             </h2>

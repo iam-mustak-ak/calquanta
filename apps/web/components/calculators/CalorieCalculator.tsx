@@ -13,7 +13,7 @@ import {
     RefreshCw,
     Ruler,
     Weight,
-} from "lucide-react";
+} from "@/components/content-icons";
 import Link from "next/link";
 import { useState } from "react";
 

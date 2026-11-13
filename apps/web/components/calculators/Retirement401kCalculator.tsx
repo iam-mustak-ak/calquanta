@@ -7,7 +7,7 @@ import {
     Retirement401kInput,
     Yearly401kBreakdown,
 } from "@workspace/financial-engines";
-import { ArrowLeft, Download, FileText, PiggyBank } from "lucide-react";
+import { ArrowLeft, Download, FileText, PiggyBank } from "@/components/content-icons";
 import Link from "next/link";
 import { useId, useMemo, useState } from "react";
 import {

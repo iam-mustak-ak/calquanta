@@ -1,7 +1,7 @@
 "use client";
 
 import { BMIResult, calculateBMI } from "@workspace/health-fitness-engines";
-import { ArrowLeft, RefreshCw, Ruler, Weight } from "lucide-react";
+import { ArrowLeft, RefreshCw, Ruler, Weight } from "@/components/content-icons";
 import Link from "next/link";
 import { useState } from "react";
 

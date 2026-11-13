@@ -11,7 +11,7 @@ import {
     Lock,
     RefreshCw,
     Shield,
-} from "lucide-react";
+} from "@/components/content-icons";
 import { Metadata } from "next";
 import Link from "next/link";
 
@@ -59,7 +59,7 @@ export default function StaticVsDynamicBlog() {
     };
 
     return (
-        <div className="bg-bg-light dark:bg-bg-dark text-slate-900 dark:text-slate-100 font-sans min-h-screen flex flex-col">
+        <div className="cq-page">
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -76,7 +76,7 @@ export default function StaticVsDynamicBlog() {
                         <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-slate-900 dark:text-white mb-8 leading-tight tracking-tighter text-balance">
                             Static vs. Dynamic QR Codes: <span className="text-brand">Which is Best?</span>
                         </h1>
-                        <p className="text-xl text-slate-600 dark:text-slate-400 max-w-3xl mx-auto leading-relaxed font-medium">
+                        <p className="cq-article-intro">
                             Don&apos;t make a costly printing mistake. Understand the technological, financial, 
                             and security differences between static and dynamic QR codes before launching your campaign.
                         </p>
@@ -98,7 +98,7 @@ export default function StaticVsDynamicBlog() {
                                 links, lost leads, or unnecessary recurring expenses. Our free browser-based{" "}
                                 <Link
                                     href="/tools/qr-code-generator"
-                                    className="text-brand font-bold hover:underline"
+                                    className="cq-text-link"
                                 >
                                     QR Code Generator
                                 </Link>{" "}
@@ -108,7 +108,7 @@ export default function StaticVsDynamicBlog() {
 
                         {/* Section 1 — How they work */}
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Globe className="text-brand w-8 h-8" />{" "}
                                 1. The Technology: How Data is Encoded
                             </h2>
@@ -149,7 +149,7 @@ export default function StaticVsDynamicBlog() {
 
                         {/* Section 2 — Comparison Table */}
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <CheckSquare className="text-brand w-8 h-8" /> 2. Feature Comparison
                             </h2>
                             <p>
@@ -186,7 +186,7 @@ export default function StaticVsDynamicBlog() {
 
                         {/* Section 3 — The Cost Trap */}
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <DollarSign className="text-brand w-8 h-8" /> 3. The Paid Subscription Trap
                             </h2>
                             <p>
@@ -200,7 +200,7 @@ export default function StaticVsDynamicBlog() {
                             </p>
                             <p>
                                 <strong>How to avoid this:</strong> Use our free, open-source-backed{" "}
-                                <Link href="/tools/qr-code-generator" className="text-brand font-bold hover:underline">
+                                <Link href="/tools/qr-code-generator" className="cq-text-link">
                                     Static QR Code Generator
                                 </Link>
                                 . Because static QR codes embed the raw content directly without server-side redirects, they can **never** be shut off, restricted, or monetized by any company.
@@ -209,7 +209,7 @@ export default function StaticVsDynamicBlog() {
 
                         {/* Section 4 — Security and Privacy */}
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Lock className="text-brand w-8 h-8" /> 4. Security & Privacy Considerations
                             </h2>
                             <p>
@@ -224,7 +224,7 @@ export default function StaticVsDynamicBlog() {
                                 </li>
                                 <li>
                                     <strong>Trustworthiness:</strong> Savvy users inspect the domain preview on their camera app before tapping. A direct link to `yourdomain.com` (easily achieved with a customized static QR code) gets significantly higher scan rates than a mysterious `qr-service.co/ab34f` link. Learn more in our{" "}
-                                    <Link href="/blog/ultimate-guide-qr-code-design-branding" className="text-brand font-bold hover:underline">
+                                    <Link href="/blog/ultimate-guide-qr-code-design-branding" className="cq-text-link">
                                         QR Code Design Guide
                                     </Link>.
                                 </li>
@@ -233,7 +233,7 @@ export default function StaticVsDynamicBlog() {
 
                         {/* Section 5 — When to use what */}
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <AlertCircle className="text-brand w-8 h-8" /> 5. Summary: Which Should You Choose?
                             </h2>
                             <p>

@@ -1,13 +1,6 @@
-import {
-    Accordion,
-    AccordionContent,
-    AccordionItem,
-    AccordionTrigger,
-} from "@workspace/ui/components/accordion";
-
 export function StudentLoanCalculatorContent() {
     return (
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12 text-slate-700 dark:text-slate-300">
+        <div className="cq-content">
             <section className="space-y-6">
                 <h2 className="text-3xl font-bold text-slate-900 dark:text-white">
                     Master Your Student Loan Repayment
@@ -37,7 +30,7 @@ export function StudentLoanCalculatorContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+                <h2 className="cq-heading">
                     How Student Loan Interest Works
                 </h2>
                 <div className="prose dark:prose-invert max-w-none">
@@ -65,7 +58,7 @@ export function StudentLoanCalculatorContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+                <h2 className="cq-heading">
                     Strategies to Pay Off Loans Faster
                 </h2>
                 <div className="prose dark:prose-invert max-w-none">
@@ -110,7 +103,7 @@ export function StudentLoanCalculatorContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+                <h2 className="cq-heading">
                     Federal vs. Private Loans
                 </h2>
                 <div className="grid md:grid-cols-2 gap-8 prose dark:prose-invert max-w-none">
@@ -148,28 +141,28 @@ export function StudentLoanCalculatorContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+                <h2 className="cq-heading">
                     Frequently Asked Questions
                 </h2>
-                <Accordion type="single" collapsible className="w-full">
-                    <AccordionItem value="item-1">
-                        <AccordionTrigger>
+                <div className="content-faq w-full">
+                    <details className="content-faq-item">
+                        <summary className="content-faq-question">
                             How are student loan payments calculated?
-                        </AccordionTrigger>
-                        <AccordionContent>
+                        </summary>
+                        <div className="content-faq-answer">
                             Most student loans use a simple interest formula.
                             The monthly payment is calculated to ensure that all
                             interest accrued is paid, plus a portion of the
                             principal, so that the loan is fully paid off by the
                             end of the term (standard repayment is usually 10
                             years).
-                        </AccordionContent>
-                    </AccordionItem>
-                    <AccordionItem value="item-2">
-                        <AccordionTrigger>
+                        </div>
+                    </details>
+                    <details className="content-faq-item">
+                        <summary className="content-faq-question">
                             Will making extra payments save me money?
-                        </AccordionTrigger>
-                        <AccordionContent>
+                        </summary>
+                        <div className="content-faq-answer">
                             Yes, absolutely. Since interest accrues on the
                             outstanding principal balance, reducing that balance
                             faster means less interest accumulates. Every dollar
@@ -177,13 +170,13 @@ export function StudentLoanCalculatorContent() {
                             reducing the principal (after accrued interest is
                             covered), shortening your loan term and saving you
                             money.
-                        </AccordionContent>
-                    </AccordionItem>
-                    <AccordionItem value="item-3">
-                        <AccordionTrigger>
+                        </div>
+                    </details>
+                    <details className="content-faq-item">
+                        <summary className="content-faq-question">
                             Can I consolidate my student loans?
-                        </AccordionTrigger>
-                        <AccordionContent>
+                        </summary>
+                        <div className="content-faq-answer">
                             Yes. Federal loans can be consolidated into a Direct
                             Consolidation Loan, which combines multiple loans
                             into one payment with a weighted average interest
@@ -191,35 +184,35 @@ export function StudentLoanCalculatorContent() {
                             loan with a single interest rate. Refinancing
                             (private) is different from consolidation (federal)
                             and is based on creditworthiness.
-                        </AccordionContent>
-                    </AccordionItem>
-                    <AccordionItem value="item-4">
-                        <AccordionTrigger>
+                        </div>
+                    </details>
+                    <details className="content-faq-item">
+                        <summary className="content-faq-question">
                             What happens if I miss a payment?
-                        </AccordionTrigger>
-                        <AccordionContent>
+                        </summary>
+                        <div className="content-faq-answer">
                             Missing a payment can result in late fees and
                             negative marks on your credit report (typically
                             after 90 days for federal loans, but sooner for
                             private loans). If you are struggling, contact your
                             servicer immediately to discuss deferment,
                             forbearance, or income-driven repayment options.
-                        </AccordionContent>
-                    </AccordionItem>
-                    <AccordionItem value="item-5">
-                        <AccordionTrigger>
+                        </div>
+                    </details>
+                    <details className="content-faq-item">
+                        <summary className="content-faq-question">
                             Does debt forgiveness apply to private loans?
-                        </AccordionTrigger>
-                        <AccordionContent>
+                        </summary>
+                        <div className="content-faq-answer">
                             Typically, no. Federal loan forgiveness programs
                             like PSLF or Teacher Loan Forgiveness apply only to
                             qualifying federal loans. Private lenders
                             technically can forgive debt, but it is extremely
                             rare and usually only happens in cases of severe
                             disability or death, varying by lender policy.
-                        </AccordionContent>
-                    </AccordionItem>
-                </Accordion>
+                        </div>
+                    </details>
+                </div>
             </section>
         </div>
     );

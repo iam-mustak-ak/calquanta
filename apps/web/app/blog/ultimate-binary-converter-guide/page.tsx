@@ -14,7 +14,7 @@ import {
     Lock,
     Network,
     Zap,
-} from "lucide-react";
+} from "@/components/content-icons";
 import { Metadata } from "next";
 import Link from "next/link";
 
@@ -64,7 +64,7 @@ export default function BinaryBlog() {
     };
 
     return (
-        <div className="bg-bg-light dark:bg-bg-dark text-slate-900 dark:text-slate-100 font-sans min-h-screen flex flex-col">
+        <div className="cq-page">
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -78,11 +78,11 @@ export default function BinaryBlog() {
                         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand/10 text-brand text-sm font-bold mb-6 uppercase tracking-wider">
                             <Binary className="w-4 h-4" /> Computer Science 101
                         </div>
-                        <h1 className="text-4xl md:text-5xl lg:text-7xl font-black text-slate-900 dark:text-white mb-8 leading-tight tracking-tighter text-balance">
+                        <h1 className="cq-article-title">
                             The Language of{" "}
                             <span className="text-brand">Silicon</span>
                         </h1>
-                        <p className="text-xl text-slate-600 dark:text-slate-400 max-w-3xl mx-auto leading-relaxed font-medium">
+                        <p className="cq-article-intro">
                             Everything you see on your screen—from
                             high-definition movies to complex AI—is ultimately
                             just a sequence of zeroes and ones.
@@ -125,7 +125,7 @@ export default function BinaryBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Cpu className="text-brand w-8 h-8" /> 1. Why
                                 Binary? The Physics of Computing
                             </h2>
@@ -168,7 +168,7 @@ export default function BinaryBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Calculator className="text-brand w-8 h-8" /> 2.
                                 Binary vs. Decimal: Base-2 Explained
                             </h2>
@@ -230,7 +230,7 @@ export default function BinaryBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Layers className="text-brand w-8 h-8" /> 3.
                                 Extended Families: Hexadecimal and Octal
                             </h2>
@@ -264,7 +264,7 @@ export default function BinaryBlog() {
                                     </p>
                                 </div>
 
-                                <div className="p-8 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-4xl">
+                                <div className="cq-panel">
                                     <h3 className="text-xl font-bold mb-4 flex items-center gap-2">
                                         <Zap className="text-amber-500" /> Octal
                                         (Base-8)
@@ -292,7 +292,7 @@ export default function BinaryBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Database className="text-brand w-8 h-8" /> 4.
                                 From Numbers to Text: ASCII and Unicode
                             </h2>
@@ -339,7 +339,7 @@ export default function BinaryBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Lock className="text-brand w-8 h-8" /> 5.
                                 Binary in Cryptography and Security
                             </h2>
@@ -376,7 +376,7 @@ export default function BinaryBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Globe className="text-brand w-8 h-8" /> 6.
                                 Binary and the Global Network
                             </h2>

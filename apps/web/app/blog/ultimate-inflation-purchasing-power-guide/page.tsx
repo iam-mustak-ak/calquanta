@@ -16,7 +16,7 @@ import {
     Skull,
     Target,
     TrendingUp,
-} from "lucide-react";
+} from "@/components/content-icons";
 import { Metadata } from "next";
 import Link from "next/link";
 
@@ -81,7 +81,7 @@ export default function InflationBlog() {
                             <Navigation2 className="w-4 h-4" /> Economic
                             Intelligence
                         </div>
-                        <h1 className="text-4xl md:text-5xl lg:text-7xl font-black text-slate-900 dark:text-white mb-8 leading-tight tracking-tighter text-balance">
+                        <h1 className="cq-article-title">
                             Mastering the{" "}
                             <span className="text-rose-500">
                                 Invisible Thief
@@ -133,7 +133,7 @@ export default function InflationBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Target className="text-rose-500 w-8 h-8" /> 1.
                                 The Anatomy of the CPI
                             </h2>
@@ -175,7 +175,7 @@ export default function InflationBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <History className="text-rose-500 w-8 h-8" /> 2.
                                 The Math of Time: Historical Context
                             </h2>
@@ -226,7 +226,7 @@ export default function InflationBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Scale className="text-rose-500 w-8 h-8" /> 3.
                                 Real vs. Nominal: The Investor&apos;s Dilemma
                             </h2>
@@ -268,7 +268,7 @@ export default function InflationBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <ShieldCheck className="text-rose-500 w-8 h-8" />{" "}
                                 4. How to Outrun the Thief: Strategies
                             </h2>
@@ -279,7 +279,7 @@ export default function InflationBlog() {
                                 managers:
                             </p>
                             <div className="grid md:grid-cols-2 gap-8 my-10">
-                                <div className="p-8 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-4xl">
+                                <div className="cq-panel">
                                     <h4 className="font-bold mb-4 flex items-center gap-2">
                                         <TrendingUp className="text-emerald-500" />{" "}
                                         Equities (Stocks)
@@ -292,7 +292,7 @@ export default function InflationBlog() {
                                         inflation.
                                     </p>
                                 </div>
-                                <div className="p-8 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-4xl">
+                                <div className="cq-panel">
                                     <h4 className="font-bold mb-4 flex items-center gap-2">
                                         <Coins className="text-amber-500" />{" "}
                                         Real Assets
@@ -303,7 +303,7 @@ export default function InflationBlog() {
                                         to rise as the currency devalues.
                                     </p>
                                 </div>
-                                <div className="p-8 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-4xl">
+                                <div className="cq-panel">
                                     <h4 className="font-bold mb-4 flex items-center gap-2">
                                         <Lock className="text-blue-500" /> TIPS
                                         & I-Bonds
@@ -315,7 +315,7 @@ export default function InflationBlog() {
                                         guaranteeing your purchasing power.
                                     </p>
                                 </div>
-                                <div className="p-8 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-4xl">
+                                <div className="cq-panel">
                                     <h4 className="font-bold mb-4 flex items-center gap-2">
                                         <Skull className="text-rose-500" /> Cash
                                         (The Trap)
@@ -336,7 +336,7 @@ export default function InflationBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Skull className="text-rose-500 w-8 h-8" /> 5.
                                 The Polar Ends: Hyperinflation & Deflation
                             </h2>

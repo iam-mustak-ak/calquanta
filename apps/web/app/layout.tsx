@@ -3,6 +3,7 @@ import { Geist, Geist_Mono, Manrope } from "next/font/google";
 
 import { Providers } from "@/components/providers";
 import "@workspace/ui/globals.css";
+import "./content.css";
 
 const fontSans = Geist({
     subsets: ["latin"],

@@ -11,7 +11,7 @@ import {
     TrendingUp,
     Users,
     Utensils,
-} from "lucide-react";
+} from "@/components/content-icons";
 import { Metadata } from "next";
 import Link from "next/link";
 
@@ -61,7 +61,7 @@ export default function TipCalculatorBlog() {
     };
 
     return (
-        <div className="bg-bg-light dark:bg-bg-dark text-slate-900 dark:text-slate-100 font-sans min-h-screen flex flex-col">
+        <div className="cq-page">
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -80,7 +80,7 @@ export default function TipCalculatorBlog() {
                             The Art of the{" "}
                             <span className="text-amber-500">Perfect Tip</span>
                         </h1>
-                        <p className="text-xl text-slate-600 dark:text-slate-400 max-w-3xl mx-auto leading-relaxed font-medium">
+                        <p className="cq-article-intro">
                             Tipping is more than a percentage — it&apos;s an
                             economic pillar for millions of service workers.
                             Here&apos;s everything you need to tip confidently
@@ -104,7 +104,7 @@ export default function TipCalculatorBlog() {
                                 split the bill with six friends? Our{" "}
                                 <Link
                                     href="/tools/tip-calculator"
-                                    className="text-brand font-bold hover:underline"
+                                    className="cq-text-link"
                                 >
                                     Tip Calculator
                                 </Link>{" "}
@@ -116,7 +116,7 @@ export default function TipCalculatorBlog() {
 
                         {/* Section 1 */}
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <DollarSign className="text-amber-500 w-8 h-8" />{" "}
                                 1. The Economics Behind Tipping
                             </h2>
@@ -188,7 +188,7 @@ export default function TipCalculatorBlog() {
                                     Use our{" "}
                                     <Link
                                         href="/tools/tip-calculator"
-                                        className="text-brand font-bold hover:underline"
+                                        className="cq-text-link"
                                     >
                                         Tip Calculator
                                     </Link>{" "}
@@ -199,7 +199,7 @@ export default function TipCalculatorBlog() {
 
                         {/* Section 2 — Tipping guide by sector */}
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Receipt className="text-amber-500 w-8 h-8" />{" "}
                                 2. Tipping Rates by Service Industry
                             </h2>
@@ -302,7 +302,7 @@ export default function TipCalculatorBlog() {
 
                         {/* Section 3 — Splitting bills */}
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Users className="text-amber-500 w-8 h-8" /> 3.
                                 The Fair Way to Split the Bill
                             </h2>
@@ -338,7 +338,7 @@ export default function TipCalculatorBlog() {
                                 Our{" "}
                                 <Link
                                     href="/tools/tip-calculator"
-                                    className="text-brand font-bold hover:underline"
+                                    className="cq-text-link"
                                 >
                                     Tip & Bill Splitter
                                 </Link>{" "}
@@ -350,7 +350,7 @@ export default function TipCalculatorBlog() {
                                 tracking your overall spending using our{" "}
                                 <Link
                                     href="/tools/emergency-fund-calculator"
-                                    className="text-brand font-bold hover:underline"
+                                    className="cq-text-link"
                                 >
                                     Emergency Fund Calculator
                                 </Link>
@@ -360,7 +360,7 @@ export default function TipCalculatorBlog() {
 
                         {/* Section 4 — Psychology */}
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Heart className="text-amber-500 w-8 h-8" /> 4.
                                 The Psychology of Generosity
                             </h2>
@@ -390,7 +390,7 @@ export default function TipCalculatorBlog() {
                                 budget alongside a robust{" "}
                                 <Link
                                     href="/tools/inflation-calculator"
-                                    className="text-brand font-bold hover:underline"
+                                    className="cq-text-link"
                                 >
                                     inflation-aware savings plan
                                 </Link>
@@ -400,7 +400,7 @@ export default function TipCalculatorBlog() {
 
                         {/* Section 5 — Tips for tip avoiders */}
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Calculator className="text-amber-500 w-8 h-8" />{" "}
                                 5. Quick Mental Math Shortcuts
                             </h2>
@@ -499,14 +499,14 @@ export default function TipCalculatorBlog() {
                                 explore the{" "}
                                 <Link
                                     href="/blog"
-                                    className="text-brand font-bold hover:underline"
+                                    className="cq-text-link"
                                 >
                                     CalQuanta Blog
                                 </Link>{" "}
                                 or try our full suite of{" "}
                                 <Link
                                     href="/tools"
-                                    className="text-brand font-bold hover:underline"
+                                    className="cq-text-link"
                                 >
                                     financial calculators
                                 </Link>

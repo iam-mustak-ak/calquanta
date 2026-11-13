@@ -1,13 +1,6 @@
-import {
-    Accordion,
-    AccordionContent,
-    AccordionItem,
-    AccordionTrigger,
-} from "@workspace/ui/components/accordion";
-
 export function BandwidthCalculatorContent() {
     return (
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12 text-slate-700 dark:text-slate-300">
+        <div className="cq-content">
             <section className="space-y-6">
                 <h2 className="text-3xl font-bold text-slate-900 dark:text-white">
                     Understanding Internet Speed & Bandwidth
@@ -35,7 +28,7 @@ export function BandwidthCalculatorContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+                <h2 className="cq-heading">
                     Bits vs. Bytes: The Common Confusion
                 </h2>
                 <div className="prose dark:prose-invert max-w-none">
@@ -63,7 +56,7 @@ export function BandwidthCalculatorContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+                <h2 className="cq-heading">
                     Common Internet Speeds
                 </h2>
                 <div className="grid md:grid-cols-3 gap-6">
@@ -99,58 +92,58 @@ export function BandwidthCalculatorContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+                <h2 className="cq-heading">
                     Frequently Asked Questions
                 </h2>
-                <Accordion type="single" collapsible className="w-full">
-                    <AccordionItem value="item-1">
-                        <AccordionTrigger>
+                <div className="content-faq w-full">
+                    <details className="content-faq-item">
+                        <summary className="content-faq-question">
                             Why is my download speed slower than advertised?
-                        </AccordionTrigger>
-                        <AccordionContent>
+                        </summary>
+                        <div className="content-faq-answer">
                             Several factors affect speed: Wi-Fi signal strength,
                             network congestion (peak hours), router capability,
                             and the server you are downloading from. Just
                             because you have a 1 Gbps connection doesn&apos;t
                             mean the server can send data that fast.
-                        </AccordionContent>
-                    </AccordionItem>
-                    <AccordionItem value="item-2">
-                        <AccordionTrigger>
+                        </div>
+                    </details>
+                    <details className="content-faq-item">
+                        <summary className="content-faq-question">
                             What is a good speed for gaming?
-                        </AccordionTrigger>
-                        <AccordionContent>
+                        </summary>
+                        <div className="content-faq-answer">
                             For online gaming, latency (ping) is more important
                             than raw download speed. A connection of 15-20 Mbps
                             is usually sufficient for gaming itself, but higher
                             speeds help if others are using the network
                             simultaneously. Aim for a ping under 50ms.
-                        </AccordionContent>
-                    </AccordionItem>
-                    <AccordionItem value="item-3">
-                        <AccordionTrigger>
+                        </div>
+                    </details>
+                    <details className="content-faq-item">
+                        <summary className="content-faq-question">
                             Is Mbps the same as MBps?
-                        </AccordionTrigger>
-                        <AccordionContent>
+                        </summary>
+                        <div className="content-faq-answer">
                             No! The capitalization matters. **Mbps** stands for
                             Megabits per second (internet speed), while **MBps**
                             stands for Megabytes per second (file transfer
                             rate). There are 8 bits in a byte, so 8 Mbps = 1
                             MBps.
-                        </AccordionContent>
-                    </AccordionItem>
-                    <AccordionItem value="item-4">
-                        <AccordionTrigger>
+                        </div>
+                    </details>
+                    <details className="content-faq-item">
+                        <summary className="content-faq-question">
                             How much data does 4K streaming use?
-                        </AccordionTrigger>
-                        <AccordionContent>
+                        </summary>
+                        <div className="content-faq-answer">
                             Streaming 4K (UHD) video on platforms like Netflix
                             or YouTube typically consumes about 7 GB to 10 GB of
                             data per hour. You need a stable connection of at
                             least 25 Mbps for smooth playback.
-                        </AccordionContent>
-                    </AccordionItem>
-                </Accordion>
+                        </div>
+                    </details>
+                </div>
             </section>
         </div>
     );

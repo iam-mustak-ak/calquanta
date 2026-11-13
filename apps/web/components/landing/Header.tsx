@@ -1,4 +1,4 @@
-import { Calculator } from "lucide-react";
+import { Calculator } from "@/components/content-icons";
 import Link from "next/link";
 
 export function Header() {

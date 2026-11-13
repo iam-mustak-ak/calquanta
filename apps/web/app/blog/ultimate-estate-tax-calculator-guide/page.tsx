@@ -16,7 +16,7 @@ import {
     ShieldCheck,
     Target,
     Zap,
-} from "lucide-react";
+} from "@/components/content-icons";
 import { Metadata } from "next";
 import Link from "next/link";
 
@@ -66,7 +66,7 @@ export default function EstateTaxBlog() {
     };
 
     return (
-        <div className="bg-bg-light dark:bg-bg-dark text-slate-900 dark:text-slate-100 font-sans min-h-screen flex flex-col">
+        <div className="cq-page">
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -80,13 +80,13 @@ export default function EstateTaxBlog() {
                         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400 text-sm font-bold mb-6 uppercase tracking-wider">
                             <Award className="w-4 h-4" /> Legacy Preservation
                         </div>
-                        <h1 className="text-4xl md:text-5xl lg:text-7xl font-black text-slate-900 dark:text-white mb-8 leading-tight tracking-tighter text-balance">
+                        <h1 className="cq-article-title">
                             The Math of{" "}
                             <span className="text-amber-500">
                                 Generational Wealth
                             </span>
                         </h1>
-                        <p className="text-xl text-slate-600 dark:text-slate-400 max-w-3xl mx-auto leading-relaxed font-medium">
+                        <p className="cq-article-intro">
                             Your life&apos;s work is more than just a balance
                             sheet. It is a legacy. Learn the mathematical
                             strategies used to protect your estate from the 40%
@@ -133,7 +133,7 @@ export default function EstateTaxBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Library className="text-amber-500 w-8 h-8" />{" "}
                                 1. The Gross Estate: Beyond the Bank Balance
                             </h2>
@@ -146,7 +146,7 @@ export default function EstateTaxBlog() {
                             </p>
 
                             <div className="grid md:grid-cols-2 gap-6 my-10">
-                                <div className="p-8 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-4xl">
+                                <div className="cq-panel">
                                     <h4 className="font-bold mb-4 flex items-center gap-2">
                                         <GanttChartSquare className="text-amber-500" />{" "}
                                         Hard Assets
@@ -169,7 +169,7 @@ export default function EstateTaxBlog() {
                                         </li>
                                     </ul>
                                 </div>
-                                <div className="p-8 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-4xl">
+                                <div className="cq-panel">
                                     <h4 className="font-bold mb-4 flex items-center gap-2">
                                         <Coins className="text-blue-500" />{" "}
                                         Financial Interests
@@ -203,7 +203,7 @@ export default function EstateTaxBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Anchor className="text-amber-500 w-8 h-8" /> 2.
                                 The Exemption Wall: Why 99% Pay $0
                             </h2>
@@ -249,7 +249,7 @@ export default function EstateTaxBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Heart className="text-amber-500 w-8 h-8" /> 3.
                                 The Unlimited Marital Deduction
                             </h2>
@@ -273,7 +273,7 @@ export default function EstateTaxBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <ShieldCheck className="text-amber-500 w-8 h-8" />{" "}
                                 4. Strategy: Chipping Away at the Estate
                             </h2>
@@ -285,7 +285,7 @@ export default function EstateTaxBlog() {
                                 tax later.
                             </p>
                             <div className="grid md:grid-cols-2 gap-8 my-10">
-                                <div className="p-8 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-4xl">
+                                <div className="cq-panel">
                                     <h4 className="font-bold mb-2 flex items-center gap-2">
                                         <Zap className="text-amber-500" />{" "}
                                         Annual Gifting
@@ -300,7 +300,7 @@ export default function EstateTaxBlog() {
                                         estate over a decade.
                                     </p>
                                 </div>
-                                <div className="p-8 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-4xl">
+                                <div className="cq-panel">
                                     <h4 className="font-bold mb-2 flex items-center gap-2">
                                         <Target className="text-blue-500" />{" "}
                                         Direct Education/Medical
@@ -319,7 +319,7 @@ export default function EstateTaxBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Info className="text-amber-500 w-8 h-8" /> 5.
                                 The &quot;State Tax Tripwire&quot;
                             </h2>

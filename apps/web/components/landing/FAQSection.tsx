@@ -1,8 +1,3 @@
-"use client";
-
-import { ChevronDown, ChevronUp } from "lucide-react";
-import { useState } from "react";
-
 export function FAQSection() {
     const faqs = [
         {
@@ -26,55 +21,17 @@ export function FAQSection() {
             answer: "No account is required. You can start using any tool immediately. We designed CalQuanta to be a quick and hassle-free resource for your financial needs.",
         },
     ];
-
-    const [openIndex, setOpenIndex] = useState<number | null>(null);
-
-    const toggleAccordion = (index: number) => {
-        setOpenIndex(openIndex === index ? null : index);
-    };
-
     return (
         <section className="py-24 px-6 bg-white dark:bg-bg-dark">
             <div className="max-w-3xl mx-auto">
-                <div className="text-center mb-16">
-                    <h2 className="text-3xl md:text-4xl font-black text-[#0d141b] dark:text-white mb-4">
-                        Frequently Asked Questions
-                    </h2>
-                    <p className="text-[#4c739a] dark:text-slate-400">
-                        Common questions about our financial tools and planning
-                        resources.
-                    </p>
-                </div>
-
-                <div className="space-y-4">
-                    {faqs.map((faq, index) => (
-                        <div
-                            key={index}
-                            className="border-b border-[#e7edf3] dark:border-white/10"
-                        >
-                            <button
-                                onClick={() => toggleAccordion(index)}
-                                className="w-full flex justify-between items-center py-4 text-left font-semibold text-lg text-[#0d141b] dark:text-gray-100 hover:text-brand transition-colors focus:outline-none"
-                            >
-                                <span>{faq.question}</span>
-                                {openIndex === index ? (
-                                    <ChevronUp className="w-5 h-5 text-brand" />
-                                ) : (
-                                    <ChevronDown className="w-5 h-5 text-gray-400" />
-                                )}
-                            </button>
-                            <div
-                                className={`overflow-hidden transition-all duration-300 ease-in-out ${
-                                    openIndex === index
-                                        ? "max-h-96 opacity-100 pb-4"
-                                        : "max-h-0 opacity-0"
-                                }`}
-                            >
-                                <p className="text-[#4c739a] dark:text-slate-400 leading-relaxed">
-                                    {faq.answer}
-                                </p>
-                            </div>
-                        </div>
+                <h2 className="text-3xl md:text-4xl font-black mb-6">Frequently Asked Questions</h2>
+                <p className="mb-8 text-slate-600 dark:text-slate-400">Answers about using our calculators and interpreting their estimates.</p>
+                <div className="content-faq">
+                    {faqs.map((faq) => (
+                        <details key={faq.question} className="content-faq-item">
+                            <summary className="content-faq-question">{faq.question}</summary>
+                            <p className="content-faq-answer text-slate-600 dark:text-slate-400">{faq.answer}</p>
+                        </details>
                     ))}
                 </div>
             </div>

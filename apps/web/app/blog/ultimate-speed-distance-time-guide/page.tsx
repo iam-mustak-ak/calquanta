@@ -16,7 +16,7 @@ import {
     Ship,
     Timer,
     Zap,
-} from "lucide-react";
+} from "@/components/content-icons";
 import { Metadata } from "next";
 import Link from "next/link";
 
@@ -80,7 +80,7 @@ export default function SpeedBlog() {
                         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400 text-sm font-bold mb-6 uppercase tracking-wider">
                             <Zap className="w-4 h-4" /> Kinematics Lab
                         </div>
-                        <h1 className="text-4xl md:text-5xl lg:text-7xl font-black text-slate-900 dark:text-white mb-8 leading-tight tracking-tighter text-balance">
+                        <h1 className="cq-article-title">
                             The Physics of{" "}
                             <span className="text-amber-500">Momentum</span>
                         </h1>
@@ -129,7 +129,7 @@ export default function SpeedBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Route className="text-amber-500 w-8 h-8" /> 1.
                                 The Kinematic Trinity
                             </h2>
@@ -186,7 +186,7 @@ export default function SpeedBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Activity className="text-amber-500 w-8 h-8" />{" "}
                                 2. Average vs. Instantaneous Speed
                             </h2>
@@ -240,7 +240,7 @@ export default function SpeedBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Scale className="text-amber-500 w-8 h-8" /> 3.
                                 The Unit Conversion Maze
                             </h2>
@@ -251,7 +251,7 @@ export default function SpeedBlog() {
                                 measurement.
                             </p>
                             <div className="grid md:grid-cols-2 gap-8 my-10">
-                                <div className="p-8 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-4xl">
+                                <div className="cq-panel">
                                     <h4 className="font-black mb-4 flex items-center gap-2">
                                         <Car className="text-blue-500 shrink-0" />{" "}
                                         Automotive (MPH / KMH)
@@ -266,7 +266,7 @@ export default function SpeedBlog() {
                                         100 KM/H ≈ 62.1 MPH
                                     </div>
                                 </div>
-                                <div className="p-8 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-4xl">
+                                <div className="cq-panel">
                                     <h4 className="font-black mb-4 flex items-center gap-2">
                                         <Ship className="text-emerald-500 shrink-0" />{" "}
                                         Maritime & Aviation (Knots)
@@ -285,7 +285,7 @@ export default function SpeedBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Plane className="text-amber-500 w-8 h-8" /> 4.
                                 Extreme Kinematics: Mach & Light
                             </h2>

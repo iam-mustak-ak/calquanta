@@ -5,7 +5,7 @@ import {
     calculateStockProfit,
     StockProfitInput,
 } from "@workspace/financial-engines";
-import { ArrowLeft, Ban, TrendingDown, TrendingUp } from "lucide-react";
+import { ArrowLeft, Ban, TrendingDown, TrendingUp } from "@/components/content-icons";
 import Link from "next/link";
 import { useId, useMemo, useState } from "react";
 import {

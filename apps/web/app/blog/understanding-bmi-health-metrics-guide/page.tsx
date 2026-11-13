@@ -14,7 +14,7 @@ import {
     Stethoscope,
     Target,
     Users,
-} from "lucide-react";
+} from "@/components/content-icons";
 import { Metadata } from "next";
 import Link from "next/link";
 
@@ -64,7 +64,7 @@ export default function BmiBlog() {
     };
 
     return (
-        <div className="bg-bg-light dark:bg-bg-dark text-slate-900 dark:text-slate-100 font-sans min-h-screen flex flex-col">
+        <div className="cq-page">
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -79,12 +79,12 @@ export default function BmiBlog() {
                             <Activity className="w-4 h-4" /> Health &
                             Performance
                         </div>
-                        <h1 className="text-4xl md:text-5xl lg:text-7xl font-black text-slate-900 dark:text-white mb-8 leading-tight tracking-tighter text-balance">
+                        <h1 className="cq-article-title">
                             Beyond the{" "}
                             <span className="text-emerald-500">Scale</span>: The
                             BMI Guide
                         </h1>
-                        <p className="text-xl text-slate-600 dark:text-slate-400 max-w-3xl mx-auto leading-relaxed font-medium">
+                        <p className="cq-article-intro">
                             Is your weight healthy? Discover how Body Mass Index
                             works, why it matters, and when you should look at
                             other metrics for a complete health picture.
@@ -130,7 +130,7 @@ export default function BmiBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Scale className="text-emerald-500 w-8 h-8" />{" "}
                                 1. What Exactly is BMI?
                             </h2>
@@ -170,7 +170,7 @@ export default function BmiBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <LineChart className="text-emerald-500 w-8 h-8" />{" "}
                                 2. Decoding the Categories
                             </h2>
@@ -230,7 +230,7 @@ export default function BmiBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Info className="text-emerald-500 w-8 h-8" /> 3.
                                 The &quot;Muscle&quot; Problem: BMI Limitations
                             </h2>
@@ -285,7 +285,7 @@ export default function BmiBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8 font-sans">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Stethoscope className="text-emerald-500 w-8 h-8" />{" "}
                                 4. Health Risks of a High BMI
                             </h2>
@@ -336,7 +336,7 @@ export default function BmiBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Target className="text-emerald-500 w-8 h-8" />{" "}
                                 5. Strategies to Improve Your BMI
                             </h2>

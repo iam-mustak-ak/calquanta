@@ -15,7 +15,7 @@ import {
     Sliders,
     Sparkles,
     Trash2,
-} from "lucide-react";
+} from "@/components/content-icons";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 

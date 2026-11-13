@@ -1,6 +1,6 @@
 "use client";
 
-import { Activity, BookOpen, Calculator, Move } from "lucide-react";
+import { Activity, BookOpen, Calculator, Move } from "@/components/content-icons";
 
 export function VelocityCalculatorContent() {
     return (

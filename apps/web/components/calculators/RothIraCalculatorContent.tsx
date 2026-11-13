@@ -1,14 +1,8 @@
-import {
-    Accordion,
-    AccordionContent,
-    AccordionItem,
-    AccordionTrigger,
-} from "@workspace/ui/components/accordion";
-import { History, Info, Landmark, Lightbulb, ShieldCheck } from "lucide-react";
+import { History, Info, Landmark, Lightbulb, ShieldCheck } from "@/components/content-icons";
 
 export function RothIraCalculatorContent() {
     return (
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12 text-slate-700 dark:text-slate-300">
+        <div className="cq-content">
             <section className="space-y-6">
                 <h2 className="text-3xl font-black text-slate-900 dark:text-white tracking-tight">
                     What is a Roth IRA?
@@ -151,41 +145,41 @@ export function RothIraCalculatorContent() {
                 <h2 className="text-2xl font-black text-slate-900 dark:text-white">
                     Frequently Asked Questions
                 </h2>
-                <Accordion type="single" collapsible className="w-full">
-                    <AccordionItem value="item-1">
-                        <AccordionTrigger className="text-left py-4 hover:no-underline font-bold">
+                <div className="content-faq w-full">
+                    <details className="content-faq-item">
+                        <summary className="content-faq-question text-left py-4 hover:no-underline font-bold">
                             Can I have both a Roth IRA and a 401(k)?
-                        </AccordionTrigger>
-                        <AccordionContent className="text-slate-500 leading-relaxed">
+                        </summary>
+                        <div className="content-faq-answer text-slate-500 leading-relaxed">
                             Yes! You can contribute to both an
                             employer-sponsored 401(k) and an individual Roth
                             IRA. However, your total IRA contributions
                             (Traditional + Roth combined) cannot exceed the
                             annual limit.
-                        </AccordionContent>
-                    </AccordionItem>
-                    <AccordionItem value="item-2">
-                        <AccordionTrigger className="text-left py-4 hover:no-underline font-bold">
+                        </div>
+                    </details>
+                    <details className="content-faq-item">
+                        <summary className="content-faq-question text-left py-4 hover:no-underline font-bold">
                             Is there an age limit to contribute?
-                        </AccordionTrigger>
-                        <AccordionContent className="text-slate-500 leading-relaxed">
+                        </summary>
+                        <div className="content-faq-answer text-slate-500 leading-relaxed">
                             No. As long as you (or your spouse if filing
                             jointly) have earned income, you can contribute to a
                             Roth IRA regardless of your age.
-                        </AccordionContent>
-                    </AccordionItem>
-                    <AccordionItem value="item-3">
-                        <AccordionTrigger className="text-left py-4 hover:no-underline font-bold">
+                        </div>
+                    </details>
+                    <details className="content-faq-item">
+                        <summary className="content-faq-question text-left py-4 hover:no-underline font-bold">
                             What counts as &quot;Earned Income&quot;?
-                        </AccordionTrigger>
-                        <AccordionContent className="text-slate-500 leading-relaxed">
+                        </summary>
+                        <div className="content-faq-answer text-slate-500 leading-relaxed">
                             Earned income includes wages, salaries, tips,
                             professional fees, and bonuses. It does not include
                             interest, dividends, Social Security benefits, or
                             pension income.
-                        </AccordionContent>
-                    </AccordionItem>
-                </Accordion>
+                        </div>
+                    </details>
+                </div>
             </section>
 
             <section className="bg-slate-900 rounded-4xl p-10 md:p-16 text-center text-white relative overflow-hidden group">

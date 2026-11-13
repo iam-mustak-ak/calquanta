@@ -18,7 +18,7 @@ import {
     ShieldCheck,
     Wallet,
     Zap,
-} from "lucide-react";
+} from "@/components/content-icons";
 import { Metadata } from "next";
 import Link from "next/link";
 
@@ -82,7 +82,7 @@ export default function MortgageBlog() {
                         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 text-blue-600 dark:text-blue-400 text-sm font-bold mb-6 uppercase tracking-wider">
                             <Home className="w-4 h-4" /> Real Estate Strategy
                         </div>
-                        <h1 className="text-4xl md:text-5xl lg:text-7xl font-black text-slate-900 dark:text-white mb-8 leading-tight tracking-tighter text-balance">
+                        <h1 className="cq-article-title">
                             The Math of{" "}
                             <span className="text-blue-500">Ownership</span>
                         </h1>
@@ -131,7 +131,7 @@ export default function MortgageBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Building2 className="text-blue-500 w-8 h-8" />{" "}
                                 1. The Anatomy of PITI
                             </h2>
@@ -192,7 +192,7 @@ export default function MortgageBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Calendar className="text-blue-500 w-8 h-8" />{" "}
                                 2. Amortization: The Math of Wealth
                             </h2>
@@ -251,7 +251,7 @@ export default function MortgageBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <ShieldCheck className="text-blue-500 w-8 h-8" />{" "}
                                 3. The Down Payment & PMI Trap
                             </h2>
@@ -295,7 +295,7 @@ export default function MortgageBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Scale className="text-blue-500 w-8 h-8" /> 4.
                                 15-Year vs. 30-Year: The Cost of Time
                             </h2>
@@ -304,7 +304,7 @@ export default function MortgageBlog() {
                                 decision you will make in home finance.
                             </p>
                             <div className="grid md:grid-cols-2 gap-8 my-10 font-sans">
-                                <div className="p-8 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-4xl">
+                                <div className="cq-panel">
                                     <h4 className="font-bold mb-4 flex items-center gap-2">
                                         <Zap className="text-emerald-500" /> The
                                         15-Year Term
@@ -325,7 +325,7 @@ export default function MortgageBlog() {
                                         </li>
                                     </ul>
                                 </div>
-                                <div className="p-8 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-4xl">
+                                <div className="cq-panel">
                                     <h4 className="font-bold mb-4 flex items-center gap-2">
                                         <PieChart className="text-blue-500" />{" "}
                                         The 30-Year Term
@@ -350,7 +350,7 @@ export default function MortgageBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8 border-t border-slate-200 dark:border-slate-800 pt-16">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Info className="text-blue-500 w-8 h-8" /> 5.
                                 The &quot;28% Rule&quot; of Affordability
                             </h2>

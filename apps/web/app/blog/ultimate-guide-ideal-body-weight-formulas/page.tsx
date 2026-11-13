@@ -10,7 +10,7 @@ import {
     CheckCircle,
     UserCheck,
     AlertTriangle,
-} from "lucide-react";
+} from "@/components/content-icons";
 import { Metadata } from "next";
 import Link from "next/link";
 
@@ -61,7 +61,7 @@ export default function IdealWeightGuideBlog() {
     };
 
     return (
-        <div className="bg-bg-light dark:bg-bg-dark text-slate-900 dark:text-slate-100 font-sans min-h-screen flex flex-col">
+        <div className="cq-page">
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -75,10 +75,10 @@ export default function IdealWeightGuideBlog() {
                         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-sm font-bold mb-6 uppercase tracking-wider">
                             <Scale className="w-4 h-4" /> Health & Weight
                         </div>
-                        <h1 className="text-4xl md:text-5xl lg:text-7xl font-black text-slate-900 dark:text-white mb-8 leading-tight tracking-tighter text-balance">
+                        <h1 className="cq-article-title">
                             The Ultimate Guide to <span className="text-emerald-500">Ideal Weight</span>
                         </h1>
-                        <p className="text-xl text-slate-600 dark:text-slate-400 max-w-3xl mx-auto leading-relaxed font-medium">
+                        <p className="cq-article-intro">
                             What is your ideal weight? Discover how physicians, dietitians, and sports scientists calculate ideal body weight using Devine, Robinson, Miller, and Hamwi equations, and learn how to adjust them for your body frame size.
                         </p>
                     </header>
@@ -105,7 +105,7 @@ export default function IdealWeightGuideBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Award className="text-emerald-500 w-8 h-8" />
                                 1. What is Ideal Body Weight (IBW)?
                             </h2>
@@ -135,7 +135,7 @@ export default function IdealWeightGuideBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Activity className="text-emerald-500 w-8 h-8" />
                                 2. The Four Core Medical Formulas
                             </h2>
@@ -187,7 +187,7 @@ export default function IdealWeightGuideBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <UserCheck className="text-emerald-500 w-8 h-8" />
                                 3. Why Body Frame Size Changes the Equations
                             </h2>
@@ -214,7 +214,7 @@ export default function IdealWeightGuideBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <AlertTriangle className="text-emerald-500 w-8 h-8" />
                                 4. Understanding the Limitations
                             </h2>
@@ -240,7 +240,7 @@ export default function IdealWeightGuideBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Info className="text-emerald-500 w-8 h-8" />
                                 5. How to Integrate IBW into Your Lifestyle
                             </h2>

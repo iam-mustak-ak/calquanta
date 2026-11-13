@@ -23,7 +23,7 @@ export default function BookmarksPage() {
     );
 
     return (
-        <div className="bg-bg-light dark:bg-bg-dark text-slate-900 dark:text-slate-100 font-sans min-h-screen flex flex-col">
+        <div className="cq-page">
             <Header />
             <main className="flex-1 max-w-7xl mx-auto px-6 py-12 w-full">
                 <header className="mb-12">

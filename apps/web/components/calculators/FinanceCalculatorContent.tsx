@@ -1,13 +1,6 @@
-import {
-    Accordion,
-    AccordionContent,
-    AccordionItem,
-    AccordionTrigger,
-} from "@workspace/ui/components/accordion";
-
 export function FinanceCalculatorContent() {
     return (
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12 text-slate-700 dark:text-slate-300">
+        <div className="cq-content">
             <section className="space-y-6">
                 <h2 className="text-3xl font-bold text-slate-900 dark:text-white">
                     Mastering the Time Value of Money (TVM)
@@ -33,7 +26,7 @@ export function FinanceCalculatorContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+                <h2 className="cq-heading">
                     Key Variables Explained
                 </h2>
                 <div className="grid md:grid-cols-2 gap-8 prose dark:prose-invert max-w-none">
@@ -84,7 +77,7 @@ export function FinanceCalculatorContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+                <h2 className="cq-heading">
                     Common Financial Problems Solved
                 </h2>
                 <div className="prose dark:prose-invert max-w-none">
@@ -114,15 +107,15 @@ export function FinanceCalculatorContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+                <h2 className="cq-heading">
                     Frequently Asked Questions
                 </h2>
-                <Accordion type="single" collapsible className="w-full">
-                    <AccordionItem value="item-1">
-                        <AccordionTrigger>
+                <div className="content-faq w-full">
+                    <details className="content-faq-item">
+                        <summary className="content-faq-question">
                             Why is my answer negative?
-                        </AccordionTrigger>
-                        <AccordionContent>
+                        </summary>
+                        <div className="content-faq-answer">
                             Financial calculators follow a &quot;cash flow sign
                             convention.&quot; Money flowing *in* to you (like a
                             loan you receive) is positive (+). Money flowing
@@ -130,33 +123,33 @@ export function FinanceCalculatorContent() {
                             is negative (-). If you solve for a payment, it will
                             usually be negative because it is money leaving your
                             pocket.
-                        </AccordionContent>
-                    </AccordionItem>
-                    <AccordionItem value="item-2">
-                        <AccordionTrigger>
+                        </div>
+                    </details>
+                    <details className="content-faq-item">
+                        <summary className="content-faq-question">
                             What is &quot;Begin&quot; vs &quot;End&quot; mode?
-                        </AccordionTrigger>
-                        <AccordionContent>
+                        </summary>
+                        <div className="content-faq-answer">
                             <strong>End Mode</strong> (most common) assumes
                             payments are made at the end of the period (e.g.,
                             mortgages, car loans). <strong>Begin Mode</strong>
                             assumes payments are made at the beginning (e.g.,
                             rent, tuition). This affects the interest
                             calculation slightly.
-                        </AccordionContent>
-                    </AccordionItem>
-                    <AccordionItem value="item-3">
-                        <AccordionTrigger>
+                        </div>
+                    </details>
+                    <details className="content-faq-item">
+                        <summary className="content-faq-question">
                             How do I calculate for inflation?
-                        </AccordionTrigger>
-                        <AccordionContent>
+                        </summary>
+                        <div className="content-faq-answer">
                             To account for inflation, you can use a
                             &quot;real&quot; interest rate instead of the
                             nominal rate. Real Rate &#8776; Nominal Rate -
                             Inflation Rate.
-                        </AccordionContent>
-                    </AccordionItem>
-                </Accordion>
+                        </div>
+                    </details>
+                </div>
             </section>
         </div>
     );

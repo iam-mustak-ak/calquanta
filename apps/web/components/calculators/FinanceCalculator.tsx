@@ -8,7 +8,7 @@ import {
     calculatePV,
     PaymentMode,
 } from "@workspace/financial-engines";
-import { ArrowLeft, Calculator, RotateCcw } from "lucide-react";
+import { ArrowLeft, Calculator, RotateCcw } from "@/components/content-icons";
 import Link from "next/link";
 import { useId, useMemo, useState } from "react";
 

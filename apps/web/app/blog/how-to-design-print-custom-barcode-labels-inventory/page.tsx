@@ -10,7 +10,7 @@ import {
     Printer,
     Sliders,
     Sparkles,
-} from "lucide-react";
+} from "@/components/content-icons";
 import { Metadata } from "next";
 import Link from "next/link";
 
@@ -57,7 +57,7 @@ export default function DesignPrintBarcodeBlog() {
     };
 
     return (
-        <div className="bg-bg-light dark:bg-bg-dark text-slate-900 dark:text-slate-100 font-sans min-h-screen flex flex-col">
+        <div className="cq-page">
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -74,7 +74,7 @@ export default function DesignPrintBarcodeBlog() {
                         <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-slate-900 dark:text-white mb-8 leading-tight tracking-tighter text-balance">
                             How to Design & Print <span className="text-brand">Custom Barcode Labels</span>
                         </h1>
-                        <p className="text-xl text-slate-600 dark:text-slate-400 max-w-3xl mx-auto leading-relaxed font-medium">
+                        <p className="cq-article-intro">
                             A step-by-step tutorial on generating high-fidelity product tags with custom pricing, brand headers, and metadata, optimized for thermal print layouts.
                         </p>
                     </header>
@@ -89,7 +89,7 @@ export default function DesignPrintBarcodeBlog() {
                                 If you are managing inventory for an e-commerce brand, a physical retail storefront, or a warehouse facility, you need barcode labels that are both highly legible and informative. Simply generating a raw barcode graphic is rarely enough. A proper label contains context: the product name, SKU, retail price, manufacturer brand, and crucial custom tags like batch number or bin location.
                             </p>
                             <p>
-                                Historically, creating these required expensive database systems and desktop print drivers. Now, you can use our free browser-based <Link href="/tools/barcode-generator" className="text-brand font-bold hover:underline">Barcode Generator</Link> to design custom labels and print them directly to your sheets or roll printers. Let&apos;s walk through the design steps.
+                                Historically, creating these required expensive database systems and desktop print drivers. Now, you can use our free browser-based <Link href="/tools/barcode-generator" className="cq-text-link">Barcode Generator</Link> to design custom labels and print them directly to your sheets or roll printers. Let&apos;s walk through the design steps.
                             </p>
                         </section>
 
@@ -162,7 +162,7 @@ export default function DesignPrintBarcodeBlog() {
 
                         {/* Inventory Manager */}
                         <section className="space-y-4">
-                            <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+                            <h2 className="cq-heading">
                                 Managing Your Saved Label Database
                             </h2>
                             <p>

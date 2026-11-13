@@ -8,7 +8,7 @@ import {
     Briefcase,
     Calendar,
     TrendingUp,
-} from "lucide-react";
+} from "@/components/content-icons";
 import { Metadata } from "next";
 import Link from "next/link";
 
@@ -54,7 +54,7 @@ export default function BlogPost() {
     };
 
     return (
-        <div className="bg-bg-light dark:bg-bg-dark text-slate-900 dark:text-slate-100 font-sans min-h-screen flex flex-col">
+        <div className="cq-page">
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -144,7 +144,7 @@ export default function BlogPost() {
                             thanks to{" "}
                             <Link
                                 href="/tools/compound-interest-calculator"
-                                className="text-brand font-bold hover:underline"
+                                className="cq-text-link"
                             >
                                 compound interest
                             </Link>
@@ -205,7 +205,7 @@ export default function BlogPost() {
                             Use our{" "}
                             <Link
                                 href="/tools/salary-calculator"
-                                className="text-brand font-bold hover:underline"
+                                className="cq-text-link"
                             >
                                 Salary Calculator
                             </Link>{" "}
@@ -278,7 +278,7 @@ export default function BlogPost() {
                                 Paying off high-interest debt (check our{" "}
                                 <Link
                                     href="/tools/student-loan-repayment-calculator"
-                                    className="text-brand font-bold hover:underline"
+                                    className="cq-text-link"
                                 >
                                     Student Loan Repayment Calculator
                                 </Link>
@@ -288,7 +288,7 @@ export default function BlogPost() {
                                 Building an emergency fund (
                                 <Link
                                     href="/tools/emergency-fund-calculator"
-                                    className="text-brand font-bold hover:underline"
+                                    className="cq-text-link"
                                 >
                                     calculator here
                                 </Link>

@@ -12,7 +12,7 @@ import {
     Target,
     TrendingDown,
     Zap,
-} from "lucide-react";
+} from "@/components/content-icons";
 import { Metadata } from "next";
 import Link from "next/link";
 
@@ -62,7 +62,7 @@ export default function BodyFatBlog() {
     };
 
     return (
-        <div className="bg-bg-light dark:bg-bg-dark text-slate-900 dark:text-slate-100 font-sans min-h-screen flex flex-col">
+        <div className="cq-page">
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -77,11 +77,11 @@ export default function BodyFatBlog() {
                             <Dumbbell className="w-4 h-4" /> Physique
                             Transformation
                         </div>
-                        <h1 className="text-4xl md:text-5xl lg:text-7xl font-black text-slate-900 dark:text-white mb-8 leading-tight tracking-tighter text-balance">
+                        <h1 className="cq-article-title">
                             Master Your{" "}
                             <span className="text-orange-500">Composition</span>
                         </h1>
-                        <p className="text-xl text-slate-600 dark:text-slate-400 max-w-3xl mx-auto leading-relaxed font-medium">
+                        <p className="cq-article-intro">
                             The scale tells you your gravity, not your health.
                             Learn why body fat percentage is the &quot;Holy
                             Grail&quot; of fitness metrics and how to calculate
@@ -127,7 +127,7 @@ export default function BodyFatBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Zap className="text-orange-500 w-8 h-8" /> 1.
                                 BMI vs. Body Fat: The Great Debate
                             </h2>
@@ -176,7 +176,7 @@ export default function BodyFatBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Ruler className="text-orange-500 w-8 h-8" /> 2.
                                 The Science of the U.S. Navy Method
                             </h2>
@@ -228,7 +228,7 @@ export default function BodyFatBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Target className="text-orange-500 w-8 h-8" />{" "}
                                 3. What is Your &quot;Ideal&quot; Range?
                             </h2>
@@ -323,7 +323,7 @@ export default function BodyFatBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Flame className="text-orange-500 w-8 h-8" /> 4.
                                 The Magic of Lean Body Mass
                             </h2>
@@ -355,7 +355,7 @@ export default function BodyFatBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <TrendingDown className="text-orange-500 w-8 h-8" />{" "}
                                 5. The &quot;Skinny Fat&quot; Trap
                             </h2>
@@ -384,7 +384,7 @@ export default function BodyFatBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Activity className="text-orange-500 w-8 h-8" />{" "}
                                 6. How to Lower Body Fat (Body Recomposition)
                             </h2>

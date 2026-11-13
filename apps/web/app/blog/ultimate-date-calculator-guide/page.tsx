@@ -10,7 +10,7 @@ import {
     History,
     Network,
     Target,
-} from "lucide-react";
+} from "@/components/content-icons";
 import { Metadata } from "next";
 import Link from "next/link";
 
@@ -73,7 +73,7 @@ export default function DateCalculatorBlog() {
                             <CalendarDays className="w-4 h-4" /> Temporal
                             Mechanics
                         </div>
-                        <h1 className="text-4xl md:text-5xl lg:text-7xl font-black text-slate-900 dark:text-white mb-8 leading-tight tracking-tighter text-balance">
+                        <h1 className="cq-article-title">
                             The Architecture of{" "}
                             <span className="text-blue-500">Calendar Math</span>
                         </h1>
@@ -127,7 +127,7 @@ export default function DateCalculatorBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Network className="text-blue-500 w-8 h-8" /> 1.
                                 The Gregorian Chaos Engine
                             </h2>
@@ -201,7 +201,7 @@ export default function DateCalculatorBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <Target className="text-blue-500 w-8 h-8" /> 2.
                                 The Month-End Clipping Paradox
                             </h2>
@@ -257,7 +257,7 @@ export default function DateCalculatorBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                            <h2 className="cq-section-heading">
                                 <History className="text-blue-500 w-8 h-8" /> 3.
                                 Subtracting Time: Reverse Engineering the Past
                             </h2>
@@ -299,7 +299,7 @@ export default function DateCalculatorBlog() {
                                 days. Using our{" "}
                                 <Link
                                     href="/tools/date-calculator"
-                                    className="text-brand font-bold hover:underline"
+                                    className="cq-text-link"
                                 >
                                     Date Calculator
                                 </Link>{" "}

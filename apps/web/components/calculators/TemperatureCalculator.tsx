@@ -11,7 +11,7 @@ import {
     RotateCcw,
     Thermometer,
     Zap,
-} from "lucide-react";
+} from "@/components/content-icons";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 

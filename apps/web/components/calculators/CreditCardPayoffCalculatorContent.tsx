@@ -1,14 +1,8 @@
-import {
-    Accordion,
-    AccordionContent,
-    AccordionItem,
-    AccordionTrigger,
-} from "@workspace/ui/components/accordion";
-import { CreditCard, ShieldCheck, TrendingDown, Zap } from "lucide-react";
+import { CreditCard, ShieldCheck, TrendingDown, Zap } from "@/components/content-icons";
 
 export function CreditCardPayoffCalculatorContent() {
     return (
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12 text-slate-700 dark:text-slate-300">
+        <div className="cq-content">
             <div className="space-y-16">
                 {/* Educational Content */}
                 <div className="prose prose-slate dark:prose-invert max-w-none">
@@ -81,40 +75,36 @@ export function CreditCardPayoffCalculatorContent() {
 
                 {/* FAQ Accordion */}
                 <div className="space-y-8">
-                    <h2 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                    <h2 className="cq-section-heading">
                         <Zap className="text-brand w-6 h-6" />
                         Frequently Asked Questions
                     </h2>
-                    <Accordion
-                        type="single"
-                        collapsible
-                        className="w-full space-y-4"
+                    <div
+                        className="content-faq w-full space-y-4"
                     >
-                        <AccordionItem
-                            value="item-1"
-                            className="border border-slate-200 dark:border-slate-800 rounded-3xl px-6 bg-white dark:bg-slate-900 overflow-hidden"
+                        <details
+                            className="content-faq-item border border-slate-200 dark:border-slate-800 rounded-3xl px-6 bg-white dark:bg-slate-900 overflow-hidden"
                         >
-                            <AccordionTrigger className="text-left font-bold text-lg hover:no-underline py-6">
+                            <summary className="content-faq-question text-left font-bold text-lg hover:no-underline py-6">
                                 What is APR and how is it calculated?
-                            </AccordionTrigger>
-                            <AccordionContent className="text-slate-600 dark:text-slate-400 pb-6 leading-relaxed">
+                            </summary>
+                            <div className="content-faq-answer text-slate-600 dark:text-slate-400 pb-6 leading-relaxed">
                                 APR stands for Annual Percentage Rate. However,
                                 credit card interest is typically calculated
                                 daily. Our calculator uses a monthly compounding
                                 model (APR / 12) to provide an accurate
                                 projection of your payoff timeline and interest
                                 costs.
-                            </AccordionContent>
-                        </AccordionItem>
+                            </div>
+                        </details>
 
-                        <AccordionItem
-                            value="item-2"
-                            className="border border-slate-200 dark:border-slate-800 rounded-3xl px-6 bg-white dark:bg-slate-900 overflow-hidden"
+                        <details
+                            className="content-faq-item border border-slate-200 dark:border-slate-800 rounded-3xl px-6 bg-white dark:bg-slate-900 overflow-hidden"
                         >
-                            <AccordionTrigger className="text-left font-bold text-lg hover:no-underline py-6">
+                            <summary className="content-faq-question text-left font-bold text-lg hover:no-underline py-6">
                                 How much can I save by paying extra?
-                            </AccordionTrigger>
-                            <AccordionContent className="text-slate-600 dark:text-slate-400 pb-6 leading-relaxed">
+                            </summary>
+                            <div className="content-faq-answer text-slate-600 dark:text-slate-400 pb-6 leading-relaxed">
                                 Even small extra payments can make a massive
                                 difference. Because of compounding interest, the
                                 interest you save at the beginning of your
@@ -122,17 +112,16 @@ export function CreditCardPayoffCalculatorContent() {
                                 that money. Use the &quot;Payoff Goal&quot; mode
                                 to see the dramatic difference in &quot;Total
                                 Interest&quot; when you shorten your timeline.
-                            </AccordionContent>
-                        </AccordionItem>
+                            </div>
+                        </details>
 
-                        <AccordionItem
-                            value="item-3"
-                            className="border border-slate-200 dark:border-slate-800 rounded-3xl px-6 bg-white dark:bg-slate-900 overflow-hidden"
+                        <details
+                            className="content-faq-item border border-slate-200 dark:border-slate-800 rounded-3xl px-6 bg-white dark:bg-slate-900 overflow-hidden"
                         >
-                            <AccordionTrigger className="text-left font-bold text-lg hover:no-underline py-6">
+                            <summary className="content-faq-question text-left font-bold text-lg hover:no-underline py-6">
                                 Should I consolidate my credit card debt?
-                            </AccordionTrigger>
-                            <AccordionContent className="text-slate-600 dark:text-slate-400 pb-6 leading-relaxed">
+                            </summary>
+                            <div className="content-faq-answer text-slate-600 dark:text-slate-400 pb-6 leading-relaxed">
                                 If you can find a personal loan or a balance
                                 transfer card with a significantly lower
                                 interest rate than your current cards,
@@ -140,9 +129,9 @@ export function CreditCardPayoffCalculatorContent() {
                                 calculator to see your current &quot;Cost of
                                 Borrowing&quot; and compare it to the projected
                                 interest of a lower-rate loan.
-                            </AccordionContent>
-                        </AccordionItem>
-                    </Accordion>
+                            </div>
+                        </details>
+                    </div>
                 </div>
 
                 {/* Final CTA */}

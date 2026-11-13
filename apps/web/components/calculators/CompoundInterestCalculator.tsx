@@ -7,7 +7,7 @@ import {
     CompoundInterestInput,
     YearlyBreakdown,
 } from "@workspace/financial-engines";
-import { ArrowLeft, Download, FileText, TrendingUp, X } from "lucide-react";
+import { ArrowLeft, Download, FileText, TrendingUp, X } from "@/components/content-icons";
 import Link from "next/link";
 import { useId, useMemo, useState } from "react";
 import {

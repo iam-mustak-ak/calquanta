@@ -9,7 +9,7 @@ import {
     LineChart,
     PiggyBank,
     TrendingUp,
-} from "lucide-react";
+} from "@/components/content-icons";
 import { Metadata } from "next";
 import Link from "next/link";
 
@@ -55,7 +55,7 @@ export default function BlogPost() {
     };
 
     return (
-        <div className="bg-bg-light dark:bg-bg-dark text-slate-900 dark:text-slate-100 font-sans min-h-screen flex flex-col">
+        <div className="cq-page">
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -102,7 +102,7 @@ export default function BlogPost() {
                             You can replicate their success. By using our{" "}
                             <Link
                                 href="/tools/401k-retirement-calculator"
-                                className="text-brand font-bold hover:underline"
+                                className="cq-text-link"
                             >
                                 401(k) Calculator
                             </Link>
@@ -123,7 +123,7 @@ export default function BlogPost() {
                             Open the{" "}
                             <Link
                                 href="/tools/401k-retirement-calculator"
-                                className="text-brand font-bold hover:underline"
+                                className="cq-text-link"
                             >
                                 401(k) Calculator
                             </Link>{" "}
@@ -243,7 +243,7 @@ export default function BlogPost() {
                             Use our{" "}
                             <Link
                                 href="/tools/salary-calculator"
-                                className="text-brand font-bold hover:underline"
+                                className="cq-text-link"
                             >
                                 Salary Calculator
                             </Link>{" "}

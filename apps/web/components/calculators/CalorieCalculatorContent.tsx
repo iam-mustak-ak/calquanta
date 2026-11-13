@@ -1,13 +1,6 @@
-import {
-    Accordion,
-    AccordionContent,
-    AccordionItem,
-    AccordionTrigger,
-} from "@workspace/ui/components/accordion";
-
 export function CalorieCalculatorContent() {
     return (
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12 text-slate-700 dark:text-slate-300">
+        <div className="cq-content">
             <section className="space-y-6">
                 <h2 className="text-3xl font-bold text-slate-900 dark:text-white">
                     Master Your Nutrition with the TDEE Calculator
@@ -36,7 +29,7 @@ export function CalorieCalculatorContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+                <h2 className="cq-heading">
                     How We Calculate Your Calories
                 </h2>
                 <div className="prose dark:prose-invert max-w-none">
@@ -110,7 +103,7 @@ export function CalorieCalculatorContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+                <h2 className="cq-heading">
                     Weight Goals: Cutting, Bulking, and Maintenance
                 </h2>
                 <div className="prose dark:prose-invert max-w-none">
@@ -156,15 +149,15 @@ export function CalorieCalculatorContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+                <h2 className="cq-heading">
                     Frequently Asked Questions
                 </h2>
-                <Accordion type="single" collapsible className="w-full">
-                    <AccordionItem value="item-1">
-                        <AccordionTrigger>
+                <div className="content-faq w-full">
+                    <details className="content-faq-item">
+                        <summary className="content-faq-question">
                             Is 1200 calories safe for everyone?
-                        </AccordionTrigger>
-                        <AccordionContent>
+                        </summary>
+                        <div className="content-faq-answer">
                             No. While 1200 calories is often cited as a minimum
                             for women, it covers only basic BMR for many small
                             individuals. Eating below your BMR for extended
@@ -172,60 +165,60 @@ export function CalorieCalculatorContent() {
                             deficiencies, and cause fatigue. Always calculate
                             your personal needs before restricting intake this
                             low.
-                        </AccordionContent>
-                    </AccordionItem>
-                    <AccordionItem value="item-2">
-                        <AccordionTrigger>
+                        </div>
+                    </details>
+                    <details className="content-faq-item">
+                        <summary className="content-faq-question">
                             How often should I recalculate my calories?
-                        </AccordionTrigger>
-                        <AccordionContent>
+                        </summary>
+                        <div className="content-faq-answer">
                             As you lose weight, your body requires less energy
                             to move and exist, meaning your TDEE drops.
                             It&apos;s recommended to recalculate your calorie
                             needs for every 5-10 lbs of weight lost or gained to
                             ensure your targets stay accurate and effective.
-                        </AccordionContent>
-                    </AccordionItem>
-                    <AccordionItem value="item-3">
-                        <AccordionTrigger>
+                        </div>
+                    </details>
+                    <details className="content-faq-item">
+                        <summary className="content-faq-question">
                             Does the type of calorie matter?
-                        </AccordionTrigger>
-                        <AccordionContent>
+                        </summary>
+                        <div className="content-faq-answer">
                             For weight change (physics), a calorie is a calorie.
                             However, for health, satiety, and body composition,
                             food quality matters immensely. Protein has a higher
                             thermic effect and spares muscle, while fiber keeps
                             you full. Aim to hit your calorie target with
                             nutrient-dense whole foods (80%) and treats (20%).
-                        </AccordionContent>
-                    </AccordionItem>
-                    <AccordionItem value="item-4">
-                        <AccordionTrigger>
+                        </div>
+                    </details>
+                    <details className="content-faq-item">
+                        <summary className="content-faq-question">
                             What if I exercise but don&apos;t lose weight?
-                        </AccordionTrigger>
-                        <AccordionContent>
+                        </summary>
+                        <div className="content-faq-answer">
                             This often happens because people overestimate
                             calories burned from exercise and underestimate
                             calories eaten. Track your intake meticulously for a
                             week using a food scale. If scale weight isn&apos;t
                             moving but measurements are down, you might be
                             gaining muscle while losing fat (recomposition).
-                        </AccordionContent>
-                    </AccordionItem>
-                    <AccordionItem value="item-5">
-                        <AccordionTrigger>
+                        </div>
+                    </details>
+                    <details className="content-faq-item">
+                        <summary className="content-faq-question">
                             Why do men and women have different calorie needs?
-                        </AccordionTrigger>
-                        <AccordionContent>
+                        </summary>
+                        <div className="content-faq-answer">
                             Men typically have more lean muscle mass and heavier
                             bone structure than women of the same height, which
                             burns more calories at rest. Hormonal differences
                             also play a role in fat storage and metabolism. Our
                             calculator adjusts for these biological differences
                             using the gender variable in the equation.
-                        </AccordionContent>
-                    </AccordionItem>
-                </Accordion>
+                        </div>
+                    </details>
+                </div>
             </section>
         </div>
     );

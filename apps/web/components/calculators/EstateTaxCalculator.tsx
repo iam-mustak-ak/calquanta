@@ -6,7 +6,7 @@ import {
     EstateTaxInput,
     EstateTaxResult,
 } from "@workspace/financial-engines";
-import { ArrowLeft, Ban, Scale, ShieldCheck } from "lucide-react";
+import { ArrowLeft, Ban, Scale, ShieldCheck } from "@/components/content-icons";
 import Link from "next/link";
 import { useId, useMemo, useState } from "react";
 import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from "recharts";

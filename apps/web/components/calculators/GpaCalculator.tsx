@@ -6,7 +6,7 @@ import {
     PlusCircle,
     RefreshCw,
     Trash2,
-} from "lucide-react";
+} from "@/components/content-icons";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 

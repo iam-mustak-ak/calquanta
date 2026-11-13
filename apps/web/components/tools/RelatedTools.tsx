@@ -4,7 +4,7 @@ import { ToolCard } from "@/components/tools/ToolCard";
 import { toolsData } from "@/data/tools";
 import { getToolGuides } from "@/data/guides";
 import { ToolIntentGuide } from "@/components/tools/ToolIntentGuide";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight } from "@/components/content-icons";
 import Link from "next/link";
 
 interface RelatedToolsProps {
@@ -39,7 +39,7 @@ export function RelatedTools({ currentPath }: RelatedToolsProps) {
       <div className="max-w-4xl mx-auto px-6">
         <ToolIntentGuide path={currentPath} />
         <div className="flex items-center justify-between mb-8">
-          <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+          <h2 className="cq-heading">
             Related Tools
           </h2>
           <Link

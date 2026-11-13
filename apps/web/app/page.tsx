@@ -5,6 +5,7 @@ import { HeroSection } from "@/components/landing/HeroSection";
 import { HowItWorks } from "@/components/landing/HowItWorks";
 import { PopularTools } from "@/components/landing/PopularTools";
 import { TrustStats } from "@/components/landing/TrustStats";
+import { CalculatorGuide } from "@/components/landing/CalculatorGuide";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -51,6 +52,7 @@ export default function Page() {
         <TrustStats />
 
         <PopularTools />
+        <CalculatorGuide />
 
         <HowItWorks />
 
