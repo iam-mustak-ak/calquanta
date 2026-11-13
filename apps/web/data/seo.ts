@@ -11,50 +11,32 @@ export function getArticleDates(slug: string) {
   };
 }
 
-export function generateSecureJsonLdSchema(toolItem: Tool | undefined) {
+// These pages have no verified reviews. Describe the page without emitting an
+// incomplete SoftwareApplication rich-result item or inventing review data.
+export function generateToolPageJsonLd(
+  toolItem: Tool | undefined,
+  overrides: { path?: string; name?: string; description?: string } = {},
+) {
   if (!toolItem) return null;
 
+  const url = `https://www.calquanta.com${overrides.path ?? toolItem.href}`;
+  const intent = getToolSearchIntent(toolItem.href);
   return {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "@id": `https://www.calquanta.com${toolItem.href}#calculator`,
-    name: `${toolItem.title} - CalQuanta`,
-    description: toolItem.description,
-    applicationCategory: getCategoryMapping(toolItem.domain),
-    operatingSystem: "All Modern Web Browsers",
-    offers: {
-      "@type": "Offer",
-      price: "0",
-      priceCurrency: "USD",
-    },
-    url: `https://www.calquanta.com${toolItem.href}`,
-    author: {
-      "@type": "Organization",
-      name: "CalQuanta Systems Inc.",
-      url: "https://www.calquanta.com",
+    "@type": "WebPage",
+    "@id": `${url}#webpage`,
+    url,
+    name: overrides.name ?? toolItem.title,
+    description: overrides.description ?? intent?.description ?? toolItem.description,
+    inLanguage: "en",
+    isAccessibleForFree: true,
+    isPartOf: {
+      "@id": "https://www.calquanta.com/#website",
     },
     publisher: {
-      "@type": "Organization",
-      name: "CalQuanta Systems Inc.",
-      url: "https://www.calquanta.com",
+      "@id": "https://www.calquanta.com/#organization",
     },
   };
-}
-
-function getCategoryMapping(domain: string) {
-  switch (domain) {
-    case "Personal Finance":
-      return "FinanceApplication";
-    case "Health & Fitness":
-      return "HealthApplication";
-    case "Date & Time":
-    case "Science":
-    case "Technology":
-    case "Education":
-      return "UtilityApplication";
-    default:
-      return "WebApplication";
-  }
 }
 
 import { Metadata } from "next";

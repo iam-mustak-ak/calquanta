@@ -6,33 +6,13 @@ import { Header } from "@/components/landing/Header";
 import { RelatedTools } from "@/components/tools/RelatedTools";
 import { Metadata } from "next";
 import { toolsData } from "@/data/tools";
-import { getBaseSeoTags, generateSecureJsonLdSchema } from "@/data/seo";
+import { getBaseSeoTags, generateToolPageJsonLd } from "@/data/seo";
 
 const toolItem = toolsData.find((t) => t.href.includes("/compound-interest-calculator"));
 export const metadata = getBaseSeoTags(toolItem);
 
 export default function Page() {
-    const jsonLd = {
-        ...generateSecureJsonLdSchema(toolItem),
-        "@context": "https://schema.org",
-        "@type": "SoftwareApplication",
-        name: "CalQuanta Compound Interest Calculator",
-        applicationCategory: "FinanceApplication",
-        operatingSystem: "Web",
-        offers: {
-            "@type": "Offer",
-            price: "0",
-            priceCurrency: "USD",
-        },
-        description:
-            "A powerful tool to calculate investment growth using compound interest formulas.",
-        featureList: [
-            "Monthly Contribution Inputs",
-            "Annual Interest Rate",
-            "Growth Visualization Chart",
-            "Yearly Breakdown Table",
-        ],
-    };
+    const jsonLd = generateToolPageJsonLd(toolItem);
 
     return (
         <div className="bg-bg-light dark:bg-bg-dark text-slate-900 dark:text-slate-100 font-sans min-h-screen flex flex-col">

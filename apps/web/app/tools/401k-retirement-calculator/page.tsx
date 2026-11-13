@@ -6,33 +6,13 @@ import { Header } from "@/components/landing/Header";
 import { RelatedTools } from "@/components/tools/RelatedTools";
 import { Metadata } from "next";
 import { toolsData } from "@/data/tools";
-import { getBaseSeoTags, generateSecureJsonLdSchema } from "@/data/seo";
+import { getBaseSeoTags, generateToolPageJsonLd } from "@/data/seo";
 
 const toolItem = toolsData.find((t) => t.href.includes("/401k-retirement-calculator"));
 export const metadata = getBaseSeoTags(toolItem);
 
 export default function Page() {
-    const jsonLd = {
-        ...generateSecureJsonLdSchema(toolItem),
-        "@context": "https://schema.org",
-        "@type": "SoftwareApplication",
-        name: "CalQuanta 401(k) Retirement Calculator",
-        applicationCategory: "FinanceApplication",
-        operatingSystem: "Web",
-        offers: {
-            "@type": "Offer",
-            price: "0",
-            priceCurrency: "USD",
-        },
-        description:
-            "A comprehensive tool to forecast 401(k) growth including employer matching and salary increases.",
-        featureList: [
-            "Employer Match Calculation",
-            "Salary Increase Projections",
-            "Retirement Income Estimation",
-            "Growth Visualization",
-        ],
-    };
+    const jsonLd = generateToolPageJsonLd(toolItem);
 
     return (
         <div className="bg-bg-light dark:bg-bg-dark text-slate-900 dark:text-slate-100 font-sans min-h-screen flex flex-col">

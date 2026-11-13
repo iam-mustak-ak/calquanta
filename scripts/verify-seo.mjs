@@ -33,6 +33,7 @@ const metadata = (html) => ({
 });
 const errors = [];
 let checked = 0;
+let calculatorPagesChecked = 0;
 const test = (label, run) => {
   try {
     run();
@@ -139,15 +140,47 @@ for (const before of pages) {
         /<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g,
       ),
     ].map((m) => JSON.parse(m[1]));
-    const applications = scripts.filter((s) =>
-      ["SoftwareApplication", "WebApplication"].includes(s["@type"]),
-    );
-    if (route.startsWith("/tools/"))
+    if (route.startsWith("/tools/")) {
+      const entities = [];
+      const collect = (value) => {
+        if (!value || typeof value !== "object") return;
+        if (value["@type"]) entities.push(value);
+        Object.values(value).forEach((child) => {
+          if (Array.isArray(child)) child.forEach(collect);
+          else if (child && typeof child === "object") collect(child);
+        });
+      };
+      scripts.forEach(collect);
       assert.equal(
-        applications.length,
-        1,
-        "Duplicate or missing application entity",
+        entities.filter((s) =>
+          [s["@type"]].flat().some((type) =>
+            ["SoftwareApplication", "WebApplication"].includes(type),
+          ),
+        ).length,
+        0,
+        "Incomplete software-app rich-result markup must not return",
       );
+      const webPages = entities.filter((s) => s["@type"] === "WebPage");
+      assert.equal(
+        webPages.length,
+        1,
+        "Expected one calculator WebPage entity",
+      );
+      const page = webPages[0];
+      assert.equal(page.url, meta.canonical);
+      assert.equal(page["@id"], `${meta.canonical}#webpage`);
+      assert.ok(page.name && page.description);
+      assert.equal(page.inLanguage, "en");
+      assert.equal(page.isAccessibleForFree, true);
+      assert.equal(page.isPartOf?.["@id"], `${production}/#website`);
+      assert.equal(page.publisher?.["@id"], `${production}/#organization`);
+      for (const property of ["applicationCategory", "operatingSystem", "offers", "featureList", "review", "aggregateRating"])
+        assert.ok(!(property in page), `Unexpected ${property} on WebPage`);
+      const breadcrumbs = entities.filter((s) => s["@type"] === "BreadcrumbList");
+      assert.equal(breadcrumbs.length, 1, "Calculator breadcrumbs must be preserved");
+      assert.equal(breadcrumbs[0].itemListElement.at(-1).item, meta.canonical);
+      calculatorPagesChecked++;
+    }
     assert.ok(
       !html.includes('href="/tools/retirement-401k-calculator"'),
       "Broken retirement link",
@@ -245,5 +278,5 @@ if (errors.length) {
   process.exitCode = 1;
 } else
   console.log(
-    `SEO checks passed for ${checked} existing and added sitemap pages, directory links, schema, titles, headings, dates, and canonical preservation.`,
+    `SEO checks passed for ${checked} existing and added sitemap pages, including WebPage schema and breadcrumbs on ${calculatorPagesChecked} calculator/state pages, directory links, titles, headings, dates, and canonical preservation.`,
   );

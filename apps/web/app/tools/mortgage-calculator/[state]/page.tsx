@@ -7,7 +7,7 @@ import { ToolBreadcrumbs } from "@/components/tools/ToolBreadcrumbs";
 import { StateMortgageExample } from "@/components/calculators/StateMortgageExample";
 import { Metadata } from "next";
 import { toolsData } from "@/data/tools";
-import { generateSecureJsonLdSchema } from "@/data/seo";
+import { generateToolPageJsonLd } from "@/data/seo";
 import { statesData } from "@/data/states";
 import { notFound } from "next/navigation";
 
@@ -62,13 +62,11 @@ export default async function Page({ params }: { params: Promise<Params> }) {
 
     const toolItem = toolsData.find((t) => t.href.includes("/mortgage-calculator"));
 
-    const jsonLd = {
-        ...generateSecureJsonLdSchema(toolItem),
-        "@id": `https://www.calquanta.com/tools/mortgage-calculator/${stateItem.slug}#calculator`,
+    const jsonLd = generateToolPageJsonLd(toolItem, {
+        path: `/tools/mortgage-calculator/${stateItem.slug}`,
         name: `${stateItem.name} Mortgage Calculator`,
-        url: `https://www.calquanta.com/tools/mortgage-calculator/${stateItem.slug}`,
         description: `Estimate a mortgage in ${stateItem.name} with editable tax and insurance assumptions.`,
-    };
+    });
 
     return (
         <div className="bg-bg-light dark:bg-bg-dark text-slate-900 dark:text-slate-100 font-sans min-h-screen flex flex-col">

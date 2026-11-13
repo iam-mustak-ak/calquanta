@@ -6,27 +6,13 @@ import { Header } from "@/components/landing/Header";
 import { RelatedTools } from "@/components/tools/RelatedTools";
 import { Metadata } from "next";
 import { toolsData } from "@/data/tools";
-import { getBaseSeoTags, generateSecureJsonLdSchema } from "@/data/seo";
+import { getBaseSeoTags, generateToolPageJsonLd } from "@/data/seo";
 
 const toolItem = toolsData.find((t) => t.href.includes("/gpa-calculator"));
 export const metadata = getBaseSeoTags(toolItem);
 
 export default function GpaCalculatorPage() {
-    const jsonLd = {
-        ...generateSecureJsonLdSchema(toolItem),
-        "@context": "https://schema.org",
-        "@type": "WebApplication",
-        name: "GPA Calculator",
-        description:
-            "Calculate weighted cumulative GPA from multiple courses with support for 4.0, 4.33, and percentage grading scales.",
-        url: "https://www.calquanta.com/tools/gpa-calculator",
-        applicationCategory: "EducationApplication",
-        offers: {
-            "@type": "Offer",
-            price: "0",
-            priceCurrency: "USD",
-        },
-    };
+    const jsonLd = generateToolPageJsonLd(toolItem);
 
     return (
         <div className="bg-bg-light dark:bg-bg-dark text-slate-900 dark:text-slate-100 font-sans min-h-screen flex flex-col">

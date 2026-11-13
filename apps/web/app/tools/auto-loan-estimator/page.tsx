@@ -6,34 +6,13 @@ import { Header } from "@/components/landing/Header";
 import { RelatedTools } from "@/components/tools/RelatedTools";
 import { Metadata } from "next";
 import { toolsData } from "@/data/tools";
-import { getBaseSeoTags, generateSecureJsonLdSchema } from "@/data/seo";
+import { getBaseSeoTags, generateToolPageJsonLd } from "@/data/seo";
 
 const toolItem = toolsData.find((t) => t.href.includes("/auto-loan-estimator"));
 export const metadata = getBaseSeoTags(toolItem);
 
 export default function Page() {
-    const jsonLd = {
-        ...generateSecureJsonLdSchema(toolItem),
-        "@context": "https://schema.org",
-        "@type": "SoftwareApplication",
-        name: "CalQuanta Auto Loan Estimator",
-        applicationCategory: "FinanceApplication",
-        operatingSystem: "Web",
-        offers: {
-            "@type": "Offer",
-            price: "0",
-            priceCurrency: "USD",
-            url: "https://www.calquanta.com/tools/auto-loan-estimator",
-        },
-        description:
-            "A comprehensive auto loan calculator to estimate monthly car payments, total interest, and tax.",
-        featureList: [
-            "Monthly Payment Calculation",
-            "Trade-in Value Integration",
-            "Sales Tax & Fees Calculation",
-            "Amortization Schedule",
-        ],
-    };
+    const jsonLd = generateToolPageJsonLd(toolItem);
 
     return (
         <div className="bg-bg-light dark:bg-bg-dark text-slate-900 dark:text-slate-100 font-sans min-h-screen flex flex-col">

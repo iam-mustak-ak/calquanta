@@ -6,29 +6,13 @@ import { Header } from "@/components/landing/Header";
 import { RelatedTools } from "@/components/tools/RelatedTools";
 import { Metadata } from "next";
 import { toolsData } from "@/data/tools";
-import { getBaseSeoTags, generateSecureJsonLdSchema } from "@/data/seo";
+import { getBaseSeoTags, generateToolPageJsonLd } from "@/data/seo";
 
 const toolItem = toolsData.find((t) => t.href.includes("/velocity-calculator"));
 export const metadata = getBaseSeoTags(toolItem);
 
 export default function VelocityCalculatorPage() {
-    const jsonLd = {
-        ...generateSecureJsonLdSchema(toolItem),
-        "@context": "https://schema.org",
-        "@type": "WebApplication",
-        name: "Velocity & Kinematic Calculator",
-        description:
-            "A fast physics calculator to solve for velocity, acceleration, displacement, and time using standard cinematic equations.",
-        brand: {
-            "@type": "Brand",
-            name: "CalQuanta",
-        },
-        offers: {
-            "@type": "Offer",
-            price: "0",
-            priceCurrency: "USD",
-        },
-    };
+    const jsonLd = generateToolPageJsonLd(toolItem);
 
     return (
         <div className="bg-bg-light dark:bg-bg-dark min-h-screen flex flex-col font-sans">

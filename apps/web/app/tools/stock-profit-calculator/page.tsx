@@ -6,34 +6,13 @@ import { Header } from "@/components/landing/Header";
 import { RelatedTools } from "@/components/tools/RelatedTools";
 import { Metadata } from "next";
 import { toolsData } from "@/data/tools";
-import { getBaseSeoTags, generateSecureJsonLdSchema } from "@/data/seo";
+import { getBaseSeoTags, generateToolPageJsonLd } from "@/data/seo";
 
 const toolItem = toolsData.find((t) => t.href.includes("/stock-profit-calculator"));
 export const metadata = getBaseSeoTags(toolItem);
 
 export default function StockProfitCalculatorPage() {
-    const jsonLd = {
-        ...generateSecureJsonLdSchema(toolItem),
-        "@context": "https://schema.org",
-        "@type": "SoftwareApplication",
-        name: "CalQuanta Stock Profit Calculator",
-        applicationCategory: "FinanceApplication",
-        operatingSystem: "Web",
-        offers: {
-            "@type": "Offer",
-            price: "0",
-            priceCurrency: "USD",
-        },
-        description:
-            "A free tool to calculate stock profit, loss, ROI, and break-even points including trade commissions.",
-        featureList: [
-            "Profit and Loss Calculation",
-            "ROI Percentage",
-            "Commission Handling",
-            "Visual Breakdown Chart",
-            "Break-Even Analysis",
-        ],
-    };
+    const jsonLd = generateToolPageJsonLd(toolItem);
 
     return (
         <div className="bg-bg-light dark:bg-bg-dark text-slate-900 dark:text-slate-100 font-sans min-h-screen flex flex-col">

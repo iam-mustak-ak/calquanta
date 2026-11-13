@@ -6,23 +6,13 @@ import { Header } from "@/components/landing/Header";
 import { RelatedTools } from "@/components/tools/RelatedTools";
 import { Metadata } from "next";
 import { toolsData } from "@/data/tools";
-import { getBaseSeoTags, generateSecureJsonLdSchema } from "@/data/seo";
+import { getBaseSeoTags, generateToolPageJsonLd } from "@/data/seo";
 
 const toolItem = toolsData.find((t) => t.href.includes("/day-of-week-calculator"));
 export const metadata = getBaseSeoTags(toolItem);
 
 export default function DayOfWeekCalculatorPage() {
-    const jsonLd = {
-        ...generateSecureJsonLdSchema(toolItem),
-        "@context": "https://schema.org",
-        "@type": "SoftwareApplication",
-        name: "Day of the Week Calculator",
-        description:
-            "An analytical utility that ingests numerical calendar strings and deduces the resulting weekday, week of the year, and leap-year attributes.",
-        applicationCategory: "Utility",
-        operatingSystem: "All",
-        url: "https://www.calquanta.com/tools/day-of-week-calculator",
-    };
+    const jsonLd = generateToolPageJsonLd(toolItem);
 
     return (
         <div className="bg-bg-light dark:bg-bg-dark min-h-screen flex flex-col font-sans">
