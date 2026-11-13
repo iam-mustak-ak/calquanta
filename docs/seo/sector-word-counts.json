@@ -1,0 +1,18 @@
+[
+  {
+    "sector": "education",
+    "guideParagraphWords": 260
+  },
+  {
+    "sector": "health",
+    "guideParagraphWords": 275
+  },
+  {
+    "sector": "science",
+    "guideParagraphWords": 282
+  },
+  {
+    "sector": "time",
+    "guideParagraphWords": 296
+  }
+]

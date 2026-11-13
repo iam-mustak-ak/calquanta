@@ -233,6 +233,27 @@ test("Password HTML", () =>
       ?.includes("create fresh passwords in your browser"),
   ));
 if (origin) {
+  for (const [sector, calculator] of [
+    ["education", "gpa-calculator"],
+    ["health", "bmi-calculator"],
+    ["science", "speed-calculator"],
+    ["time", "date-duration-calculator"],
+  ]) {
+    const response = await fetch(`${origin}/tools?sector=${sector}`);
+    const html = await response.text();
+    test(`Sector guidance: ${sector}`, () => {
+      assert.equal(response.status, 200);
+      assert.equal(metadata(html).canonical, `${production}/tools`);
+      const markup = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, "");
+      const guide = markup.match(new RegExp(`<section\\b[^>]*data-sector-guide="${sector}"[^>]*>([\\s\\S]*?)<\\/section>`))?.[1];
+      assert.ok(guide, "Subject guidance missing from server HTML");
+      const paragraphs = [...guide.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/g)].map((match) => match[1]).join(" ");
+      const words = decode(paragraphs.replace(/<[^>]+>/g, " ")).trim().split(/\s+/).length;
+      assert.ok(words > 220, `Expected more than 220 meaningful guide words; found ${words}`);
+      assert.ok(guide.includes(`href="/tools/${calculator}"`), "Missing relevant calculator link");
+      assert.ok(!html.includes("BAILOUT_TO_CLIENT_SIDE_RENDERING"));
+    });
+  }
   const response = await fetch(`${origin}/sitemap.xml`);
   const sitemap = await response.text();
   test("Sitemap URL preservation", () => {

@@ -1,6 +1,7 @@
 import { Footer } from "@/components/landing/Footer";
 import { Header } from "@/components/landing/Header";
 import { ToolsBrowser } from "@/components/tools/ToolsBrowser";
+import { SectorGuide } from "@/components/tools/SectorGuide";
 import { Metadata } from "next";
 import { toolsData } from "@/data/tools";
 
@@ -55,7 +56,7 @@ export default async function ToolsPage({
       />
       <Header />
       <main className="flex flex-1">
-        <ToolsBrowser filters={filters} />
+        <ToolsBrowser filters={filters} sectorGuide={<SectorGuide sector={filters.sector} />} />
       </main>
 
       <Footer />

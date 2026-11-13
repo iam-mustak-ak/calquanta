@@ -18,12 +18,14 @@ import {
   Zap,
 } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
-import { Fragment } from "react";
+import { Fragment, type ReactNode } from "react";
 
 export function ToolsBrowser({
   filters = {},
+  sectorGuide,
 }: {
   filters?: Record<string, string>;
+  sectorGuide?: ReactNode;
 }) {
   // The server supplies query values so the directory is present before hydration.
   const searchParams = new URLSearchParams(filters);
@@ -328,6 +330,7 @@ export function ToolsBrowser({
             </div>
           )}
         </div>
+        {sectorGuide}
       </section>
     </div>
   );
