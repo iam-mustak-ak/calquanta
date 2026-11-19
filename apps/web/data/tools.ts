@@ -275,6 +275,15 @@ const baseToolsData: Tool[] = [
         href: "/tools/date-duration-calculator",
     },
     {
+        title: "Business Days Calculator",
+        description:
+            "Count working days between dates or add business days, with optional observed U.S. federal holidays.",
+        icon: CalendarDays,
+        domain: "Date & Time",
+        category: "Time",
+        href: "/tools/business-days-calculator",
+    },
+    {
         title: "Age Calculator",
         description:
             "Find your exact age in years, months and days, and see your next birthday countdown.",

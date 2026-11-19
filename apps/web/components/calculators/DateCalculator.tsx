@@ -1,10 +1,17 @@
 "use client";
 
+import {
+    ArrowLeft,
+    Calendar,
+    CalendarPlus,
+    RotateCcw,
+} from "@/components/content-icons";
 import { DateShiftInput, shiftDate } from "@workspace/date-time-engines";
 import { format } from "date-fns";
-import { ArrowLeft, Calendar, CalendarPlus, RotateCcw } from "@/components/content-icons";
 import Link from "next/link";
 import { useMemo, useState } from "react";
+
+const QUICK_DAY_OFFSETS = [30, 60, 90];
 
 function parseLocalDate(dateStr: string): Date {
     const parts = dateStr.split("-").map(Number);
@@ -51,6 +58,13 @@ export function DateCalculator() {
         setShiftWeeks("0");
         setShiftDays("30");
         setOperation("add");
+    };
+
+    const applyDayOffset = (days: number) => {
+        setShiftYears("0");
+        setShiftMonths("0");
+        setShiftWeeks("0");
+        setShiftDays(String(days));
     };
 
     return (
@@ -130,6 +144,29 @@ export function DateCalculator() {
                                 </label>
                             </div>
 
+                            <div
+                                role="group"
+                                aria-label="Calendar day shortcuts"
+                                className="flex flex-wrap gap-2"
+                            >
+                                {QUICK_DAY_OFFSETS.map((days) => (
+                                    <button
+                                        key={days}
+                                        type="button"
+                                        aria-pressed={
+                                            Number(shiftYears) === 0 &&
+                                            Number(shiftMonths) === 0 &&
+                                            Number(shiftWeeks) === 0 &&
+                                            Number(shiftDays) === days
+                                        }
+                                        onClick={() => applyDayOffset(days)}
+                                        className="rounded-lg border border-slate-200 px-3 py-2 text-sm font-semibold text-slate-700 hover:border-brand dark:border-slate-700 dark:text-slate-200 aria-pressed:border-brand aria-pressed:bg-brand/10"
+                                    >
+                                        {days} days
+                                    </button>
+                                ))}
+                            </div>
+
                             <div className="grid grid-cols-2 gap-4">
                                 <div>
                                     <label className="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-1 pl-1">
@@ -193,7 +230,7 @@ export function DateCalculator() {
                 </div>
 
                 {/* Outputs */}
-                <div className="bg-brand text-white rounded-2xl shadow-xl p-8 flex flex-col justify-center min-h-[400px] relative overflow-hidden">
+                <div className="bg-brand text-white rounded-2xl shadow-xl p-8 flex flex-col justify-center min-h-100 relative overflow-hidden">
                     <div className="absolute inset-0 bg-linear-to-br from-white/10 to-transparent pointer-events-none"></div>
                     <div className="relative z-10 space-y-8">
                         <div>

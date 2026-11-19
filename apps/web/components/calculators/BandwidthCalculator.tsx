@@ -17,13 +17,14 @@ import {
 import Link from "next/link";
 import { useState } from "react";
 
+const FILE_SIZE_PRESETS = [1, 10, 100];
+
 export function BandwidthCalculator() {
     // Transfer Time State
     const [fileSize, setFileSize] = useState<string>("50");
     const [fileUnit, setFileUnit] = useState<BandwidthUnit>("gb");
     const [speed, setSpeed] = useState<string>("100");
     const [speedUnit, setSpeedUnit] = useState<BandwidthUnit>("mbps");
-    const [transferTime, setTransferTime] = useState<string | null>(null);
 
     // Speed Converter State
     const [convertValue, setConvertValue] = useState<string>("1");
@@ -35,17 +36,10 @@ export function BandwidthCalculator() {
     const [dataConvertFrom, setDataConvertFrom] = useState<BandwidthUnit>("gb");
     const [dataConvertTo, setDataConvertTo] = useState<BandwidthUnit>("mb");
 
-    const handleCalculateTime = () => {
-        const size = parseFloat(fileSize);
-        const rate = parseFloat(speed);
-
-        if (size > 0 && rate > 0) {
-            const time = calculateTransferTime(size, fileUnit, rate, speedUnit);
-            setTransferTime(formatTime(time));
-        } else {
-            setTransferTime(null);
-        }
-    };
+    const size = Number(fileSize);
+    const rate = Number(speed);
+    const seconds = size > 0 && rate > 0 ? calculateTransferTime(size, fileUnit, rate, speedUnit) : NaN;
+    const transferTime = Number.isFinite(seconds) ? formatTime(seconds) : null;
 
     const unitOptions: { value: BandwidthUnit; label: string }[] = [
         { value: "bps", label: "Bits per second (bps)" },
@@ -106,6 +100,7 @@ export function BandwidthCalculator() {
                             </label>
                             <div className="flex gap-4">
                                 <input
+                                    aria-label="File size"
                                     type="number"
                                     value={fileSize}
                                     onChange={(e) =>
@@ -115,6 +110,7 @@ export function BandwidthCalculator() {
                                     placeholder="50"
                                 />
                                 <select
+                                    aria-label="File size unit"
                                     value={fileUnit}
                                     onChange={(e) =>
                                         setFileUnit(
@@ -128,6 +124,19 @@ export function BandwidthCalculator() {
                                     <option value="tb">TB</option>
                                 </select>
                             </div>
+                            <div role="group" aria-label="File size presets" className="flex flex-wrap gap-2">
+                                {FILE_SIZE_PRESETS.map((preset) => (
+                                    <button
+                                        key={preset}
+                                        type="button"
+                                        aria-pressed={fileUnit === "gb" && size === preset}
+                                        onClick={() => { setFileSize(String(preset)); setFileUnit("gb"); }}
+                                        className="rounded-lg border border-slate-200 px-3 py-2 text-sm font-semibold hover:border-brand dark:border-slate-700 aria-pressed:border-brand aria-pressed:bg-brand/10"
+                                    >
+                                        {preset} GB
+                                    </button>
+                                ))}
+                            </div>
                         </div>
 
                         {/* Internet Speed */}
@@ -138,6 +147,7 @@ export function BandwidthCalculator() {
                             </label>
                             <div className="flex gap-4">
                                 <input
+                                    aria-label="Internet speed"
                                     type="number"
                                     value={speed}
                                     onChange={(e) => setSpeed(e.target.value)}
@@ -145,6 +155,7 @@ export function BandwidthCalculator() {
                                     placeholder="100"
                                 />
                                 <select
+                                    aria-label="Internet speed unit"
                                     value={speedUnit}
                                     onChange={(e) =>
                                         setSpeedUnit(
@@ -161,24 +172,19 @@ export function BandwidthCalculator() {
                             </div>
                         </div>
 
-                        <button
-                            onClick={handleCalculateTime}
-                            className="w-full py-4 bg-brand text-white font-bold rounded-xl hover:opacity-90 transition-all shadow-lg shadow-brand/20 mt-4 flex items-center justify-center gap-2"
-                        >
-                            <RefreshCw className="w-5 h-5" /> Calculate Time
-                        </button>
-
-                        {/* Result */}
-                        {transferTime && (
-                            <div className="mt-8 pt-6 border-t border-slate-100 dark:border-slate-800 text-center animate-in fade-in slide-in-from-bottom-4 duration-500">
-                                <p className="text-sm font-bold text-slate-400 uppercase tracking-widest mb-2">
-                                    Estimated Time
-                                </p>
+                        <div role="status" className="border-t border-slate-100 pt-6 text-center dark:border-slate-800">
+                            <p className="mb-2 text-sm font-bold text-slate-600 dark:text-slate-300">Estimated download time</p>
+                            {transferTime ? (
                                 <div className="text-4xl sm:text-5xl font-black text-brand">
                                     {transferTime}
                                 </div>
-                            </div>
-                        )}
+                            ) : (
+                                <p className="text-sm">Enter a file size and speed greater than zero.</p>
+                            )}
+                        </div>
+                        <p className="text-sm text-slate-600 dark:text-slate-300">
+                            File sizes use 1,024 MB per GB. Actual downloads may take longer due to network overhead and changing speeds.
+                        </p>
                     </div>
                 </div>
 

@@ -105,10 +105,12 @@ export function TipCalculator() {
                         <label className="flex items-center gap-2 text-sm font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
                             <DollarSign className="w-4 h-4 text-brand" /> Tip Percentage
                         </label>
-                        <div className="grid grid-cols-5 gap-2">
+                        <div role="group" aria-label="Tip percentage presets" className="grid grid-cols-5 gap-2">
                             {QUICK_TIPS.map((pct) => (
                                 <button
                                     key={pct}
+                                    type="button"
+                                    aria-pressed={!isCustom && tipPercent === pct}
                                     onClick={() => handleQuickTip(pct)}
                                     className={`py-2.5 rounded-lg text-sm font-bold transition-all ${
                                         !isCustom && tipPercent === pct
@@ -120,9 +122,14 @@ export function TipCalculator() {
                                 </button>
                             ))}
                         </div>
+                        <p role="status" className="rounded-lg bg-brand/10 px-3 py-2 text-sm font-semibold lg:hidden">
+                            {parseInt(numPeople) > 1 ? "Each person pays" : "Total to pay"}{" "}
+                            <strong>${fmt(result.totalPerPerson)}</strong>
+                        </p>
                         <div className="relative">
                             <input
                                 id="custom-tip"
+                                aria-label="Custom tip percentage"
                                 type="number"
                                 value={customTip}
                                 onChange={(e) => handleCustomTip(e.target.value)}

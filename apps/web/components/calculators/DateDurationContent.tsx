@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export function DateDurationContent() {
     return (
         <div className="cq-content">
@@ -19,6 +21,9 @@ export function DateDurationContent() {
                         providing a human-readable format (years, months, weeks,
                         and days) as well as total counts for different units of
                         time.
+                    </p>
+                    <p>
+                        To find a future or past date, use the <Link className="text-brand underline" href="/tools/date-calculator">Date Calculator</Link>.
                     </p>
                 </div>
             </section>

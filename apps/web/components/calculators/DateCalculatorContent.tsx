@@ -24,6 +24,14 @@ export const DateCalculatorContent = memo(function DateCalculatorContent() {
 
                 <div className="space-y-12">
                     <article>
+                        <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-4">
+                            Example: 60 calendar days from January 1, 2027
+                        </h3>
+                        <p>
+                            Enter January 1, 2027, select Add Time, and choose the 60 days shortcut. The result is Tuesday, March 2, 2027. The count starts the day after January 1 and includes weekends.
+                        </p>
+                    </article>
+                    <article>
                         <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
                             <Target className="w-6 h-6 text-brand" />
                             Why Adding Months is Tricky

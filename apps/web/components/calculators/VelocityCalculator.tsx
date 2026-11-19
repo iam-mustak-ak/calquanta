@@ -1,7 +1,12 @@
 "use client";
 
+import {
+    Activity,
+    ArrowLeft,
+    ArrowRight,
+    RotateCcw,
+} from "@/components/content-icons";
 import { solveKinematics } from "@workspace/physics-engines";
-import { Activity, ArrowLeft, ArrowRight, RotateCcw } from "@/components/content-icons";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 
@@ -165,7 +170,7 @@ export function VelocityCalculator() {
                 </div>
 
                 {/* Results Panel */}
-                <div className="bg-brand text-white rounded-2xl shadow-xl p-6 md:p-8 flex flex-col justify-center min-h-[400px]">
+                <div className="bg-brand text-white rounded-2xl shadow-xl p-6 md:p-8 flex flex-col justify-center min-h-100">
                     <h2 className="text-xl font-bold text-brand-100 border-b border-brand-400/30 pb-4 mb-6">
                         Calculation Results
                     </h2>

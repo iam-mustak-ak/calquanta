@@ -51,6 +51,7 @@ The links below point to the site's public HTML pages. Read the relevant page fo
 ## Date and time calculators
 
 - [Date duration calculator](https://www.calquanta.com/tools/date-duration-calculator): Intervals between calendar dates.
+- [Business days calculator](https://www.calquanta.com/tools/business-days-calculator): Count or add working days with optional observed U.S. federal holidays.
 - [Date calculator](https://www.calquanta.com/tools/date-calculator): Add or subtract date intervals.
 - [Age calculator](https://www.calquanta.com/tools/age-calculator): Age at a selected comparison date.
 - [Time calculator](https://www.calquanta.com/tools/time-calculator): Compare or shift clock times.

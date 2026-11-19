@@ -286,6 +286,19 @@
     "question": "Does the days-between-dates result include the end date?",
     "answer": "Use the include-end-date option when the final calendar day should count. Without it, a date compared with itself has a zero-day difference. This tool counts calendar days; it does not remove weekends or public holidays."
   },
+  "business-days-calculator": {
+    "primaryKeyword": "business days calculator",
+    "secondaryKeywords": [
+      "working days between dates",
+      "add business days to a date",
+      "business days calculator excluding holidays"
+    ],
+    "title": "Business Days Calculator | Count or Add Working Days",
+    "description": "Count business days between two dates or add workdays to a start date. Skip weekends and optionally exclude observed U.S. federal holidays.",
+    "heading": "Business Days Calculator",
+    "question": "How do I calculate business days excluding holidays?",
+    "answer": "Choose Count between dates and enter the start and end dates. Choose which endpoints to include and turn on the U.S. federal holiday option. The calculator skips weekends and lists the observed holidays it excluded."
+  },
   "age-calculator": {
     "primaryKeyword": "age calculator by date of birth",
     "secondaryKeywords": [

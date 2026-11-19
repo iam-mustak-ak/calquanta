@@ -3,9 +3,12 @@ export function TipCalculatorContent() {
         <div className="cq-content">
             <section className="space-y-6">
                 <h2 className="text-3xl font-bold text-slate-900 dark:text-white">
-                    Tip Calculator — Split the Bill with Ease
+                    How to calculate a tip and split the bill
                 </h2>
                 <div className="prose dark:prose-invert max-w-none">
+                    <p>
+                        Multiply the bill by the tip percentage, then divide the bill plus tip by the number of people. On an $80 bill, a 20% tip is $16. The total is $96, so four people pay $24 each.
+                    </p>
                     <p>
                         A tip calculator removes the mental arithmetic from dining out, rideshare rides, spa
                         treatments, and any other service where gratuity is expected. Simply enter the
