@@ -233,6 +233,16 @@ test("Password HTML", () =>
       ?.includes("create fresh passwords in your browser"),
   ));
 if (origin) {
+  const robotsResponse = await fetch(`${origin}/robots.txt`);
+  const robots = await robotsResponse.text();
+  test("Robots directives", () => {
+    assert.equal(robotsResponse.status, 200);
+    assert.match(robots, /^User-Agent: \*$/im);
+    assert.match(robots, /^Allow: \/$/m);
+    assert.match(robots, /^Disallow: \/api\/$/m);
+    assert.ok(robots.split(/\r?\n/).includes(`Sitemap: ${production}/sitemap.xml`));
+    assert.doesNotMatch(robots, /^\s*Host:/im);
+  });
   for (const [sector, calculator] of [
     ["education", "gpa-calculator"],
     ["health", "bmi-calculator"],
