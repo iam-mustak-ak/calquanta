@@ -87,6 +87,13 @@ for (const before of pages) {
       "Missing built HTML; for dynamic /tools provide SEO_TEST_ORIGIN with a running production server",
     );
     const meta = metadata(html);
+    if (route === "/") {
+      const icons = [...html.matchAll(/<link\b[^>]*>/g)]
+        .map((match) => attrs(match[0]))
+        .filter((link) => link.rel === "icon")
+        .map((link) => link.href);
+      assert.deepEqual(icons, ["/favicon.ico"], "Expected one stable favicon URL");
+    }
     assert.equal(
       meta.canonical?.replace(/\/$/, ""),
       before.canonical.replace(/\/$/, ""),
@@ -233,6 +240,11 @@ test("Password HTML", () =>
       ?.includes("create fresh passwords in your browser"),
   ));
 if (origin) {
+  const favicon = await fetch(`${origin}/favicon.ico`);
+  test("Public favicon", () => {
+    assert.equal(favicon.status, 200);
+    assert.match(favicon.headers.get("content-type") ?? "", /^image\//);
+  });
   const robotsResponse = await fetch(`${origin}/robots.txt`);
   const robots = await robotsResponse.text();
   test("Robots directives", () => {

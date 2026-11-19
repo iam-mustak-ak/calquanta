@@ -60,6 +60,7 @@ export const metadata: Metadata = {
         telephone: false,
     },
     metadataBase: new URL("https://www.calquanta.com"),
+    icons: { icon: "/favicon.ico" },
     alternates: {
         canonical: "./",
     },
