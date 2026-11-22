@@ -10,7 +10,7 @@ export function BarcodeGeneratorContent() {
                         Barcodes are crucial for modern product tracking, retail point-of-sale systems, and warehouse inventory management. Our Barcode Generator is a robust, all-in-one label designer that runs entirely in your web browser. You can generate barcodes for standard retail products, custom assets, or serial shipping codes.
                     </p>
                     <p>
-                        This tool supports a wide range of standard barcode symbologies, allows you to customize the barcode visual style (dimensions, colors, text alignment, and fonts), and offers a **Product Inventory Mode** to create comprehensive labels with names, categories, prices, and even custom metadata fields.
+                        This tool supports a wide range of standard barcode symbologies, allows you to customize the barcode visual style (dimensions, colors, text alignment, and fonts), and offers a <strong>Product Inventory Mode</strong> to create comprehensive labels with names, categories, prices, and even custom metadata fields.
                     </p>
                 </div>
             </section>
@@ -114,7 +114,7 @@ export function BarcodeGeneratorContent() {
                     <details className="content-faq-item">
                         <summary className="content-faq-question">Why is my barcode showing an error or invalid format?</summary>
                         <div className="content-faq-answer">
-                            Each barcode symbology has strict validation rules. For example, EAN-13 expects exactly 12 or 13 digits, UPC-A expects 11 or 12 digits, and ITF-14 expects an even number of digits. If you input letters or invalid lengths, the generator will show a warning. Switch the format to **CODE128** if you need to encode arbitrary alphanumeric text (both letters and numbers).
+                            Each barcode symbology has strict validation rules. For example, EAN-13 expects exactly 12 or 13 digits, UPC-A expects 11 or 12 digits, and ITF-14 expects an even number of digits. If you input letters or invalid lengths, the generator will show a warning. Switch the format to <strong>CODE128</strong> if you need to encode arbitrary alphanumeric text (both letters and numbers).
                         </div>
                     </details>
                 </div>

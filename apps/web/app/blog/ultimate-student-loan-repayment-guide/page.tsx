@@ -20,7 +20,7 @@ import { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-    title: "The Ultimate Student Loan Guide | Master Your Repayment Strategy",
+    title: "Student Loan Repayment Strategy Guide",
     description:
         "Master the math of student loans. Learn about interest accrual, federal vs private options, and payoff strategies like the Avalanche vs Snowball methods.",
     keywords: [

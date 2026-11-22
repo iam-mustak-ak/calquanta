@@ -16,9 +16,9 @@ import { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-    title: "The Ultimate Guide to Kinematics & Velocity | Motion Physics",
+    title: "Kinematics and Velocity Explained: Motion Physics",
     description:
-        "Master the four fundamental kinematic equations. Understand initial and final velocity, acceleration, displacement, and how to solve one-dimensional motion problems.",
+        "Learn the four kinematic equations for initial and final velocity, acceleration and displacement, and how to solve one-dimensional motion problems.",
     keywords: [
         "velocity calculator",
         "kinematics equations",

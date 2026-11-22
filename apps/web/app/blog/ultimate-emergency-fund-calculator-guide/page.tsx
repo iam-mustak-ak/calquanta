@@ -24,9 +24,9 @@ import { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-    title: "The Ultimate Guide to Emergency Funds | Your Financial Safety Net",
+    title: "Emergency Fund Guide: Your Financial Safety Net",
     description:
-        "Learn how much you really need to save for emergencies. Master the math of the 3-6 month rule, define essential expenses, and find the best place to keep your cash.",
+        "How much should you save for emergencies? Learn the 3–6 month rule, which expenses count as essential, and where to keep your emergency cash.",
     keywords: [
         "emergency fund calculator guide",
         "how much should I save for emergencies",

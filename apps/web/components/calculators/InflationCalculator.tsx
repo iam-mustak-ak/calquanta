@@ -104,7 +104,7 @@ export function InflationCalculator() {
                     <div>
                         <h1 className="text-3xl md:text-5xl font-extrabold text-slate-900 dark:text-white mb-3">
                             Inflation{" "}
-                            <span className="text-brand">Calculator</span>
+                            <span className="text-brand">Calculator</span>: CPI &amp; Purchasing Power
                         </h1>
                         <p className="text-lg text-slate-600 dark:text-slate-400 max-w-2xl leading-relaxed">
                             Understand the real value of your money. Calculate

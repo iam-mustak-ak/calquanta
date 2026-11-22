@@ -3,6 +3,7 @@
 import { ToolCard } from "@/components/tools/ToolCard";
 import { toolsData } from "@/data/tools";
 import { getToolGuides } from "@/data/guides";
+import { RELATED_TOOLS } from "@/data/related";
 import { ToolIntentGuide } from "@/components/tools/ToolIntentGuide";
 import { ArrowRight } from "@/components/content-icons";
 import Link from "next/link";
@@ -15,21 +16,16 @@ export function RelatedTools({ currentPath }: RelatedToolsProps) {
   const currentTool = toolsData.find((t) => t.href === currentPath);
   const category = currentTool?.category;
 
-  // Filter for same category first
-  let related = toolsData.filter(
-    (t) => t.category === category && t.href !== currentPath,
-  );
-
-  // If we don't have enough (e.g. at least 3), fill with others
-  if (related.length < 3) {
-    const others = toolsData.filter(
-      (t) => t.category !== category && t.href !== currentPath,
-    );
-    related = [...related, ...others];
-  }
-
-  // Take top 3
-  const displayTools = related.slice(0, 3);
+  // Hand-picked next steps first, then same-category tools, then anything else.
+  const curated = (RELATED_TOOLS[currentPath] ?? [])
+    .map((href) => toolsData.find((t) => t.href === href))
+    .filter((t): t is (typeof toolsData)[number] => Boolean(t));
+  const sameCategory = toolsData.filter((t) => t.category === category);
+  const others = toolsData.filter((t) => t.category !== category);
+  const seen = new Set<string>([currentPath]);
+  const displayTools = [...curated, ...sameCategory, ...others]
+    .filter((t) => (seen.has(t.href) ? false : (seen.add(t.href), true)))
+    .slice(0, 6);
   const guides = getToolGuides(currentPath);
 
   if (displayTools.length === 0) return null;
@@ -50,9 +46,9 @@ export function RelatedTools({ currentPath }: RelatedToolsProps) {
           </Link>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {displayTools.map((tool, idx) => (
+          {displayTools.map((tool) => (
             <ToolCard
-              key={idx}
+              key={tool.href}
               title={tool.title}
               description={tool.description}
               icon={tool.icon}

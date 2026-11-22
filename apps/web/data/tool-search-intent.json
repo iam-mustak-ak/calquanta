@@ -72,7 +72,7 @@
       "retirement balance projection",
       "401k contribution calculator"
     ],
-    "title": "401(k) Calculator with Employer Match | Savings Growth",
+    "title": "401(k) Calculator with Employer Match & Growth",
     "description": "Project 401(k) retirement savings with employee contributions, employer matching, salary growth, and assumed returns. See an inflation-adjusted balance.",
     "heading": "401(k) Calculator with Employer Match",
     "question": "How does an employer match affect my retirement savings?",
@@ -85,7 +85,7 @@
       "annual IRA contributions calculator",
       "Roth IRA future balance"
     ],
-    "title": "Roth IRA Growth Calculator | Contributions & Retirement",
+    "title": "Roth IRA Growth Calculator | Retirement Balance",
     "description": "Estimate a future Roth IRA balance from your starting savings, annual contributions, expected return, and retirement age. Explore contribution scenarios.",
     "heading": "Roth IRA Growth Calculator",
     "question": "What could my Roth IRA balance be at retirement?",
@@ -191,7 +191,7 @@
     ],
     "title": "Inflation Calculator | CPI & Purchasing Power",
     "description": "Compare purchasing power using selected historical US CPI annual averages, or project future costs with your own assumed inflation rate and time period.",
-    "heading": "Inflation and Purchasing Power Calculator",
+    "heading": "Inflation Calculator: CPI & Purchasing Power",
     "question": "What is the difference between historical and projected inflation?",
     "answer": "Historical mode compares the completed-year CPI averages available in the tool. Projection mode applies an inflation rate you choose over a future period. Use the latter for scenarios, not as a claim that future inflation is known."
   },
@@ -254,7 +254,7 @@
       "body frame size calculator",
       "Devine ideal weight formula"
     ],
-    "title": "Ideal Weight Calculator | Height & Body Frame",
+    "title": "Ideal Body Weight Calculator | Height & Frame",
     "description": "Compare ideal body weight estimates from Devine, Robinson, Miller, and Hamwi formulas. Adjust height and frame size, and view the adult BMI weight range.",
     "heading": "Ideal Body Weight Calculator",
     "question": "Why do ideal weight formulas give different results?",
@@ -285,6 +285,21 @@
     "heading": "Days Between Dates Calculator",
     "question": "Does the days-between-dates result include the end date?",
     "answer": "Use the include-end-date option when the final calendar day should count. Without it, a date compared with itself has a zero-day difference. This tool counts calendar days; it does not remove weekends or public holidays."
+  },
+  "word-counter": {
+    "primaryKeyword": "word counter",
+    "secondaryKeywords": [
+      "character counter",
+      "word count tool",
+      "count words online",
+      "reading time calculator",
+      "keyword density checker"
+    ],
+    "title": "Word Counter | Free Word & Character Count Tool",
+    "description": "Count words, characters, sentences and paragraphs as you type. See reading time, speaking time and keyword density. Free, private and runs in your browser.",
+    "heading": "Word Counter",
+    "question": "How do I count the words in my text?",
+    "answer": "Type or paste your text into the box. The word, character, sentence and paragraph counts update instantly, along with reading time, speaking time and your most-used keywords. Your text never leaves your browser."
   },
   "business-days-calculator": {
     "primaryKeyword": "business days calculator",
@@ -360,9 +375,24 @@
     ],
     "title": "Cron Expression Generator | Builder & Next Runs",
     "description": "Build and validate five-field cron expressions. Read a plain-language schedule explanation and preview upcoming runs with the visual crontab builder.",
-    "heading": "Cron Expression Generator",
+    "heading": "Cron Expression Generator & Job Scheduler",
     "question": "How do I build a cron expression and check its next runs?",
     "answer": "Set minute, hour, day of month, month, and day of week, or paste an expression into the editor. Review its explanation and next-run previews before using it. The tool uses five-field cron syntax; it is not a Quartz, cloud-scheduler, or live job-monitoring service."
+  },
+  "internet-speed-test": {
+    "primaryKeyword": "internet speed test",
+    "secondaryKeywords": [
+      "wifi speed test",
+      "check internet speed",
+      "upload speed test",
+      "ping test",
+      "broadband speed test"
+    ],
+    "title": "Internet Speed Test | Check Download, Upload & Ping",
+    "description": "Free internet speed test. Check your download and upload speed in Mbps, plus ping, jitter and latency under load. No app or sign-up needed.",
+    "heading": "Internet Speed Test",
+    "question": "How do I test my internet speed?",
+    "answer": "Press Start speed test and wait about 30 seconds. The test measures ping and jitter, then download and upload speed in Mbps. For the most accurate result, use a wired connection and pause other downloads and streams."
   },
   "bandwidth-calculator": {
     "primaryKeyword": "file download time calculator",
@@ -384,9 +414,9 @@
       "decimal to binary converter",
       "binary to hexadecimal"
     ],
-    "title": "Binary Converter | Text, Decimal & Hexadecimal",
+    "title": "Binary Converter | Text to Binary, Decimal & Hex",
     "description": "Convert text and numbers between binary, decimal, and hexadecimal modes. Explore binary-to-text conversion and supported number-base conversions.",
-    "heading": "Binary Converter: Text, Decimal and Hex",
+    "heading": "Binary Converter: Text to Binary, Decimal and Hex",
     "question": "Which binary conversion mode should I use?",
     "answer": "Choose text mode for basic character-code examples or a number mode for decimal, binary, and hexadecimal values. Use a supported base when converting numbers. Do not assume the current text converter handles every Unicode character or arbitrary encoded file data."
   },
@@ -423,9 +453,9 @@
       "Kelvin temperature converter",
       "Rankine converter"
     ],
-    "title": "Temperature Converter | Celsius, Fahrenheit & Kelvin",
+    "title": "Temperature Converter | Celsius to Fahrenheit",
     "description": "Convert temperatures between Celsius, Fahrenheit, Kelvin, and Rankine. Enter a value and its scale to see equivalent temperatures instantly.",
-    "heading": "Temperature Converter",
+    "heading": "Temperature Converter: Celsius to Fahrenheit",
     "question": "How do I convert Celsius to Fahrenheit or Kelvin?",
     "answer": "Enter the temperature and select its original scale. The converter shows equivalent values on the supported scales. Check that you are converting an absolute temperature rather than a temperature difference, since the offset rules are different."
   },
@@ -436,7 +466,7 @@
       "acceleration displacement calculator",
       "SUVAT calculator"
     ],
-    "title": "Velocity Calculator | Constant-Acceleration Kinematics",
+    "title": "Velocity Calculator | Kinematics & Acceleration",
     "description": "Solve constant-acceleration kinematics for velocity, acceleration, time, or displacement. Enter known values and review the equations used.",
     "heading": "Velocity and Kinematics Calculator",
     "question": "Which values do I need to solve a kinematics problem?",
@@ -449,7 +479,7 @@
       "password generator with symbols",
       "browser password generator"
     ],
-    "title": "Random Password Generator | Length & Character Options",
+    "title": "Random Password Generator | Custom Length & Symbols",
     "description": "Generate random passwords in your browser with your chosen length, letters, numbers, and symbols. Create a fresh set and copy the password you choose.",
     "heading": "Random Password Generator",
     "question": "How do I generate a password with my chosen settings?",
@@ -475,10 +505,274 @@
       "product barcode label maker",
       "barcode generator PNG SVG"
     ],
-    "title": "Free Barcode Generator | Code 128 & Product Labels",
+    "title": "Code 128 Barcode Generator | Free Product Labels",
     "description": "Create barcode labels for products and inventory. Choose a supported format, customize label fields, and download or print your barcode artwork.",
-    "heading": "Free Barcode Label Generator",
+    "heading": "Free Code 128 Barcode & Label Generator",
     "question": "Can I create barcode labels for products or inventory?",
     "answer": "Choose a supported barcode format such as Code 128 and enter data that meets that format's rules. Add label fields for your inventory workflow, then export or print and test the result. Drawing a barcode does not assign an official GS1 product identifier or register a retail product."
+  },
+  "pregnancy-due-date-calculator": {
+    "primaryKeyword": "pregnancy due date calculator",
+    "secondaryKeywords": [
+      "due date calculator",
+      "how many weeks pregnant am i",
+      "pregnancy calculator",
+      "conception date calculator",
+      "ivf due date calculator"
+    ],
+    "title": "Pregnancy Due Date Calculator | Weeks Pregnant",
+    "description": "Estimate your due date from your last period, conception date or IVF transfer. See how many weeks pregnant you are, your trimester and key milestones.",
+    "heading": "Pregnancy Due Date Calculator",
+    "question": "How do I calculate my due date?",
+    "answer": "Enter the first day of your last period and your cycle length. The calculator adds 280 days, adjusted for your cycle, to estimate your due date. You can also calculate from a known conception date or IVF transfer date."
+  },
+  "ovulation-calculator": {
+    "primaryKeyword": "ovulation calculator",
+    "secondaryKeywords": [
+      "fertile window calculator",
+      "when do i ovulate",
+      "ovulation calendar",
+      "most fertile days calculator"
+    ],
+    "title": "Ovulation Calculator | Find Your Fertile Window",
+    "description": "Estimate your ovulation date and fertile window from your last period and cycle length. See your most fertile days and next period for six cycles.",
+    "heading": "Ovulation Calculator",
+    "question": "How do I know my most fertile days?",
+    "answer": "Enter the first day of your last period and your cycle length. Ovulation is estimated about 14 days before your next period, and your fertile window is the five days before ovulation plus ovulation day."
+  },
+  "days-until-calculator": {
+    "primaryKeyword": "days until calculator",
+    "secondaryKeywords": [
+      "how many days until christmas",
+      "countdown to date",
+      "days until new year",
+      "how many days until",
+      "days since date calculator"
+    ],
+    "title": "Days Until Calculator | Countdown to Any Date",
+    "description": "How many days until Christmas, New Year or any date? Get a live countdown plus the time left in weeks, months and weekdays. Count days since a past date too.",
+    "heading": "Days Until Calculator",
+    "question": "How many days until a date?",
+    "answer": "Pick a holiday or enter a date. The calculator subtracts today's date from it and shows the days remaining, a live countdown, and the same span in weeks, months and weekdays."
+  },
+  "hours-calculator": {
+    "primaryKeyword": "hours calculator",
+    "secondaryKeywords": [
+      "time card calculator",
+      "work hours calculator",
+      "hours worked calculator",
+      "timesheet calculator",
+      "overtime calculator"
+    ],
+    "title": "Hours Calculator | Time Card with Breaks & Overtime",
+    "description": "Calculate hours worked from start and end times with unpaid breaks. Get weekly totals in decimal and hours:minutes, plus overtime and gross pay.",
+    "heading": "Hours Calculator",
+    "question": "How do I calculate my hours worked for the week?",
+    "answer": "Enter the start time, end time and unpaid break for each day you worked. The calculator totals your hours in decimal and hours:minutes, splits out overtime after 40 hours, and estimates gross pay from your hourly rate."
+  },
+  "home-affordability-calculator": {
+    "primaryKeyword": "how much house can i afford",
+    "secondaryKeywords": [
+      "home affordability calculator",
+      "house affordability calculator",
+      "28/36 rule calculator",
+      "mortgage affordability calculator"
+    ],
+    "title": "How Much House Can I Afford? Affordability Calculator",
+    "description": "Estimate how much house you can afford from your income, debts and down payment. Includes property tax, insurance, HOA and PMI with 28/36 DTI rules.",
+    "heading": "Home Affordability Calculator",
+    "question": "How much house can I afford?",
+    "answer": "Enter your gross income, monthly debt payments, down payment and mortgage rate. The calculator applies a debt-to-income rule such as 28/36 to find your maximum housing payment, then works back to the highest home price that fits, including taxes, insurance and PMI."
+  },
+  "final-grade-calculator": {
+    "primaryKeyword": "final grade calculator",
+    "secondaryKeywords": [
+      "what do i need on my final",
+      "final exam grade calculator",
+      "grade needed on final",
+      "final exam calculator"
+    ],
+    "title": "Final Grade Calculator | What Do I Need on My Final?",
+    "description": "Find the score you need on your final exam to get the grade you want. Enter your current grade, target grade and final weight. See results for A, B, C and D.",
+    "heading": "Final Grade Calculator",
+    "question": "What grade do I need on my final exam?",
+    "answer": "Enter your current grade, the grade you want and how much the final is worth. The calculator uses (target − current × (1 − weight)) ÷ weight to show the score you need, plus the score needed for each letter grade."
+  },
+  "percentage-calculator": {
+    "primaryKeyword": "percentage calculator",
+    "secondaryKeywords": [
+      "percent of a number",
+      "percentage increase calculator",
+      "percentage change calculator",
+      "what percent is x of y",
+      "percentage difference calculator"
+    ],
+    "title": "Percentage Calculator | % Of, Increase & Difference",
+    "description": "Free percentage calculator. Find X% of Y, what percent one number is of another, percentage increase or decrease, percentage difference and reverse percentages.",
+    "heading": "Percentage Calculator",
+    "question": "How do I calculate a percentage?",
+    "answer": "To find a percent of a number, divide the percent by 100 and multiply by the number. To find what percent X is of Y, divide X by Y and multiply by 100. Each calculator on this page shows its formula under the result."
+  },
+  "personal-loan-calculator": {
+    "primaryKeyword": "personal loan calculator",
+    "secondaryKeywords": [
+      "loan payment calculator",
+      "personal loan monthly payment",
+      "loan calculator with origination fee",
+      "apr calculator"
+    ],
+    "title": "Personal Loan Calculator | Monthly Payment & True APR",
+    "description": "Calculate your personal loan monthly payment, total interest and APR including origination fees. See the cash you receive and a year-by-year payoff schedule.",
+    "heading": "Personal Loan Calculator",
+    "question": "How much will my personal loan payment be?",
+    "answer": "Enter the loan amount, interest rate, term and any origination fee. The calculator shows your fixed monthly payment, total interest, the true APR including the fee, and how the balance falls each year."
+  },
+  "hourly-to-salary-calculator": {
+    "primaryKeyword": "hourly to salary calculator",
+    "secondaryKeywords": [
+      "salary to hourly calculator",
+      "hourly wage to annual salary",
+      "how much is 25 an hour annually",
+      "biweekly pay calculator"
+    ],
+    "title": "Hourly to Salary Calculator | Wage to Annual Pay",
+    "description": "Convert an hourly wage to an annual salary or a salary to an hourly rate. See daily, weekly, biweekly, semimonthly, monthly and yearly pay instantly.",
+    "heading": "Hourly to Salary Calculator",
+    "question": "How much is my hourly wage per year?",
+    "answer": "Multiply your hourly rate by the hours you work each week and the weeks you work each year. At 40 hours and 52 weeks that is 2,080 hours, so $25 an hour equals $52,000 a year before taxes."
+  },
+  "pace-calculator": {
+    "primaryKeyword": "pace calculator",
+    "secondaryKeywords": [
+      "running pace calculator",
+      "marathon pace calculator",
+      "min per km to min per mile",
+      "5k pace calculator",
+      "race time calculator"
+    ],
+    "title": "Pace Calculator | Running Pace, Finish Time & Splits",
+    "description": "Calculate running pace, finish time or distance in kilometers or miles. Get speed, 5K, 10K, half marathon and marathon predictions, plus splits.",
+    "heading": "Pace Calculator",
+    "question": "How do I calculate my running pace?",
+    "answer": "Enter your distance and finish time. The calculator divides time by distance to give your pace per kilometer and per mile, your speed, predicted race times at that pace, and splits."
+  },
+  "unit-converter": {
+    "primaryKeyword": "unit converter",
+    "secondaryKeywords": [
+      "feet to meters",
+      "pounds to kg",
+      "gallons to liters",
+      "square feet to square meters",
+      "metric conversion calculator"
+    ],
+    "title": "Unit Converter | Length, Weight, Volume, Area & More",
+    "description": "Convert length, weight, volume, area, speed and data storage units instantly. Feet to meters, pounds to kg, gallons to liters and more, with exact factors.",
+    "heading": "Unit Converter",
+    "question": "How do I convert between metric and US units?",
+    "answer": "Choose a category, enter a value and pick the units to convert from and to. The converter multiplies by the exact official factor, such as 0.3048 meters per foot or 0.45359237 kilograms per pound, and lists the value in every other unit."
+  },
+  "unix-timestamp-converter": {
+    "primaryKeyword": "unix timestamp converter",
+    "secondaryKeywords": [
+      "epoch converter",
+      "timestamp to date",
+      "date to unix timestamp",
+      "current unix timestamp",
+      "epoch time"
+    ],
+    "title": "Unix Timestamp Converter | Epoch to Date & Back",
+    "description": "Convert Unix epoch timestamps to dates in UTC and local time, or dates to timestamps. Detects seconds and milliseconds and shows the current epoch time.",
+    "heading": "Unix Timestamp Converter",
+    "question": "How do I convert a Unix timestamp to a date?",
+    "answer": "Paste the timestamp into the converter. It detects whether the number is in seconds or milliseconds and shows the date in UTC, your local time and ISO 8601 format, plus how long ago or from now it is."
+  },
+  "json-formatter": {
+    "primaryKeyword": "json formatter",
+    "secondaryKeywords": [
+      "json validator",
+      "json beautifier",
+      "json pretty print",
+      "minify json",
+      "format json online"
+    ],
+    "title": "JSON Formatter & Validator | Beautify or Minify JSON",
+    "description": "Format, validate and minify JSON online. See errors with exact line and column, pick 2-space, 4-space or tab indents and sort keys. Runs in your browser.",
+    "heading": "JSON Formatter & Validator",
+    "question": "How do I format and validate JSON?",
+    "answer": "Paste your JSON into the input box. The formatter checks it as you type, shows the beautified or minified result, and points to the line and column of any syntax error. Nothing is uploaded."
+  },
+  "base64-encoder-decoder": {
+    "primaryKeyword": "base64 decode",
+    "secondaryKeywords": [
+      "base64 encode",
+      "base64 encoder decoder",
+      "base64 to text",
+      "url safe base64",
+      "decode base64 online"
+    ],
+    "title": "Base64 Encode & Decode | Online Base64 Converter",
+    "description": "Encode text to Base64 or decode Base64 to text instantly. Full UTF-8 support for emoji and accents, plus URL-safe Base64 for JWTs. Runs in your browser.",
+    "heading": "Base64 Encoder & Decoder",
+    "question": "How do I decode Base64?",
+    "answer": "Choose Decode and paste the Base64 string. The tool converts it back to UTF-8 text instantly, accepts URL-safe Base64 and missing padding, and warns you if the data is binary rather than text."
+  },
+  "uuid-generator": {
+    "primaryKeyword": "uuid generator",
+    "secondaryKeywords": [
+      "guid generator",
+      "uuid v4 generator",
+      "uuid v7",
+      "random uuid",
+      "generate uuid online"
+    ],
+    "title": "UUID Generator | Random v4 & Time-Ordered v7 UUIDs",
+    "description": "Generate UUIDs (GUIDs) online. Create random v4 or time-ordered v7 UUIDs in bulk, uppercase or without hyphens, using secure browser randomness.",
+    "heading": "UUID Generator",
+    "question": "How do I generate a UUID?",
+    "answer": "Choose version 4 for random IDs or version 7 for IDs that sort by creation time, set how many you need, and copy the list. UUIDs are generated in your browser with crypto.getRandomValues."
+  },
+  "color-converter": {
+    "primaryKeyword": "hex to rgb",
+    "secondaryKeywords": [
+      "color converter",
+      "rgb to hex",
+      "hex to hsl",
+      "color code converter",
+      "contrast checker"
+    ],
+    "title": "Color Converter | HEX to RGB, HSL, HSV & CMYK",
+    "description": "Convert colors between HEX, RGB, HSL, HSV and CMYK. Use the color picker, check WCAG contrast against white and black, and get tints and shades.",
+    "heading": "Color Converter",
+    "question": "How do I convert HEX to RGB?",
+    "answer": "Paste a HEX code such as #2563EB or use the color picker. The converter splits it into red, green and blue values, rgb(37, 99, 235), and also shows HSL, HSV and CMYK with copy buttons."
+  },
+  "markdown-to-html": {
+    "primaryKeyword": "markdown to html",
+    "secondaryKeywords": [
+      "markdown to html converter",
+      "md to html",
+      "convert markdown to html online",
+      "markdown preview"
+    ],
+    "title": "Markdown to HTML Converter | Live Preview",
+    "description": "Convert Markdown to clean HTML instantly. Supports GitHub Flavored Markdown tables and task lists, with live preview, copy and .html download.",
+    "heading": "Markdown to HTML Converter",
+    "question": "How do I convert Markdown to HTML?",
+    "answer": "Paste or type Markdown in the left box. The HTML updates as you type; switch to Preview to see it rendered, then copy the HTML or download it as a complete .html file."
+  },
+  "markdown-to-text": {
+    "primaryKeyword": "markdown to text",
+    "secondaryKeywords": [
+      "remove markdown formatting",
+      "md to txt",
+      "markdown to plain text",
+      "strip markdown",
+      "chatgpt markdown to text"
+    ],
+    "title": "Markdown to Text | Remove Markdown Formatting",
+    "description": "Convert Markdown to clean plain text. Strip headings, bold, links and code fences while keeping lists and tables readable. Great for cleaning AI chat output.",
+    "heading": "Markdown to Text Converter",
+    "question": "How do I convert Markdown to plain text?",
+    "answer": "Paste your Markdown into the converter. It parses the document and returns only the readable text, removing symbols like #, ** and backticks, while keeping list markers and table rows readable."
   }
 }

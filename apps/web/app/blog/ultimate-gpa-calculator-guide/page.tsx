@@ -15,9 +15,9 @@ import { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-    title: "The Ultimate GPA Calculator Guide: Understand and Improve Your GPA",
+    title: "GPA Calculator Guide: Understand and Improve Your GPA",
     description:
-        "Learn how GPA is calculated using weighted averages, the difference between 4.0 and 4.33 scales, Latin honors thresholds, and actionable strategies to raise your GPA.",
+        "How GPA is calculated with credit-weighted averages, 4.0 vs. 4.33 scales, Latin honors thresholds, and practical ways to raise your GPA.",
     keywords: [
         "GPA calculator guide",
         "how is GPA calculated",

@@ -16,9 +16,9 @@ import { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-    title: "Static vs. Dynamic QR Codes: Which Should You Use for Your Business?",
+    title: "Static vs. Dynamic QR Codes: Which Should You Use?",
     description:
-        "Discover the key differences between static and dynamic QR codes, including costs, security, lifetimes, and redirect risks, to choose the perfect option for your brand.",
+        "Static vs. dynamic QR codes compared: costs, security, lifetime and redirect risks, so you can choose the right option for your brand.",
     keywords: [
         "static vs dynamic qr codes",
         "free qr code generator",

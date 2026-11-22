@@ -18,9 +18,9 @@ import { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-    title: "The Ultimate Guide to Credit Card Debt Payoff | Debt-Free Roadmap",
+    title: "Credit Card Payoff Guide: Your Debt-Free Roadmap",
     description:
-        "Tired of high-interest debt? Learn how to pay off credit cards fast with the Debt Avalanche and Snowball methods. Master the math of APR and reclaim your financial life.",
+        "Pay off credit cards faster with the debt avalanche and snowball methods. Learn how APR works and how much interest each strategy saves.",
     keywords: [
         "credit card payoff guide",
         "how to pay off credit card debt fast",

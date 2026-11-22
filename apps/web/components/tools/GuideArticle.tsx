@@ -17,7 +17,7 @@ export function getGuideMetadata(slug: string): Metadata {
   const post = getPost(slug);
   const url = `https://www.calquanta.com/blog/${slug}`;
   return {
-    title: post.title,
+    title: post.seoTitle ?? post.title,
     description: post.description,
     alternates: { canonical: `/blog/${slug}` },
     openGraph: {

@@ -9,8 +9,8 @@ export function SpeedCalculatorContent() {
                     <p>
                         Whether you&apos;re planning a road trip, tracking a
                         sprint, or calculating the velocity of an object in
-                        freefall, the relationship between **Speed, Distance,
-                        and Time** is fundamental to understanding movement.
+                        freefall, the relationship between <strong>speed, distance
+                        and time</strong> is fundamental to understanding movement.
                         This calculator simplifies these physics principles into
                         a powerful, easy-to-use tool that handles all common
                         unit conversions automatically.
@@ -18,13 +18,26 @@ export function SpeedCalculatorContent() {
                     <p>
                         In physics, speed is defined as the rate at which an
                         object covers distance. Our tool allows you to solve for
-                        any part of the equation: `v = d / t`. By simply
+                        any part of the equation: <code>v = d / t</code>. By simply
                         choosing what you want to find, you can determine how
                         long a journey will take, how far you can travel at a
                         specific pace, or how fast you were moving over a known
                         distance.
                     </p>
                 </div>
+            </section>
+
+            <section className="space-y-4">
+                <h2 className="cq-heading">Worked example: speed, distance and time</h2>
+                <p>
+                    A drive of 150 miles takes 2 hours 30 minutes. Average speed is distance ÷ time: 150 ÷ 2.5 = <strong>60 mph</strong> (about 96.6 km/h).
+                    At that speed, a 210-mile trip takes 210 ÷ 60 = <strong>3.5 hours</strong> (3 hours 30 minutes), and 45 minutes of driving covers
+                    60 × 0.75 = <strong>45 miles</strong>.
+                </p>
+                <p>
+                    For runners, the <a className="text-brand underline" href="/tools/pace-calculator">Pace Calculator</a> shows the same math as minutes per mile or kilometer. Read the{" "}
+                    <a className="text-brand underline" href="/blog/ultimate-speed-distance-time-guide">speed, distance and time guide</a> for unit conversions and more examples.
+                </p>
             </section>
 
             <section className="space-y-6">

@@ -23,7 +23,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
     title: "The Ultimate Guide to Inflation & Purchasing Power",
     description:
-        "Master the economics of inflation. Learn how the CPI tracks price changes, why the dollar loses value over time, and strategies to protect your wealth from the 'invisible thief'.",
+        "Learn how the CPI tracks inflation, why the dollar loses purchasing power over time, and strategies to protect your savings.",
     keywords: [
         "inflation calculator guide",
         "purchasing power of a dollar",

@@ -15,7 +15,7 @@ import { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-    title: "How to Determine Your Body Frame Size: Wrist Circumference Method",
+    title: "How to Find Your Body Frame Size (Wrist Method)",
     description:
         "Learn how to measure and calculate your body frame size using the height-to-wrist ratio. Discover how skeletal structure impacts your ideal weight targets.",
     keywords: [

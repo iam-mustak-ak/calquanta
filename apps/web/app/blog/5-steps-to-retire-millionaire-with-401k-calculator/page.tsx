@@ -14,7 +14,7 @@ import { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-    title: "5 Steps to Retire a Millionaire Using a 401(k) Calculator",
+    title: "5 Steps to Retire a Millionaire with a 401(k)",
     description:
         "Becoming a 401(k) millionaire is math, not magic. Follow these 5 proven steps and use our calculator to map your path to financial independence.",
     keywords: [

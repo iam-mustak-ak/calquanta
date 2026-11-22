@@ -21,9 +21,9 @@ import { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-    title: "The Ultimate Guide to Roth IRA: Tax-Free Wealth Building",
+    title: "Roth IRA Guide: Tax-Free Wealth Building",
     description:
-        "Master the power of the Roth IRA. Learn about contribution limits, tax-free growth, income phase-outs, and strategies like the 'Backdoor Roth' to secure your future.",
+        "Learn Roth IRA contribution limits, tax-free growth, income phase-outs and strategies like the backdoor Roth to build tax-free retirement savings.",
     keywords: [
         "Roth IRA calculator guide",
         "Roth vs Traditional IRA math",

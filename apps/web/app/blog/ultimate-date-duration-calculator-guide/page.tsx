@@ -17,7 +17,7 @@ import { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-    title: "The Ultimate Guide to Date Duration: Master the Math of Time",
+    title: "Date Duration Guide: Counting Days Between Dates",
     description:
         "Learn how to calculate the precise duration between dates. Understand inclusive counting, leap year math, and how to use time tracking for project success.",
     keywords: [

@@ -15,9 +15,9 @@ import { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-    title: "The Ultimate Guide to Ideal Body Weight: Formulas, Frame Sizes, and Healthy Targets",
+    title: "Ideal Body Weight Formulas and Frame Size Guide",
     description:
-        "Learn how ideal body weight is calculated using Devine, Robinson, Miller, and Hamwi formulas. Discover how skeletal frame size affects your healthy target weight and how to calculate yours.",
+        "How ideal body weight is calculated with the Devine, Robinson, Miller and Hamwi formulas, and how your frame size changes your target.",
     keywords: [
         "ideal body weight",
         "calculate ideal weight",

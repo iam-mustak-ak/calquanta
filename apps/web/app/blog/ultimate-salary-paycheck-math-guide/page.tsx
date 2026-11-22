@@ -20,7 +20,7 @@ import { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-    title: "The Ultimate Guide to Salary & Paychecks | Net Pay & Tax Math",
+    title: "Salary and Paycheck Math: Net Pay and Taxes",
     description:
         "Master the mathematics of your paycheck. Learn how progressive tax brackets, FICA, and pre-tax deductions impact your take-home pay. Optimize your salary today.",
     keywords: [

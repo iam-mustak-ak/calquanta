@@ -15,7 +15,7 @@ import { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-    title: "How to Design and Print Custom Barcode Labels for Inventory Management",
+    title: "How to Design and Print Barcode Labels for Inventory",
     description:
         "Follow our step-by-step guide to design, format, and print customized barcode tags. Learn how to use brand headers, custom price tags, and direct print layouts.",
     keywords: [

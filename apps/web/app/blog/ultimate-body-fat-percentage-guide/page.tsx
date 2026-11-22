@@ -17,9 +17,9 @@ import { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-    title: "The Ultimate Guide to Body Fat Percentage | Science of Composition",
+    title: "Body Fat Percentage Explained: A Complete Guide",
     description:
-        "Go beyond BMI. Learn how to calculate body fat percentage using the U.S. Navy Method, understand lean body mass, and optimize your physique for health and performance.",
+        "Go beyond BMI. Learn to calculate body fat percentage with the U.S. Navy method, understand lean body mass, and set healthy targets.",
     keywords: [
         "body fat calculator guide",
         "calculate body fat percentage",

@@ -13,9 +13,9 @@ import { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-    title: "2026 401(k) Contribution Limits: How Much Can You Save?",
+    title: "2026 401(k) Contribution Limits Explained",
     description:
-        "The IRS has increased 401(k) contribution limits for 2026. Learn the new maximums, catch-up contributions, and strategies to maximize your tax-advantaged savings.",
+        "The IRS raised 401(k) contribution limits for 2026. Learn the new maximums, catch-up contributions and ways to maximize your tax-advantaged savings.",
     keywords: [
         "2026 401k contribution limits",
         "401k max contribution 2026",

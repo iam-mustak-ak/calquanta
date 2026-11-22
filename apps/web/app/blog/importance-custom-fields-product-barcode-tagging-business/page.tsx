@@ -15,9 +15,9 @@ import { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-    title: "Streamlining Small Business Logistics with Custom Fields in Barcode Labels",
+    title: "Custom Fields in Barcode Labels for Small Business",
     description:
-        "Discover how custom barcode field tagging (like expiry dates and bin locations) can optimize your small business inventory database without expensive server-side software.",
+        "How custom barcode fields like expiry dates and bin locations can organize small business inventory without expensive server software.",
     keywords: [
         "small business barcode management",
         "custom fields product tagging",

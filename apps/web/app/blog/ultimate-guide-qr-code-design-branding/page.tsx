@@ -15,9 +15,9 @@ import { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-    title: "The Ultimate Guide to QR Code Design: How to Customize QR Codes for Your Brand",
+    title: "QR Code Design: How to Brand Your QR Codes",
     description:
-        "Learn how to design high-scanning, beautiful, and customizable QR codes with custom logos, colors, gradients, and shapes to maximize brand recognition and user trust.",
+        "Design QR codes that scan reliably and match your brand, with custom logos, colors, gradients and shapes that build recognition and trust.",
     keywords: [
         "custom qr codes",
         "branded qr code generator",

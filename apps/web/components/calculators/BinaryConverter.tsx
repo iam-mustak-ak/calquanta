@@ -99,7 +99,7 @@ export function BinaryConverter() {
                     <ArrowLeft className="w-4 h-4 mr-1" /> Back to Tools
                 </Link>
                 <h1 className="text-3xl md:text-4xl font-extrabold text-[#0d141b] dark:text-white mb-3">
-                    Binary Converter: Text, Decimal and Hex
+                    Binary Converter: Text to Binary, Decimal and Hex
                 </h1>
                 <p className="text-[#4c739a] dark:text-slate-400 max-w-2xl">
                     Translate text to binary code, or convert numbers between

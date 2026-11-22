@@ -15,7 +15,7 @@ import { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-    title: "QR Code Best Practices: How to Ensure Your QR Codes Scan Every Time",
+    title: "QR Code Best Practices for Reliable Scanning",
     description:
         "Ensure 100% scanning success with this QR code layout, contrast, sizing, print, and density guide. Learn the 10:1 distance rule and troubleshooting tips.",
     keywords: [

@@ -21,9 +21,9 @@ import { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-    title: "The Ultimate Guide to Speed, Distance, and Time | Physics Mastery",
+    title: "Speed, Distance and Time: Formula Guide",
     description:
-        "Master the fundamentals of kinematics. Learn the relationship between speed, distance, and time, unit conversions (MPH, KM/H, Knots), and real-world motion physics.",
+        "Learn the speed, distance and time formula, how to convert mph, km/h and knots, and how to solve real-world travel and motion problems.",
     keywords: [
         "speed calculator guide",
         "distance time formula",

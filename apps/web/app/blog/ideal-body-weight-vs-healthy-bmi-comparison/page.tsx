@@ -15,9 +15,9 @@ import { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-    title: "Ideal Body Weight vs. BMI: Which Health Metric Actually Matters?",
+    title: "Ideal Body Weight vs. BMI: Which Matters More?",
     description:
-        "Understand the differences between Ideal Body Weight (IBW) and Body Mass Index (BMI). Learn which metric is better for tracking your fitness progress and health.",
+        "Ideal Body Weight (IBW) vs. Body Mass Index (BMI): learn how they differ and which metric is better for tracking your fitness progress and health.",
     keywords: [
         "ideal body weight vs bmi",
         "bmi weight categories",

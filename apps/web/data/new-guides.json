@@ -6,7 +6,8 @@
     "date": "2026-11-08",
     "author": "CalQuanta Team",
     "category": "Mortgage Planning",
-    "readTime": "5 min read"
+    "readTime": "5 min read",
+    "seoTitle": "Mortgage Payment vs. Principal & Interest Example"
   },
   {
     "title": "An Extra $100 on a Student Loan: Payment and Interest Example",
@@ -15,7 +16,8 @@
     "date": "2026-11-08",
     "author": "CalQuanta Team",
     "category": "Student Loans",
-    "readTime": "6 min read"
+    "readTime": "6 min read",
+    "seoTitle": "Extra $100 on a Student Loan: Interest Saved"
   },
   {
     "title": "Cron Every 15 Minutes: Expressions, Time Zones and Examples",
@@ -24,7 +26,8 @@
     "date": "2026-11-08",
     "author": "CalQuanta Team",
     "category": "Developer Tools",
-    "readTime": "6 min read"
+    "readTime": "6 min read",
+    "seoTitle": "Cron Every 15 Minutes: Expressions & Time Zones"
   },
   {
     "title": "Mbps vs. MB/s: Calculate Download Time for a 1 GB File",
@@ -33,6 +36,7 @@
     "date": "2026-11-08",
     "author": "CalQuanta Team",
     "category": "Internet and Networking",
-    "readTime": "5 min read"
+    "readTime": "5 min read",
+    "seoTitle": "Mbps vs. MB/s: Download Time for a 1 GB File"
   }
 ]

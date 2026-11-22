@@ -163,7 +163,7 @@ export function BodyFatCalculator() {
                 <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
                     <div>
                         <h1 className="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white mb-3">
-                            Body Fat{" "}
+                            Navy Body Fat{" "}
                             <span className="text-brand">Percentage</span>{" "}
                             Calculator
                         </h1>

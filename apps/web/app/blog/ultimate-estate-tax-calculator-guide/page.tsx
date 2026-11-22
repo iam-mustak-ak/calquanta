@@ -21,9 +21,9 @@ import { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-    title: "The Ultimate Guide to Federal Estate Tax | Legacy & Estate Planning",
+    title: "Federal Estate Tax Guide: Exemptions and Planning",
     description:
-        "Understand the Federal Estate Tax (the 'Death Tax'). Learn about 2026 exemptions, the marital deduction, and strategies to protect your family legacy from 40% tax rates.",
+        "Understand the federal estate tax: 2026 exemptions, the marital deduction, the 40% top rate, and strategies to protect your family's legacy.",
     keywords: [
         "estate tax calculator guide",
         "how much is federal estate tax",

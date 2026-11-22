@@ -19,9 +19,9 @@ import { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-    title: "The Ultimate Guide to Binary Conversion | 0s and 1s Explained",
+    title: "Binary Conversion Guide: 0s and 1s Explained",
     description:
-        "Master the language of computers. Learn how to convert binary to decimal, hexadecimal, and octal. Understand ASCII, transistors, and why binary is the foundation of digital life.",
+        "Learn how to convert binary to decimal, hexadecimal and octal, how ASCII text maps to binary, and why binary is the foundation of computing.",
     keywords: [
         "binary converter guide",
         "how to read binary",

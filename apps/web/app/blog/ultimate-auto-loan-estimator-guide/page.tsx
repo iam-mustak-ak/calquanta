@@ -17,7 +17,7 @@ import { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-    title: "The Ultimate Guide to Auto Loan Estimators | Save Thousands on Car Loans",
+    title: "Auto Loan Guide: How to Save on a Car Loan",
     description:
         "Learn how to use an auto loan estimator to master your car purchase. Tips on interest rates, trade-ins, and loan terms to stay within budget.",
     keywords: [

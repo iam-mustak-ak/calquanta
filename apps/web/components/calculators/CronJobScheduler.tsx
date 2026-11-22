@@ -420,8 +420,8 @@ export function CronJobScheduler() {
                 <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
                     <div>
                         <h1 className="text-3xl md:text-5xl font-extrabold text-slate-900 dark:text-white mb-3">
-                            Cron Job{" "}
-                            <span className="text-brand">Scheduler</span>
+                            Cron Expression{" "}
+                            <span className="text-brand">Generator</span> &amp; Job Scheduler
                         </h1>
                         <p className="text-lg text-slate-600 dark:text-slate-400 max-w-2xl leading-relaxed">
                             Build, validate, and understand cron expressions with a visual

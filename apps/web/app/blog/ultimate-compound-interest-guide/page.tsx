@@ -20,9 +20,9 @@ import { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-    title: "The Ultimate Guide to Compound Interest | The Math of Wealth",
+    title: "Compound Interest Explained: The Math of Wealth",
     description:
-        "Unlock the secrets of exponential growth. Learn how compound interest works, the 'Rule of 72', and how to use the math of compounding to achieve financial freedom.",
+        "Learn how compound interest works, how to use the Rule of 72, and how compounding and regular contributions grow your savings over time.",
     keywords: [
         "compound interest calculator guide",
         "how does compounding work",

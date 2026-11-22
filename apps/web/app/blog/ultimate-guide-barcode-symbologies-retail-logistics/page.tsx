@@ -15,9 +15,9 @@ import { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-    title: "The Ultimate Guide to Barcode Symbologies: CODE128, EAN-13, and Beyond",
+    title: "Barcode Types Guide: Code 128, EAN-13 and More",
     description:
-        "Master the difference between major barcode formats like CODE128, EAN-13, UPC-A, and CODE39. Learn when to use each symbology for retail, warehouse logistics, and tracking.",
+        "CODE128, EAN-13, UPC-A and CODE39 compared. Learn which barcode format to use for retail, warehouse logistics and asset tracking.",
     keywords: [
         "barcode symbologies guide",
         "difference between code128 and ean13",

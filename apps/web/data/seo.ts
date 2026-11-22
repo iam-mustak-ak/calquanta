@@ -69,6 +69,8 @@ export function getBaseSeoTags(toolItem: Tool | undefined): Metadata {
   return {
     title: pageTitle,
     description,
+    // Page-specific terms instead of the site-wide list inherited from the root layout.
+    keywords: intent ? [intent.primaryKeyword, ...intent.secondaryKeywords] : undefined,
     alternates: {
       canonical: canonicalUrl,
     },

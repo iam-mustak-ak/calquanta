@@ -195,7 +195,7 @@ export function CronJobSchedulerContent() {
                         },
                         {
                             q: "How do I edit my crontab on Linux?",
-                            a: 'Run `crontab -e` in your terminal. This opens your personal crontab in the default editor. Use `crontab -l` to list current jobs and `crontab -r` to remove them. Always test new entries carefully!',
+                            a: "Run crontab -e in your terminal. This opens your personal crontab in the default editor. Use crontab -l to list current jobs and crontab -r to remove them. Always test new entries carefully!",
                         },
                         {
                             q: "What timezone does cron use?",

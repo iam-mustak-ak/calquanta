@@ -13,7 +13,7 @@ import { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-    title: "How to Use a 401(k) Calculator to Maximize Retirement Savings",
+    title: "How to Use a 401(k) Calculator for Retirement",
     description:
         "Learn how to use our 401(k) calculator to plan your retirement. Understand employer matching, compound interest, and strategies to grow your nest egg.",
     keywords: [

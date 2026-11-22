@@ -26,7 +26,15 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
     const stateItem = statesData.find((s) => s.slug === state);
     if (!stateItem) return {};
 
-    const title = `${stateItem.name} Mortgage Calculator with Taxes & Insurance`;
+    // Keep "<State> Mortgage Calculator" up front; use the first variant that fits
+    // in search results with the " | CalQuanta" suffix (about 65 characters).
+    const title =
+        [
+            `${stateItem.name} Mortgage Calculator with Taxes & Insurance`,
+            `${stateItem.name} Mortgage Calculator: Taxes & Insurance`,
+            `${stateItem.name} Mortgage Calculator & Property Tax`,
+            `${stateItem.name} Mortgage Calculator`,
+        ].find((candidate) => candidate.length <= 53) ?? `${stateItem.name} Mortgage Calculator`;
     const description = `Calculate your monthly mortgage payments in ${stateItem.name} with editable property tax and insurance assumptions, PMI, and an amortization schedule.`;
     const keywords = `${stateItem.slug} mortgage calculator, mortgage calculator ${stateItem.name.toLowerCase()}, ${stateItem.abbreviation.toLowerCase()} mortgage calculator, property tax ${stateItem.name.toLowerCase()}, home loans ${stateItem.name.toLowerCase()}`;
 

@@ -40,6 +40,9 @@ The links below point to the site's public HTML pages. Read the relevant page fo
 - [Stock profit calculator](https://www.calquanta.com/tools/stock-profit-calculator): Trading costs, profit, and return calculations.
 - [Estate tax calculator](https://www.calquanta.com/tools/estate-tax-calculator): Federal estate tax estimates.
 - [Tip calculator](https://www.calquanta.com/tools/tip-calculator): Tip amounts and bill splitting.
+- [Home affordability calculator](https://www.calquanta.com/tools/home-affordability-calculator): Maximum home price from income, debts and down payment using DTI rules.
+- [Personal loan calculator](https://www.calquanta.com/tools/personal-loan-calculator): Monthly payment, total interest and fee-inclusive APR.
+- [Hourly to salary calculator](https://www.calquanta.com/tools/hourly-to-salary-calculator): Converts pay between hourly, weekly, biweekly, monthly and annual amounts.
 
 ## Health and fitness calculators
 
@@ -47,6 +50,9 @@ The links below point to the site's public HTML pages. Read the relevant page fo
 - [Calorie calculator](https://www.calquanta.com/tools/calorie-calculator): Energy estimates using selected inputs and activity assumptions.
 - [Body fat calculator](https://www.calquanta.com/tools/body-fat-calculator): Formula-based body composition estimates.
 - [Ideal weight calculator](https://www.calquanta.com/tools/ideal-weight-calculator): Comparisons of weight-estimation formulas.
+- [Pregnancy due date calculator](https://www.calquanta.com/tools/pregnancy-due-date-calculator): Due date, weeks pregnant and trimester from LMP, conception or IVF transfer.
+- [Ovulation calculator](https://www.calquanta.com/tools/ovulation-calculator): Ovulation date, fertile window and next period estimates.
+- [Pace calculator](https://www.calquanta.com/tools/pace-calculator): Running pace, finish time or distance with race predictions and splits.
 
 ## Date and time calculators
 
@@ -56,26 +62,40 @@ The links below point to the site's public HTML pages. Read the relevant page fo
 - [Age calculator](https://www.calquanta.com/tools/age-calculator): Age at a selected comparison date.
 - [Time calculator](https://www.calquanta.com/tools/time-calculator): Compare or shift clock times.
 - [Day of the week calculator](https://www.calquanta.com/tools/day-of-week-calculator): Weekday for a calendar date.
+- [Days until calculator](https://www.calquanta.com/tools/days-until-calculator): Countdown to any date or popular holiday, or days since a past date.
+- [Hours calculator](https://www.calquanta.com/tools/hours-calculator): Weekly time card totals with breaks, overtime and gross pay.
 
 ## Science calculators
 
 - [Speed calculator](https://www.calquanta.com/tools/speed-calculator): Speed, distance, and time relationships.
 - [Temperature calculator](https://www.calquanta.com/tools/temperature-calculator): Temperature-scale conversions.
 - [Velocity calculator](https://www.calquanta.com/tools/velocity-calculator): Constant-acceleration motion calculations.
+- [Unit converter](https://www.calquanta.com/tools/unit-converter): Length, weight, volume, area, speed and data unit conversions.
 
 ## Technology tools
 
 - [Cron job scheduler](https://www.calquanta.com/tools/cron-job-scheduler): Cron expressions and next-run previews.
+- [Internet speed test](https://www.calquanta.com/tools/internet-speed-test): Browser-based download, upload, ping and jitter test.
 - [Bandwidth calculator](https://www.calquanta.com/tools/bandwidth-calculator): Transfer size, rate, and download time.
 - [Binary converter](https://www.calquanta.com/tools/binary-converter): Number-system and text conversions.
 - [IP subnet calculator](https://www.calquanta.com/tools/ip-subnet-calculator): IPv4, IPv6, and CIDR calculations.
 - [Password generator](https://www.calquanta.com/tools/password-generator): Browser-based random password generation.
 - [QR code generator](https://www.calquanta.com/tools/qr-code-generator): Customizable QR codes and export options.
 - [Barcode generator](https://www.calquanta.com/tools/barcode-generator): Barcode generation and label exports.
+- [Unix timestamp converter](https://www.calquanta.com/tools/unix-timestamp-converter): Epoch time to date and date to epoch conversions.
+- [JSON formatter](https://www.calquanta.com/tools/json-formatter): Beautify, validate and minify JSON in the browser.
+- [Base64 encoder and decoder](https://www.calquanta.com/tools/base64-encoder-decoder): UTF-8 and URL-safe Base64 encoding and decoding.
+- [UUID generator](https://www.calquanta.com/tools/uuid-generator): Random v4 and time-ordered v7 UUIDs.
+- [Color converter](https://www.calquanta.com/tools/color-converter): HEX, RGB, HSL, HSV and CMYK conversion with WCAG contrast.
+- [Markdown to HTML converter](https://www.calquanta.com/tools/markdown-to-html): GFM Markdown to HTML with live preview and download.
+- [Markdown to text converter](https://www.calquanta.com/tools/markdown-to-text): Strips Markdown formatting to clean plain text.
 
 ## Education
 
 - [GPA calculator](https://www.calquanta.com/tools/gpa-calculator): Credit-weighted grade point averages.
+- [Word counter](https://www.calquanta.com/tools/word-counter): Word, character, sentence and paragraph counts with reading time and keyword density.
+- [Final grade calculator](https://www.calquanta.com/tools/final-grade-calculator): Score needed on a final exam to reach a target course grade.
+- [Percentage calculator](https://www.calquanta.com/tools/percentage-calculator): Percent of a number, percentage change and difference, and reverse percentages.
 
 ## Optional
 

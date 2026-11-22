@@ -5,7 +5,7 @@ import { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-    title: "About Us",
+    title: { absolute: "About CalQuanta | Free Online Calculators & Guides" },
     description:
         "Learn about CalQuanta's mission to provide professional-grade financial tools for everyone. Meet our team and discover our values.",
     alternates: {

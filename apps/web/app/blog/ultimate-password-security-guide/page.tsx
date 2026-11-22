@@ -16,9 +16,9 @@ import { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-    title: "The Ultimate Password Security Guide: How to Create Unbreakable Passwords",
+    title: "How to Create Strong Passwords: Security Guide",
     description:
-        "Learn what makes a password strong, how modern hashing and brute-force attacks work, why password managers are essential, and how to generate cryptographically secure passwords.",
+        "What makes a password strong, how brute-force attacks and hashing work, why password managers help, and how to generate secure passwords.",
     keywords: [
         "password security guide",
         "how to create strong passwords",

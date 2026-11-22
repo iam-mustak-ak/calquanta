@@ -19,7 +19,7 @@ import { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-    title: "The Ultimate Guide to BMI and Health Metrics | Beyond the Scale",
+    title: "BMI and Health Metrics Guide: Beyond the Scale",
     description:
         "Learn everything about Body Mass Index (BMI). Understand weight categories, BMI limitations, and how to use health metrics to build a sustainable fitness plan.",
     keywords: [

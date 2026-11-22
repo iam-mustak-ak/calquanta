@@ -19,7 +19,7 @@ import { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-    title: "The Complete Guide to Internet Bandwidth | Mbps vs. MBps Explained",
+    title: "Internet Bandwidth Guide: Mbps vs. MBps Explained",
     description:
         "Master your internet connection. Learn the difference between Mbps and MBps, how to calculate download times, and how much bandwidth you actually need.",
     keywords: [

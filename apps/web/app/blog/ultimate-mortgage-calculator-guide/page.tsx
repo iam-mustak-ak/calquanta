@@ -23,7 +23,7 @@ import { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-    title: "The Ultimate Mortgage Planning Guide | Master Your Home Finance",
+    title: "Mortgage Planning Guide: Master Your Home Finance",
     description:
         "Master the math of home ownership. Learn how PITI, PMI, and amortization impact your monthly payment. Use our guide to plan your path to a mortgage-free life.",
     keywords: [

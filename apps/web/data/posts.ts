@@ -2,6 +2,8 @@ import newGuides from "./new-guides.json";
 
 export interface BlogPost {
     title: string;
+    /** Shorter <title> for search results when the headline is long. */
+    seoTitle?: string;
     description: string;
     slug: string; // The URL part: /blog/[slug] - in this case '401k-retirement-calculator-guide'
     date: string;

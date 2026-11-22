@@ -19,9 +19,9 @@ import { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-    title: "The Ultimate Guide to Calorie Counting and TDEE | Master Your Nutrition",
+    title: "Calorie Counting and TDEE: A Complete Guide",
     description:
-        "Learn everything about calories, BMR, and TDEE. Discover how many calories you need to lose weight, build muscle, or maintain health with our science-backed guide.",
+        "Learn how calories, BMR and TDEE work, and how many calories you need to lose weight, build muscle or maintain your weight.",
     keywords: [
         "calorie calculator guide",
         "TDEE explained",

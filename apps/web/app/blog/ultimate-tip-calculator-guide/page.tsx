@@ -16,7 +16,7 @@ import { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-    title: "The Ultimate Tip Calculator Guide: How Much Should You Tip?",
+    title: "How Much Should You Tip? Tip Calculator Guide",
     description:
         "Learn tipping etiquette across all service industries, the math behind gratuity, how to split bills fairly, and why tipping culture matters for service workers.",
     keywords: [

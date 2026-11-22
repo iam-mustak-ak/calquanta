@@ -26,7 +26,7 @@ export function MortgageCalculatorContent({ stateName }: { stateName?: string } 
                         understanding the financial commitment is essential. A
                         mortgage is likely the largest debt you will ever take
                         on, and the monthly payment involves more than just
-                        paying back the loan. Our {stateName ? `**${stateName} Mortgage Calculator**` : "**Mortgage Calculator**"} is
+                        paying back the loan. Our <strong>{stateName ? `${stateName} Mortgage Calculator` : "Mortgage Calculator"}</strong> is
                         designed to give you a complete picture of your monthly
                         housing costs {stateName ? `in ${stateName} ` : ""}by factoring in Principal, Interest,
                         Taxes, and Insurance (PITI).

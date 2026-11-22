@@ -19,9 +19,9 @@ import { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-    title: "The Ultimate Guide to Time Value of Money (TVM) | Financial Math Mastery",
+    title: "Time Value of Money (TVM) Explained",
     description:
-        "Master the fundamental principle of finance. Learn how to use a TVM calculator to solve for PV, FV, Rate, and PMT. Unlock the math behind every major financial decision.",
+        "Learn the time value of money and how to use a TVM calculator to solve for present value, future value, rate and payment.",
     keywords: [
         "Time Value of Money guide",
         "TVM calculator explained",

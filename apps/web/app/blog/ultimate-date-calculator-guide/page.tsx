@@ -15,7 +15,7 @@ import { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-    title: "The Ultimate Guide to Calendar Math & Date Calculation",
+    title: "Date Calculation Guide: Calendar Math Explained",
     description:
         "Master the complexities of calendar shifting, leap years, and month-end paradoxes to accurately project timelines and deadlines.",
     keywords: [

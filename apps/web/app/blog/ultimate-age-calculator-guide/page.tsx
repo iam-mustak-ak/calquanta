@@ -7,7 +7,7 @@ import { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-    title: "Ultimate Age Calculator Guide | Precise Chronological Age Tracking",
+    title: "Age Calculator Guide: Exact Age in Years and Days",
     description:
         "Discover the science of age calculation. From leap years to next birthday countdowns, learn how to track your life milestones with 100% precision.",
     keywords: [

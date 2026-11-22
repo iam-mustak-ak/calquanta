@@ -22,7 +22,7 @@ import { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-    title: "The Ultimate Guide to Stock Profit & ROI | Trading Math Mastery",
+    title: "Stock Profit and ROI Guide: Trading Math",
     description:
         "Master the mathematics of the stock market. Learn how to calculate net profit, ROI, and break-even points while accounting for commissions and fees.",
     keywords: [

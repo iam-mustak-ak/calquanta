@@ -13,9 +13,11 @@
         "check-types": "tsc --noEmit"
     },
     "dependencies": {
+        "@cloudflare/speedtest": "^1.17.0",
         "@next/third-parties": "^16.4.1",
         "@workspace/computing-engines": "workspace:*",
         "@workspace/date-time-engines": "workspace:*",
+        "@workspace/financial-engines": "workspace:*",
         "@workspace/health-fitness-engines": "workspace:^",
         "@workspace/physics-engines": "workspace:*",
         "@workspace/ui": "workspace:*",
@@ -26,14 +28,14 @@
         "jspdf-autotable": "^5.0.7",
         "localforage": "^1.10.0",
         "lucide-react": "^0.563.0",
+        "marked": "^16",
         "next": "16.4.1",
         "next-themes": "^0.4.6",
         "qrcode": "^1.5.4",
         "react": "^19.2.4",
         "react-dom": "^19.2.4",
         "recharts": "^3.7.0",
-        "tailwind-merge": "^3.4.0",
-        "@workspace/financial-engines": "workspace:*"
+        "tailwind-merge": "^3.4.0"
     },
     "devDependencies": {
         "@tailwindcss/postcss": "^4.1.18",

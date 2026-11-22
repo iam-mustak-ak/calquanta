@@ -11,10 +11,10 @@ import { Metadata } from "next";
 export const metadata: Metadata = {
   title: {
     absolute:
-      "Free Online Calculators for Finance, Health & Everyday Math | CalQuanta",
+      "Free Online Calculators: Finance, Health & Math | CalQuanta",
   },
   description:
-    "Calculate mortgage payments, compound interest, BMI, daily calories, and date differences. Explore free calculators with adjustable inputs and practical guides.",
+    "Free calculators for dates, tips, mortgages, due dates, percentages, hours worked and more. Instant results with clear formulas and practical guides.",
   alternates: {
     canonical: "/",
   },

@@ -18,7 +18,7 @@ import { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-    title: "The Ultimate Guide to IP Subnetting & CIDR | Network Architecture",
+    title: "IP Subnetting and CIDR Explained: A Complete Guide",
     description:
         "Master the math of IP subnetting. Learn CIDR notation, binary address math, IPv4 vs IPv6 logic, and how to design efficient, secure network topologies.",
     keywords: [
