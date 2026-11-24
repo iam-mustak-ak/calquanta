@@ -1,5 +1,5 @@
 import { generateBreadcrumbJsonLd } from "@/data/seo";
-import Link from "next/link";
+import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 
 export function ToolBreadcrumbs({
   path,
@@ -26,26 +26,12 @@ export function ToolBreadcrumbs({
           __html: JSON.stringify(generateBreadcrumbJsonLd(items)),
         }}
       />
-      <nav
+      {/* id="calculator" is an existing in-page anchor target; keep it on the breadcrumb nav. */}
+      <Breadcrumbs
         id="calculator"
-        aria-label="Breadcrumb"
-        className="max-w-7xl mx-auto px-6 pt-6 text-sm text-slate-500 print:hidden"
-      >
-        <ol className="flex flex-wrap gap-2">
-          {items.map((item, index) => (
-            <li key={item.url} className="flex gap-2">
-              {index > 0 && <span aria-hidden="true">/</span>}
-              {index === items.length - 1 ? (
-                <span aria-current="page">{item.name}</span>
-              ) : (
-                <Link className="hover:text-brand underline" href={item.url}>
-                  {item.name}
-                </Link>
-              )}
-            </li>
-          ))}
-        </ol>
-      </nav>
+        items={items.map((item) => ({ name: item.name, href: item.url }))}
+        className="mx-auto w-full max-w-cq-xl px-(--cq-gutter) pt-6"
+      />
     </>
   );
 }

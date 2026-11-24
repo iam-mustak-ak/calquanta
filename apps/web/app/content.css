@@ -1,5 +1,57 @@
 @reference "../../../packages/ui/src/styles/globals.css";
 
+/* Global layout (Phase 2). */
+@layer base {
+  /* Legacy markup uses Tailwind's `font-sans`; point it at the site typeface (Inter). */
+  body {
+    --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  }
+  /* Keep in-page anchor targets (#methodology, #calculator, skip link) clear of the sticky header. */
+  html {
+    scroll-padding-top: 5rem;
+  }
+  /* Native selects size to their longest option; let them shrink inside narrow
+     rows instead of pushing the page wider than the screen. */
+  select {
+    min-width: 0;
+    max-width: 100%;
+  }
+}
+
+/* Global chrome: repeated class groups live once here instead of in every page's HTML and RSC payload. */
+@layer components {
+  .cq-focus { @apply outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cq-blue; }
+  .cq-nav-item {
+    @apply relative inline-flex h-10 items-center rounded-cq-md px-3 text-cq-small font-semibold text-cq-text-muted transition-colors duration-(--cq-duration-fast) ease-cq hover:bg-cq-bg-subtle hover:text-cq-text;
+    @apply after:absolute after:inset-x-3 after:-bottom-[12px] after:h-0.5 after:rounded-full after:content-[''];
+  }
+  .cq-nav-item[data-active] { @apply text-cq-navy after:bg-cq-blue hover:bg-transparent hover:text-cq-navy; }
+  .cq-panel-link { @apply flex flex-col gap-0.5 rounded-cq-md px-3 py-2.5 outline-none hover:bg-cq-bg-subtle focus-visible:outline-2 focus-visible:outline-cq-blue; }
+  .cq-logo { @apply inline-flex shrink-0 items-center gap-2.5 rounded-cq-md font-cq-sans text-[1.1875rem] font-bold tracking-[-0.02em] text-cq-navy outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cq-blue; }
+  .cq-panel-row { @apply flex items-baseline justify-between gap-3; }
+  .cq-panel-title { @apply text-cq-small font-semibold text-cq-text; }
+  .cq-panel-meta { @apply text-cq-caption text-cq-text-muted; }
+  .cq-nav-panel { @apply absolute left-0 top-[calc(100%+12px)] z-50 w-[min(40rem,calc(100vw-2rem))] rounded-cq-lg border border-cq-border bg-cq-bg p-3 shadow-cq-md; }
+  .cq-search-trigger { @apply hidden h-10 w-48 items-center gap-2 rounded-cq-md border border-cq-border-strong bg-cq-bg-subtle px-3 text-cq-small text-cq-text-muted transition-colors duration-(--cq-duration-fast) ease-cq hover:border-cq-text-muted hover:text-cq-text md:inline-flex xl:w-64; }
+  .cq-kbd { @apply rounded-cq-sm border border-cq-border bg-cq-bg px-1.5 py-0.5 font-cq-sans text-[0.6875rem] font-semibold text-cq-text-muted; }
+  .cq-icon-btn { @apply inline-flex size-11 items-center justify-center rounded-cq-md text-cq-text hover:bg-cq-bg-subtle; }
+  .cq-menu-btn { @apply inline-flex h-11 items-center gap-2 rounded-cq-md border border-cq-border-strong px-3 text-cq-small font-semibold text-cq-text hover:bg-cq-bg-subtle; }
+  .cq-skip-link { @apply sr-only z-[60] rounded-cq-md bg-cq-navy px-4 py-3 font-cq-sans text-cq-small font-semibold text-cq-on-accent focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:outline-2 focus:outline-offset-2 focus:outline-cq-blue; }
+  .cq-footer-link { @apply rounded-cq-sm text-cq-small text-cq-text-muted underline-offset-4 transition-colors duration-(--cq-duration-fast) ease-cq hover:text-cq-blue hover:underline; }
+}
+
+/* Respect the user's reduced-motion setting site-wide (WCAG 2.3.3). */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 /* Native editorial disclosures retain all answers in the server response. */
 @layer components {
   .content-faq-item { border-bottom: 1px solid var(--border); }

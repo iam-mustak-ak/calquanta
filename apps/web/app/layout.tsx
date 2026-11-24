@@ -1,33 +1,22 @@
 import { GoogleAnalytics, GoogleTagManager } from "@next/third-parties/google";
-import { Geist, Geist_Mono, Inter, Manrope } from "next/font/google";
+import { Geist_Mono, Inter } from "next/font/google";
 
 import { Providers } from "@/components/providers";
 import "@workspace/ui/globals.css";
 import "./content.css";
-
-const fontSans = Geist({
-    subsets: ["latin"],
-    variable: "--font-sans",
-});
 
 const fontMono = Geist_Mono({
     subsets: ["latin"],
     variable: "--font-mono",
 });
 
-const fontManrope = Manrope({
-    subsets: ["latin"],
-    variable: "--font-manrope",
-});
-
-// Design-system typeface (packages/ui/src/styles/tokens.css → --cq-font-sans).
-// Not preloaded: the file downloads only on pages that render `font-cq-sans`,
-// so pages that have not adopted the design system pay nothing for it.
+// Site typeface (Phase 2). `font-cq-sans` uses --font-inter directly, and
+// content.css points Tailwind's `font-sans` at it, so pages written for the old
+// Manrope/Geist setup render in Inter too. One family replaces two.
 const fontInter = Inter({
     subsets: ["latin"],
     variable: "--font-inter",
     display: "swap",
-    preload: false,
 });
 
 import { Metadata } from "next";
@@ -148,7 +137,7 @@ export default function RootLayout({
                 />
             </head>
             <body
-                className={`${fontManrope.variable} ${fontSans.variable} ${fontMono.variable} ${fontInter.variable} font-(family-name:--font-manrope) antialiased `}
+                className={`${fontMono.variable} ${fontInter.variable} font-cq-sans antialiased`}
             >
                 <Providers>{children}</Providers>
             </body>

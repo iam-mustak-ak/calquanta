@@ -18,6 +18,25 @@ import { Container, Section } from "@workspace/ui/components/cq/layout";
 import { ResultCard, ResultValue, StatList } from "@workspace/ui/components/cq/result";
 import { Eyebrow, Heading, Text } from "@workspace/ui/components/cq/typography";
 import Link from "next/link";
+import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
+import { EmptyState, LoadingState } from "@/components/layout/States";
+
+/** PageHeader renders the page's <h1>; the preview shows the same layout without a second h1. */
+function PageHeaderPreview() {
+    return (
+        <div className="flex flex-col gap-4 bg-cq-bg-subtle p-8">
+            <Eyebrow>Finance</Eyebrow>
+            <p className="text-cq-h1 text-cq-text">PageHeader title</p>
+            <Text size="lg" tone="muted">
+                Short description of what the page helps you do.
+            </Text>
+            <div className="flex gap-3">
+                <CqButton>Primary action</CqButton>
+                <CqButton variant="secondary">Secondary</CqButton>
+            </div>
+        </div>
+    );
+}
 
 const colors = [
     ["navy", "--cq-navy", "13.13:1"],
@@ -253,6 +272,34 @@ export function DesignSystemPreview() {
                         <FormField label="Notes">
                             <TextArea placeholder="Multi-line input" />
                         </FormField>
+                    </div>
+                </Container>
+            </Section>
+
+            <Section spacing="compact" aria-labelledby="ds-layout">
+                <Container size="lg" className="flex flex-col gap-6">
+                    <Heading id="ds-layout">Layout components (Phase 2)</Heading>
+                    <Breadcrumbs
+                        items={[
+                            { name: "Home", href: "/" },
+                            { name: "Calculators", href: "/tools" },
+                            { name: "Mortgage Calculator", href: "/tools/mortgage-calculator" },
+                        ]}
+                    />
+                    <div className="overflow-hidden rounded-cq-lg border border-cq-border">
+                        <PageHeaderPreview />
+                    </div>
+                    <div className="grid gap-4 sm:grid-cols-2">
+                        <Card padding="none">
+                            <LoadingState label="Loading calculators…" />
+                        </Card>
+                        <Card padding="none">
+                            <EmptyState
+                                title="No calculators match “xyz”"
+                                description="Try a shorter or more general term."
+                                action={<CqButton variant="secondary" size="sm">Browse all calculators</CqButton>}
+                            />
+                        </Card>
                     </div>
                 </Container>
             </Section>

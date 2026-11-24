@@ -228,8 +228,8 @@ export function ToolsBrowser({
         availableCategories={availableCategories}
         onSubcategorySelect={handleCategorySelect}
       />
-      <section className="flex-1">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-8 gap-4">
+      <section className="min-w-0 flex-1">
+        <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between mb-8 gap-4">
           <div>
             <h1 className="text-3xl font-extrabold text-[#0d141b] dark:text-white">
               Universal Tools Directory
@@ -251,7 +251,7 @@ export function ToolsBrowser({
                 className="pl-9 pr-4 py-2 border border-slate-200 dark:border-slate-700 rounded-lg text-sm bg-white dark:bg-slate-900 focus:ring-2 focus:ring-brand outline-none w-48 sm:w-64 transition-all"
               />
             </div>
-            <div className="flex gap-2">
+            <div className="flex min-w-0 flex-wrap gap-2">
               <select
                 aria-label="Filter calculators by subject"
                 className="px-3 py-2 border border-slate-200 dark:border-slate-700 rounded-lg text-sm font-medium bg-white dark:bg-slate-900 focus:ring-brand outline-none"
