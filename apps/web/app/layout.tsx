@@ -1,5 +1,5 @@
 import { GoogleAnalytics, GoogleTagManager } from "@next/third-parties/google";
-import { Geist, Geist_Mono, Manrope } from "next/font/google";
+import { Geist, Geist_Mono, Inter, Manrope } from "next/font/google";
 
 import { Providers } from "@/components/providers";
 import "@workspace/ui/globals.css";
@@ -18,6 +18,16 @@ const fontMono = Geist_Mono({
 const fontManrope = Manrope({
     subsets: ["latin"],
     variable: "--font-manrope",
+});
+
+// Design-system typeface (packages/ui/src/styles/tokens.css → --cq-font-sans).
+// Not preloaded: the file downloads only on pages that render `font-cq-sans`,
+// so pages that have not adopted the design system pay nothing for it.
+const fontInter = Inter({
+    subsets: ["latin"],
+    variable: "--font-inter",
+    display: "swap",
+    preload: false,
 });
 
 import { Metadata } from "next";
@@ -138,7 +148,7 @@ export default function RootLayout({
                 />
             </head>
             <body
-                className={`${fontManrope.variable} ${fontSans.variable} ${fontMono.variable} font-(family-name:--font-manrope) antialiased `}
+                className={`${fontManrope.variable} ${fontSans.variable} ${fontMono.variable} ${fontInter.variable} font-(family-name:--font-manrope) antialiased `}
             >
                 <Providers>{children}</Providers>
             </body>

@@ -9,6 +9,7 @@
         "check-types": "turbo run check-types",
         "test:seo": "node scripts/verify-seo.mjs",
         "test:finance": "node scripts/verify-finance.cjs",
+        "test:engines": "node scripts/verify-engines.cjs",
         "format": "prettier --write \"**/*.{ts,tsx,md}\""
     },
     "devDependencies": {
