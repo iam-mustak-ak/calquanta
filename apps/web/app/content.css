@@ -37,6 +37,13 @@
   .cq-icon-btn { @apply inline-flex size-11 items-center justify-center rounded-cq-md text-cq-text hover:bg-cq-bg-subtle; }
   .cq-menu-btn { @apply inline-flex h-11 items-center gap-2 rounded-cq-md border border-cq-border-strong px-3 text-cq-small font-semibold text-cq-text hover:bg-cq-bg-subtle; }
   .cq-skip-link { @apply sr-only z-[60] rounded-cq-md bg-cq-navy px-4 py-3 font-cq-sans text-cq-small font-semibold text-cq-on-accent focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:outline-2 focus:outline-offset-2 focus:outline-cq-blue; }
+  .cq-search-result { @apply flex flex-col gap-1 rounded-cq-md px-3 py-3 outline-none hover:bg-cq-bg-subtle focus-visible:bg-cq-blue-subtle focus-visible:outline-2 focus-visible:outline-cq-blue; }
+  /* Discovery cards: the title link is stretched over the card; focus shows on the whole card. */
+  .cq-calc-card { @apply relative flex h-full flex-col rounded-cq-lg border border-cq-border bg-cq-bg p-5 shadow-cq-xs transition-[border-color,box-shadow] duration-(--cq-duration-base) ease-cq hover:border-cq-blue hover:shadow-cq-md has-[.cq-stretched-link:focus-visible]:outline-2 has-[.cq-stretched-link:focus-visible]:outline-offset-2 has-[.cq-stretched-link:focus-visible]:outline-cq-blue sm:p-6; }
+  .cq-stretched-link { @apply after:absolute after:inset-0 after:rounded-cq-lg after:content-['']; }
+  .cq-section-title { @apply text-cq-h2 text-cq-text; }
+  .cq-section-lead { @apply mt-2 max-w-2xl text-cq-body text-cq-text-muted; }
+  .cq-text-action { @apply outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cq-blue rounded-cq-sm text-cq-small font-semibold text-cq-blue underline-offset-4 hover:underline; }
   .cq-footer-link { @apply rounded-cq-sm text-cq-small text-cq-text-muted underline-offset-4 transition-colors duration-(--cq-duration-fast) ease-cq hover:text-cq-blue hover:underline; }
 }
 

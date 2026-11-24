@@ -2,14 +2,12 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useId, useRef, type KeyboardEvent } from "react";
 
 import { cx } from "./cx";
 import type { NavCategory } from "./nav-links";
-import type { SearchEntry } from "./search-index";
-import { EmptyState, LoadingState } from "./States";
-
-type SearchModule = typeof import("./search-index");
+import { focusResultAt, SearchResults } from "./SearchResults";
+import { useCalculatorSearch } from "./useCalculatorSearch";
 
 /**
  * Calculator search in a native modal <dialog>: the browser provides the focus trap,
@@ -29,9 +27,7 @@ export function SearchDialog({
     const inputRef = useRef<HTMLInputElement>(null);
     const listRef = useRef<HTMLUListElement>(null);
     const router = useRouter();
-    const [query, setQuery] = useState("");
-    const [index, setIndex] = useState<SearchModule | null>(null);
-    const [loadError, setLoadError] = useState(false);
+    const { query, setQuery, trimmed, results, status, allResultsHref, statusText } = useCalculatorSearch(open);
     const titleId = useId();
     const hintId = useId();
 
@@ -52,52 +48,10 @@ export function SearchDialog({
 
     useEffect(() => () => void (document.documentElement.style.overflow = ""), []);
 
-    useEffect(() => {
-        if (!open || index) return;
-        let cancelled = false;
-        import("./search-index")
-            .then((mod) => !cancelled && setIndex(mod))
-            .catch(() => !cancelled && setLoadError(true));
-        return () => {
-            cancelled = true;
-        };
-    }, [open, index]);
-
-    const trimmed = query.trim();
-    const results: SearchEntry[] = index && trimmed ? index.searchTools(trimmed, 8) : [];
-    const allResultsHref = trimmed ? `/tools?q=${encodeURIComponent(trimmed)}` : "/tools";
-
-    const focusResult = (position: number) => {
-        const links = listRef.current?.querySelectorAll<HTMLAnchorElement>("a[data-result]");
-        if (!links || links.length === 0) return;
-        const clamped = Math.max(0, Math.min(position, links.length - 1));
-        links[clamped]?.focus();
-    };
-
     const onInputKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
         if (event.key === "ArrowDown") {
             event.preventDefault();
-            focusResult(0);
-        }
-    };
-
-    const onListKeyDown = (event: KeyboardEvent<HTMLUListElement>) => {
-        const links = Array.from(listRef.current?.querySelectorAll<HTMLAnchorElement>("a[data-result]") ?? []);
-        const current = links.indexOf(document.activeElement as HTMLAnchorElement);
-        if (current === -1) return;
-        if (event.key === "ArrowDown") {
-            event.preventDefault();
-            focusResult(current + 1);
-        } else if (event.key === "ArrowUp") {
-            event.preventDefault();
-            if (current === 0) inputRef.current?.focus();
-            else focusResult(current - 1);
-        } else if (event.key === "Home") {
-            event.preventDefault();
-            focusResult(0);
-        } else if (event.key === "End") {
-            event.preventDefault();
-            focusResult(links.length - 1);
+            focusResultAt(listRef, 0);
         }
     };
 
@@ -170,7 +124,7 @@ export function SearchDialog({
 
                 <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
                     <p role="status" className="sr-only">
-                        {trimmed && index ? `${results.length === 0 ? "No" : results.length} calculator${results.length === 1 ? "" : "s"} found` : ""}
+                        {statusText}
                     </p>
 
                     {!trimmed && (
@@ -193,52 +147,16 @@ export function SearchDialog({
                         </nav>
                     )}
 
-                    {trimmed && !index && !loadError && <LoadingState label="Loading calculators…" />}
-                    {trimmed && loadError && (
-                        <EmptyState
-                            title="Search is unavailable right now"
-                            description="You can still browse every calculator in the directory."
-                            action={<Link href={allResultsHref} onClick={onClose} className="font-semibold text-cq-blue underline">Open the calculator directory</Link>}
-                        />
-                    )}
-
-                    {trimmed && index && results.length === 0 && (
-                        <EmptyState
-                            title={`No calculators match “${trimmed}”`}
-                            description="Try a shorter or more general term, such as “loan”, “date” or “convert”."
-                            action={<Link href="/tools" onClick={onClose} className="font-semibold text-cq-blue underline">Browse all calculators</Link>}
-                        />
-                    )}
-
-                    {results.length > 0 && (
-                        <ul ref={listRef} onKeyDown={onListKeyDown} className="flex flex-col p-2" aria-label="Matching calculators">
-                            {results.map((result) => (
-                                <li key={result.href}>
-                                    <Link
-                                        data-result
-                                        href={result.href}
-                                        onClick={onClose}
-                                        className="flex flex-col gap-1 rounded-cq-md px-3 py-3 outline-none hover:bg-cq-bg-subtle focus-visible:bg-cq-blue-subtle focus-visible:outline-2 focus-visible:outline-cq-blue"
-                                    >
-                                        <span className="flex flex-wrap items-center gap-2">
-                                            <span className="text-cq-body font-semibold text-cq-text">{result.title}</span>
-                                            <span className="rounded-cq-sm bg-cq-bg-muted px-2 py-0.5 text-cq-caption font-semibold text-cq-text">{result.category}</span>
-                                        </span>
-                                        <span className="line-clamp-2 text-cq-small text-cq-text-muted">{result.description}</span>
-                                    </Link>
-                                </li>
-                            ))}
-                        </ul>
-                    )}
+                    <SearchResults
+                        status={status}
+                        trimmed={trimmed}
+                        results={results}
+                        allResultsHref={allResultsHref}
+                        listRef={listRef}
+                        inputRef={inputRef}
+                        onNavigate={onClose}
+                    />
                 </div>
-
-                {trimmed && index && results.length > 0 && (
-                    <div className="border-t border-cq-border px-5 py-3">
-                        <Link href={allResultsHref} onClick={onClose} className="text-cq-small font-semibold text-cq-blue underline-offset-4 hover:underline focus-visible:underline focus-visible:outline-none">
-                            See all results in the calculator directory
-                        </Link>
-                    </div>
-                )}
             </div>
             )}
         </dialog>
