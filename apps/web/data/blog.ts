@@ -100,7 +100,7 @@ const topicBySlug: Record<string, BlogTopicSlug> = {
  * Articles kept published but held back from featuring, related-article and calculator suggestions
  * until the owner reviews them (see CALQUANTA-PHASE-5-REPORT.md, section 10).
  */
-export const articlesUnderReview = new Set(["watch-fifa-world-cup-2026-live-free-streaming-guide"]);
+export const articlesUnderReview = new Set<string>([]);
 
 /** Featured on the blog index: a recent, worked-example article on the site's most-used calculator. */
 export const featuredArticleSlug = "mortgage-payment-vs-principal-interest-example";

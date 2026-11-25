@@ -75,8 +75,11 @@ export default function EditorialPolicyPage() {
 
             <h2 id="independence">Independence</h2>
             <p>
-                CalQuanta does not show advertising. Guides recommend CalQuanta&apos;s own calculators where they are relevant to the
-                topic, and link to official sources rather than to commercial products.
+                CalQuanta may show advertising served by Google AdSense, which keeps the calculators free. Ads are placed separately
+                from guide and calculator content, advertisers do not choose or review what is written, and no calculator result or
+                guide recommendation is influenced by advertising. Guides recommend CalQuanta&apos;s own calculators where they are
+                relevant to the topic, and link to official sources rather than to commercial products. See the{" "}
+                <Link href="/privacy-policy#advertising">privacy policy</Link> for how advertising cookies are used.
             </p>
 
             <p>

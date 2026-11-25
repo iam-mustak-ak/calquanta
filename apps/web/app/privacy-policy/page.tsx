@@ -6,7 +6,7 @@ import { InfoPage } from "@/components/layout/InfoPage";
 export const metadata: Metadata = {
     title: "Privacy Policy",
     description:
-        "What CalQuanta collects and stores: calculator inputs stay in your browser, Google Analytics measures visits, and a few features save data on your device.",
+        "What CalQuanta collects: calculator inputs stay in your browser; Google Analytics and AdSense use cookies, with opt-out links; some data is stored locally.",
     alternates: {
         canonical: "/privacy-policy",
     },
@@ -53,6 +53,49 @@ export default function PrivacyPolicyPage() {
                 .
             </p>
 
+            <h2 id="advertising">Advertising</h2>
+            <p>
+                CalQuanta shows, or may show, advertisements served by <strong>Google AdSense</strong>. Ads help keep the calculators
+                free. Advertising never receives the values you type into calculators.
+            </p>
+            <ul>
+                <li>
+                    Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this website or
+                    other websites.
+                </li>
+                <li>
+                    Google&apos;s use of advertising cookies enables it and its partners to serve ads to you based on your visits to
+                    this site and/or other sites on the internet.
+                </li>
+                <li>
+                    You may opt out of personalised advertising by visiting{" "}
+                    <a href="https://adssettings.google.com" rel="noopener">
+                        Google Ads Settings
+                    </a>
+                    . You can also opt out of some third-party vendors&apos; use of cookies for personalised advertising at{" "}
+                    <a href="https://www.aboutads.info/choices/" rel="noopener">
+                        www.aboutads.info
+                    </a>
+                    {" "}or, in Europe,{" "}
+                    <a href="https://www.youronlinechoices.eu/" rel="noopener">
+                        www.youronlinechoices.eu
+                    </a>
+                    .
+                </li>
+                <li>
+                    If you opt out, or if your browser blocks cookies, you may still see ads, but they will not be personalised.
+                </li>
+            </ul>
+            <p>
+                If you visit from the European Economic Area, the United Kingdom or Switzerland, you will be asked for your consent
+                before cookies are used for personalised advertising, and you can change your choice at any time. More detail is
+                in{" "}
+                <a href="https://policies.google.com/technologies/ads" rel="noopener">
+                    How Google uses cookies in advertising
+                </a>
+                .
+            </p>
+
             <h2 id="stored-on-your-device">Data stored on your device</h2>
             <p>Some features save information in your own browser so it is still there next time. This data stays on your device:</p>
             <ul>
@@ -80,7 +123,7 @@ export default function PrivacyPolicyPage() {
                     information (such as IP address, browser type and the page requested) in order to serve them.
                 </li>
             </ul>
-            <p>CalQuanta does not show advertising and does not sell personal information.</p>
+            <p>CalQuanta does not sell personal information.</p>
 
             <h2 id="links">Links to other websites</h2>
             <p>

@@ -83,7 +83,8 @@ export default function AboutPage() {
             <h2 id="privacy">Your inputs and privacy</h2>
             <p>
                 Calculations run in your browser; the numbers you type into a calculator are not sent to CalQuanta. The site does use
-                Google Analytics to measure page visits, and a few features store data in your own browser. The{" "}
+                Google Analytics to measure page visits, may show ads served by Google AdSense, and a few features store data in your
+                own browser. The{" "}
                 <Link href="/privacy-policy">privacy policy</Link> lists exactly what is collected and stored.
             </p>
 
