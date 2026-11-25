@@ -9,13 +9,22 @@ import {
 } from "@/components/content-icons";
 import { useMemo, useState } from "react";
 
-type GradeScale = "4.0" | "4.33" | "percentage";
+type GradeScale = "4.0" | "4.33" | "percentage" | "custom";
+
+/** One row of a user-defined grading scale (e.g. a 5.0 scale). Courses reference rows by id, so renaming a grade keeps them linked. */
+interface CustomGrade {
+    id: string;
+    label: string;
+    points: string;
+}
 
 interface Course {
     id: string;
     name: string;
     grade: string;
     credits: string;
+    /** Selected row of the custom scale (used only when the custom scale is active). */
+    customGradeId?: string;
 }
 
 const LETTER_TO_4_0: Record<string, number> = {
@@ -66,6 +75,18 @@ const LETTER_GRADES = [
     "F",
 ];
 
+let customGradeSeq = 0;
+const newCustomGrade = (label = "", points = ""): CustomGrade => ({ id: `g${++customGradeSeq}`, label, points });
+/** Starting point for the custom scale: a common 5-point letter scale, fully editable. */
+const defaultCustomGrades = () => [
+    newCustomGrade("A", "5"),
+    newCustomGrade("B", "4"),
+    newCustomGrade("C", "3"),
+    newCustomGrade("D", "2"),
+    newCustomGrade("E", "1"),
+    newCustomGrade("F", "0"),
+];
+
 let courseId = 0;
 const newCourse = (name = "", grade = "A", credits = "3"): Course => ({
     id: String(++courseId),
@@ -101,8 +122,31 @@ export function GpaCalculator() {
         newCourse("Physics I", "B", "4"),
     ]);
     const [scale, setScale] = useState<GradeScale>("4.0");
+    const [customMax, setCustomMax] = useState("5");
+    const [customGrades, setCustomGrades] = useState<CustomGrade[]>(defaultCustomGrades);
 
-    const maxGpa = scale === "4.0" ? 4.0 : scale === "4.33" ? 4.33 : 100;
+    // Custom scale validation: a positive maximum, unique non-empty names, points between 0 and the maximum.
+    const customCheck = useMemo(() => {
+        const max = Number(customMax);
+        const errors: string[] = [];
+        if (customMax.trim() === "" || !Number.isFinite(max) || max <= 0 || max > 100) errors.push("Enter a maximum GPA between 0 and 100.");
+        if (customGrades.length === 0) errors.push("Add at least one grade.");
+        const labels = customGrades.map((g) => g.label.trim());
+        if (labels.some((l) => !l)) errors.push("Every grade needs a name.");
+        if (new Set(labels.map((l) => l.toLowerCase())).size !== labels.length) errors.push("Grade names must be different.");
+        const badPoints = customGrades.filter((g) => {
+            const p = Number(g.points);
+            return g.points.trim() === "" || !Number.isFinite(p) || p < 0 || (Number.isFinite(max) && max > 0 && p > max);
+        });
+        if (badPoints.length) errors.push(`Points must be between 0 and the maximum (${badPoints.map((g) => g.label || "unnamed").join(", ")}).`);
+        return { max, errors, valid: errors.length === 0 };
+    }, [customMax, customGrades]);
+
+    const maxGpa = scale === "4.0" ? 4.0 : scale === "4.33" ? 4.33 : scale === "custom" ? (Number.isFinite(customCheck.max) && customCheck.max > 0 ? customCheck.max : 0) : 100;
+    const customPoints = (course: Course) => {
+        const row = customGrades.find((g) => g.id === course.customGradeId) ?? customGrades[0];
+        return row ? Number(row.points) || 0 : 0;
+    };
 
     const result = useMemo(() => {
         let totalPoints = 0;
@@ -114,6 +158,8 @@ export function GpaCalculator() {
 
             if (scale === "percentage") {
                 points = parseFloat(c.grade) || 0;
+            } else if (scale === "custom") {
+                points = customPoints(c);
             } else {
                 const map = scale === "4.0" ? LETTER_TO_4_0 : LETTER_TO_4_33;
                 points = map[c.grade] ?? 0;
@@ -125,9 +171,44 @@ export function GpaCalculator() {
 
         const gpa = totalCredits > 0 ? totalPoints / totalCredits : 0;
         return { gpa, totalCredits };
-    }, [courses, scale]);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [courses, scale, customGrades]);
 
-    const addCourse = () => setCourses((prev) => [...prev, newCourse()]);
+    const addCourse = () =>
+        setCourses((prev) => [...prev, { ...newCourse(), customGradeId: customGrades[0]?.id }]);
+
+    /** Switching to the custom scale links each course to the custom grade with the same first letter (A- → A), else the first grade. */
+    const chooseScale = (next: GradeScale) => {
+        if (next === "custom") {
+            setCourses((prev) =>
+                prev.map((c) => {
+                    if (customGrades.some((g) => g.id === c.customGradeId)) return c;
+                    const letter = c.grade.charAt(0).toUpperCase();
+                    const match = customGrades.find((g) => g.label.trim().toUpperCase() === letter);
+                    return { ...c, customGradeId: (match ?? customGrades[0])?.id };
+                }),
+            );
+        }
+        setScale(next);
+    };
+    const updateCustomGrade = (id: string, field: "label" | "points", value: string) =>
+        setCustomGrades((prev) => prev.map((g) => (g.id === id ? { ...g, [field]: value } : g)));
+    const resetCustomScale = () => {
+        const fresh = defaultCustomGrades();
+        setCustomMax("5");
+        setCustomGrades(fresh);
+        setCourses((prev) =>
+            prev.map((c) => {
+                const letter = c.grade.charAt(0).toUpperCase();
+                return { ...c, customGradeId: (fresh.find((g) => g.label === letter) ?? fresh[0])?.id };
+            }),
+        );
+    };
+    const removeCustomGrade = (id: string) => {
+        const remaining = customGrades.filter((g) => g.id !== id);
+        setCustomGrades(remaining);
+        setCourses((prev) => prev.map((c) => (c.customGradeId === id ? { ...c, customGradeId: remaining[0]?.id } : c)));
+    };
 
     const removeCourse = (id: string) =>
         setCourses((prev) => prev.filter((c) => c.id !== id));
@@ -145,17 +226,20 @@ export function GpaCalculator() {
             newCourse("Physics I", "B", "4"),
         ]);
         setScale("4.0");
+        setCustomMax("5");
+        setCustomGrades(defaultCustomGrades());
     };
 
-    const gpaDisplay = result.gpa.toFixed(2);
+    const customInvalid = scale === "custom" && !customCheck.valid;
+    const gpaDisplay = customInvalid ? "—" : result.gpa.toFixed(2);
     const gpaColor = getGpaColor(result.gpa, maxGpa);
-    const gpaLabel = getGpaLabel(result.gpa, maxGpa);
+    const gpaLabel = customInvalid ? "Check the custom scale" : getGpaLabel(result.gpa, maxGpa);
 
     return (
         <div className="cq-tool">
             <ToolHeader
                 title="Credit-Weighted GPA Calculator"
-                intro="Calculate your weighted GPA from multiple courses with support for 4.0, 4.33, and percentage scales."
+                intro="Calculate your weighted GPA from multiple courses with support for 4.0, 4.33, and percentage scales, or define your own grading scale (for example a 5.0 scale)."
                 actions={<button type="button" onClick={handleReset} className="cq-tool-action"><RefreshCw className="w-4 h-4" /> Reset</button>}
             />
 
@@ -167,13 +251,15 @@ export function GpaCalculator() {
                         <p className="text-xs font-bold text-cq-text-muted uppercase tracking-widest mb-3">
                             Grade Scale
                         </p>
-                        <div className="flex bg-slate-100 p-1 rounded-lg">
+                        <div role="group" aria-label="Grade scale" className="grid grid-cols-2 gap-1 bg-slate-100 p-1 rounded-lg sm:flex">
                             {(
-                                ["4.0", "4.33", "percentage"] as GradeScale[]
+                                ["4.0", "4.33", "percentage", "custom"] as GradeScale[]
                             ).map((s) => (
                                 <button
                                     key={s}
-                                    onClick={() => setScale(s)}
+                                    type="button"
+                                    aria-pressed={scale === s}
+                                    onClick={() => chooseScale(s)}
                                     className={`flex-1 py-2 text-sm font-bold rounded-md transition-all ${
                                         scale === s
                                             ? "bg-white text-brand shadow-sm"
@@ -182,11 +268,99 @@ export function GpaCalculator() {
                                 >
                                     {s === "percentage"
                                         ? "Percentage"
-                                        : `${s} Scale`}
+                                        : s === "custom"
+                                          ? "Custom"
+                                          : `${s} Scale`}
                                 </button>
                             ))}
                         </div>
                     </div>
+
+                    {/* Custom scale editor */}
+                    {scale === "custom" && (
+                        <div className="cq-tool-panel space-y-4">
+                            <div>
+                                <h2 className="text-sm font-bold text-cq-text uppercase tracking-widest">Custom grade scale</h2>
+                                <p className="mt-1 text-sm text-cq-text-muted">
+                                    Set your maximum GPA and the points each grade is worth. It starts as a 5-point scale; rename, change or add grades to match your school.
+                                </p>
+                            </div>
+                            <label htmlFor="gpa-custom-max" className="block space-y-1.5">
+                                <span className="text-xs font-bold text-cq-text-muted uppercase tracking-wider">Maximum GPA</span>
+                                <input
+                                    id="gpa-custom-max"
+                                    type="number"
+                                    inputMode="decimal"
+                                    min="0"
+                                    step="any"
+                                    value={customMax}
+                                    onChange={(e) => setCustomMax(e.target.value)}
+                                    className="cq-tool-input max-w-40"
+                                />
+                            </label>
+                            <div>
+                                <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_2.75rem] gap-2 pb-2 text-xs font-bold text-cq-text-muted uppercase tracking-wider">
+                                    <span>Grade</span>
+                                    <span>Points</span>
+                                    <span className="sr-only">Remove</span>
+                                </div>
+                                <ul className="space-y-2">
+                                    {customGrades.map((g, index) => (
+                                        <li key={g.id} className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_2.75rem] items-center gap-2">
+                                            <input
+                                                aria-label={`Grade ${index + 1} name`}
+                                                type="text"
+                                                value={g.label}
+                                                maxLength={12}
+                                                onChange={(e) => updateCustomGrade(g.id, "label", e.target.value)}
+                                                className="cq-tool-input"
+                                                placeholder="e.g. A+"
+                                            />
+                                            <input
+                                                aria-label={`Points for grade ${g.label || index + 1}`}
+                                                type="number"
+                                                inputMode="decimal"
+                                                min="0"
+                                                step="any"
+                                                value={g.points}
+                                                onChange={(e) => updateCustomGrade(g.id, "points", e.target.value)}
+                                                className="cq-tool-input"
+                                                placeholder="0"
+                                            />
+                                            <button
+                                                type="button"
+                                                onClick={() => removeCustomGrade(g.id)}
+                                                disabled={customGrades.length <= 1}
+                                                aria-label={`Remove grade ${g.label || index + 1}`}
+                                                className="inline-flex size-11 items-center justify-center rounded-cq-md text-cq-text-muted hover:text-red-700 disabled:opacity-40"
+                                            >
+                                                <Trash2 className="w-4 h-4" />
+                                            </button>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
+                            <div className="flex flex-wrap gap-2">
+                                <button
+                                    type="button"
+                                    onClick={() => setCustomGrades((prev) => [...prev, newCustomGrade()])}
+                                    className="cq-tool-action"
+                                >
+                                    <PlusCircle className="w-4 h-4" /> Add grade
+                                </button>
+                                <button type="button" onClick={resetCustomScale} className="cq-tool-action">
+                                    <RefreshCw className="w-4 h-4" /> Reset to 5-point scale
+                                </button>
+                            </div>
+                            {customCheck.errors.length > 0 && (
+                                <ul role="alert" className="space-y-1 rounded-cq-md border border-red-200 bg-red-50 p-3 text-sm text-red-800">
+                                    {customCheck.errors.map((err) => (
+                                        <li key={err}>{err}</li>
+                                    ))}
+                                </ul>
+                            )}
+                        </div>
+                    )}
 
                     {/* Course List */}
                     <div className="cq-tool-panel overflow-hidden">
@@ -240,6 +414,24 @@ export function GpaCalculator() {
                                                 max="100"
                                                 placeholder="85"
                                             />
+                                        ) : scale === "custom" ? (
+                                            <select aria-label="Grade"
+                                                value={course.customGradeId ?? customGrades[0]?.id ?? ""}
+                                                onChange={(e) =>
+                                                    updateCourse(
+                                                        course.id,
+                                                        "customGradeId",
+                                                        e.target.value,
+                                                    )
+                                                }
+                                                className="cq-tool-input cursor-pointer"
+                                            >
+                                                {customGrades.map((g) => (
+                                                    <option key={g.id} value={g.id}>
+                                                        {g.label.trim() || "(unnamed)"}
+                                                    </option>
+                                                ))}
+                                            </select>
                                         ) : (
                                             <select aria-label="Grade"
                                                 value={course.grade}
@@ -311,7 +503,7 @@ export function GpaCalculator() {
                             {gpaDisplay}
                         </p>
                         <p className="text-cq-text-muted text-sm mb-4">
-                            out of {maxGpa.toFixed(2)}
+                            out of {maxGpa > 0 ? maxGpa.toFixed(2) : "—"}
                         </p>
                         <span
                             className={`inline-block px-4 py-1.5 rounded-full text-sm font-bold uppercase tracking-wide ${gpaColor.badge}`}
@@ -346,6 +538,11 @@ export function GpaCalculator() {
                             <BookOpen className="w-4 h-4" /> Latin Honors
                             Reference
                         </h2>
+                        {scale !== "4.0" && (
+                            <p className="mb-3 text-xs text-cq-text-muted">
+                                Thresholds below are on a 4.0 scale. The badge under your GPA uses the same proportions of your scale&apos;s maximum.
+                            </p>
+                        )}
                         <div className="space-y-2 text-sm">
                             {[
                                 { label: "Summa Cum Laude", range: "≥ 3.9" },

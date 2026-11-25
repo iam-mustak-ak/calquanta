@@ -268,7 +268,7 @@
       "GPA calculator 4.33 scale"
     ],
     "title": "GPA Calculator | Credit-Weighted 4.0 & 4.33 Scales",
-    "description": "Calculate credit-weighted GPA from course grades and credits. Choose a 4.0, 4.33, or percentage scale and adjust courses to compare your results.",
+    "description": "Calculate credit-weighted GPA from course grades and credits. Use a 4.0, 4.33 or percentage scale, or set your own custom scale such as 5.0.",
     "heading": "Credit-Weighted GPA Calculator",
     "question": "How do course credits affect my GPA?",
     "answer": "A course with more credits contributes more to a credit-weighted average. Enter each course's credits and grade using the selected scale. This weighting is by course credits; it is not an automatic AP or honors bonus, and your institution's grading rules may differ."

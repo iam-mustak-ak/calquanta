@@ -17,7 +17,9 @@ export function GpaCalculatorContent() {
                         This tool supports three common grading scales: the traditional 4.0 scale used by
                         most US institutions, the 4.33 scale used by some universities that award A+ grades
                         additional weight, and a raw percentage scale for international students or
-                        institutions that grade out of 100.
+                        institutions that grade out of 100. If your school uses a different system, such as a
+                        5.0 scale, choose <strong>Custom</strong> to set the maximum GPA and the points for each
+                        grade yourself.
                     </p>
                 </div>
             </section>
