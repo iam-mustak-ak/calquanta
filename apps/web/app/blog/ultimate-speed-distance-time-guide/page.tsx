@@ -1,3 +1,4 @@
+import { SOCIAL_IMAGE } from "@/data/seo";
 import { ArticleLayout } from "@/components/blog/ArticleLayout";
 import {
     Car,
@@ -30,6 +31,7 @@ export const metadata: Metadata = {
         canonical: "/blog/ultimate-speed-distance-time-guide",
     },
     openGraph: {
+        images: [SOCIAL_IMAGE],
         title: "Master the Physics of Motion: Speed, Distance, & Time | CalQuanta",
         description:
             "From road trips to rocket launches, everything that moves follows the same mathematical laws. Deconstruct the formula for speed and master your journey.",

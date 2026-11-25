@@ -1,3 +1,4 @@
+import { SOCIAL_IMAGE } from "@/data/seo";
 import { Metadata } from "next";
 import Link from "next/link";
 import { InfoPage } from "@/components/layout/InfoPage";
@@ -8,6 +9,7 @@ export const metadata: Metadata = {
         "How to reach CalQuanta. A direct contact channel is not available yet; this page will list it when it is.",
     alternates: { canonical: "/contact" },
     openGraph: {
+        images: [SOCIAL_IMAGE],
         title: "Contact - CalQuanta",
         description: "How to reach CalQuanta.",
         type: "website",

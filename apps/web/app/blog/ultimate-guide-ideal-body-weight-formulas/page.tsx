@@ -1,3 +1,4 @@
+import { SOCIAL_IMAGE } from "@/data/seo";
 import { ArticleLayout } from "@/components/blog/ArticleLayout";
 import {
     CheckCircle,
@@ -24,6 +25,7 @@ export const metadata: Metadata = {
         canonical: "/blog/ultimate-guide-ideal-body-weight-formulas",
     },
     openGraph: {
+        images: [SOCIAL_IMAGE],
         title: "The Ultimate Guide to Ideal Body Weight: Formulas, Frame Sizes, and Healthy Targets | CalQuanta",
         description:
             "Learn how ideal body weight is calculated using Devine, Robinson, Miller, and Hamwi formulas. Discover how skeletal frame size affects your healthy target weight and how to calculate yours.",

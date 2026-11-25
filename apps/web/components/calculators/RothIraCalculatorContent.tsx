@@ -89,9 +89,9 @@ export function RothIraCalculatorContent() {
                 </h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div className="p-8 bg-blue-500/5 border border-blue-500/10 rounded-cq-lg">
-                        <h4 className="font-black text-blue-600 uppercase tracking-widest text-sm mb-4">
+                        <h3 className="font-black text-blue-600 uppercase tracking-widest text-sm mb-4">
                             Roth IRA
-                        </h4>
+                        </h3>
                         <ul className="space-y-2 text-sm">
                             <li className="flex gap-2">
                                 ✅{" "}
@@ -114,9 +114,9 @@ export function RothIraCalculatorContent() {
                         </ul>
                     </div>
                     <div className="p-8 bg-slate-500/5 border border-slate-500/10 rounded-cq-lg">
-                        <h4 className="font-black text-cq-text-muted uppercase tracking-widest text-sm mb-4">
+                        <h3 className="font-black text-cq-text-muted uppercase tracking-widest text-sm mb-4">
                             Traditional IRA
-                        </h4>
+                        </h3>
                         <ul className="space-y-2 text-sm">
                             <li className="flex gap-2">
                                 ✅{" "}

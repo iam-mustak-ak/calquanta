@@ -145,9 +145,9 @@ export function TemperatureCalculator() {
                                 <Flame className="w-6 h-6 text-brand" />
                             </div>
                             <div className="space-y-2">
-                                <h4 className="font-black text-lg uppercase tracking-wider">
+                                <h2 className="font-black text-lg uppercase tracking-wider">
                                     Quick Calculation Tip
-                                </h4>
+                                </h2>
                                 <p className="text-cq-text-muted text-sm leading-relaxed">
                                     Celsius and Fahrenheit are equal at exactly{" "}
                                     <strong className="text-cq-navy">-40°</strong>
@@ -199,10 +199,10 @@ export function TemperatureCalculator() {
 
                             {/* Scale Visualization */}
                             <div className="cq-tool-panel mt-4">
-                                <h3 className="text-xl font-black text-cq-text mb-8 flex items-center gap-2">
+                                <h2 className="text-xl font-black text-cq-text mb-8 flex items-center gap-2">
                                     <ArrowRightLeft className="w-5 h-5 text-brand" />
                                     Scale Relationship
-                                </h3>
+                                </h2>
 
                                 <div className="space-y-10">
                                     {/* Celsius vs Kelvin */}

@@ -1,3 +1,4 @@
+import { SOCIAL_IMAGE } from "@/data/seo";
 import { Metadata } from "next";
 import Link from "next/link";
 import { InfoPage } from "@/components/layout/InfoPage";
@@ -8,6 +9,7 @@ export const metadata: Metadata = {
         "How CalQuanta's guides are researched, written, dated, sourced and corrected, and what the CalQuanta Team byline means.",
     alternates: { canonical: "/editorial-policy" },
     openGraph: {
+        images: [SOCIAL_IMAGE],
         title: "Editorial Policy - CalQuanta",
         description: "How CalQuanta's guides are researched, written, dated, sourced and corrected.",
         type: "website",

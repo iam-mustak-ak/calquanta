@@ -344,9 +344,9 @@ export function CalorieCalculator() {
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 {/* Weight Loss Card */}
                                 <div className="bg-green-50 border border-green-200 rounded-xl p-5">
-                                    <h3 className="text-lg font-bold text-green-700 mb-4 flex items-center gap-2">
+                                    <h2 className="text-lg font-bold text-green-700 mb-4 flex items-center gap-2">
                                         Weight Loss
-                                    </h3>
+                                    </h2>
                                     <div className="space-y-4">
                                         <div className="flex justify-between items-center">
                                             <span className="text-sm text-cq-text-muted">
@@ -377,9 +377,9 @@ export function CalorieCalculator() {
 
                                 {/* Weight Gain Card */}
                                 <div className="bg-blue-50 border border-blue-200 rounded-xl p-5">
-                                    <h3 className="text-lg font-bold text-blue-700 mb-4 flex items-center gap-2">
+                                    <h2 className="text-lg font-bold text-blue-700 mb-4 flex items-center gap-2">
                                         Weight Gain
-                                    </h3>
+                                    </h2>
                                     <div className="space-y-4">
                                         <div className="flex justify-between items-center">
                                             <span className="text-sm text-cq-text-muted">

@@ -290,9 +290,9 @@ export function RothIraCalculator() {
                                 <ShieldCheck className="w-5 h-5 text-brand" />
                             </div>
                             <div>
-                                <h4 className="font-bold text-sm mb-1 uppercase tracking-wider">
+                                <h2 className="font-bold text-sm mb-1 uppercase tracking-wider">
                                     The Roth Advantage
-                                </h4>
+                                </h2>
                                 <p className="text-cq-text-muted text-xs leading-relaxed">
                                     Unlike a Traditional IRA, contributions to a
                                     Roth IRA are made with after-tax dollars,
@@ -347,10 +347,10 @@ export function RothIraCalculator() {
                             <div className="cq-tool-panel">
                                 <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
                                     <div>
-                                        <h3 className="text-lg font-black text-cq-text flex items-center gap-2">
+                                        <h2 className="text-lg font-black text-cq-text flex items-center gap-2">
                                             <LineChartIcon className="w-5 h-5 text-brand" />
                                             Balance Projection
-                                        </h3>
+                                        </h2>
                                         <p className="text-xs text-cq-text-muted font-bold uppercase tracking-wider mt-1">
                                             Growth over {retirementAge} years
                                         </p>

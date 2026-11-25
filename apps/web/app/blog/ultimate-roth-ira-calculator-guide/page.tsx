@@ -1,3 +1,4 @@
+import { SOCIAL_IMAGE } from "@/data/seo";
 import { ArticleLayout } from "@/components/blog/ArticleLayout";
 import {
     CheckCircle2,
@@ -30,6 +31,7 @@ export const metadata: Metadata = {
         canonical: "/blog/ultimate-roth-ira-calculator-guide",
     },
     openGraph: {
+        images: [SOCIAL_IMAGE],
         title: "Master Your Future: The Ultimate Roth IRA Wealth Guide | CalQuanta",
         description:
             "Don't let taxes eat your retirement. Discover the mathematics of tax-free compounding and learn how a Roth IRA can transform your financial destiny.",

@@ -450,9 +450,9 @@ export function Retirement401kCalculator() {
 
                     {/* Result Card */}
                     <div className="cq-tool-result">
-                        <h3 className="text-cq-text-muted font-medium mb-1 text-sm uppercase tracking-wider">
+                        <h2 className="text-cq-text-muted font-medium mb-1 text-sm uppercase tracking-wider">
                             Projected Balance at Age {retirementAge}
-                        </h3>
+                        </h2>
                         <div className="text-4xl font-extrabold mb-2">
                             {formatCurrency(result.finalBalance)}
                         </div>
@@ -491,9 +491,9 @@ export function Retirement401kCalculator() {
                 {/* Right Panel: Chart & Table */}
                 <div className="lg:col-span-8 space-y-8">
                     <div className="cq-tool-panel h-100">
-                        <h3 className="font-bold text-cq-text mb-4">
+                        <h2 className="font-bold text-cq-text mb-4">
                             Balance Projections
-                        </h3>
+                        </h2>
                         <ResponsiveContainer>
                             <AreaChart
                                 data={result.yearlyBreakdown}
@@ -574,9 +574,9 @@ export function Retirement401kCalculator() {
                     {/* Simple Table */}
                     <div className="cq-tool-panel overflow-hidden">
                         <div className="p-6 border-b border-slate-100">
-                            <h3 className="font-bold text-cq-text">
+                            <h2 className="font-bold text-cq-text">
                                 Yearly Breakdown (Every 5 Years)
-                            </h3>
+                            </h2>
                         </div>
                         <div className="overflow-x-auto">
                             <table className="w-full text-left text-sm">

@@ -1,3 +1,4 @@
+import { SOCIAL_IMAGE } from "@/data/seo";
 import { ArticleLayout } from "@/components/blog/ArticleLayout";
 import {
     Activity,
@@ -27,6 +28,7 @@ export const metadata: Metadata = {
         canonical: "/blog/ultimate-ip-subnet-mask-guide",
     },
     openGraph: {
+        images: [SOCIAL_IMAGE],
         title: "Mastering the Grid: The Ultimate IP Subnetting Guide | CalQuanta",
         description:
             "From binary bits to global routing. Discover the mathematics of subnetting and learn how to architect scalable, high-performance networks.",

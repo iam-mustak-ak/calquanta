@@ -280,9 +280,9 @@ export function AutoLoanCalculator() {
                         </div>
 
                         <div className="pt-6 border-t border-slate-100 space-y-4">
-                            <h3 className="text-sm font-bold text-cq-text">
+                            <h2 className="text-sm font-bold text-cq-text">
                                 Taxes & Fees
-                            </h3>
+                            </h2>
                             <div className="grid grid-cols-2 gap-4">
                                 <div className="space-y-2">
                                     <label
@@ -461,9 +461,9 @@ export function AutoLoanCalculator() {
                     {/* Amortization Snippet */}
                     <div className="cq-tool-panel overflow-hidden">
                         <div className="p-6 flex justify-between items-center border-b border-slate-100">
-                            <h3 className="font-bold text-cq-text">
+                            <h2 className="font-bold text-cq-text">
                                 Payment Schedule
-                            </h3>
+                            </h2>
                             <button
                                 onClick={() => setIsFullTableOpen(true)}
                                 className="text-brand text-sm font-semibold flex items-center gap-1 hover:underline cursor-pointer"

@@ -1,3 +1,4 @@
+import { SOCIAL_IMAGE } from "@/data/seo";
 import { ArticleLayout } from "@/components/blog/ArticleLayout";
 
 import { Metadata } from "next";
@@ -19,6 +20,7 @@ export const metadata: Metadata = {
         canonical: "/blog/static-vs-dynamic-qr-codes-business-guide",
     },
     openGraph: {
+        images: [SOCIAL_IMAGE],
         title: "Static vs. Dynamic QR Codes: Complete Business Guide | CalQuanta",
         description:
             "Before you print, know the difference. Learn when to use free static QR codes versus paid dynamic QR codes.",

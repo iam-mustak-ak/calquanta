@@ -1,3 +1,4 @@
+import { SOCIAL_IMAGE } from "@/data/seo";
 import { ArticleLayout } from "@/components/blog/ArticleLayout";
 
 import { Metadata } from "next";
@@ -19,6 +20,7 @@ export const metadata: Metadata = {
         canonical: "/blog/ideal-body-weight-vs-healthy-bmi-comparison",
     },
     openGraph: {
+        images: [SOCIAL_IMAGE],
         title: "Ideal Body Weight vs. BMI: Which Health Metric Actually Matters? | CalQuanta",
         description:
             "Understand the differences between Ideal Body Weight (IBW) and Body Mass Index (BMI). Learn which metric is better for tracking your fitness progress and health.",

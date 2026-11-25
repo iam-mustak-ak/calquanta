@@ -1,3 +1,4 @@
+import { SOCIAL_IMAGE } from "@/data/seo";
 import { ArticleLayout } from "@/components/blog/ArticleLayout";
 
 import { Metadata } from "next";
@@ -19,6 +20,7 @@ export const metadata: Metadata = {
         canonical: "/blog/qr-code-best-practices-scanning-guide",
     },
     openGraph: {
+        images: [SOCIAL_IMAGE],
         title: "QR Code Best Practices & Sizing Guide | CalQuanta",
         description:
             "Stop printing broken QR codes. Learn the 10:1 distance rule, contrast requirements, and how to verify scan reliability before you print.",

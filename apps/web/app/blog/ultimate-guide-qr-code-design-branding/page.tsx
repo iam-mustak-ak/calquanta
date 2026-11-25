@@ -1,3 +1,4 @@
+import { SOCIAL_IMAGE } from "@/data/seo";
 import { ArticleLayout } from "@/components/blog/ArticleLayout";
 import {
     CheckCircle2,
@@ -22,6 +23,7 @@ export const metadata: Metadata = {
         canonical: "/blog/ultimate-guide-qr-code-design-branding",
     },
     openGraph: {
+        images: [SOCIAL_IMAGE],
         title: "The Ultimate Guide to QR Code Design | CalQuanta",
         description:
             "Stop using boring black-and-white QR codes. Learn the design principles to customize QR codes with brand colors, custom logos, and shapes.",

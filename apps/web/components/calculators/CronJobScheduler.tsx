@@ -547,9 +547,9 @@ export function CronJobScheduler() {
                                 <Info className="w-5 h-5" />
                             </div>
                             <div>
-                                <h4 className="font-bold text-sm mb-1 uppercase tracking-wider">
+                                <h2 className="font-bold text-sm mb-1 uppercase tracking-wider">
                                     Cron Syntax
-                                </h4>
+                                </h2>
                                 <p className="text-cq-text-muted text-xs leading-relaxed">
                                     Use <code className="text-brand">*</code> for any value, <code className="text-brand">*/n</code> to repeat every n units,{" "}
                                     <code className="text-brand">a-b</code> for ranges, and <code className="text-brand">a,b</code> for lists.
@@ -634,10 +634,10 @@ export function CronJobScheduler() {
 
                     {/* Field breakdown */}
                     <div className="cq-tool-panel">
-                        <h3 className="text-sm font-black text-cq-text flex items-center gap-2 mb-6 uppercase tracking-wider">
+                        <h2 className="text-sm font-black text-cq-text flex items-center gap-2 mb-6 uppercase tracking-wider">
                             <Clock className="w-4 h-4 text-brand" />
                             Field Breakdown
-                        </h3>
+                        </h2>
                         <div className="grid grid-cols-5 gap-3">
                             {[
                                 { label: "MIN", value: fields.minute, color: "bg-violet-500/10 text-violet-500" },
@@ -663,10 +663,10 @@ export function CronJobScheduler() {
 
                     {/* Next runs */}
                     <div className="cq-tool-panel">
-                        <h3 className="text-sm font-black text-cq-text flex items-center gap-2 mb-6 uppercase tracking-wider">
+                        <h2 className="text-sm font-black text-cq-text flex items-center gap-2 mb-6 uppercase tracking-wider">
                             <History className="w-4 h-4 text-brand" />
                             Next 5 Scheduled Runs
-                        </h3>
+                        </h2>
                         {nextRuns.length === 0 ? (
                             <div className="text-center py-8 text-cq-text-muted text-sm italic">
                                 Fix the expression errors to preview next runs.
@@ -692,10 +692,10 @@ export function CronJobScheduler() {
 
                     {/* Usage Examples */}
                     <div className="cq-tool-panel">
-                        <h3 className="text-sm font-black text-cq-text flex items-center gap-2 mb-6 uppercase tracking-wider">
+                        <h2 className="text-sm font-black text-cq-text flex items-center gap-2 mb-6 uppercase tracking-wider">
                             <Terminal className="w-4 h-4 text-brand" />
                             Usage Examples
-                        </h3>
+                        </h2>
                         <div className="space-y-3">
                             {[
                                 {

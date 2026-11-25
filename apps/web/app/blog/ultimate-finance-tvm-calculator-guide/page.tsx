@@ -1,3 +1,4 @@
+import { SOCIAL_IMAGE } from "@/data/seo";
 import { ArticleLayout } from "@/components/blog/ArticleLayout";
 import {
     Banknote,
@@ -28,6 +29,7 @@ export const metadata: Metadata = {
         canonical: "/blog/ultimate-finance-tvm-calculator-guide",
     },
     openGraph: {
+        images: [SOCIAL_IMAGE],
         title: "Master the Math of Money: The Ultimate TVM Guide | CalQuanta",
         description:
             "Money today is worth more than money tomorrow. Discover why, and learn the industrial-strength math used by professionals to value assets and loans.",

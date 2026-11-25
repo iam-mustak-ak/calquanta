@@ -49,27 +49,8 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  // Same @id as the layout's WebSite node, so parsers merge them into one entity
-  // (previously this page emitted a second, separate WebSite).
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    "@id": "https://www.calquanta.com/#website",
-    name: "CalQuanta",
-    url: "https://www.calquanta.com",
-    potentialAction: {
-      "@type": "SearchAction",
-      target: "https://www.calquanta.com/tools?q={search_term_string}",
-      "query-input": "required name=search_term_string",
-    },
-  };
-
   return (
     <div className="flex min-h-screen flex-col bg-cq-bg font-cq-sans text-cq-text">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
       <Header />
       <main className="flex-1">
         <HomeHero />

@@ -1,3 +1,4 @@
+import { SOCIAL_IMAGE } from "@/data/seo";
 import { Metadata } from "next";
 import Link from "next/link";
 import { InfoPage } from "@/components/layout/InfoPage";
@@ -8,6 +9,7 @@ export const metadata: Metadata = {
         "The limits of CalQuanta's calculator results and guides, including financial, tax and health estimates. Results are estimates, not professional advice.",
     alternates: { canonical: "/disclaimer" },
     openGraph: {
+        images: [SOCIAL_IMAGE],
         title: "Disclaimer - CalQuanta",
         description: "The limits of CalQuanta's calculator results and guides.",
         type: "website",

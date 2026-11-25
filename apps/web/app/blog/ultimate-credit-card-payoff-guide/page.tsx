@@ -1,3 +1,4 @@
+import { SOCIAL_IMAGE } from "@/data/seo";
 import { ArticleLayout } from "@/components/blog/ArticleLayout";
 import {
     ChevronRight,
@@ -27,6 +28,7 @@ export const metadata: Metadata = {
         canonical: "/blog/ultimate-credit-card-payoff-guide",
     },
     openGraph: {
+        images: [SOCIAL_IMAGE],
         title: "Escape the Debt Trap: The Ultimate Credit Card Payoff Guide | CalQuanta",
         description:
             "Stop paying for your past and start investing in your future. Learn the mathematics of debt payoff and build a plan to be debt-free.",

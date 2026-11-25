@@ -1,3 +1,4 @@
+import { SOCIAL_IMAGE } from "@/data/seo";
 import { ArticleLayout } from "@/components/blog/ArticleLayout";
 import {
     Binary,
@@ -27,6 +28,7 @@ export const metadata: Metadata = {
         canonical: "/blog/ultimate-binary-converter-guide",
     },
     openGraph: {
+        images: [SOCIAL_IMAGE],
         title: "The Language of Silicon: Understanding Binary Conversion | CalQuanta",
         description:
             "From transistors to text encoding. Learn the math behind the code and use our converter to master binary, hex, and more.",

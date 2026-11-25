@@ -1,3 +1,4 @@
+import { SOCIAL_IMAGE } from "@/data/seo";
 import { ArticleLayout } from "@/components/blog/ArticleLayout";
 import {
     ArrowRight,
@@ -20,6 +21,7 @@ export const metadata: Metadata = {
         canonical: "/blog/5-steps-to-retire-millionaire-with-401k-calculator",
     },
     openGraph: {
+        images: [SOCIAL_IMAGE],
         title: "5 Steps to Retire a Millionaire Using a 401(k) Calculator",
         description:
             "Map your path to financial independence with these 5 proven steps and our powerful 401(k) calculator.",

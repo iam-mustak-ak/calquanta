@@ -1,3 +1,4 @@
+import { SOCIAL_IMAGE } from "@/data/seo";
 import { ArticleLayout } from "@/components/blog/ArticleLayout";
 import {
     Banknote,
@@ -29,6 +30,7 @@ export const metadata: Metadata = {
         canonical: "/blog/ultimate-salary-paycheck-math-guide",
     },
     openGraph: {
+        images: [SOCIAL_IMAGE],
         title: "Master Your Paycheck: The Ultimate Salary Math Guide | CalQuanta",
         description:
             "Your annual salary is only half the story. Discover the mathematics of tax withholding and learn how to maximize your actual take-home pay.",

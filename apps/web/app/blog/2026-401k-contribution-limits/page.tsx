@@ -1,3 +1,4 @@
+import { SOCIAL_IMAGE } from "@/data/seo";
 import { ArticleLayout } from "@/components/blog/ArticleLayout";
 import {
     AlertCircle,
@@ -22,6 +23,7 @@ export const metadata: Metadata = {
         canonical: "/blog/2026-401k-contribution-limits",
     },
     openGraph: {
+        images: [SOCIAL_IMAGE],
         title: "2026 401(k) Limits Explained: Save More for Retirement",
         description:
             "The IRS raised the limit to $24,500. Find out what this means for your paycheck and your retirement timeline.",

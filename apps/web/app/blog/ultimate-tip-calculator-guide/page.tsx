@@ -1,3 +1,4 @@
+import { SOCIAL_IMAGE } from "@/data/seo";
 import { ArticleLayout } from "@/components/blog/ArticleLayout";
 import {
     ChevronRight,
@@ -25,6 +26,7 @@ export const metadata: Metadata = {
         canonical: "/blog/ultimate-tip-calculator-guide",
     },
     openGraph: {
+        images: [SOCIAL_IMAGE],
         title: "The Ultimate Tip Calculator Guide | CalQuanta",
         description:
             "Master tipping etiquette for every occasion — restaurants, hotels, rideshares, and more. Plus the math to split bills fairly every time.",

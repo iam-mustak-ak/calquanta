@@ -298,9 +298,9 @@ export function SpeedCalculator() {
                                         <Calculator className="w-5 h-5" />
                                     </div>
                                     <div>
-                                        <h4 className="text-[10px] font-black text-brand uppercase tracking-widest mb-1">
+                                        <h3 className="text-[10px] font-black text-brand uppercase tracking-widest mb-1">
                                             Formula Used
-                                        </h4>
+                                        </h3>
                                         <p className="text-sm font-bold text-cq-text">
                                             {mode === "speed" &&
                                                 "Speed = Distance / Time"}
@@ -320,9 +320,9 @@ export function SpeedCalculator() {
                     ) : (
                         <div className="bg-slate-50 rounded-2xl border border-dashed border-slate-200 h-96 flex flex-col items-center justify-center text-center p-8">
                             <Gauge className="w-16 h-16 text-slate-200 mb-4" />
-                            <h3 className="text-lg font-bold text-cq-text-muted mb-2">
+                            <h2 className="text-lg font-bold text-cq-text-muted mb-2">
                                 Insufficient Data
-                            </h3>
+                            </h2>
                             <p className="text-sm text-cq-text-muted max-w-xs font-medium">
                                 {" "}
                                 Please provide non-zero values for the required

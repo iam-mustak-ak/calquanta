@@ -245,9 +245,9 @@ export function DateCalculator() {
                                     <Calendar className="w-5 h-5 text-cq-text-muted" />
                                 </div>
                                 <div>
-                                    <h4 className="text-cq-text-muted font-bold text-sm mb-1 uppercase tracking-wider">
+                                    <h3 className="text-cq-text-muted font-bold text-sm mb-1 uppercase tracking-wider">
                                         Operation Context
-                                    </h4>
+                                    </h3>
                                     <p className="text-sm text-cq-text-muted font-medium">
                                         Starting from{" "}
                                         {format(

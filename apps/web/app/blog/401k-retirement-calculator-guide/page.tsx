@@ -1,3 +1,4 @@
+import { SOCIAL_IMAGE } from "@/data/seo";
 import { ArticleLayout } from "@/components/blog/ArticleLayout";
 import {
     MoveRight,
@@ -21,6 +22,7 @@ export const metadata: Metadata = {
         canonical: "/blog/401k-retirement-calculator-guide",
     },
     openGraph: {
+        images: [SOCIAL_IMAGE],
         title: "Master Your Retirement: The Ultimate 401(k) Calculator Guide",
         description:
             "Stop guessing about your financial future. Learn exactly how to use a 401(k) calculator to build a secure retirement plan.",

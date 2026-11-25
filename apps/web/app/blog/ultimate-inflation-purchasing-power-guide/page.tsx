@@ -1,3 +1,4 @@
+import { SOCIAL_IMAGE } from "@/data/seo";
 import { ArticleLayout } from "@/components/blog/ArticleLayout";
 import {
     BarChart3,
@@ -31,6 +32,7 @@ export const metadata: Metadata = {
         canonical: "/blog/ultimate-inflation-purchasing-power-guide",
     },
     openGraph: {
+        images: [SOCIAL_IMAGE],
         title: "Mastering the Invisible Thief: The Ultimate Inflation Guide | CalQuanta",
         description:
             "A dollar today isn't a dollar tomorrow. Discover the mathematics of inflation and learn how to maintain your standard of living across decades.",

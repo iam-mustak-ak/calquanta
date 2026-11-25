@@ -1,3 +1,4 @@
+import { SOCIAL_IMAGE } from "@/data/seo";
 import { ArticleLayout } from "@/components/blog/ArticleLayout";
 import {
     Zap,
@@ -21,6 +22,7 @@ export const metadata: Metadata = {
         canonical: "/blog/ultimate-age-calculator-guide",
     },
     openGraph: {
+        images: [SOCIAL_IMAGE],
         title: "The Ultimate Guide to Age Calculation | CalQuanta",
         description:
             "Stop guessing your exact age. Learn how precision date math works and why every second counts.",

@@ -215,9 +215,9 @@ export function TipCalculator() {
 
                     {/* Quick tip guide */}
                     <div className="cq-tool-panel">
-                        <h3 className="text-sm font-bold text-cq-text-muted uppercase tracking-widest mb-4">
+                        <h2 className="text-sm font-bold text-cq-text-muted uppercase tracking-widest mb-4">
                             Tip Guide — What does each % mean?
-                        </h3>
+                        </h2>
                         <div className="space-y-2">
                             {[
                                 { pct: "10%", label: "Below Average", color: "bg-slate-200" },

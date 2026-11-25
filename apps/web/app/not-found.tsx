@@ -7,10 +7,9 @@ import Link from "next/link";
 export const metadata: Metadata = {
     title: "404 - Page Not Found",
     description: "The page you are looking for does not exist on CalQuanta.",
-    robots: {
-        index: false,
-        follow: true,
-    },
+    // Next.js already sends `noindex` with 404 responses; a second robots tag here duplicated it.
+    // A 404 has no canonical URL (the root layout's "./" resolved to /_not-found).
+    alternates: { canonical: null },
 };
 
 export default function NotFound() {

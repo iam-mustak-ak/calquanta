@@ -1,3 +1,4 @@
+import { SOCIAL_IMAGE } from "@/data/seo";
 import { ArticleLayout } from "@/components/blog/ArticleLayout";
 import {
     ChevronRight,
@@ -23,6 +24,7 @@ export const metadata: Metadata = {
         canonical: "/blog/ultimate-auto-loan-estimator-guide",
     },
     openGraph: {
+        images: [SOCIAL_IMAGE],
         title: "Master Your Car Purchase: The Auto Loan Estimator Guide | CalQuanta",
         description:
             "Stop guessing your car payments. Learn the math behind auto financing and drive away with the best possible deal.",

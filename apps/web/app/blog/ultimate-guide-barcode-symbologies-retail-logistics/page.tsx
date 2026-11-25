@@ -1,3 +1,4 @@
+import { SOCIAL_IMAGE } from "@/data/seo";
 import { ArticleLayout } from "@/components/blog/ArticleLayout";
 import {
     Barcode,
@@ -20,6 +21,7 @@ export const metadata: Metadata = {
         canonical: "/blog/ultimate-guide-barcode-symbologies-retail-logistics",
     },
     openGraph: {
+        images: [SOCIAL_IMAGE],
         title: "The Ultimate Guide to Barcode Symbologies | CalQuanta",
         description:
             "A comprehensive guide comparing CODE128, EAN-13, UPC-A, and other barcode standards for retail and inventory management.",

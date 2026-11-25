@@ -314,11 +314,11 @@ export function BodyFatCalculator() {
 
                             {/* Tape Measure Section */}
                             <div className="space-y-6">
-                                <h3 className="text-sm font-black text-cq-text flex items-center gap-2">
+                                <h2 className="text-sm font-black text-cq-text flex items-center gap-2">
                                     <Activity className="w-4 h-4 text-brand" />
                                     Measurements (
                                     {unit === "imperial" ? "in" : "cm"})
-                                </h3>
+                                </h2>
 
                                 <div className="space-y-5">
                                     <div className="space-y-2">
@@ -393,9 +393,9 @@ export function BodyFatCalculator() {
                                 <Info className="w-5 h-5 text-brand" />
                             </div>
                             <div>
-                                <h4 className="font-bold text-sm mb-1 uppercase tracking-wider">
+                                <h2 className="font-bold text-sm mb-1 uppercase tracking-wider">
                                     Measuring Tip
-                                </h4>
+                                </h2>
                                 <p className="text-cq-text-muted text-xs leading-relaxed">
                                     Measure in the morning before eating. Pull
                                     the tape measure snug but don&apos;t

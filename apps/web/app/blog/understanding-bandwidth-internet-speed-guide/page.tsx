@@ -1,3 +1,4 @@
+import { SOCIAL_IMAGE } from "@/data/seo";
 import { ArticleLayout } from "@/components/blog/ArticleLayout";
 import {
     ChevronRight,
@@ -25,6 +26,7 @@ export const metadata: Metadata = {
         canonical: "/blog/understanding-bandwidth-internet-speed-guide",
     },
     openGraph: {
+        images: [SOCIAL_IMAGE],
         title: "Understanding Bandwidth: The Key to a Faster Digital Life | CalQuanta",
         description:
             "Don't get fooled by ISP marketing. Learn the math of bandwidth and optimize your home network for streaming, gaming, and remote work.",

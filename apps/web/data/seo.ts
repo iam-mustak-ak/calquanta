@@ -2,6 +2,14 @@ import { Tool } from "./tools";
 import { blogPosts } from "./posts";
 import { getToolSearchIntent } from "./search-intent";
 
+/** Site-wide social sharing image (1200×630, served by app/og-image.png/route.tsx). */
+export const SOCIAL_IMAGE = {
+  url: "https://www.calquanta.com/og-image.png",
+  width: 1200,
+  height: 630,
+  alt: "CalQuanta: free online calculators with the formulas shown",
+};
+
 export function getArticleDates(slug: string) {
   const post = blogPosts.find((item) => item.slug === slug);
   if (!post) throw new Error(`Missing article metadata: ${slug}`);

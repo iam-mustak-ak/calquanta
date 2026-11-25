@@ -281,9 +281,9 @@ export function AmortizationCalculator() {
                 <div className="lg:col-span-8 space-y-8">
                     {/* Chart */}
                     <div className="cq-tool-panel">
-                        <h3 className="text-lg font-bold text-cq-text mb-6">
+                        <h2 className="text-lg font-bold text-cq-text mb-6">
                             Loan Balance Over Time
-                        </h3>
+                        </h2>
                         <div className="h-[300px] w-full">
                             <ResponsiveContainer>
                                 <AreaChart data={chartData}>
@@ -365,9 +365,9 @@ export function AmortizationCalculator() {
                     {/* Table Preview */}
                     <div className="cq-tool-panel overflow-hidden">
                         <div className="p-6 flex justify-between items-center border-b border-slate-100">
-                            <h3 className="font-bold text-cq-text">
+                            <h2 className="font-bold text-cq-text">
                                 Schedule (First 12 Payments)
-                            </h3>
+                            </h2>
                             <button
                                 onClick={() => setIsFullTableOpen(true)}
                                 className="text-brand text-sm font-semibold flex items-center gap-1 hover:underline cursor-pointer"

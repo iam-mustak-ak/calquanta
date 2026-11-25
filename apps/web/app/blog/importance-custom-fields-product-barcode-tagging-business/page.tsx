@@ -1,3 +1,4 @@
+import { SOCIAL_IMAGE } from "@/data/seo";
 import { ArticleLayout } from "@/components/blog/ArticleLayout";
 import {
     Plus,
@@ -20,6 +21,7 @@ export const metadata: Metadata = {
         canonical: "/blog/importance-custom-fields-product-barcode-tagging-business",
     },
     openGraph: {
+        images: [SOCIAL_IMAGE],
         title: "Logistics Optimization with Custom Barcode Fields | CalQuanta",
         description:
             "Learn how adding customized metadata fields to product labels saves time, optimizes warehouse navigation, and runs secure offline inventory management.",

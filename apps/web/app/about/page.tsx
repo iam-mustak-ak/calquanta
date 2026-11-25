@@ -1,3 +1,4 @@
+import { SOCIAL_IMAGE } from "@/data/seo";
 import { Metadata } from "next";
 import Link from "next/link";
 import { InfoPage } from "@/components/layout/InfoPage";
@@ -13,6 +14,7 @@ export const metadata: Metadata = {
         canonical: "/about",
     },
     openGraph: {
+        images: [SOCIAL_IMAGE],
         title: "About CalQuanta",
         description: "Free online calculators with visible assumptions, and guides that explain the math behind them.",
         type: "website",

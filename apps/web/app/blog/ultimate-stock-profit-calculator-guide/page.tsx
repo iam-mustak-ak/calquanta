@@ -1,3 +1,4 @@
+import { SOCIAL_IMAGE } from "@/data/seo";
 import { ArticleLayout } from "@/components/blog/ArticleLayout";
 import {
     Activity,
@@ -31,6 +32,7 @@ export const metadata: Metadata = {
         canonical: "/blog/ultimate-stock-profit-calculator-guide",
     },
     openGraph: {
+        images: [SOCIAL_IMAGE],
         title: "Master Your Portfolio: The Ultimate Stock Profit Guide | CalQuanta",
         description:
             "Picking winners is only half the battle. Discover the mathematics of exit strategies and learn how to quantify your real trading performance.",

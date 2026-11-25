@@ -1,3 +1,4 @@
+import { SOCIAL_IMAGE } from "@/data/seo";
 import { ArticleLayout } from "@/components/blog/ArticleLayout";
 import {
     ChevronRight,
@@ -25,6 +26,7 @@ export const metadata: Metadata = {
         canonical: "/blog/ultimate-body-fat-percentage-guide",
     },
     openGraph: {
+        images: [SOCIAL_IMAGE],
         title: "Master Your Body Composition: The Ultimate Body Fat Guide | CalQuanta",
         description:
             "Stop chasing weight loss and start chasing fat loss. Learn the math of body composition and transform your physique with science-backed metrics.",

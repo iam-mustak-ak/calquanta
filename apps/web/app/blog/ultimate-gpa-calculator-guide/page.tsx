@@ -1,3 +1,4 @@
+import { SOCIAL_IMAGE } from "@/data/seo";
 import { ArticleLayout } from "@/components/blog/ArticleLayout";
 import {
     ChevronRight,
@@ -25,6 +26,7 @@ export const metadata: Metadata = {
         canonical: "/blog/ultimate-gpa-calculator-guide",
     },
     openGraph: {
+        images: [SOCIAL_IMAGE],
         title: "The Ultimate GPA Calculator Guide | CalQuanta",
         description:
             "Master the math behind GPA, understand grading scales, and discover proven strategies to raise your semester average.",

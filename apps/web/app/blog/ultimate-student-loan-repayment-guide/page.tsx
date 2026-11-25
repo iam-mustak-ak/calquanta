@@ -1,3 +1,4 @@
+import { SOCIAL_IMAGE } from "@/data/seo";
 import { ArticleLayout } from "@/components/blog/ArticleLayout";
 import {
     ArrowRight,
@@ -30,6 +31,7 @@ export const metadata: Metadata = {
         canonical: "/blog/ultimate-student-loan-repayment-guide",
     },
     openGraph: {
+        images: [SOCIAL_IMAGE],
         title: "Master Your Debt: The Ultimate Student Loan Guide | CalQuanta",
         description:
             "Education is an investment; don't let the debt become a burden. Master the mathematics of student loan repayment and reclaim your financial freedom.",

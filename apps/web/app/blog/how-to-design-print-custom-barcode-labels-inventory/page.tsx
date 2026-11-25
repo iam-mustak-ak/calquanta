@@ -1,3 +1,4 @@
+import { SOCIAL_IMAGE } from "@/data/seo";
 import { ArticleLayout } from "@/components/blog/ArticleLayout";
 
 import { Metadata } from "next";
@@ -18,6 +19,7 @@ export const metadata: Metadata = {
         canonical: "/blog/how-to-design-print-custom-barcode-labels-inventory",
     },
     openGraph: {
+        images: [SOCIAL_IMAGE],
         title: "How to Design & Print Custom Barcode Labels | CalQuanta",
         description:
             "Learn how to create high-quality barcode product tags, configure print properties, and print directly from your browser to label sheets or thermal printers.",

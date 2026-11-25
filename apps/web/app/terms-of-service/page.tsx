@@ -1,3 +1,4 @@
+import { SOCIAL_IMAGE } from "@/data/seo";
 import { Metadata } from "next";
 import Link from "next/link";
 import { InfoPage } from "@/components/layout/InfoPage";
@@ -10,6 +11,7 @@ export const metadata: Metadata = {
         canonical: "/terms-of-service",
     },
     openGraph: {
+        images: [SOCIAL_IMAGE],
         title: "Terms of Service - CalQuanta",
         description: "The conditions for using CalQuanta's calculators and guides.",
         type: "website",

@@ -1,3 +1,4 @@
+import { SOCIAL_IMAGE } from "@/data/seo";
 import { ArticleLayout } from "@/components/blog/ArticleLayout";
 import {
     ChevronRight,
@@ -29,6 +30,7 @@ export const metadata: Metadata = {
         canonical: "/blog/ultimate-compound-interest-guide",
     },
     openGraph: {
+        images: [SOCIAL_IMAGE],
         title: "Master the Magic of Compounding: A Complete Guide | CalQuanta",
         description:
             "Stop working for money and let your money work for you. Discover the mathematical force that powers the world's greatest fortunes.",

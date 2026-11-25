@@ -151,9 +151,9 @@ export function StockProfitCalculator() {
                             </div>
 
                             <div className="pt-4 border-t border-slate-100">
-                                <h4 className="text-sm font-bold text-cq-text mb-3">
+                                <h2 className="text-sm font-bold text-cq-text mb-3">
                                     Commissions (Optional)
-                                </h4>
+                                </h2>
                                 <div className="grid grid-cols-2 gap-4">
                                     <div className="space-y-2">
                                         <label
@@ -225,9 +225,9 @@ export function StockProfitCalculator() {
                     <div
                         className={`rounded-xl p-6 border ${bgProfitColor} ${borderProfitColor}`}
                     >
-                        <h3 className="text-cq-text-muted font-medium mb-1 text-sm uppercase tracking-wider">
+                        <h2 className="text-cq-text-muted font-medium mb-1 text-sm uppercase tracking-wider">
                             Net Profit / Loss
-                        </h3>
+                        </h2>
                         <div
                             className={`text-4xl font-extrabold mb-2 ${profitColor}`}
                         >
@@ -286,9 +286,9 @@ export function StockProfitCalculator() {
 
                     {/* Chart */}
                     <div className="cq-tool-panel h-80">
-                        <h3 className="text-sm font-bold text-cq-text mb-6 uppercase tracking-wider">
+                        <h2 className="text-sm font-bold text-cq-text mb-6 uppercase tracking-wider">
                             Visual Breakdown
-                        </h3>
+                        </h2>
                         <ResponsiveContainer>
                             <BarChart
                                 data={chartData}

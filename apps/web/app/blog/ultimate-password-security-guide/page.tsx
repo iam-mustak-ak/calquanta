@@ -1,3 +1,4 @@
+import { SOCIAL_IMAGE } from "@/data/seo";
 import { ArticleLayout } from "@/components/blog/ArticleLayout";
 import {
     ChevronRight,
@@ -25,6 +26,7 @@ export const metadata: Metadata = {
         canonical: "/blog/ultimate-password-security-guide",
     },
     openGraph: {
+        images: [SOCIAL_IMAGE],
         title: "The Ultimate Password Security Guide | CalQuanta",
         description:
             "Stop using weak passwords. Learn the science of password strength and generate cryptographically secure credentials.",

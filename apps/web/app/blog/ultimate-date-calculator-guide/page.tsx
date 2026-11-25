@@ -1,3 +1,4 @@
+import { SOCIAL_IMAGE } from "@/data/seo";
 import { ArticleLayout } from "@/components/blog/ArticleLayout";
 import {
     Calendar,
@@ -25,6 +26,7 @@ export const metadata: Metadata = {
         canonical: "/blog/ultimate-date-calculator-guide",
     },
     openGraph: {
+        images: [SOCIAL_IMAGE],
         title: "Master Calendar Math: The Ultimate Date Calculation Guide",
         description:
             "Deconstruct the Gregorian calendar. Learn why adding a month isn't just adding 30 days, and how to precisely map deadlines years into the future.",

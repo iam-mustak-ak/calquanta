@@ -57,7 +57,7 @@ export function IdealWeightCalculatorContent() {
                     
                     <div className="space-y-6 mt-4">
                         <div className="cq-callout rounded-lg">
-                            <h4 className="font-bold text-cq-text mb-2">1. Devine Formula (1974)</h4>
+                            <h3 className="font-bold text-cq-text mb-2">1. Devine Formula (1974)</h3>
                             <p className="text-sm">Originally introduced by Dr. Barry J. Devine for clinical clearance of drug dosages:</p>
                             <ul className="list-disc pl-6 text-sm mt-2">
                                 <li><strong>Male:</strong> 50.0 kg + 2.3 kg per inch over 60 inches</li>
@@ -66,7 +66,7 @@ export function IdealWeightCalculatorContent() {
                         </div>
 
                         <div className="cq-callout rounded-lg">
-                            <h4 className="font-bold text-cq-text mb-2">2. Robinson Formula (1983)</h4>
+                            <h3 className="font-bold text-cq-text mb-2">2. Robinson Formula (1983)</h3>
                             <p className="text-sm">Developed by Dr. J. D. Robinson as an empirical modification of the Devine formula to improve accuracy:</p>
                             <ul className="list-disc pl-6 text-sm mt-2">
                                 <li><strong>Male:</strong> 52.0 kg + 1.9 kg per inch over 60 inches</li>
@@ -75,7 +75,7 @@ export function IdealWeightCalculatorContent() {
                         </div>
 
                         <div className="cq-callout rounded-lg">
-                            <h4 className="font-bold text-cq-text mb-2">3. Miller Formula (1983)</h4>
+                            <h3 className="font-bold text-cq-text mb-2">3. Miller Formula (1983)</h3>
                             <p className="text-sm">Introduced by Dr. D. R. Miller as another empirical modification to adjust weight estimations:</p>
                             <ul className="list-disc pl-6 text-sm mt-2">
                                 <li><strong>Male:</strong> 56.2 kg + 1.41 kg per inch over 60 inches</li>
@@ -84,7 +84,7 @@ export function IdealWeightCalculatorContent() {
                         </div>
 
                         <div className="cq-callout rounded-lg">
-                            <h4 className="font-bold text-cq-text mb-2">4. Hamwi Formula (1964)</h4>
+                            <h3 className="font-bold text-cq-text mb-2">4. Hamwi Formula (1964)</h3>
                             <p className="text-sm">Introduced by Dr. J. R. Hamwi, this is the oldest and simplest equation, often used in casual health consultations:</p>
                             <ul className="list-disc pl-6 text-sm mt-2">
                                 <li><strong>Male:</strong> 48.0 kg + 2.7 kg per inch over 60 inches</li>

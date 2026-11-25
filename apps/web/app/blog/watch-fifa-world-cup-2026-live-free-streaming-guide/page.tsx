@@ -1,3 +1,4 @@
+import { SOCIAL_IMAGE } from "@/data/seo";
 import { ArticleLayout } from "@/components/blog/ArticleLayout";
 import {
     CheckCircle,
@@ -32,6 +33,7 @@ export const metadata: Metadata = {
         canonical: "/blog/watch-fifa-world-cup-2026-live-free-streaming-guide",
     },
     openGraph: {
+        images: [SOCIAL_IMAGE],
         title: "Watch FIFA World Cup 2026 Live Free — Camel Live & Sportzfy TV | CalQuanta",
         description:
             "Stream every FIFA World Cup 2026 match in HD for free on Camel Live and Sportzfy TV. Complete guide with live scores, schedules, and step-by-step setup.",
@@ -73,57 +75,10 @@ const TOC = [
 
 export default function FifaWorldCupStreamingBlog() {
 
-    const faqJsonLd = {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        mainEntity: [
-            {
-                "@type": "Question",
-                name: "Is Camel Live really free to watch FIFA World Cup 2026?",
-                acceptedAnswer: {
-                    "@type": "Answer",
-                    text: "Yes, Camel Live is 100% free. There are no subscription fees, no registration walls, and no hidden charges. Just visit camel1.tv and start streaming World Cup matches in HD.",
-                },
-            },
-            {
-                "@type": "Question",
-                name: "Is Sportzfy TV safe to download?",
-                acceptedAnswer: {
-                    "@type": "Answer",
-                    text: "Yes, Sportzfy TV is safe when downloaded from the official website sportzfys.com. Always avoid downloading from unknown third-party sources to ensure your device security.",
-                },
-            },
-            {
-                "@type": "Question",
-                name: "Can I watch FIFA World Cup 2026 on iPhone or iPad?",
-                acceptedAnswer: {
-                    "@type": "Answer",
-                    text: "Camel Live works perfectly on iPhone and iPad through Safari or any browser. Sportzfy TV is currently Android-only, but iOS users can use Camel Live for full World Cup coverage.",
-                },
-            },
-            {
-                "@type": "Question",
-                name: "What internet speed do I need for HD streaming?",
-                acceptedAnswer: {
-                    "@type": "Answer",
-                    text: "A stable internet connection of 5 Mbps or higher is recommended for smooth HD streaming on both Camel Live and Sportzfy TV.",
-                },
-            },
-            {
-                "@type": "Question",
-                name: "Can I watch on my TV or big screen?",
-                acceptedAnswer: {
-                    "@type": "Answer",
-                    text: "Yes. Camel Live can be accessed via any smart TV browser. Sportzfy TV supports Android TV, Amazon FireStick (via sideloading), and PCs using Android emulators like BlueStacks.",
-                },
-            },
-        ],
-    };
 
     return (
         <ArticleLayout slug="watch-fifa-world-cup-2026-live-free-streaming-guide" title="Watch FIFA World Cup 2026 Live & Free" intro={<>Don&apos;t miss a single goal. Stream every match in HD — completely free — on <strong>Camel Live</strong> and <strong>Sportzfy TV</strong>. Here&apos;s your complete guide.</>} toc={TOC}>
-            {/* FAQ structured data kept from the original page; this article is flagged for owner review. */}
-            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
+            {/* Phase 6: FAQPage markup removed; 3 of its 5 questions did not appear on the page. */}
 
                     <div className="-lg">
                         {/* Intro */}

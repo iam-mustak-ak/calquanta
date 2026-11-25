@@ -1,3 +1,4 @@
+import { SOCIAL_IMAGE } from "@/data/seo";
 import { ArticleLayout } from "@/components/blog/ArticleLayout";
 import {
     Activity,
@@ -28,6 +29,7 @@ export const metadata: Metadata = {
         canonical: "/blog/understanding-bmi-health-metrics-guide",
     },
     openGraph: {
+        images: [SOCIAL_IMAGE],
         title: "Master Your Health Metrics: The Comprehensive BMI Guide | CalQuanta",
         description:
             "Stop obsessing over the number on the scale. Learn the science of BMI and how to interpret it for long-term health and vitality.",

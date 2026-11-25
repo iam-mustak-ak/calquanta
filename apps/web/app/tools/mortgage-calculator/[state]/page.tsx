@@ -7,7 +7,7 @@ import { ToolBreadcrumbs } from "@/components/tools/ToolBreadcrumbs";
 import { StateMortgageExample } from "@/components/calculators/StateMortgageExample";
 import { Metadata } from "next";
 import { toolsData } from "@/data/tools";
-import { generateToolPageJsonLd } from "@/data/seo";
+import { generateToolPageJsonLd, SOCIAL_IMAGE } from "@/data/seo";
 import { statesData } from "@/data/states";
 import { notFound } from "next/navigation";
 
@@ -46,6 +46,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
             canonical: `/tools/mortgage-calculator/${stateItem.slug}`,
         },
         openGraph: {
+            images: [SOCIAL_IMAGE],
             title,
             description,
             type: "website",
@@ -53,6 +54,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
             siteName: "CalQuanta",
         },
         twitter: {
+            images: [SOCIAL_IMAGE.url],
             card: "summary_large_image",
             title,
             description,

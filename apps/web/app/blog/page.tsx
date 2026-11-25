@@ -1,3 +1,4 @@
+import { SOCIAL_IMAGE } from "@/data/seo";
 import { Footer } from "@/components/landing/Footer";
 import { Header } from "@/components/landing/Header";
 import { ArticleCard } from "@/components/blog/ArticleCard";
@@ -33,7 +34,18 @@ function TopicCalculatorLinks({ categories }: { categories: readonly string[] })
     );
 }
 
-export const metadata: Metadata = {
+// Internal search results (?q=) are noindex, follow: they repeat listings already indexed at the canonical URL.
+// Topic views stay indexable and canonicalise to /blog.
+export async function generateMetadata({
+    searchParams,
+}: {
+    searchParams: Promise<Record<string, string | string[] | undefined>>;
+}): Promise<Metadata> {
+    const { q } = await searchParams;
+    return typeof q === "string" && q.trim() ? { ...baseMetadata, robots: { index: false, follow: true } } : baseMetadata;
+}
+
+const baseMetadata: Metadata = {
     title: "Calculator Guides: Finance, Health & Everyday Math",
     description:
         "Practical calculator guides, worked examples, and explanations for finance, health, date calculations, and everyday tools.",
@@ -41,6 +53,7 @@ export const metadata: Metadata = {
         canonical: "/blog",
     },
     openGraph: {
+        images: [SOCIAL_IMAGE],
         title: "CalQuanta Calculator Guides and Worked Examples",
         description:
             "Practical calculation examples for finance, internet speeds, developer tools, health, and everyday math.",

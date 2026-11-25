@@ -1,3 +1,4 @@
+import { SOCIAL_IMAGE } from "@/data/seo";
 import { ArticleLayout } from "@/components/blog/ArticleLayout";
 import {
     Activity,
@@ -28,6 +29,7 @@ export const metadata: Metadata = {
         canonical: "/blog/ultimate-calorie-tdee-nutrition-guide",
     },
     openGraph: {
+        images: [SOCIAL_IMAGE],
         title: "Master Your Metabolism: The Ultimate TDEE and Calorie Guide | CalQuanta",
         description:
             "Stop guessing and start quantifying. Learn the science of energy expenditure and transform your body with data-driven nutrition.",

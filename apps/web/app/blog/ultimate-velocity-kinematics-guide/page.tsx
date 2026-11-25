@@ -1,3 +1,4 @@
+import { SOCIAL_IMAGE } from "@/data/seo";
 import { ArticleLayout } from "@/components/blog/ArticleLayout";
 import {
     Activity,
@@ -26,6 +27,7 @@ export const metadata: Metadata = {
         canonical: "/blog/ultimate-velocity-kinematics-guide",
     },
     openGraph: {
+        images: [SOCIAL_IMAGE],
         title: "Master the Physics of Motion: Kinematics & Velocity | CalQuanta",
         description:
             "Deconstruct the laws of one-dimensional motion. From braking cars to orbital rockets, learn the math that governs velocity and acceleration.",

@@ -253,9 +253,9 @@ export function InflationCalculator() {
                                 <Info className="w-5 h-5" />
                             </div>
                             <div>
-                                <h4 className="font-bold text-sm mb-1 uppercase tracking-wider">
+                                <h2 className="font-bold text-sm mb-1 uppercase tracking-wider">
                                     Purchasing Power
-                                </h4>
+                                </h2>
                                 <p className="text-cq-text-muted text-xs leading-relaxed">
                                     Inflation means your money buys less over
                                     time. A 3% annual inflation rate means $100
@@ -365,10 +365,10 @@ export function InflationCalculator() {
 
                             {/* Chart Illustration Placeholder / Mini Table */}
                             <div className="cq-tool-panel">
-                                <h3 className="text-sm font-black text-cq-text flex items-center gap-2 mb-6 uppercase tracking-wider">
+                                <h2 className="text-sm font-black text-cq-text flex items-center gap-2 mb-6 uppercase tracking-wider">
                                     <Activity className="w-4 h-4 text-brand" />
                                     Cumulative Impact
-                                </h3>
+                                </h2>
                                 <div className="grid grid-cols-5 gap-2 h-24 items-end">
                                     <div className="bg-brand/20 h-[30%] rounded-t-lg"></div>
                                     <div className="bg-brand/40 h-[45%] rounded-t-lg"></div>

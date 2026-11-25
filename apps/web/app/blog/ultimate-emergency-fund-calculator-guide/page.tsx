@@ -1,3 +1,4 @@
+import { SOCIAL_IMAGE } from "@/data/seo";
 import { ArticleLayout } from "@/components/blog/ArticleLayout";
 import {
     AlertTriangle,
@@ -33,6 +34,7 @@ export const metadata: Metadata = {
         canonical: "/blog/ultimate-emergency-fund-calculator-guide",
     },
     openGraph: {
+        images: [SOCIAL_IMAGE],
         title: "Build Your Fortress: The Complete Emergency Fund Guide | CalQuanta",
         description:
             "Stop living paycheck to paycheck and start building a mathematical wall between you and life's surprises. Your roadmap to financial peace starts here.",

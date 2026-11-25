@@ -1,3 +1,4 @@
+import { SOCIAL_IMAGE } from "@/data/seo";
 import { Footer } from "@/components/landing/Footer";
 import { Header } from "@/components/landing/Header";
 import { ToolsBrowser } from "@/components/tools/ToolsBrowser";
@@ -5,7 +6,18 @@ import { SectorGuide } from "@/components/tools/SectorGuide";
 import { Metadata } from "next";
 import { toolsData } from "@/data/tools";
 
-export const metadata: Metadata = {
+// Internal search results (?q=) are noindex, follow: they repeat listings already indexed at the canonical URL.
+// Sector views stay indexable and canonicalise to /tools.
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}): Promise<Metadata> {
+  const { q } = await searchParams;
+  return typeof q === "string" && q.trim() ? { ...baseMetadata, robots: { index: false, follow: true } } : baseMetadata;
+}
+
+const baseMetadata: Metadata = {
   title: "Universal Calculator Directory | Finance, Health, Date & Time",
   description:
     "Browse our complete collection of free online calculators. From mortgage planning to fitness tracking and date calculations.",
@@ -13,6 +25,7 @@ export const metadata: Metadata = {
     canonical: "/tools",
   },
   openGraph: {
+      images: [SOCIAL_IMAGE],
     title: "CalQuanta Universal Tools Directory",
     description: "Complete suite of professional calculators for every need.",
     type: "website",

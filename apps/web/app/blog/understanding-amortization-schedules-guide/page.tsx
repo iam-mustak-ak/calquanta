@@ -1,3 +1,4 @@
+import { SOCIAL_IMAGE } from "@/data/seo";
 import { ArticleLayout } from "@/components/blog/ArticleLayout";
 import {
     ShieldCheck,
@@ -24,6 +25,7 @@ export const metadata: Metadata = {
         canonical: "/blog/understanding-amortization-schedules-guide",
     },
     openGraph: {
+        images: [SOCIAL_IMAGE],
         title: "Understanding Amortization: The Path to Debt Freedom | CalQuanta",
         description:
             "Don't let interest eat your savings. Learn the math behind your loan payments and take control of your financial future.",

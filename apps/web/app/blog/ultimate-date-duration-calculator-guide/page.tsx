@@ -1,3 +1,4 @@
+import { SOCIAL_IMAGE } from "@/data/seo";
 import { ArticleLayout } from "@/components/blog/ArticleLayout";
 import {
     Calendar,
@@ -28,6 +29,7 @@ export const metadata: Metadata = {
         canonical: "/blog/ultimate-date-duration-calculator-guide",
     },
     openGraph: {
+        images: [SOCIAL_IMAGE],
         title: "Master the Math of Time: The Complete Date Duration Guide | CalQuanta",
         description:
             "From project deadlines to life milestones, learn the science of measuring time precisely. Discover the tools and techniques for master-level time tracking.",

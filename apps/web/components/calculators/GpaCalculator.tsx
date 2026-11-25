@@ -342,10 +342,10 @@ export function GpaCalculator() {
 
                     {/* Honor Roll Reference */}
                     <div className="cq-tool-panel">
-                        <h3 className="text-sm font-bold text-cq-text-muted uppercase tracking-widest mb-4 flex items-center gap-2">
+                        <h2 className="text-sm font-bold text-cq-text-muted uppercase tracking-widest mb-4 flex items-center gap-2">
                             <BookOpen className="w-4 h-4" /> Latin Honors
                             Reference
-                        </h3>
+                        </h2>
                         <div className="space-y-2 text-sm">
                             {[
                                 { label: "Summa Cum Laude", range: "≥ 3.9" },

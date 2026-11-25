@@ -1,3 +1,4 @@
+import { SOCIAL_IMAGE } from "@/data/seo";
 import { ArticleLayout } from "@/components/blog/ArticleLayout";
 import {
     ChevronRight,
@@ -29,6 +30,7 @@ export const metadata: Metadata = {
         canonical: "/blog/ultimate-estate-tax-calculator-guide",
     },
     openGraph: {
+        images: [SOCIAL_IMAGE],
         title: "Protect Your Legacy: The Ultimate Estate Tax Planning Guide | CalQuanta",
         description:
             "Your life's work shouldn't be consumed by taxes. Master the mathematics of estate planning and learn how to pass more to your heirs.",

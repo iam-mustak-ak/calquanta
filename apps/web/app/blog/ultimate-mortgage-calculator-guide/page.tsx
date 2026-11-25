@@ -1,3 +1,4 @@
+import { SOCIAL_IMAGE } from "@/data/seo";
 import { ArticleLayout } from "@/components/blog/ArticleLayout";
 import {
     AlertCircle,
@@ -33,6 +34,7 @@ export const metadata: Metadata = {
         canonical: "/blog/ultimate-mortgage-calculator-guide",
     },
     openGraph: {
+        images: [SOCIAL_IMAGE],
         title: "Master Your Mortgage: The Ultimate Home Finance Guide | CalQuanta",
         description:
             "A home is your largest investment. Don't guess the numbers. Master the mathematics of PITI and equity growth with our comprehensive roadmap.",

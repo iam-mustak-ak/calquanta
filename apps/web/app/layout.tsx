@@ -50,9 +50,9 @@ export const metadata: Metadata = {
         "Free financial planning",
         "Debt payoff calculator",
     ],
-    authors: [{ name: "CalQuanta Systems Inc." }],
-    creator: "CalQuanta Systems Inc.",
-    publisher: "CalQuanta Systems Inc.",
+    authors: [{ name: "CalQuanta", url: "https://www.calquanta.com/about" }],
+    creator: "CalQuanta",
+    publisher: "CalQuanta",
     formatDetection: {
         email: false,
         address: false,
@@ -85,7 +85,6 @@ export const metadata: Metadata = {
         title: "CalQuanta | Universal Calculators",
         description:
             "Make smarter moves with our free, professional-grade calculators for finance, health, and beyond.",
-        creator: "@CalQuanta",
         images: ["https://www.calquanta.com/og-image.png"],
     },
     robots: {
@@ -116,13 +115,26 @@ export default function RootLayout({
                 name: "CalQuanta",
                 description:
                     "Free, professional-grade calculators for finance, health, fitness, date & time, and daily utilities.",
+                publisher: { "@id": "https://www.calquanta.com/#organization" },
+                inLanguage: "en-US",
+                // Site search: the calculator directory accepts ?q= (server-rendered results).
+                potentialAction: {
+                    "@type": "SearchAction",
+                    target: "https://www.calquanta.com/tools?q={search_term_string}",
+                    "query-input": "required name=search_term_string",
+                },
             },
             {
                 "@type": "Organization",
                 "@id": "https://www.calquanta.com/#organization",
-                name: "CalQuanta Systems Inc.",
+                name: "CalQuanta",
                 url: "https://www.calquanta.com",
-                logo: "https://www.calquanta.com/favicon.ico",
+                logo: {
+                    "@type": "ImageObject",
+                    url: "https://www.calquanta.com/logo.png",
+                    width: 512,
+                    height: 512,
+                },
             },
         ],
     };

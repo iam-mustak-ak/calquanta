@@ -1,3 +1,4 @@
+import { SOCIAL_IMAGE } from "@/data/seo";
 import { Metadata } from "next";
 import Link from "next/link";
 import { InfoPage } from "@/components/layout/InfoPage";
@@ -8,6 +9,7 @@ export const metadata: Metadata = {
         "How CalQuanta checks its calculator formulas, assumptions and worked examples, including the automated checks in its code.",
     alternates: { canonical: "/content-review-policy" },
     openGraph: {
+        images: [SOCIAL_IMAGE],
         title: "Content Review Policy - CalQuanta",
         description: "How CalQuanta checks its calculator formulas, assumptions and worked examples.",
         type: "website",

@@ -1,3 +1,4 @@
+import { SOCIAL_IMAGE } from "@/data/seo";
 import { ArticleLayout } from "@/components/blog/ArticleLayout";
 import {
     CheckCircle,
@@ -21,6 +22,7 @@ export const metadata: Metadata = {
         canonical: "/blog/why-body-frame-size-matters-ideal-weight-wrist",
     },
     openGraph: {
+        images: [SOCIAL_IMAGE],
         title: "How to Determine Your Body Frame Size: Wrist Circumference Method | CalQuanta",
         description:
             "Learn how to measure and calculate your body frame size using the height-to-wrist ratio. Discover how skeletal structure impacts your ideal weight targets.",

@@ -266,9 +266,9 @@ export function CompoundInterestCalculator() {
 
                     {/* Summary Card */}
                     <div className="cq-tool-result">
-                        <h3 className="text-cq-text-muted font-medium mb-1">
+                        <h2 className="text-cq-text-muted font-medium mb-1">
                             Future Value
-                        </h3>
+                        </h2>
                         <div className="text-4xl font-extrabold mb-6">
                             {formatCurrency(result.totalAmount)}
                         </div>
@@ -404,9 +404,9 @@ export function CompoundInterestCalculator() {
                     {/* Breakdown Table Snippet */}
                     <div className="cq-tool-panel overflow-hidden">
                         <div className="p-6 flex justify-between items-center border-b border-slate-100">
-                            <h3 className="font-bold text-cq-text">
+                            <h2 className="font-bold text-cq-text">
                                 Growth Schedule
-                            </h3>
+                            </h2>
                             <button
                                 onClick={() => setIsFullTableOpen(true)}
                                 className="text-brand text-sm font-semibold flex items-center gap-1 hover:underline cursor-pointer"

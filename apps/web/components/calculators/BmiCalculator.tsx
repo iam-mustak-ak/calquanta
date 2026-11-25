@@ -288,9 +288,9 @@ export function BmiCalculator() {
                             </div>
 
                             <div className="bg-slate-50 rounded-xl p-6 border border-slate-100">
-                                <h3 className="text-lg font-bold text-cq-text mb-3">
+                                <h2 className="text-lg font-bold text-cq-text mb-3">
                                     What this means
-                                </h3>
+                                </h2>
                                 <p className="text-cq-text-muted text-sm leading-relaxed mb-6">
                                     A BMI of <strong>{result.bmi}</strong> falls
                                     into the{" "}

@@ -1,3 +1,4 @@
+import { SOCIAL_IMAGE } from "@/data/seo";
 import { ArticleLayout } from "@/components/blog/ArticleLayout";
 import {
     Sparkles,
@@ -21,6 +22,7 @@ export const metadata: Metadata = {
         canonical: "/blog/how-to-create-qr-code-business-guide",
     },
     openGraph: {
+        images: [SOCIAL_IMAGE],
         title: "How to Create a QR Code for Your Business | CalQuanta",
         description:
             "A step-by-step tutorial on generating branded, custom-styled QR codes with logos for packaging, menus, and print.",
