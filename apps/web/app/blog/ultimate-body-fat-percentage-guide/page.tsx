@@ -1,16 +1,7 @@
-import { ArticleDetails } from "@/components/tools/ArticleDetails";
-import { getArticleDates } from "@/data/seo";
-import { Footer } from "@/components/landing/Footer";
-import { Header } from "@/components/landing/Header";
+import { ArticleLayout } from "@/components/blog/ArticleLayout";
 import {
-    Activity,
     ChevronRight,
-    Dumbbell,
-    Flame,
-    Ruler,
     Scale,
-    Target,
-    TrendingDown,
     Zap,
 } from "@/components/content-icons";
 import { Metadata } from "next";
@@ -42,57 +33,50 @@ export const metadata: Metadata = {
     },
 };
 
+const TOC = [
+    {
+        id: "bmi-vs-body-fat-the-great-debate",
+        label: "1. BMI vs. Body Fat: The Great Debate"
+    },
+    {
+        id: "the-science-of-the-u-s-navy-method",
+        label: "2. The Science of the U.S. Navy Method"
+    },
+    {
+        id: "what-is-your-ideal-range",
+        label: "3. What is Your \"Ideal\" Range?"
+    },
+    {
+        id: "the-magic-of-lean-body-mass",
+        label: "4. The Magic of Lean Body Mass"
+    },
+    {
+        id: "the-skinny-fat-trap",
+        label: "5. The \"Skinny Fat\" Trap"
+    },
+    {
+        id: "how-to-lower-body-fat-body-recomposition",
+        label: "6. How to Lower Body Fat (Body Recomposition)"
+    },
+    {
+        id: "quantify-your-transformation",
+        label: "Quantify Your Transformation"
+    },
+    {
+        id: "conclusion-the-quality-of-your-numbers",
+        label: "Conclusion: The Quality of Your Numbers"
+    }
+];
+
 export default function BodyFatBlog() {
-    const jsonLd = {
-        "@context": "https://schema.org",
-        "@type": "BlogPosting",
-        headline:
-            "The Ultimate Guide to Body Fat Percentage: Mastering Body Composition",
-        description:
-            "A comprehensive deep dive into body fat percentage, the U.S. Navy Method, and strategies for sustainable body recomposition.",
-        author: {
-            "@type": "Organization",
-            name: "CalQuanta Performance Team",
-        },
-        ...getArticleDates("ultimate-body-fat-percentage-guide"),
-        mainEntityOfPage: {
-            "@type": "WebPage",
-            "@id": "https://www.calquanta.com/blog/ultimate-body-fat-percentage-guide",
-        },
-    };
 
     return (
-        <div className="cq-page">
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-            />
-            <Header />
-            <main className="flex-1">
-                
-                <article className="max-w-4xl mx-auto px-6 py-16 md:py-24">
-                    {/* Hero Section */}
-                    <header className="mb-12 text-center">
-                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-500/10 text-orange-600 dark:text-orange-400 text-sm font-bold mb-6 uppercase tracking-wider">
-                            <Dumbbell className="w-4 h-4" /> Physique
-                            Transformation
-                        </div>
-                        <h1 className="cq-article-title">
-                            Master Your{" "}
-                            <span className="text-orange-500">Composition</span>
-                        </h1>
-                        <p className="cq-article-intro">
-                            The scale tells you your gravity, not your health.
-                            Learn why body fat percentage is the &quot;Holy
-                            Grail&quot; of fitness metrics and how to calculate
-                            it with precision.
-                        </p>
-                    </header>
+        <ArticleLayout slug="ultimate-body-fat-percentage-guide" title="Master Your Composition" intro={<>The scale tells you your gravity, not your health. Learn why body fat percentage is the &quot;Holy Grail&quot; of fitness metrics and how to calculate it with precision.</>} toc={TOC}>
 
                     {/* Blog Content */}
-                    <div className="prose prose-lg dark:prose-invert mx-auto max-w-none">
+                    <div className="-lg">
                         <section className="space-y-6">
-                            <p className="lead border-l-4 border-orange-500 pl-6 italic">
+                            <p className="lead border-l-4 border-orange-500 italic">
                                 &quot;Weight is a measure of quantity; Body Fat
                                 Percentage is a measure of quality. If you want
                                 to change how you look and feel, stop fighting
@@ -117,8 +101,8 @@ export default function BodyFatBlog() {
                                 >
                                     Body Fat Calculator
                                 </Link>
-                                utilizes the scientifically validated **U.S.
-                                Navy Method** to help you look past the raw
+                                utilizes the scientifically validated <strong>U.S.
+                                Navy Method</strong> to help you look past the raw
                                 numbers on the scale. In this guide, we will
                                 explore why body fat matters, how to measure it
                                 at home, and the secrets to long-term body
@@ -127,10 +111,10 @@ export default function BodyFatBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <Zap className="text-orange-500 w-8 h-8" /> 1.
+                            <h2 id="bmi-vs-body-fat-the-great-debate">
+1.
                                 BMI vs. Body Fat: The Great Debate
-                            </h2>
+</h2>
                             <p>
                                 For decades, the
                                 <Link
@@ -146,11 +130,11 @@ export default function BodyFatBlog() {
                                 mass, BMI is remarkably inaccurate.
                             </p>
                             <p>
-                                **Body Fat Percentage (BFP)** is the total mass
+                                <strong>Body Fat Percentage (BFP)</strong> is the total mass
                                 of fat divided by total body mass. Unlike BMI,
                                 BFP accounts for:
                             </p>
-                            <ul className="list-disc pl-6 space-y-4">
+                            <ul>
                                 <li>
                                     <strong>Essential Fat:</strong> The fat
                                     required for your organs to function and for
@@ -176,10 +160,10 @@ export default function BodyFatBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <Ruler className="text-orange-500 w-8 h-8" /> 2.
+                            <h2 id="the-science-of-the-u-s-navy-method">
+2.
                                 The Science of the U.S. Navy Method
-                            </h2>
+</h2>
                             <p>
                                 How do you measure body fat? You could use a
                                 DEXA scan (expensive), hydrostatic weighing
@@ -187,29 +171,29 @@ export default function BodyFatBlog() {
                                 inaccurate).
                             </p>
                             <p>
-                                The **U.S. Navy Method** was developed to allow
+                                The <strong>U.S. Navy Method</strong> was developed to allow
                                 military personnel to estimate body fat with
                                 nothing more than a tape measure. It uses a
                                 series of circumference measurements and
                                 mathematical logarithms to estimate density and
                                 fat percentage.
                             </p>
-                            <div className="bg-slate-50 dark:bg-slate-900 p-8 rounded-4xl border border-slate-200 dark:border-slate-800 my-10 font-mono">
+                            <div className="cq-callout my-10 font-mono">
                                 <div className="grid md:grid-cols-2 gap-8 text-center sm:text-left">
                                     <div>
-                                        <h4 className="font-sans font-bold text-orange-500 mb-2 uppercase tracking-widest text-xs">
+                                        <h3 className="font-sans text-orange-700 uppercase">
                                             For Men
-                                        </h4>
-                                        <p className="text-sm opacity-80">
+                                        </h3>
+                                        <p className="opacity-80">
                                             Requires: Height, Neck, and Waist
                                             (at naval) measurements.
                                         </p>
                                     </div>
-                                    <div className="border-t md:border-t-0 md:border-l border-slate-200 dark:border-slate-800 pt-8 md:pt-0 md:pl-8">
-                                        <h4 className="font-sans font-bold text-pink-500 mb-2 uppercase tracking-widest text-xs">
+                                    <div className="border-t md:border-t-0 md:border-l border-cq-border pt-8 md:pt-0 md:pl-8">
+                                        <h4 className="font-sans text-pink-500 uppercase">
                                             For Women
                                         </h4>
-                                        <p className="text-sm opacity-80">
+                                        <p className="opacity-80">
                                             Requires: Height, Neck, Waist, and
                                             Hip measurements.
                                         </p>
@@ -228,32 +212,31 @@ export default function BodyFatBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <Target className="text-orange-500 w-8 h-8" />{" "}
-                                3. What is Your &quot;Ideal&quot; Range?
-                            </h2>
+                            <h2 id="what-is-your-ideal-range">
+3. What is Your &quot;Ideal&quot; Range?
+</h2>
                             <p>
                                 &quot;Ideal&quot; is subjective and depends
                                 heavily on your goals. However, there are
                                 established ranges for health and athletic
                                 performance.
                             </p>
-                            <div className="overflow-x-auto my-8 border border-slate-200 dark:border-slate-800 rounded-3xl">
+                            <div className="overflow-x-auto my-8 border border-cq-border rounded-cq-lg">
                                 <table className="w-full text-left border-collapse">
-                                    <thead className="bg-slate-50 dark:bg-slate-900">
+                                    <thead className="bg-cq-bg-subtle">
                                         <tr>
-                                            <th className="p-4 font-bold border-b border-slate-200 dark:border-slate-800">
+                                            <th className="p-4 font-bold border-b border-cq-border">
                                                 Category
                                             </th>
-                                            <th className="p-4 font-bold border-b border-slate-200 dark:border-slate-800 text-orange-500">
+                                            <th className="p-4 font-bold border-b border-cq-border text-orange-700">
                                                 Men
                                             </th>
-                                            <th className="p-4 font-bold border-b border-slate-200 dark:border-slate-800 text-pink-500">
+                                            <th className="p-4 font-bold border-b border-cq-border text-pink-500">
                                                 Women
                                             </th>
                                         </tr>
                                     </thead>
-                                    <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                                    <tbody className="divide-y divide-slate-100">
                                         <tr>
                                             <td className="p-4 font-bold">
                                                 Essential Fat
@@ -299,13 +282,13 @@ export default function BodyFatBlog() {
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td className="p-4 font-bold text-rose-500">
+                                            <td className="p-4 font-bold text-rose-700">
                                                 Obese
                                             </td>
-                                            <td className="p-4 text-sm text-rose-500">
+                                            <td className="p-4 text-sm text-rose-700">
                                                 25%+
                                             </td>
-                                            <td className="p-4 text-sm text-rose-500">
+                                            <td className="p-4 text-sm text-rose-700">
                                                 32%+
                                             </td>
                                         </tr>
@@ -323,15 +306,15 @@ export default function BodyFatBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <Flame className="text-orange-500 w-8 h-8" /> 4.
+                            <h2 id="the-magic-of-lean-body-mass">
+4.
                                 The Magic of Lean Body Mass
-                            </h2>
+</h2>
                             <p>
                                 Once you have your body fat percentage, you can
-                                calculate your **Lean Body Mass (LBM)**.
+                                calculate your <strong>Lean Body Mass (LBM)</strong>.
                             </p>
-                            <p>**LBM = Total Weight × (1 - Body Fat %)**</p>
+                            <p><strong>LBM = Total Weight × (1 - Body Fat %)</strong></p>
                             <p>
                                 This number is the most important metric for
                                 nutritional planning. Why? Because your LBM is
@@ -355,10 +338,9 @@ export default function BodyFatBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <TrendingDown className="text-orange-500 w-8 h-8" />{" "}
-                                5. The &quot;Skinny Fat&quot; Trap
-                            </h2>
+                            <h2 id="the-skinny-fat-trap">
+5. The &quot;Skinny Fat&quot; Trap
+</h2>
                             <p>
                                 Many people have a &quot;Normal&quot; weight
                                 according to the
@@ -368,8 +350,8 @@ export default function BodyFatBlog() {
                                 >
                                     age-adjusted BMI
                                 </Link>
-                                but still have high body fat. This is known as
-                                **Sarcopenic Obesity** or being &quot;Skinny
+                                but still have high body fat. This is known as{" "}
+                                <strong>Sarcopenic Obesity</strong> or being &quot;Skinny
                                 Fat.&quot;
                             </p>
                             <p>
@@ -384,17 +366,16 @@ export default function BodyFatBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <Activity className="text-orange-500 w-8 h-8" />{" "}
-                                6. How to Lower Body Fat (Body Recomposition)
-                            </h2>
+                            <h2 id="how-to-lower-body-fat-body-recomposition">
+6. How to Lower Body Fat (Body Recomposition)
+</h2>
                             <p>
                                 Most people think they need to &quot;lose
                                 weight,&quot; but what they actually want is to
                                 &quot;lose fat.&quot; Here is the quantitative
                                 approach to fat loss:
                             </p>
-                            <ol className="list-decimal pl-6 space-y-6">
+                            <ol className="space-y-6">
                                 <li>
                                     <strong>Eat High Protein:</strong> Protein
                                     is &quot;muscle-sparing.&quot; When eating
@@ -435,14 +416,13 @@ export default function BodyFatBlog() {
                             </ol>
                         </section>
 
-                        <section className="mt-16 bg-slate-900 text-white rounded-4xl p-10 relative overflow-hidden group border border-orange-500/20 shadow-2xl shadow-orange-500/10">
-                            <div className="absolute inset-0 bg-linear-to-br from-orange-500/10 to-transparent pointer-events-none"></div>
+                        <section className="cq-callout-accent mt-16">
                             <div className="relative z-10 flex flex-col md:flex-row items-center gap-10">
                                 <div className="flex-1">
-                                    <h2 className="text-3xl font-black mb-6">
-                                        Quantify Your Transformation
-                                    </h2>
-                                    <p className="text-lg opacity-80 mb-8 leading-relaxed">
+                                    <h2 id="quantify-your-transformation">
+Quantify Your Transformation
+</h2>
+                                    <p className="opacity-80 mb-8">
                                         Don&apos;t let the scale discourage you.
                                         Get the real data on your body
                                         composition and start training for
@@ -452,14 +432,14 @@ export default function BodyFatBlog() {
                                     <div className="flex flex-col sm:flex-row gap-4">
                                         <Link
                                             href="/tools/body-fat-calculator"
-                                            className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-orange-500 hover:bg-white hover:text-orange-500 text-white font-black rounded-2xl transition-all active:scale-95 shadow-xl shadow-orange-500/20"
+                                            className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-orange-500 hover:bg-white hover:text-orange-700 text-cq-text font-black rounded-cq-lg transition-all active:scale-95"
                                         >
                                             Calculate Body Fat{" "}
                                             <ChevronRight className="w-5 h-5" />
                                         </Link>
                                         <Link
                                             href="/tools/calorie-calculator"
-                                            className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white/10 hover:bg-white/20 text-white font-black rounded-2xl transition-all active:scale-95 border border-white/10"
+                                            className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-cq-bg hover:bg-white/20 text-cq-text font-black rounded-cq-lg transition-all active:scale-95 border border-cq-blue/15"
                                         >
                                             Check TDEE{" "}
                                             <Zap className="w-5 h-5" />
@@ -467,21 +447,21 @@ export default function BodyFatBlog() {
                                     </div>
                                 </div>
                                 <div className="shrink-0">
-                                    <div className="w-40 h-40 rounded-3xl border-2 border-white/20 flex items-center justify-center bg-white/5 backdrop-blur-sm transform rotate-6 group-hover:rotate-0 transition-transform duration-500">
-                                        <Scale className="w-20 h-20 text-orange-500" />
+                                    <div className="w-40 h-40 rounded-cq-lg border-2 border-cq-blue/15 flex items-center justify-center bg-cq-bg transform rotate-6 group-hover:rotate-0 transition-transform duration-500">
+                                        <Scale className="w-20 h-20 text-orange-700" />
                                     </div>
                                 </div>
                             </div>
                         </section>
 
                         <section className="mt-16 space-y-8 pb-10">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white">
-                                Conclusion: The Quality of Your Numbers
-                            </h2>
+                            <h2 id="conclusion-the-quality-of-your-numbers">
+Conclusion: The Quality of Your Numbers
+</h2>
                             <p>
                                 Health is a long-term game of data management.
-                                By shifting your focus from **weight** to **body
-                                composition**, you move from a mindset of
+                                By shifting your focus from <strong>weight</strong> to <strong>body
+                                composition</strong>, you move from a mindset of
                                 deprivation to one of performance. You stop
                                 asking &quot;how little can I eat?&quot; and
                                 start asking &quot;how well can I fuel my
@@ -516,27 +496,7 @@ export default function BodyFatBlog() {
                     </div>
 
                     {/* Footer / Author */}
-                    <footer className="mt-20 pt-10 border-t border-slate-200 dark:border-slate-800">
-                        <div className="flex items-center gap-6">
-                            <div className="w-20 h-20 rounded-3xl bg-linear-to-br from-orange-500 to-amber-700 flex items-center justify-center text-white shadow-lg shadow-orange-500/20">
-                                <Zap className="w-10 h-10" />
-                            </div>
-                            <div>
-                                <h4 className="font-black text-slate-900 dark:text-white text-lg">
-                                    Written by CalQuanta Performance Lab
-                                </h4>
-                                <p className="text-slate-500 max-w-sm">
-                                    Dedicated to providing high-fidelity metrics
-                                    for athletes and high-performers worldwide.
-                                </p>
-                            </div>
-                        </div>
-                    </footer>
-                <ArticleDetails slug="ultimate-body-fat-percentage-guide" />
-                    </article>
-                
-            </main>
-            <Footer />
-        </div>
+                    
+        </ArticleLayout>
     );
 }

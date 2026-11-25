@@ -1,17 +1,9 @@
-import { ArticleDetails } from "@/components/tools/ArticleDetails";
-import { getArticleDates } from "@/data/seo";
-import { Footer } from "@/components/landing/Footer";
-import { Header } from "@/components/landing/Header";
+import { ArticleLayout } from "@/components/blog/ArticleLayout";
 import {
     Activity,
-    Binary,
     ChevronRight,
-    Globe,
-    Layers,
     Layout,
-    Lock,
     Network,
-    Server,
     Terminal,
 } from "@/components/content-icons";
 import { Metadata } from "next";
@@ -43,58 +35,46 @@ export const metadata: Metadata = {
     },
 };
 
+const TOC = [
+    {
+        id: "the-binary-foundation",
+        label: "1. The Binary Foundation"
+    },
+    {
+        id: "cidr-vs-dotted-decimal",
+        label: "2. CIDR vs. Dotted Decimal"
+    },
+    {
+        id: "the-subtract-2-rule",
+        label: "3. The \"Subtract 2\" Rule"
+    },
+    {
+        id: "private-ranges-rfc-1918",
+        label: "4. Private Ranges: RFC 1918"
+    },
+    {
+        id: "the-ipv6-revolution",
+        label: "5. The IPv6 Revolution"
+    },
+    {
+        id: "plan-your-network-architecture",
+        label: "Plan Your Network Architecture"
+    },
+    {
+        id: "conclusion-the-logic-of-security",
+        label: "Conclusion: The Logic of Security"
+    }
+];
+
 export default function IpSubnetBlog() {
-    const jsonLd = {
-        "@context": "https://schema.org",
-        "@type": "BlogPosting",
-        headline:
-            "The Ultimate Guide to IP Subnetting: Mastering Network Architecture and CIDR",
-        description:
-            "A deep-dive into IP address space management, exploring binary mathematics, subnet mask logic, and modern networking protocols for IPv4 and IPv6.",
-        author: {
-            "@type": "Organization",
-            name: "CalQuanta Network Engineering Lab",
-        },
-        ...getArticleDates("ultimate-ip-subnet-mask-guide"),
-        mainEntityOfPage: {
-            "@type": "WebPage",
-            "@id": "https://www.calquanta.com/blog/ultimate-ip-subnet-mask-guide",
-        },
-    };
 
     return (
-        <div className="bg-bg-light dark:bg-bg-dark text-slate-900 dark:text-slate-100 font-sans min-h-screen flex flex-col text-left">
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-            />
-            <Header />
-            <main className="flex-1">
-                
-                <article className="max-w-4xl mx-auto px-6 py-16 md:py-24">
-                    {/* Hero Section */}
-                    <header className="mb-12">
-                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 text-sm font-bold mb-6 uppercase tracking-wider">
-                            <Terminal className="w-4 h-4" /> Systems Engineering
-                        </div>
-                        <h1 className="cq-article-title">
-                            The Math of{" "}
-                            <span className="text-indigo-500">
-                                Connectivity
-                            </span>
-                        </h1>
-                        <p className="text-xl text-slate-600 dark:text-slate-400 max-w-3xl leading-relaxed font-medium">
-                            Subnetting is the invisible architecture of the
-                            internet. Whether you are managing a home lab or a
-                            global datacenter, mastering the binary logic of IP
-                            addresses is the first step toward network mastery.
-                        </p>
-                    </header>
+        <ArticleLayout slug="ultimate-ip-subnet-mask-guide" title="The Math of Connectivity" intro="Subnetting is the invisible architecture of the internet. Whether you are managing a home lab or a global datacenter, mastering the binary logic of IP addresses is the first step toward network mastery." toc={TOC}>
 
                     {/* Blog Content */}
-                    <div className="prose prose-lg dark:prose-invert mx-auto max-w-none">
+                    <div className="-lg">
                         <section className="space-y-6">
-                            <p className="lead border-l-4 border-indigo-500 pl-6 italic font-medium text-slate-600 dark:text-slate-400">
+                            <p className="lead border-l-4 border-indigo-500 italic">
                                 &quot;In a world of billions of devices, order
                                 is achieved through subdivision. Subnetting is
                                 the cartography of the digital age.&quot;
@@ -105,7 +85,7 @@ export default function IpSubnetBlog() {
                                 a path defined by IP (Internet Protocol)
                                 addresses. However, a single flat network of 4
                                 billion devices would be chaotic and slow. To
-                                solve this, engineers use **subnetting**—the
+                                solve this, engineers use <strong>subnetting</strong>—the
                                 practice of dividing a large network into
                                 smaller, manageable, and secure sub-networks.
                             </p>
@@ -128,23 +108,22 @@ export default function IpSubnetBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <Binary className="text-indigo-500 w-8 h-8" />{" "}
-                                1. The Binary Foundation
-                            </h2>
+                            <h2 id="the-binary-foundation">
+1. The Binary Foundation
+</h2>
                             <p>
                                 To understand subnetting, you must first look
                                 past the dotted decimal numbers (like
                                 192.168.1.1) and see the binary truth. An IPv4
-                                address is simply a **32-bit number**.
+                                address is simply a <strong>32-bit number</strong>.
                             </p>
-                            <div className="bg-slate-900 text-white p-8 rounded-4xl my-10 font-mono text-sm border border-indigo-500/30">
+                            <div className="cq-callout-accent my-10 font-mono text-sm">
                                 <div className="space-y-4">
-                                    <div className="flex justify-between items-center pb-2 border-b border-white/10">
+                                    <div className="flex justify-between items-center pb-2 border-b border-cq-blue/15">
                                         <span className="opacity-50">
                                             Decimal:
                                         </span>
-                                        <span className="text-indigo-400 font-black tracking-widest">
+                                        <span className="text-indigo-700 font-black tracking-widest">
                                             192 . 168 . 1 . 0
                                         </span>
                                     </div>
@@ -158,7 +137,7 @@ export default function IpSubnetBlog() {
                                 </div>
                             </div>
                             <p>
-                                A **Subnet Mask** tells a computer which part of
+                                A <strong>Subnet Mask</strong> tells a computer which part of
                                 that 32-bit number refers to the
                                 &quot;Street&quot; (the Network) and which part
                                 refers to the &quot;House Number&quot; (the
@@ -170,13 +149,12 @@ export default function IpSubnetBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <Layers className="text-indigo-500 w-8 h-8" />{" "}
-                                2. CIDR vs. Dotted Decimal
-                            </h2>
+                            <h2 id="cidr-vs-dotted-decimal">
+2. CIDR vs. Dotted Decimal
+</h2>
                             <p>
-                                Modern networking uses **CIDR (Classless
-                                Inter-Domain Routing)**. It replaced the old
+                                Modern networking uses <strong>CIDR (Classless
+                                Inter-Domain Routing)</strong>. It replaced the old
                                 &quot;Class&quot; system (A, B, C) that was
                                 making the internet run out of addresses in the
                                 1990s.
@@ -184,28 +162,28 @@ export default function IpSubnetBlog() {
 
                             <div className="grid md:grid-cols-2 gap-8 my-10">
                                 <div className="cq-panel">
-                                    <h4 className="font-bold mb-4 flex items-center gap-2">
-                                        <Terminal className="text-indigo-500" />{" "}
+                                    <h3 className="flex items-center gap-2">
+                                        <Terminal className="text-indigo-700" />{" "}
                                         CIDR Notation
-                                    </h4>
-                                    <p className="text-sm opacity-70 mb-4 font-mono">
+                                    </h3>
+                                    <p className="opacity-70 mb-4 font-mono">
                                         10.0.0.0 /24
                                     </p>
-                                    <p className="text-xs opacity-60">
+                                    <p className="opacity-60">
                                         Elegant and concise. The number after
                                         the slash represents the quantity of
                                         &quot;locked&quot; network bits.
                                     </p>
                                 </div>
                                 <div className="cq-panel">
-                                    <h4 className="font-bold mb-4 flex items-center gap-2">
-                                        <Layout className="text-blue-500" />{" "}
+                                    <h4 className="flex items-center gap-2">
+                                        <Layout className="text-blue-700" />{" "}
                                         Dotted Decimal
                                     </h4>
-                                    <p className="text-sm opacity-70 mb-4 font-mono">
+                                    <p className="opacity-70 mb-4 font-mono">
                                         255.255.255.0
                                     </p>
-                                    <p className="text-xs opacity-60">
+                                    <p className="opacity-60">
                                         The traditional format. Each 255
                                         represents 8 bits set to &quot;1&quot;
                                         in binary.
@@ -214,7 +192,7 @@ export default function IpSubnetBlog() {
                             </div>
 
                             <div className="p-6 bg-indigo-500/5 border-l-4 border-indigo-500 rounded-r-4xl">
-                                <p className="text-sm font-medium italic">
+                                <p className="italic">
                                     <strong>Pro Tip:</strong> Our calculator
                                     instantly maps these two values. If you are
                                     configuring a Cisco router, you usually need
@@ -225,20 +203,19 @@ export default function IpSubnetBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <Server className="text-indigo-500 w-8 h-8" />{" "}
-                                3. The &quot;Subtract 2&quot; Rule
-                            </h2>
+                            <h2 id="the-subtract-2-rule">
+3. The &quot;Subtract 2&quot; Rule
+</h2>
                             <p>
                                 Why does a /24 network have 256 total addresses
-                                but only **254 usable hosts**? This is the most
+                                but only <strong>254 usable hosts</strong>? This is the most
                                 famous rule in subnetting.
                             </p>
                             <p>
                                 In every IPv4 subnet (except specialized /31 and
                                 /32 links), two addresses are strictly reserved:
                             </p>
-                            <ul className="list-disc pl-6 space-y-4">
+                            <ul>
                                 <li>
                                     <strong>
                                         Network Address (The First):
@@ -246,7 +223,7 @@ export default function IpSubnetBlog() {
                                     Ends in all 0s in binary. It is the
                                     &quot;name&quot; of the network. If your IP
                                     is 192.168.1.5 with a /24 mask, the Network
-                                    ID is **192.168.1.0**.
+                                    ID is <strong>192.168.1.0</strong>.
                                 </li>
                                 <li>
                                     <strong>
@@ -254,16 +231,16 @@ export default function IpSubnetBlog() {
                                     </strong>{" "}
                                     Ends in all 1s in binary. It is used to send
                                     a message to every device on the same subnet
-                                    (e.g., ARP requests). In a /24, this is
-                                    **192.168.1.255**.
+                                    (e.g., ARP requests). In a /24, this is{" "}
+                                    <strong>192.168.1.255</strong>.
                                 </li>
                             </ul>
-                            <div className="p-8 bg-slate-900 text-white rounded-4xl flex items-center justify-center text-center">
+                            <div className="cq-callout-accent flex items-center justify-center text-center">
                                 <div className="space-y-2">
-                                    <p className="text-sm uppercase tracking-widest opacity-50">
+                                    <p className="uppercase opacity-50">
                                         Usable Hosts Formula
                                     </p>
-                                    <p className="text-3xl font-black text-indigo-400">
+                                    <p className="text-indigo-700">
                                         2<sup>(32 - CIDR)</sup> - 2
                                     </p>
                                 </div>
@@ -271,10 +248,10 @@ export default function IpSubnetBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <Lock className="text-indigo-500 w-8 h-8" /> 4.
+                            <h2 id="private-ranges-rfc-1918">
+4.
                                 Private Ranges: RFC 1918
-                            </h2>
+</h2>
                             <p>
                                 Most devices you use are on &quot;Private
                                 Networks.&quot; These addresses are not routable
@@ -282,9 +259,9 @@ export default function IpSubnetBlog() {
                                 homes to reuse the same address space behind a
                                 NAT (Network Address Translation) firewall.
                             </p>
-                            <div className="overflow-x-auto rounded-3xl border border-slate-200 dark:border-slate-800">
+                            <div className="overflow-x-auto rounded-cq-lg border border-cq-border">
                                 <table className="w-full text-left text-sm">
-                                    <thead className="bg-slate-50 dark:bg-slate-800">
+                                    <thead className="bg-cq-bg-subtle">
                                         <tr>
                                             <th className="px-6 py-4 font-black">
                                                 Block
@@ -297,7 +274,7 @@ export default function IpSubnetBlog() {
                                             </th>
                                         </tr>
                                     </thead>
-                                    <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                                    <tbody className="divide-y divide-slate-100">
                                         <tr>
                                             <td className="px-6 py-4 font-mono">
                                                 10.0.0.0
@@ -337,25 +314,25 @@ export default function IpSubnetBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <Globe className="text-indigo-500 w-8 h-8" /> 5.
+                            <h2 id="the-ipv6-revolution">
+5.
                                 The IPv6 Revolution
-                            </h2>
+</h2>
                             <p>
                                 IPv6 solves the &quot;exhaustion&quot; problem
-                                by moving from 32 bits to **128 bits**. The
+                                by moving from 32 bits to <strong>128 bits</strong>. The
                                 numbers become so large that the &quot;Subtract
                                 2&quot; rule effectively becomes irrelevant.
                             </p>
                             <p>
                                 in IPv6, we use hexadecimal notation. A standard
-                                subnet is a **/64**. To give you a sense of
+                                subnet is a <strong>/64</strong>. To give you a sense of
                                 scale, a single /64 subnet contains 18
                                 quintillion addresses—enough to give every
                                 person on Earth their own vast network manifold
                                 times over.
                             </p>
-                            <ul className="list-disc pl-6 space-y-4">
+                            <ul>
                                 <li>
                                     <strong>No Broadcast:</strong> IPv6 uses
                                     Multicast instead, reducing
@@ -369,14 +346,13 @@ export default function IpSubnetBlog() {
                             </ul>
                         </section>
 
-                        <section className="mt-16 bg-slate-900 text-white rounded-4xl p-10 relative overflow-hidden group border border-indigo-500/20 shadow-2xl shadow-indigo-500/10">
-                            <div className="absolute inset-0 bg-linear-to-br from-indigo-500/10 to-transparent pointer-events-none"></div>
+                        <section className="cq-callout-accent mt-16">
                             <div className="relative z-10 flex flex-col md:flex-row items-center gap-10">
                                 <div className="flex-1 text-left">
-                                    <h2 className="text-3xl font-black mb-6 text-indigo-100">
-                                        Plan Your Network Architecture
-                                    </h2>
-                                    <p className="text-lg opacity-80 mb-8 leading-relaxed">
+                                    <h2 id="plan-your-network-architecture" className="text-indigo-100">
+Plan Your Network Architecture
+</h2>
+                                    <p className="opacity-80 mb-8">
                                         Don&apos;t guess your subnet boundaries.
                                         Use the CalQuanta Network Lab to
                                         calculate host ranges, wildcards, and
@@ -385,14 +361,14 @@ export default function IpSubnetBlog() {
                                     <div className="flex flex-col sm:flex-row gap-4">
                                         <Link
                                             href="/tools/ip-subnet-calculator"
-                                            className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-indigo-500 hover:bg-white hover:text-indigo-500 text-white font-black rounded-2xl transition-all active:scale-95 shadow-xl shadow-indigo-500/20 text-sm md:text-base"
+                                            className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-indigo-500 hover:bg-white hover:text-indigo-700 text-cq-text font-black rounded-cq-lg transition-all active:scale-95 text-sm md:text-base"
                                         >
                                             Calculate Subnet{" "}
                                             <ChevronRight className="w-5 h-5" />
                                         </Link>
                                         <Link
                                             href="/tools/bandwidth-calculator"
-                                            className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white/10 hover:bg-white/20 text-white font-black rounded-2xl transition-all active:scale-95 border border-white/10 text-sm md:text-base"
+                                            className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-cq-bg hover:bg-white/20 text-cq-text font-black rounded-cq-lg transition-all active:scale-95 border border-cq-blue/15 text-sm md:text-base"
                                         >
                                             Check Bandwidth{" "}
                                             <Activity className="w-5 h-5" />
@@ -400,17 +376,17 @@ export default function IpSubnetBlog() {
                                     </div>
                                 </div>
                                 <div className="shrink-0 hidden lg:block">
-                                    <div className="w-48 h-48 rounded-full border-4 border-indigo-500/20 flex items-center justify-center p-6 bg-slate-800/50 backdrop-blur-sm shadow-inner group-hover:scale-110 transition-transform duration-700">
-                                        <Network className="w-20 h-20 text-indigo-500" />
+                                    <div className="w-48 h-48 rounded-full border-4 border-indigo-500/20 flex items-center justify-center p-6 bg-cq-bg group-hover:scale-110 transition-transform duration-700">
+                                        <Network className="w-20 h-20 text-indigo-700" />
                                     </div>
                                 </div>
                             </div>
                         </section>
 
                         <section className="mt-16 space-y-8 pb-10">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white">
-                                Conclusion: The Logic of Security
-                            </h2>
+                            <h2 id="conclusion-the-logic-of-security">
+Conclusion: The Logic of Security
+</h2>
                             <p>
                                 Subnetting isn&apos;t just about saving IP
                                 addresses; it&apos;s about security and
@@ -452,28 +428,7 @@ export default function IpSubnetBlog() {
                     </div>
 
                     {/* Footer / Author */}
-                    <footer className="mt-20 pt-10 border-t border-slate-200 dark:border-slate-800">
-                        <div className="flex items-center gap-6">
-                            <div className="w-20 h-20 rounded-3xl bg-linear-to-br from-indigo-500 to-blue-700 flex items-center justify-center text-white shadow-lg shadow-indigo-500/20 tracking-tighter font-black text-3xl shrink-0">
-                                CQ
-                            </div>
-                            <div>
-                                <h4 className="font-black text-slate-900 dark:text-white text-lg">
-                                    Written by CalQuanta Systems Engineering
-                                    Unit
-                                </h4>
-                                <p className="text-slate-500 max-w-sm">
-                                    Analyzing the binary logic and architectural
-                                    patterns of the modern internet.
-                                </p>
-                            </div>
-                        </div>
-                    </footer>
-                <ArticleDetails slug="ultimate-ip-subnet-mask-guide" />
-                    </article>
-                
-            </main>
-            <Footer />
-        </div>
+                    
+        </ArticleLayout>
     );
 }

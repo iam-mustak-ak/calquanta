@@ -23,7 +23,15 @@ let checkedReferences = 0;
 let faqPages = 0;
 for (const row of after.pages) {
   const file = path.join("apps/web/.next/server/app", row.route === "/" ? "index.html" : `${row.route.slice(1)}.html`);
-  const html = await fs.readFile(file, "utf8");
+  let html;
+  try {
+    html = await fs.readFile(file, "utf8");
+  } catch (error) {
+    // Dynamic routes (/tools, and /blog since its server-side topic and search filters) have no prerendered file.
+    const origin = process.env.SEO_TEST_ORIGIN;
+    assert.ok(origin, `No prerendered HTML for dynamic route ${row.route}; set SEO_TEST_ORIGIN to a running production server`);
+    html = await (await fetch(`${origin}${row.route}`)).text();
+  }
   // Ignore React's serialized copy; check the real response DOM markup.
   const markup = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, "");
   for (const match of markup.matchAll(/<use href="\/icons\/content\.svg#([^"]+)"/g)) {

@@ -31,7 +31,7 @@ export function Breadcrumbs({ items, className, id }: { items: BreadcrumbItem[];
                             ) : (
                                 <Link
                                     href={item.href}
-                                    className="rounded-cq-sm underline-offset-4 hover:text-cq-blue hover:underline outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cq-blue"
+                                    className="rounded-cq-sm underline-offset-4 hover:text-cq-blue hover:underline outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-cq-blue"
                                 >
                                     {item.name}
                                 </Link>

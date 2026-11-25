@@ -11,7 +11,7 @@ export function useToday(): string | null {
 }
 
 export const INPUT_CLASS =
-    "block min-h-11 min-w-0 w-full rounded-cq-md border border-cq-border-strong bg-cq-bg px-3.5 py-2.5 font-cq-sans text-cq-input text-cq-text outline-none hover:border-cq-text-muted focus-visible:border-cq-blue focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-cq-blue";
+    "block min-h-11 min-w-0 w-full rounded-cq-md border border-cq-border-strong bg-cq-bg px-3.5 py-2.5 font-cq-sans text-cq-input text-cq-text outline-none hover:border-cq-text-muted focus-visible:border-cq-blue focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-0 focus-visible:outline-cq-blue";
 export const LABEL_CLASS = "block space-y-1.5 text-cq-label text-cq-text";
 export const CHECKBOX_CLASS = "size-5 shrink-0 accent-cq-blue";
 export const BUTTON_CLASS =
@@ -145,7 +145,7 @@ export function Segmented<T extends string>({
                 {options.map((option) => (
                     <label
                         key={option.value}
-                        className={`cursor-pointer rounded-cq-md border px-3.5 py-2 text-cq-small font-semibold transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-cq-blue ${
+                        className={`cursor-pointer rounded-cq-md border px-3.5 py-2 text-cq-small font-semibold transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-solid has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-cq-blue ${
                             value === option.value
                                 ? "border-cq-blue bg-cq-blue text-cq-on-accent"
                                 : "border-cq-border-strong bg-cq-bg text-cq-text hover:border-cq-blue"

@@ -1,18 +1,7 @@
-import { ArticleDetails } from "@/components/tools/ArticleDetails";
-import { getArticleDates } from "@/data/seo";
-import { Footer } from "@/components/landing/Footer";
-import { Header } from "@/components/landing/Header";
+import { ArticleLayout } from "@/components/blog/ArticleLayout";
 import {
-    Activity,
-    Calculator,
     ChevronRight,
-    Cpu,
-    Globe,
     Network,
-    Server,
-    ShieldCheck,
-    Smartphone,
-    Wifi,
     Zap,
 } from "@/components/content-icons";
 import { Metadata } from "next";
@@ -44,56 +33,50 @@ export const metadata: Metadata = {
     },
 };
 
+const TOC = [
+    {
+        id: "bandwidth-vs-speed-the-ultimate-analogy",
+        label: "1. Bandwidth vs. Speed: The Ultimate Analogy"
+    },
+    {
+        id: "the-math-of-mbps-and-mbps",
+        label: "2. The Math of Mbps and MBps"
+    },
+    {
+        id: "how-much-bandwidth-do-you-actually-need",
+        label: "3. How Much Bandwidth Do You Actually Need?"
+    },
+    {
+        id: "factors-that-steal-your-bandwidth",
+        label: "4. Factors That \"Steal\" Your Bandwidth"
+    },
+    {
+        id: "upload-vs-download-why-you-need-both",
+        label: "5. Upload vs. Download: Why You Need Both"
+    },
+    {
+        id: "troubleshooting-slow-downloads",
+        label: "6. Troubleshooting Slow Downloads"
+    },
+    {
+        id: "stop-guessing-your-data-times",
+        label: "Stop Guessing Your Data Times"
+    },
+    {
+        id: "the-bottom-line",
+        label: "The Bottom Line"
+    }
+];
+
 export default function BandwidthBlog() {
-    const jsonLd = {
-        "@context": "https://schema.org",
-        "@type": "BlogPosting",
-        headline:
-            "Understanding Bandwidth: The Comprehensive Guide to Internet Speed",
-        description:
-            "An in-depth look at bandwidth, data units, and how to verify if you are getting the internet speeds you pay for.",
-        author: {
-            "@type": "Organization",
-            name: "CalQuanta Team",
-        },
-        ...getArticleDates("understanding-bandwidth-internet-speed-guide"),
-        mainEntityOfPage: {
-            "@type": "WebPage",
-            "@id": "https://www.calquanta.com/blog/understanding-bandwidth-internet-speed-guide",
-        },
-    };
 
     return (
-        <div className="cq-page">
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-            />
-            <Header />
-            <main className="flex-1">
-                
-                <article className="max-w-4xl mx-auto px-6 py-16 md:py-24">
-                    {/* Hero Section */}
-                    <header className="mb-12 text-center">
-                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand/10 text-brand text-sm font-bold mb-6 uppercase tracking-wider">
-                            <Wifi className="w-4 h-4" /> Digital Infrastructure
-                        </div>
-                        <h1 className="cq-article-title">
-                            Understanding{" "}
-                            <span className="text-brand">Bandwidth</span> &
-                            Internet Speed
-                        </h1>
-                        <p className="text-xl text-slate-600 dark:text-slate-400 max-w-3xl mx-auto leading-relaxed font-medium text-balance">
-                            Is your &quot;Gigabit&quot; internet actually fast,
-                            or is it just high-capacity? Discover the math that
-                            powers your digital world.
-                        </p>
-                    </header>
+        <ArticleLayout slug="understanding-bandwidth-internet-speed-guide" title="Understanding Bandwidth & Internet Speed" intro={<>Is your &quot;Gigabit&quot; internet actually fast, or is it just high-capacity? Discover the math that powers your digital world.</>} toc={TOC}>
 
                     {/* Blog Content */}
-                    <div className="prose prose-lg dark:prose-invert mx-auto max-w-none">
+                    <div className="-lg">
                         <section className="space-y-6">
-                            <p className="lead border-l-4 border-brand pl-6 italic">
+                            <p className="lead border-l-4 border-brand italic">
                                 &quot;Bandwidth is often described as speed, but
                                 that is a fundamental misunderstanding. Speed is
                                 how fast a car travels; bandwidth is how many
@@ -129,10 +112,10 @@ export default function BandwidthBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <Activity className="text-brand w-8 h-8" /> 1.
+                            <h2 id="bandwidth-vs-speed-the-ultimate-analogy">
+1.
                                 Bandwidth vs. Speed: The Ultimate Analogy
-                            </h2>
+</h2>
                             <p>
                                 The terms &quot;bandwidth&quot; and
                                 &quot;speed&quot; are used interchangeably by
@@ -140,14 +123,14 @@ export default function BandwidthBlog() {
                                 in computer science.
                             </p>
                             <div className="grid md:grid-cols-2 gap-8 my-10">
-                                <div className="p-8 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl">
-                                    <h3 className="text-xl font-bold mb-4 flex items-center gap-2">
-                                        <Zap className="text-amber-500" /> Speed
+                                <div className="cq-callout">
+                                    <h3 className="flex items-center gap-2">
+                                        <Zap className="text-amber-700" /> Speed
                                         (Latency)
                                     </h3>
-                                    <p className="text-sm">
-                                        Technically called **latency** or
-                                        **ping**, this is the time it takes for
+                                    <p>
+                                        Technically called <strong>latency</strong> or{" "}
+                                        <strong>ping</strong>, this is the time it takes for
                                         a single piece of data to travel from
                                         your computer to a server and back. It
                                         is measured in milliseconds (ms). High
@@ -155,12 +138,12 @@ export default function BandwidthBlog() {
                                         video calls.
                                     </p>
                                 </div>
-                                <div className="p-8 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl">
-                                    <h3 className="text-xl font-bold mb-4 flex items-center gap-2">
+                                <div className="cq-callout">
+                                    <h3 className="flex items-center gap-2">
                                         <Network className="text-brand" />{" "}
                                         Bandwidth (Throughput)
                                     </h3>
-                                    <p className="text-sm">
+                                    <p>
                                         This is the volume of data that can be
                                         sent over your connection in a second.
                                         Think of it as the diameter of a pipe.
@@ -171,9 +154,9 @@ export default function BandwidthBlog() {
                                 </div>
                             </div>
                             <p>
-                                Think of a highway. The **Speed** is how fast
-                                the cars are going (55 MPH vs 80 MPH). The
-                                **Bandwidth** is the number of lanes. If you
+                                Think of a highway. The <strong>Speed</strong> is how fast
+                                the cars are going (55 MPH vs 80 MPH). The{" "}
+                                <strong>Bandwidth</strong> is the number of lanes. If you
                                 have a one-lane highway, even if the cars are
                                 moving at 100 MPH, a traffic jam will occur if
                                 too many cars try to enter at once. If you have
@@ -184,16 +167,16 @@ export default function BandwidthBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <Calculator className="text-brand w-8 h-8" /> 2.
+                            <h2 id="the-math-of-mbps-and-mbps">
+2.
                                 The Math of Mbps and MBps
-                            </h2>
+</h2>
                             <p>
                                 If there is one thing that causes more
                                 frustration than slow internet, it is the
                                 difference between megabits and megabytes.
                             </p>
-                            <ul className="list-disc pl-6 space-y-4">
+                            <ul>
                                 <li>
                                     <strong>Mbps (Megabits per second):</strong>{" "}
                                     This is used to measure bandwidth/internet
@@ -209,15 +192,15 @@ export default function BandwidthBlog() {
                                     Capital &quot;B&quot;.
                                 </li>
                             </ul>
-                            <div className="bg-brand text-white p-8 rounded-4xl text-center shadow-xl shadow-brand/20 my-10">
-                                <h3 className="text-2xl font-black mb-2">
+                            <div className="cq-callout-accent text-center my-10">
+                                <h3>
                                     The 8-to-1 Rule
                                 </h3>
-                                <p className="text-xl font-medium opacity-90">
+                                <p className="opacity-90">
                                     1 Byte = 8 Bits
                                 </p>
-                                <hr className="my-6 border-white/20" />
-                                <p className="text-sm">
+                                <hr className="my-6 border-cq-blue/15" />
+                                <p>
                                     If your internet speed is 100 Mbps, your
                                     maximum download rate is only 12.5 MB/s.
                                     <br />A 1,000 MB (1 GB) file will take 80
@@ -246,10 +229,10 @@ export default function BandwidthBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <Smartphone className="text-brand w-8 h-8" /> 3.
+                            <h2 id="how-much-bandwidth-do-you-actually-need">
+3.
                                 How Much Bandwidth Do You Actually Need?
-                            </h2>
+</h2>
                             <p>
                                 Internet Service Providers (ISPs) love to upsell
                                 &quot;Gigabit&quot; plans (1,000 Mbps) to
@@ -257,22 +240,22 @@ export default function BandwidthBlog() {
                                 overpaying, you need to understand the
                                 consumption of common activities.
                             </p>
-                            <div className="overflow-x-auto my-8 border border-slate-200 dark:border-slate-800 rounded-3xl">
+                            <div className="overflow-x-auto my-8 border border-cq-border rounded-cq-lg">
                                 <table className="w-full text-left border-collapse">
-                                    <thead className="bg-slate-50 dark:bg-slate-900">
+                                    <thead className="bg-cq-bg-subtle">
                                         <tr>
-                                            <th className="p-4 font-bold border-b border-slate-200 dark:border-slate-800">
+                                            <th className="p-4 font-bold border-b border-cq-border">
                                                 Activity
                                             </th>
-                                            <th className="p-4 font-bold border-b border-slate-200 dark:border-slate-800">
+                                            <th className="p-4 font-bold border-b border-cq-border">
                                                 Min. Bandwidth
                                             </th>
-                                            <th className="p-4 font-bold border-b border-slate-200 dark:border-slate-800">
+                                            <th className="p-4 font-bold border-b border-cq-border">
                                                 Recommended
                                             </th>
                                         </tr>
                                     </thead>
-                                    <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                                    <tbody className="divide-y divide-slate-100">
                                         <tr>
                                             <td className="p-4">
                                                 HD Video Streaming (1080p)
@@ -322,7 +305,7 @@ export default function BandwidthBlog() {
                                 </table>
                             </div>
                             <p>
-                                The key is to **add your concurrent users**. If
+                                The key is to <strong>add your concurrent users</strong>. If
                                 you have four people in your house, all wanting
                                 to stream 4K video at the same time, you need at
                                 least 100 Mbps devoted just to streaming. When
@@ -334,16 +317,16 @@ export default function BandwidthBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <Server className="text-brand w-8 h-8" /> 4.
+                            <h2 id="factors-that-steal-your-bandwidth">
+4.
                                 Factors That &quot;Steal&quot; Your Bandwidth
-                            </h2>
+</h2>
                             <p>
                                 You might pay for 500 Mbps, but a speed test
                                 shows 150 Mbps. Where did the missing 350 Mbps
                                 go? Bandwidth loss usually occurs due to:
                             </p>
-                            <ul className="list-disc pl-6 space-y-4">
+                            <ul>
                                 <li>
                                     <strong>Wi-Fi Interference:</strong> Walls,
                                     mirrors, and even microwaves block 2.4GHz
@@ -380,12 +363,11 @@ export default function BandwidthBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <ShieldCheck className="text-brand w-8 h-8" />{" "}
-                                5. Upload vs. Download: Why You Need Both
-                            </h2>
+                            <h2 id="upload-vs-download-why-you-need-both">
+5. Upload vs. Download: Why You Need Both
+</h2>
                             <p>
-                                Most home internet plans are **asymmetric**,
+                                Most home internet plans are <strong>asymmetric</strong>,
                                 meaning they offer huge download speeds (e.g.,
                                 500 Mbps) but tiny upload speeds (e.g., 20
                                 Mbps). Historically, this was fine because most
@@ -403,8 +385,8 @@ export default function BandwidthBlog() {
                                 packets fast enough.
                             </p>
                             <p>
-                                Fiber internet providers usually offer
-                                **symmetric** speeds, where your upload and
+                                Fiber internet providers usually offer{" "}
+                                <strong>symmetric</strong> speeds, where your upload and
                                 download are identical (e.g., 1000/1000 Mbps).
                                 This is the gold standard for digital
                                 professionals.
@@ -412,10 +394,10 @@ export default function BandwidthBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <Globe className="text-brand w-8 h-8" /> 6.
+                            <h2 id="troubleshooting-slow-downloads">
+6.
                                 Troubleshooting Slow Downloads
-                            </h2>
+</h2>
                             <p>
                                 If your file is taking longer than our
                                 <Link
@@ -426,7 +408,7 @@ export default function BandwidthBlog() {
                                 </Link>
                                 predicts, follow these steps:
                             </p>
-                            <ol className="list-decimal pl-6 space-y-4">
+                            <ol>
                                 <li>
                                     <strong>The Server Bottleneck:</strong> Just
                                     because you can receive at 1 Gbps
@@ -459,13 +441,12 @@ export default function BandwidthBlog() {
                             </ol>
                         </section>
 
-                        <section className="mt-16 bg-slate-900 text-white rounded-4xl p-10 relative overflow-hidden group border border-brand/20">
-                            <div className="absolute top-0 right-0 w-full h-full bg-linear-to-br from-brand/5 to-purple-500/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                        <section className="cq-callout-accent mt-16">
                             <div className="relative z-10">
-                                <h2 className="text-3xl font-black mb-6">
-                                    Stop Guessing Your Data Times
-                                </h2>
-                                <p className="text-lg opacity-80 mb-8 leading-relaxed">
+                                <h2 id="stop-guessing-your-data-times">
+Stop Guessing Your Data Times
+</h2>
+                                <p className="opacity-80 mb-8">
                                     Whether you&apos;re updating a 100GB game or
                                     preparing for a live stream, know exactly
                                     how your network is performing. Use our
@@ -475,14 +456,14 @@ export default function BandwidthBlog() {
                                 <div className="flex flex-col sm:flex-row gap-4">
                                     <Link
                                         href="/tools/bandwidth-calculator"
-                                        className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-brand hover:bg-white hover:text-brand text-white font-black rounded-2xl transition-all active:scale-95 shadow-xl shadow-brand/20"
+                                        className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-brand hover:bg-white hover:text-brand text-cq-text font-black rounded-cq-lg transition-all active:scale-95"
                                     >
                                         Bandwidth Calculator{" "}
                                         <ChevronRight className="w-5 h-5" />
                                     </Link>
                                     <Link
                                         href="/tools/speed-calculator"
-                                        className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white/10 hover:bg-white/20 text-white font-black rounded-2xl transition-all active:scale-95 border border-white/10"
+                                        className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-cq-bg hover:bg-white/20 text-cq-text font-black rounded-cq-lg transition-all active:scale-95 border border-cq-blue/15"
                                     >
                                         Check Speed <Zap className="w-5 h-5" />
                                     </Link>
@@ -491,9 +472,9 @@ export default function BandwidthBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8 pb-10">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white">
-                                The Bottom Line
-                            </h2>
+                            <h2 id="the-bottom-line">
+The Bottom Line
+</h2>
                             <p>
                                 Bandwidth is the fuel of the information age.
                                 Understanding how it works—from the 8-to-1
@@ -538,28 +519,7 @@ export default function BandwidthBlog() {
                     </div>
 
                     {/* Footer / Author */}
-                    <footer className="mt-20 pt-10 border-t border-slate-200 dark:border-slate-800">
-                        <div className="flex items-center gap-6">
-                            <div className="w-20 h-20 rounded-3xl bg-linear-to-br from-brand to-purple-600 flex items-center justify-center text-white font-black text-2xl shadow-lg shadow-brand/20">
-                                <Cpu className="w-10 h-10" />
-                            </div>
-                            <div>
-                                <h4 className="font-black text-slate-900 dark:text-white text-lg">
-                                    Written by CalQuanta Tech Team
-                                </h4>
-                                <p className="text-slate-500 max-w-md">
-                                    Exploring the intersection of advanced
-                                    mathematics and the digital infrastructure
-                                    that connects us all.
-                                </p>
-                            </div>
-                        </div>
-                    </footer>
-                <ArticleDetails slug="understanding-bandwidth-internet-speed-guide" />
-                    </article>
-                
-            </main>
-            <Footer />
-        </div>
+                    
+        </ArticleLayout>
     );
 }

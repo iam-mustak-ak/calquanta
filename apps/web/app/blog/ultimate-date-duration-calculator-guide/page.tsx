@@ -1,17 +1,11 @@
-import { ArticleDetails } from "@/components/tools/ArticleDetails";
-import { getArticleDates } from "@/data/seo";
-import { Footer } from "@/components/landing/Footer";
-import { Header } from "@/components/landing/Header";
+import { ArticleLayout } from "@/components/blog/ArticleLayout";
 import {
     Calendar,
     ChevronRight,
-    Clock,
     Hourglass,
     LayoutGrid,
-    LineChart,
     Milestone,
     RotateCcw,
-    Timer,
 } from "@/components/content-icons";
 import { Metadata } from "next";
 import Link from "next/link";
@@ -42,55 +36,42 @@ export const metadata: Metadata = {
     },
 };
 
+const TOC = [
+    {
+        id: "the-geometry-of-the-calendar",
+        label: "1. The Geometry of the Calendar"
+    },
+    {
+        id: "inclusive-vs-exclusive-counting",
+        label: "2. Inclusive vs. Exclusive Counting"
+    },
+    {
+        id: "practical-applications-of-duration",
+        label: "3. Practical Applications of Duration"
+    },
+    {
+        id: "time-value-of-money",
+        label: "4. Time Value of Money"
+    },
+    {
+        id: "plan-your-future-with-precision",
+        label: "Plan Your Future with Precision"
+    },
+    {
+        id: "conclusion-the-mastery-of-moments",
+        label: "Conclusion: The Mastery of Moments"
+    }
+];
+
 export default function DateDurationBlog() {
-    const jsonLd = {
-        "@context": "https://schema.org",
-        "@type": "BlogPosting",
-        headline:
-            "The Ultimate Guide to Date Duration: How to Measure Time and Plan for the Future",
-        description:
-            "A comprehensive guide exploring the complexities of time measurement, calendar systems, and practical applications of date duration in projects and life.",
-        author: {
-            "@type": "Organization",
-            name: "CalQuanta Strategy Team",
-        },
-        ...getArticleDates("ultimate-date-duration-calculator-guide"),
-        mainEntityOfPage: {
-            "@type": "WebPage",
-            "@id": "https://www.calquanta.com/blog/ultimate-date-duration-calculator-guide",
-        },
-    };
 
     return (
-        <div className="cq-page">
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-            />
-            <Header />
-            <main className="flex-1">
-                
-                <article className="max-w-4xl mx-auto px-6 py-16 md:py-24">
-                    {/* Hero Section */}
-                    <header className="mb-12 text-center">
-                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 text-blue-600 dark:text-blue-400 text-sm font-bold mb-6 uppercase tracking-wider">
-                            <Clock className="w-4 h-4" /> Temporal Analytics
-                        </div>
-                        <h1 className="cq-article-title">
-                            The Science of{" "}
-                            <span className="text-blue-500">Duration</span>
-                        </h1>
-                        <p className="cq-article-intro">
-                            Time is our most scarce resource. Mastering its
-                            measurement is the first step toward reclaiming your
-                            productivity and planning a future with precision.
-                        </p>
-                    </header>
+        <ArticleLayout slug="ultimate-date-duration-calculator-guide" title="The Science of Duration" intro="Time is our most scarce resource. Mastering its measurement is the first step toward reclaiming your productivity and planning a future with precision." toc={TOC}>
 
                     {/* Blog Content */}
-                    <div className="prose prose-lg dark:prose-invert mx-auto max-w-none">
+                    <div className="-lg">
                         <section className="space-y-6">
-                            <p className="lead border-l-4 border-blue-500 pl-6 italic font-medium">
+                            <p className="lead border-l-4 border-blue-500 italic">
                                 &quot;Time is what we want most, but what we use
                                 worst. To use it well, we must first learn to
                                 measure it with absolute accuracy.&quot;
@@ -122,10 +103,9 @@ export default function DateDurationBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <Calendar className="text-blue-500 w-8 h-8" />{" "}
-                                1. The Geometry of the Calendar
-                            </h2>
+                            <h2 id="the-geometry-of-the-calendar">
+1. The Geometry of the Calendar
+</h2>
                             <p>
                                 Calculating duration between dates is
                                 surprisingly complex. A year isn&apos;t always
@@ -136,13 +116,13 @@ export default function DateDurationBlog() {
 
                             <div className="grid md:grid-cols-3 gap-6 my-10 font-sans">
                                 <div className="cq-panel">
-                                    <div className="w-12 h-12 bg-blue-500/10 rounded-2xl flex items-center justify-center mb-6">
-                                        <RotateCcw className="text-blue-500 w-6 h-6" />
+                                    <div className="w-12 h-12 bg-blue-500/10 rounded-cq-lg flex items-center justify-center mb-6">
+                                        <RotateCcw className="text-blue-700 w-6 h-6" />
                                     </div>
-                                    <h4 className="font-bold mb-2">
+                                    <h3>
                                         Leap Year Math
-                                    </h4>
-                                    <p className="text-sm opacity-70">
+                                    </h3>
+                                    <p className="opacity-70">
                                         A standard year is 365 days, but the
                                         Earth actually takes 365.2422 days to
                                         orbit the sun. Without February 29th,
@@ -151,13 +131,13 @@ export default function DateDurationBlog() {
                                     </p>
                                 </div>
                                 <div className="cq-panel">
-                                    <div className="w-12 h-12 bg-emerald-500/10 rounded-2xl flex items-center justify-center mb-6">
-                                        <LayoutGrid className="text-emerald-500 w-6 h-6" />
+                                    <div className="w-12 h-12 bg-emerald-500/10 rounded-cq-lg flex items-center justify-center mb-6">
+                                        <LayoutGrid className="text-emerald-700 w-6 h-6" />
                                     </div>
-                                    <h4 className="font-bold mb-2">
+                                    <h4>
                                         Variable Months
                                     </h4>
-                                    <p className="text-sm opacity-70">
+                                    <p className="opacity-70">
                                         Is &quot;one month&quot; from January
                                         30th to February 28th? Our calculator
                                         uses calendar-date logic to ensure that
@@ -166,13 +146,13 @@ export default function DateDurationBlog() {
                                     </p>
                                 </div>
                                 <div className="cq-panel">
-                                    <div className="w-12 h-12 bg-indigo-500/10 rounded-2xl flex items-center justify-center mb-6">
-                                        <Milestone className="text-indigo-500 w-6 h-6" />
+                                    <div className="w-12 h-12 bg-indigo-500/10 rounded-cq-lg flex items-center justify-center mb-6">
+                                        <Milestone className="text-indigo-700 w-6 h-6" />
                                     </div>
-                                    <h4 className="font-bold mb-2">
+                                    <h4>
                                         Epoch Drift
                                     </h4>
-                                    <p className="text-sm opacity-70">
+                                    <p className="opacity-70">
                                         Historical calculations must account for
                                         the switch from Julian to Gregorian
                                         calendars, which happened at different
@@ -183,35 +163,34 @@ export default function DateDurationBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <Hourglass className="text-blue-500 w-8 h-8" />{" "}
-                                2. Inclusive vs. Exclusive Counting
-                            </h2>
+                            <h2 id="inclusive-vs-exclusive-counting">
+2. Inclusive vs. Exclusive Counting
+</h2>
                             <p>
                                 This is the single biggest point of confusion in
                                 time management. Should you count the final day
                                 as a &quot;full day&quot; of duration?
                             </p>
-                            <div className="bg-slate-900 text-white p-10 rounded-4xl my-10">
+                            <div className="cq-callout-accent my-10">
                                 <div className="flex flex-col md:flex-row gap-10 items-center">
                                     <div className="flex-1 space-y-4">
-                                        <h3 className="text-xl font-bold text-blue-400">
+                                        <h3 className="text-blue-700">
                                             The Project Manager Logic
                                             (Inclusive)
                                         </h3>
-                                        <p className="text-sm opacity-80 leading-relaxed">
+                                        <p className="opacity-80">
                                             If a project starts Monday and ends
                                             Wednesday, you worked 3 full days
                                             (Mon, Tue, Wed). You count every
                                             calendar block you touched.
                                         </p>
                                     </div>
-                                    <div className="hidden md:block w-px h-24 bg-white/10"></div>
+                                    <div className="hidden md:block w-px h-24 bg-cq-bg"></div>
                                     <div className="flex-1 space-y-4">
-                                        <h3 className="text-xl font-bold text-emerald-400">
+                                        <h3 className="text-emerald-700">
                                             The Scientific Logic (Exclusive)
                                         </h3>
-                                        <p className="text-sm opacity-80 leading-relaxed">
+                                        <p className="opacity-80">
                                             Elapsed time only counts completed
                                             24-hour cycles. From Monday morning
                                             to Wednesday morning is exactly 2
@@ -230,27 +209,27 @@ export default function DateDurationBlog() {
                                 </Link>
                                 provides a toggle for this exact reason. For
                                 legal contracts, insurance policies, or project
-                                sprints, **Inclusive** is usually the standard.
-                                For physical science or age calculations,
-                                **Exclusive** is the rule.
+                                sprints, <strong>Inclusive</strong> is usually the standard.
+                                For physical science or age calculations,{" "}
+                                <strong>Exclusive</strong> is the rule.
                             </p>
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <Timer className="text-blue-500 w-8 h-8" /> 3.
+                            <h2 id="practical-applications-of-duration">
+3.
                                 Practical Applications of Duration
-                            </h2>
+</h2>
                             <div className="space-y-6">
-                                <div className="flex gap-6 p-6 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl">
-                                    <div className="shrink-0 w-12 h-12 bg-blue-500/10 rounded-2xl flex items-center justify-center text-blue-500 font-black">
+                                <div className="cq-callout flex gap-6">
+                                    <div className="shrink-0 w-12 h-12 bg-blue-500/10 rounded-cq-lg flex items-center justify-center text-blue-700 font-black">
                                         PM
                                     </div>
                                     <div>
-                                        <h4 className="font-bold mb-1">
+                                        <h3>
                                             Project Milestone Tracking
-                                        </h4>
-                                        <p className="text-sm opacity-70">
+                                        </h3>
+                                        <p className="opacity-70">
                                             Calculate the &quot;Burn Down&quot;
                                             rate of a project. By knowing
                                             exactly how many days are left until
@@ -259,15 +238,15 @@ export default function DateDurationBlog() {
                                         </p>
                                     </div>
                                 </div>
-                                <div className="flex gap-6 p-6 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl">
-                                    <div className="shrink-0 w-12 h-12 bg-emerald-500/10 rounded-2xl flex items-center justify-center text-emerald-500 font-black">
+                                <div className="cq-callout flex gap-6">
+                                    <div className="shrink-0 w-12 h-12 bg-emerald-500/10 rounded-cq-lg flex items-center justify-center text-emerald-700 font-black">
                                         LE
                                     </div>
                                     <div>
-                                        <h4 className="font-bold mb-1">
+                                        <h4>
                                             Legal and Contractual Deadlines
                                         </h4>
-                                        <p className="text-sm opacity-70">
+                                        <p className="opacity-70">
                                             Insurance grace periods, termination
                                             notices, and statute of limitations
                                             often depend on a specific count of
@@ -277,15 +256,15 @@ export default function DateDurationBlog() {
                                         </p>
                                     </div>
                                 </div>
-                                <div className="flex gap-6 p-6 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl">
-                                    <div className="shrink-0 w-12 h-12 bg-indigo-500/10 rounded-2xl flex items-center justify-center text-indigo-500 font-black">
+                                <div className="cq-callout flex gap-6">
+                                    <div className="shrink-0 w-12 h-12 bg-indigo-500/10 rounded-cq-lg flex items-center justify-center text-indigo-700 font-black">
                                         HS
                                     </div>
                                     <div>
-                                        <h4 className="font-bold mb-1">
+                                        <h4>
                                             Health and Habit Streaks
                                         </h4>
-                                        <p className="text-sm opacity-70">
+                                        <p className="opacity-70">
                                             How long have you been sober? Or how
                                             many days until you reach your goal
                                             weight? Pair this with our
@@ -304,13 +283,12 @@ export default function DateDurationBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <LineChart className="text-blue-500 w-8 h-8" />{" "}
-                                4. Time Value of Money
-                            </h2>
+                            <h2 id="time-value-of-money">
+4. Time Value of Money
+</h2>
                             <p>
                                 In finance, every day counts. This is known as
-                                the **Time Value of Money**. A delay of just a
+                                the <strong>Time Value of Money</strong>. A delay of just a
                                 few days in paying off a loan or starting an
                                 investment can have massive downstream
                                 consequences.
@@ -343,14 +321,13 @@ export default function DateDurationBlog() {
                             </p>
                         </section>
 
-                        <section className="mt-16 bg-slate-900 text-white rounded-4xl p-10 relative overflow-hidden group border border-blue-500/20 shadow-2xl shadow-blue-500/10">
-                            <div className="absolute inset-0 bg-linear-to-br from-blue-500/10 to-transparent pointer-events-none"></div>
+                        <section className="cq-callout-accent mt-16">
                             <div className="relative z-10 flex flex-col md:flex-row items-center gap-10">
                                 <div className="flex-1">
-                                    <h2 className="text-3xl font-black mb-6">
-                                        Plan Your Future with Precision
-                                    </h2>
-                                    <p className="text-lg opacity-80 mb-8 leading-relaxed">
+                                    <h2 id="plan-your-future-with-precision">
+Plan Your Future with Precision
+</h2>
+                                    <p className="opacity-80 mb-8">
                                         Stop guessing and start measuring. Get a
                                         high-fidelity breakdown of any time
                                         duration and take control of your
@@ -359,14 +336,14 @@ export default function DateDurationBlog() {
                                     <div className="flex flex-col sm:flex-row gap-4">
                                         <Link
                                             href="/tools/date-duration-calculator"
-                                            className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-blue-500 hover:bg-white hover:text-blue-500 text-white font-black rounded-2xl transition-all active:scale-95 shadow-xl shadow-blue-500/20"
+                                            className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-blue-500 hover:bg-white hover:text-blue-700 text-cq-text font-black rounded-cq-lg transition-all active:scale-95"
                                         >
                                             Start Calculating{" "}
                                             <ChevronRight className="w-5 h-5" />
                                         </Link>
                                         <Link
                                             href="/tools/age-calculator"
-                                            className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white/10 hover:bg-white/20 text-white font-black rounded-2xl transition-all active:scale-95 border border-white/10"
+                                            className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-cq-bg hover:bg-white/20 text-cq-text font-black rounded-cq-lg transition-all active:scale-95 border border-cq-blue/15"
                                         >
                                             Calculate Age{" "}
                                             <Hourglass className="w-5 h-5" />
@@ -374,17 +351,17 @@ export default function DateDurationBlog() {
                                     </div>
                                 </div>
                                 <div className="shrink-0">
-                                    <div className="w-40 h-40 rounded-3xl border-2 border-white/20 flex items-center justify-center bg-white/5 backdrop-blur-sm transform rotate-6 group-hover:rotate-0 transition-transform duration-500">
-                                        <Calendar className="w-20 h-20 text-blue-500" />
+                                    <div className="w-40 h-40 rounded-cq-lg border-2 border-cq-blue/15 flex items-center justify-center bg-cq-bg transform rotate-6 group-hover:rotate-0 transition-transform duration-500">
+                                        <Calendar className="w-20 h-20 text-blue-700" />
                                     </div>
                                 </div>
                             </div>
                         </section>
 
                         <section className="mt-16 space-y-8 pb-10">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white font-sans">
-                                Conclusion: The Mastery of Moments
-                            </h2>
+                            <h2 id="conclusion-the-mastery-of-moments" className="font-sans">
+Conclusion: The Mastery of Moments
+</h2>
                             <p>
                                 Understanding date duration is about more than
                                 just numbers on a calendar; it is about
@@ -422,27 +399,7 @@ export default function DateDurationBlog() {
                     </div>
 
                     {/* Footer / Author */}
-                    <footer className="mt-20 pt-10 border-t border-slate-200 dark:border-slate-800">
-                        <div className="flex items-center gap-6">
-                            <div className="w-20 h-20 rounded-3xl bg-linear-to-br from-blue-500 to-indigo-700 flex items-center justify-center text-white shadow-lg shadow-blue-500/20 tracking-tighter font-black text-3xl">
-                                CQ
-                            </div>
-                            <div>
-                                <h4 className="font-black text-slate-900 dark:text-white text-lg">
-                                    Written by CalQuanta Strategic Planning Team
-                                </h4>
-                                <p className="text-slate-500 max-w-sm">
-                                    Providing high-precision temporal analytics
-                                    for project managers and financial planners.
-                                </p>
-                            </div>
-                        </div>
-                    </footer>
-                <ArticleDetails slug="ultimate-date-duration-calculator-guide" />
-                    </article>
-                
-            </main>
-            <Footer />
-        </div>
+                    
+        </ArticleLayout>
     );
 }

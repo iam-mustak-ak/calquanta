@@ -9,11 +9,34 @@ import {
 const slug = "mortgage-payment-vs-principal-interest-example";
 export const metadata = getGuideMetadata(slug);
 
+const TOC = [
+    {
+        id: "the-short-answer-a-loan-payment-is-only-part-of-the-housing-",
+        label: "The short answer: a loan payment is only part of the housing budget"
+    },
+    {
+        id: "a-300-000-loan-from-1-896-to-a-2-486-monthly-budget",
+        label: "A $300,000 loan: from $1,896 to a $2,486 monthly budget"
+    },
+    {
+        id: "how-to-reproduce-the-example-in-the-calculator",
+        label: "How to reproduce the example in the calculator"
+    },
+    {
+        id: "why-an-escrow-payment-can-change-when-the-rate-does-not",
+        label: "Why an escrow payment can change when the rate does not"
+    },
+    {
+        id: "which-number-should-i-compare-on-a-loan-estimate",
+        label: "Which number should I compare on a Loan Estimate?"
+    }
+];
+
 export default function Page() {
   return (
-    <GuideArticle slug={slug}>
+    <GuideArticle slug={slug} toc={TOC}>
       <section>
-        <h2>
+        <h2 id="the-short-answer-a-loan-payment-is-only-part-of-the-housing-">
           The short answer: a loan payment is only part of the housing budget
         </h2>
         <p>
@@ -44,7 +67,7 @@ export default function Page() {
         separately.
       </CalculatorCallout>
       <section>
-        <h2>A $300,000 loan: from $1,896 to a $2,486 monthly budget</h2>
+        <h2 id="a-300-000-loan-from-1-896-to-a-2-486-monthly-budget">A $300,000 loan: from $1,896 to a $2,486 monthly budget</h2>
         <p>
           Consider a $350,000 home with a $50,000 down payment, leaving a
           $300,000 loan. Assume a fixed 6.5% annual interest rate and 30 years
@@ -81,7 +104,7 @@ export default function Page() {
         </p>
       </section>
       <section>
-        <h2>How to reproduce the example in the calculator</h2>
+        <h2 id="how-to-reproduce-the-example-in-the-calculator">How to reproduce the example in the calculator</h2>
         <ol>
           <li>Enter a home price of $350,000 and a down payment of $50,000.</li>
           <li>Choose a 30-year term and enter a 6.5% rate.</li>
@@ -106,7 +129,7 @@ export default function Page() {
         </p>
       </section>
       <section>
-        <h2>Why an escrow payment can change when the rate does not</h2>
+        <h2 id="why-an-escrow-payment-can-change-when-the-rate-does-not">Why an escrow payment can change when the rate does not</h2>
         <p>
           A fixed interest rate does not freeze property taxes or insurance
           premiums. If those bills change, the amount collected for them can
@@ -124,7 +147,7 @@ export default function Page() {
         </p>
       </section>
       <section>
-        <h2>Which number should I compare on a Loan Estimate?</h2>
+        <h2 id="which-number-should-i-compare-on-a-loan-estimate">Which number should I compare on a Loan Estimate?</h2>
         <p>
           Read the Projected Payments section and check the tax, insurance, and
           assessment information alongside it. If one lender collects an expense

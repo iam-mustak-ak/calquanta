@@ -1,17 +1,8 @@
-import { ArticleDetails } from "@/components/tools/ArticleDetails";
-import { getArticleDates } from "@/data/seo";
-import { Footer } from "@/components/landing/Footer";
-import { Header } from "@/components/landing/Header";
+import { ArticleLayout } from "@/components/blog/ArticleLayout";
 import {
     Binary,
-    Calculator,
     ChevronRight,
-    Cpu,
-    Database,
     FileCode,
-    Globe,
-    Layers,
-    Lock,
     Network,
     Zap,
 } from "@/components/content-icons";
@@ -44,55 +35,50 @@ export const metadata: Metadata = {
     },
 };
 
+const TOC = [
+    {
+        id: "why-binary-the-physics-of-computing",
+        label: "1. Why Binary? The Physics of Computing"
+    },
+    {
+        id: "binary-vs-decimal-base-2-explained",
+        label: "2. Binary vs. Decimal: Base-2 Explained"
+    },
+    {
+        id: "extended-families-hexadecimal-and-octal",
+        label: "3. Extended Families: Hexadecimal and Octal"
+    },
+    {
+        id: "from-numbers-to-text-ascii-and-unicode",
+        label: "4. From Numbers to Text: ASCII and Unicode"
+    },
+    {
+        id: "binary-in-cryptography-and-security",
+        label: "5. Binary in Cryptography and Security"
+    },
+    {
+        id: "binary-and-the-global-network",
+        label: "6. Binary and the Global Network"
+    },
+    {
+        id: "convert-in-milliseconds",
+        label: "Convert in Milliseconds"
+    },
+    {
+        id: "conclusion-1-or-0",
+        label: "Conclusion: 1 or 0"
+    }
+];
+
 export default function BinaryBlog() {
-    const jsonLd = {
-        "@context": "https://schema.org",
-        "@type": "BlogPosting",
-        headline:
-            "The Language of Silicon: The Comprehensive Guide to Binary Conversion",
-        description:
-            "A deep dive into the binary number system, its history, mathematical logic, and critical role in modern computing and networking.",
-        author: {
-            "@type": "Organization",
-            name: "CalQuanta Team",
-        },
-        ...getArticleDates("ultimate-binary-converter-guide"),
-        mainEntityOfPage: {
-            "@type": "WebPage",
-            "@id": "https://www.calquanta.com/blog/ultimate-binary-converter-guide",
-        },
-    };
 
     return (
-        <div className="cq-page">
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-            />
-            <Header />
-            <main className="flex-1">
-                
-                <article className="max-w-4xl mx-auto px-6 py-16 md:py-24">
-                    {/* Hero Section */}
-                    <header className="mb-12 text-center">
-                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand/10 text-brand text-sm font-bold mb-6 uppercase tracking-wider">
-                            <Binary className="w-4 h-4" /> Computer Science 101
-                        </div>
-                        <h1 className="cq-article-title">
-                            The Language of{" "}
-                            <span className="text-brand">Silicon</span>
-                        </h1>
-                        <p className="cq-article-intro">
-                            Everything you see on your screen—from
-                            high-definition movies to complex AI—is ultimately
-                            just a sequence of zeroes and ones.
-                        </p>
-                    </header>
+        <ArticleLayout slug="ultimate-binary-converter-guide" title="The Language of Silicon" intro="Everything you see on your screen—from high-definition movies to complex AI—is ultimately just a sequence of zeroes and ones." toc={TOC}>
 
                     {/* Blog Content */}
-                    <div className="prose prose-lg dark:prose-invert mx-auto max-w-none">
+                    <div className="-lg">
                         <section className="space-y-6">
-                            <p className="lead border-l-4 border-brand pl-6 italic">
+                            <p className="lead border-l-4 border-brand italic">
                                 &quot;There are 10 types of people in the world:
                                 those who understand binary, and those who
                                 don&apos;t.&quot;
@@ -125,10 +111,10 @@ export default function BinaryBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <Cpu className="text-brand w-8 h-8" /> 1. Why
+                            <h2 id="why-binary-the-physics-of-computing">
+1. Why
                                 Binary? The Physics of Computing
-                            </h2>
+</h2>
                             <p>
                                 Why don&apos;t computers use the decimal system
                                 (Base-10) like we do? After all, a Base-10
@@ -139,8 +125,8 @@ export default function BinaryBlog() {
                             <p>
                                 Inside a processor, billions of transistors act
                                 like tiny switches. It is extremely easy and
-                                reliable to distinguish between two states:
-                                **High Voltage (On)** and **Low Voltage (Off)**.
+                                reliable to distinguish between two states:{" "}
+                                <strong>High Voltage (On)</strong> and <strong>Low Voltage (Off)</strong>.
                                 Distinguishing between *ten* different voltage
                                 levels (for Base-10) would be incredibly
                                 difficult due to &quot;noise&quot; and heat.
@@ -168,23 +154,23 @@ export default function BinaryBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <Calculator className="text-brand w-8 h-8" /> 2.
+                            <h2 id="binary-vs-decimal-base-2-explained">
+2.
                                 Binary vs. Decimal: Base-2 Explained
-                            </h2>
+</h2>
                             <p>
-                                Most human civilizations use the **Decimal
-                                system** (Base-10), likely because we have ten
+                                Most human civilizations use the <strong>Decimal
+                                system</strong> (Base-10), likely because we have ten
                                 fingers. We count 0, 1, 2... 9, and then we
                                 &quot;roll over&quot; to the next tens place.
                             </p>
                             <p>
-                                **Binary** (Base-2) only has two digits: 0 and
+                                <strong>Binary</strong> (Base-2) only has two digits: 0 and
                                 1. When you run out of digits, you move to the
                                 next place value.
                             </p>
-                            <div className="bg-slate-50 dark:bg-slate-900 p-8 rounded-4xl border border-slate-200 dark:border-slate-800 my-10 relative overflow-hidden">
-                                <h3 className="text-xl font-bold mb-6">
+                            <div className="cq-callout my-10 relative overflow-hidden">
+                                <h3>
                                     The Power of Two Table
                                 </h3>
                                 <div className="grid grid-cols-4 sm:grid-cols-8 gap-4 text-center">
@@ -204,8 +190,8 @@ export default function BinaryBlog() {
                                         ),
                                     )}
                                 </div>
-                                <p className="mt-8 text-sm opacity-80">
-                                    To convert a binary number like `1011` to
+                                <p className="mt-8 opacity-80">
+                                    To convert a binary number like <code>1011</code> to
                                     decimal, you simply look at which
                                     &quot;buckets&quot; are active:
                                     <br />
@@ -230,43 +216,43 @@ export default function BinaryBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <Layers className="text-brand w-8 h-8" /> 3.
+                            <h2 id="extended-families-hexadecimal-and-octal">
+3.
                                 Extended Families: Hexadecimal and Octal
-                            </h2>
+</h2>
                             <p>
                                 While computers love binary, humans find it
-                                &quot;wordy.&quot; Writing `11010010101101` is
+                                &quot;wordy.&quot; Writing <code>11010010101101</code> is
                                 prone to error. To solve this, programmers use
                                 &quot;shorthand&quot; number systems that map
                                 perfectly to binary.
                             </p>
 
                             <div className="space-y-8">
-                                <div className="p-8 bg-linear-to-br from-brand/5 to-indigo-500/5 dark:from-brand/10 dark:to-indigo-500/10 border border-brand/20 rounded-4xl">
-                                    <h3 className="text-xl font-bold mb-4 flex items-center gap-2">
+                                <div className="p-8 bg-linear-to-br from-brand/5 to-indigo-500/5 border border-brand/20 rounded-cq-lg">
+                                    <h3 className="flex items-center gap-2">
                                         <FileCode className="text-brand" />{" "}
                                         Hexadecimal (Base-16)
                                     </h3>
                                     <p className="mb-4">
                                         Hexadecimal uses sixteen symbols: 0-9
                                         and A-F (where A=10, B=11, etc.).
-                                        Because 16 is 2^4, **one hex digit
-                                        represents exactly four binary bits**.
+                                        Because 16 is 2^4, <strong>one hex digit
+                                        represents exactly four binary bits</strong>.
                                     </p>
-                                    <p className="font-mono text-sm bg-black/5 dark:bg-white/5 p-4 rounded-xl">
+                                    <p className="font-mono bg-black/5 p-4 rounded-cq-md">
                                         Binary: 1111 0011 <br />
                                         Hex: F 3
                                     </p>
-                                    <p className="text-sm mt-4">
+                                    <p className="mt-4">
                                         Hex is used for color codes (e.g.,
                                         #FFFFFF for white) and memory addresses.
                                     </p>
                                 </div>
 
                                 <div className="cq-panel">
-                                    <h3 className="text-xl font-bold mb-4 flex items-center gap-2">
-                                        <Zap className="text-amber-500" /> Octal
+                                    <h3 className="flex items-center gap-2">
+                                        <Zap className="text-amber-700" /> Octal
                                         (Base-8)
                                     </h3>
                                     <p>
@@ -274,7 +260,7 @@ export default function BinaryBlog() {
                                         one octal digit represents three binary
                                         bits. While less common today than Hex,
                                         Octal is still used for file permissions
-                                        in Linux systems (e.g., `chmod 755`).
+                                        in Linux systems (e.g., <code>chmod 755</code>).
                                     </p>
                                 </div>
                             </div>
@@ -292,21 +278,21 @@ export default function BinaryBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <Database className="text-brand w-8 h-8" /> 4.
+                            <h2 id="from-numbers-to-text-ascii-and-unicode">
+4.
                                 From Numbers to Text: ASCII and Unicode
-                            </h2>
+</h2>
                             <p>
-                                How does a computer know that `01000001` is the
+                                How does a computer know that <code>01000001</code> is the
                                 letter &quot;A&quot; and not just the number 65?
                                 It doesn&apos;t. The *software* interprets the
                                 number based on the context.
                             </p>
                             <p>
-                                To make text interoperable, we created
-                                **encoding standards**:
+                                To make text interoperable, we created{" "}
+                                <strong>encoding standards</strong>:
                             </p>
-                            <ul className="list-disc pl-6 space-y-4">
+                            <ul>
                                 <li>
                                     <strong>ASCII:</strong> The original
                                     American Standard Code for Information
@@ -339,10 +325,10 @@ export default function BinaryBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <Lock className="text-brand w-8 h-8" /> 5.
+                            <h2 id="binary-in-cryptography-and-security">
+5.
                                 Binary in Cryptography and Security
-                            </h2>
+</h2>
                             <p>
                                 Cybersecurity is fundamentally about binary
                                 manipulation. Encryption algorithms take your
@@ -376,17 +362,17 @@ export default function BinaryBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <Globe className="text-brand w-8 h-8" /> 6.
+                            <h2 id="binary-and-the-global-network">
+6.
                                 Binary and the Global Network
-                            </h2>
+</h2>
                             <p>
                                 Every request your browser makes is a binary
-                                packet. IP addresses like `192.168.1.1` are just
+                                packet. IP addresses like <code>192.168.1.1</code> are just
                                 human-readable representations of four 8-bit
                                 binary numbers (octets).
                             </p>
-                            <div className="bg-slate-900 text-brand p-10 rounded-4xl font-mono text-center">
+                            <div className="bg-slate-900 text-brand p-10 rounded-cq-lg font-mono text-center">
                                 <div className="text-xs opacity-50 mb-2">
                                     IPv4 Address Mapping
                                 </div>
@@ -409,14 +395,13 @@ export default function BinaryBlog() {
                             </p>
                         </section>
 
-                        <section className="mt-16 bg-slate-900 text-white rounded-4xl p-10 relative overflow-hidden group border border-brand/20">
-                            <div className="absolute inset-0 bg-linear-to-br from-brand/10 to-transparent pointer-events-none"></div>
+                        <section className="cq-callout-accent mt-16">
                             <div className="relative z-10 flex flex-col md:flex-row items-center gap-10">
                                 <div className="flex-1">
-                                    <h2 className="text-3xl font-black mb-6">
-                                        Convert in Milliseconds
-                                    </h2>
-                                    <p className="text-lg opacity-80 mb-8 leading-relaxed">
+                                    <h2 id="convert-in-milliseconds">
+Convert in Milliseconds
+</h2>
+                                    <p className="opacity-80 mb-8">
                                         Stop wasting time with pen-and-paper
                                         conversions. Use our high-performance
                                         converter to swap between Binary, Hex,
@@ -425,14 +410,14 @@ export default function BinaryBlog() {
                                     <div className="flex flex-col sm:flex-row gap-4">
                                         <Link
                                             href="/tools/binary-converter"
-                                            className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-brand hover:bg-white hover:text-brand text-white font-black rounded-2xl transition-all active:scale-95 shadow-xl shadow-brand/20"
+                                            className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-brand hover:bg-white hover:text-brand text-cq-text font-black rounded-cq-lg transition-all active:scale-95"
                                         >
                                             Try Binary Converter{" "}
                                             <ChevronRight className="w-5 h-5" />
                                         </Link>
                                         <Link
                                             href="/tools/ip-subnet-calculator"
-                                            className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white/10 hover:bg-white/20 text-white font-black rounded-2xl transition-all active:scale-95 border border-white/10"
+                                            className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-cq-bg hover:bg-white/20 text-cq-text font-black rounded-cq-lg transition-all active:scale-95 border border-cq-blue/15"
                                         >
                                             Networking Tool{" "}
                                             <Network className="w-5 h-5" />
@@ -446,9 +431,9 @@ export default function BinaryBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8 pb-10 font-sans">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white">
-                                Conclusion: 1 or 0
-                            </h2>
+                            <h2 id="conclusion-1-or-0">
+Conclusion: 1 or 0
+</h2>
                             <p>
                                 Binary is often seen as cold or mechanical, but
                                 there is a profound elegance in it. By reducing
@@ -479,27 +464,7 @@ export default function BinaryBlog() {
                     </div>
 
                     {/* Footer / Author */}
-                    <footer className="mt-20 pt-10 border-t border-slate-200 dark:border-slate-800">
-                        <div className="flex items-center gap-6">
-                            <div className="w-20 h-20 rounded-3xl bg-linear-to-br from-brand to-slate-800 flex items-center justify-center text-white font-black text-2xl shadow-lg shadow-brand/20">
-                                <Cpu className="w-10 h-10" />
-                            </div>
-                            <div>
-                                <h4 className="font-black text-slate-900 dark:text-white text-lg">
-                                    Written by CalQuanta Dev Team
-                                </h4>
-                                <p className="text-slate-500 max-w-sm">
-                                    Deciphering the digital foundations of our
-                                    modern world, one bit at a time.
-                                </p>
-                            </div>
-                        </div>
-                    </footer>
-                <ArticleDetails slug="ultimate-binary-converter-guide" />
-                    </article>
-                
-            </main>
-            <Footer />
-        </div>
+                    
+        </ArticleLayout>
     );
 }

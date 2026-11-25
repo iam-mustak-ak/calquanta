@@ -1,17 +1,6 @@
-import { ArticleDetails } from "@/components/tools/ArticleDetails";
-import { getArticleDates } from "@/data/seo";
-import { Footer } from "@/components/landing/Footer";
-import { Header } from "@/components/landing/Header";
+import { ArticleLayout } from "@/components/blog/ArticleLayout";
 import {
-    Calculator,
-    Car,
     ChevronRight,
-    Gauge,
-    LineChart,
-    MilestoneIcon,
-    ShieldCheck,
-    TrendingUp,
-    Wallet,
 } from "@/components/content-icons";
 import { Metadata } from "next";
 import Link from "next/link";
@@ -42,58 +31,54 @@ export const metadata: Metadata = {
     },
 };
 
+const TOC = [
+    {
+        id: "what-is-an-auto-loan-estimator",
+        label: "1. What is an Auto Loan Estimator?"
+    },
+    {
+        id: "the-four-pillars-of-car-financing",
+        label: "2. The Four Pillars of Car Financing"
+    },
+    {
+        id: "why-total-cost-matters-more-than-monthly-payment",
+        label: "3. Why \"Total Cost\" Matters More Than \"Monthly Payment\""
+    },
+    {
+        id: "the-20-4-10-rule-for-car-buying",
+        label: "4. The 20/4/10 Rule for Car Buying"
+    },
+    {
+        id: "hidden-costs-dealerships-won-t-tell-you",
+        label: "5. Hidden Costs Dealerships Won't Tell You"
+    },
+    {
+        id: "negotiating-like-a-pro",
+        label: "6. Negotiating Like a Pro"
+    },
+    {
+        id: "is-a-0-apr-loan-a-good-deal",
+        label: "7. Is a 0% APR Loan a Good Deal?"
+    },
+    {
+        id: "drive-toward-financial-freedom",
+        label: "Drive Toward Financial Freedom"
+    },
+    {
+        id: "conclusion",
+        label: "Conclusion"
+    }
+];
+
 export default function AutoLoanBlog() {
-    const jsonLd = {
-        "@context": "https://schema.org",
-        "@type": "BlogPosting",
-        headline:
-            "The Ultimate Guide to Auto Loan Estimators: Mastering Your Car Purchase",
-        description:
-            "A comprehensive deep dive into auto loan estimation, exploring interest rates, loan terms, and strategies to minimize total vehicle cost.",
-        author: {
-            "@type": "Organization",
-            name: "CalQuanta Team",
-        },
-        ...getArticleDates("ultimate-auto-loan-estimator-guide"),
-        mainEntityOfPage: {
-            "@type": "WebPage",
-            "@id": "https://www.calquanta.com/blog/ultimate-auto-loan-estimator-guide",
-        },
-    };
 
     return (
-        <div className="cq-page">
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-            />
-            <Header />
-            <main className="flex-1">
-                
-                <article className="max-w-4xl mx-auto px-6 py-16 md:py-24">
-                    {/* Hero Section */}
-                    <header className="mb-12 text-center">
-                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand/10 text-brand text-sm font-bold mb-6 uppercase tracking-wider">
-                            <Car className="w-4 h-4" /> Smart Car Buying
-                        </div>
-                        <h1 className="cq-article-title">
-                            The Ultimate Guide to{" "}
-                            <span className="text-brand">
-                                Auto Loan Estimators
-                            </span>
-                        </h1>
-                        <p className="cq-article-intro">
-                            Don&apos;t walk into a dealership blind. Learn how
-                            to use data and mathematics to negotiate the best
-                            car loan and save thousands in hidden interest
-                            costs.
-                        </p>
-                    </header>
+        <ArticleLayout slug="ultimate-auto-loan-estimator-guide" title="The Ultimate Guide to Auto Loan Estimators" intro={<>Don&apos;t walk into a dealership blind. Learn how to use data and mathematics to negotiate the best car loan and save thousands in hidden interest costs.</>} toc={TOC}>
 
                     {/* Blog Content */}
-                    <div className="prose prose-lg dark:prose-invert mx-auto max-w-none">
+                    <div className="-lg">
                         <section className="space-y-6">
-                            <p className="lead border-l-4 border-brand pl-6 italic">
+                            <p className="lead border-l-4 border-brand italic">
                                 &quot;Most people shop for a car based on the
                                 monthly payment. Dealerships know this and use
                                 it to their advantage. To truly win, you must
@@ -127,10 +112,10 @@ export default function AutoLoanBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <Calculator className="text-brand w-8 h-8" /> 1.
+                            <h2 id="what-is-an-auto-loan-estimator">
+1.
                                 What is an Auto Loan Estimator?
-                            </h2>
+</h2>
                             <p>
                                 An auto loan estimator is a mathematical tool
                                 that calculates your monthly car payment based
@@ -142,7 +127,7 @@ export default function AutoLoanBlog() {
                             <p>
                                 While many simple calculators exist on
                                 dealership websites, they often hide the most
-                                important metric: **Total Interest Paid**. A
+                                important metric: <strong>Total Interest Paid</strong>. A
                                 truly effective estimator doesn&apos;t just tell
                                 you what you owe this month; it shows you how
                                 much &quot;extra&quot; you are paying the bank
@@ -165,10 +150,10 @@ export default function AutoLoanBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <Gauge className="text-brand w-8 h-8" /> 2. The
+                            <h2 id="the-four-pillars-of-car-financing">
+2. The
                                 Four Pillars of Car Financing
-                            </h2>
+</h2>
                             <p>
                                 To master the estimator, you must understand the
                                 four variables it uses. Each one acts like a
@@ -177,7 +162,7 @@ export default function AutoLoanBlog() {
 
                             <div className="space-y-6">
                                 <div className="cq-panel">
-                                    <h3 className="text-xl font-bold mb-4 flex items-center gap-2 text-brand">
+                                    <h3 className="flex items-center gap-2 text-brand">
                                         Pillar 1: Negotiated Price (The Base)
                                     </h3>
                                     <p>
@@ -193,7 +178,7 @@ export default function AutoLoanBlog() {
                                 </div>
 
                                 <div className="cq-panel">
-                                    <h3 className="text-xl font-bold mb-4 flex items-center gap-2 text-emerald-500">
+                                    <h3 className="flex items-center gap-2 text-emerald-700">
                                         Pillar 2: The Down Payment & Trade-In
                                     </h3>
                                     <p>
@@ -210,7 +195,7 @@ export default function AutoLoanBlog() {
                                 </div>
 
                                 <div className="cq-panel">
-                                    <h3 className="text-xl font-bold mb-4 flex items-center gap-2 text-indigo-500">
+                                    <h3 className="flex items-center gap-2 text-indigo-700">
                                         Pillar 3: The Interest Rate (APR)
                                     </h3>
                                     <p>
@@ -232,7 +217,7 @@ export default function AutoLoanBlog() {
                                 </div>
 
                                 <div className="cq-panel">
-                                    <h3 className="text-xl font-bold mb-4 flex items-center gap-2 text-amber-500">
+                                    <h3 className="flex items-center gap-2 text-amber-700">
                                         Pillar 4: The Loan Term
                                     </h3>
                                     <p>
@@ -250,16 +235,16 @@ export default function AutoLoanBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <TrendingUp className="text-brand w-8 h-8" /> 3.
+                            <h2 id="why-total-cost-matters-more-than-monthly-payment">
+3.
                                 Why &quot;Total Cost&quot; Matters More Than
                                 &quot;Monthly Payment&quot;
-                            </h2>
+</h2>
                             <p>
                                 Imagine you want to buy a $30,000 truck. The
                                 dealer offers you two options:
                             </p>
-                            <ul className="list-disc pl-6 space-y-4">
+                            <ul>
                                 <li>
                                     <strong>Option A:</strong> 48 months at 5%.
                                     Your payment is <strong>$691/month</strong>.
@@ -297,10 +282,9 @@ export default function AutoLoanBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <ShieldCheck className="text-brand w-8 h-8" />{" "}
-                                4. The 20/4/10 Rule for Car Buying
-                            </h2>
+                            <h2 id="the-20-4-10-rule-for-car-buying">
+4. The 20/4/10 Rule for Car Buying
+</h2>
                             <p>
                                 To stay financially healthy, many experts
                                 recommend the &quot;20/4/10&quot; rule.
@@ -322,16 +306,16 @@ export default function AutoLoanBlog() {
                                 </Link>
                                 .
                             </p>
-                            <div className="bg-slate-900 text-white p-10 rounded-4xl border border-brand/20">
+                            <div className="cq-callout-accent">
                                 <div className="grid md:grid-cols-3 gap-8 text-center">
                                     <div className="space-y-4">
                                         <div className="text-4xl font-black text-brand">
                                             20%
                                         </div>
-                                        <p className="text-sm font-bold opacity-70 uppercase tracking-widest">
+                                        <p className="opacity-70 uppercase">
                                             Down Payment
                                         </p>
-                                        <p className="text-xs">
+                                        <p>
                                             Put at least 20% down to avoid being
                                             underwater immediately.
                                         </p>
@@ -340,10 +324,10 @@ export default function AutoLoanBlog() {
                                         <div className="text-4xl font-black text-brand">
                                             4 Years
                                         </div>
-                                        <p className="text-sm font-bold opacity-70 uppercase tracking-widest">
+                                        <p className="opacity-70 uppercase">
                                             Loan Term
                                         </p>
-                                        <p className="text-xs">
+                                        <p>
                                             Finance for no more than 48 months
                                             to minimize interest.
                                         </p>
@@ -352,10 +336,10 @@ export default function AutoLoanBlog() {
                                         <div className="text-4xl font-black text-brand">
                                             10%
                                         </div>
-                                        <p className="text-sm font-bold opacity-70 uppercase tracking-widest">
+                                        <p className="opacity-70 uppercase">
                                             Gross Income
                                         </p>
-                                        <p className="text-xs">
+                                        <p>
                                             Keep total car costs (loan +
                                             insurance + gas) under 10% of your
                                             gross pay.
@@ -366,10 +350,10 @@ export default function AutoLoanBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <Wallet className="text-brand w-8 h-8" /> 5.
+                            <h2 id="hidden-costs-dealerships-won-t-tell-you">
+5.
                                 Hidden Costs Dealerships Won&apos;t Tell You
-                            </h2>
+</h2>
                             <p>
                                 When calculating your budget with an auto loan
                                 estimator, don&apos;t forget about the
@@ -377,7 +361,7 @@ export default function AutoLoanBlog() {
                                 $500 monthly payment is just the beginning. You
                                 must also account for:
                             </p>
-                            <ul className="list-disc pl-6 space-y-3">
+                            <ul>
                                 <li>
                                     <strong>Sales Tax:</strong> Often 6-10% of
                                     the purchase price, frequently rolled into
@@ -415,10 +399,10 @@ export default function AutoLoanBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <LineChart className="text-brand w-8 h-8" /> 6.
+                            <h2 id="negotiating-like-a-pro">
+6.
                                 Negotiating Like a Pro
-                            </h2>
+</h2>
                             <p>
                                 Armed with the results from the
                                 <Link
@@ -429,7 +413,7 @@ export default function AutoLoanBlog() {
                                 </Link>
                                 , you have leverage. Here is how to use it:
                             </p>
-                            <ol className="list-decimal pl-6 space-y-4">
+                            <ol>
                                 <li>
                                     <strong>Get Pre-Approved:</strong> Visit
                                     your local credit union or bank first. They
@@ -462,10 +446,9 @@ export default function AutoLoanBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <MilestoneIcon className="text-brand w-8 h-8" />{" "}
-                                7. Is a 0% APR Loan a Good Deal?
-                            </h2>
+                            <h2 id="is-a-0-apr-loan-a-good-deal">
+7. Is a 0% APR Loan a Good Deal?
+</h2>
                             <p>
                                 Sometimes, manufacturers offer 0% APR financing.
                                 On the surface, this seems like the
@@ -490,13 +473,13 @@ export default function AutoLoanBlog() {
                             </p>
                         </section>
 
-                        <section className="mt-16 bg-slate-900 text-white rounded-4xl p-10 relative overflow-hidden group border border-brand/20">
+                        <section className="cq-callout-accent mt-16">
                             <div className="absolute top-0 left-0 w-full h-full bg-brand/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
                             <div className="relative z-10">
-                                <h2 className="text-3xl font-black mb-6">
-                                    Drive Toward Financial Freedom
-                                </h2>
-                                <p className="text-lg opacity-80 mb-8 leading-relaxed">
+                                <h2 id="drive-toward-financial-freedom">
+Drive Toward Financial Freedom
+</h2>
+                                <p className="opacity-80 mb-8">
                                     Don&apos;t let a car loan keep you from your
                                     long-term goals. Plan your purchase with
                                     precision and know exactly what you&apos;re
@@ -505,14 +488,14 @@ export default function AutoLoanBlog() {
                                 <div className="flex flex-col sm:flex-row gap-4">
                                     <Link
                                         href="/tools/auto-loan-estimator"
-                                        className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-brand hover:bg-white hover:text-brand text-white font-black rounded-2xl transition-all active:scale-95 shadow-xl shadow-brand/20"
+                                        className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-brand hover:bg-white hover:text-brand text-cq-text font-black rounded-cq-lg transition-all active:scale-95"
                                     >
                                         Try the Auto Loan Estimator{" "}
                                         <ChevronRight className="w-5 h-5" />
                                     </Link>
                                     <Link
                                         href="/tools"
-                                        className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white/10 hover:bg-white/20 text-white font-black rounded-2xl transition-all active:scale-95 border border-white/10"
+                                        className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-cq-bg hover:bg-white/20 text-cq-text font-black rounded-cq-lg transition-all active:scale-95 border border-cq-blue/15"
                                     >
                                         Explore All Tools
                                     </Link>
@@ -521,9 +504,9 @@ export default function AutoLoanBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8 pb-10">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white">
-                                Conclusion
-                            </h2>
+                            <h2 id="conclusion">
+Conclusion
+</h2>
                             <p>
                                 Buying a car is an emotional experience, but
                                 financing it should be a purely logical one. By
@@ -564,28 +547,7 @@ export default function AutoLoanBlog() {
                     </div>
 
                     {/* Footer / Author */}
-                    <footer className="mt-20 pt-10 border-t border-slate-200 dark:border-slate-800">
-                        <div className="flex items-center gap-6">
-                            <div className="w-20 h-20 rounded-3xl bg-linear-to-br from-brand to-indigo-600 flex items-center justify-center text-white font-black text-2xl shadow-lg shadow-brand/20">
-                                CQ
-                            </div>
-                            <div>
-                                <h4 className="font-black text-slate-900 dark:text-white text-lg">
-                                    Written by CalQuanta Editorial Team
-                                </h4>
-                                <p className="text-slate-500 max-w-md">
-                                    Helping you compare financial
-                                    decisions through quantitative analysis and
-                                    transparent tools.
-                                </p>
-                            </div>
-                        </div>
-                    </footer>
-                <ArticleDetails slug="ultimate-auto-loan-estimator-guide" />
-                    </article>
-                
-            </main>
-            <Footer />
-        </div>
+                    
+        </ArticleLayout>
     );
 }

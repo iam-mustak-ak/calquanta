@@ -364,13 +364,13 @@ export function HomeCTA() {
                 <div className="flex flex-wrap gap-3">
                     <Link
                         href="/tools"
-                        className="inline-flex h-12 items-center rounded-cq-md bg-cq-bg px-6 text-cq-button text-cq-navy outline-none hover:bg-cq-blue-subtle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                        className="inline-flex h-12 items-center rounded-cq-md bg-cq-bg px-6 text-cq-button text-cq-navy outline-none hover:bg-cq-blue-subtle focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-white"
                     >
                         Explore all calculators
                     </Link>
                     <Link
                         href="/blog"
-                        className="inline-flex h-12 items-center rounded-cq-md border border-white/60 px-6 text-cq-button text-cq-on-accent outline-none hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                        className="inline-flex h-12 items-center rounded-cq-md border border-white/60 px-6 text-cq-button text-cq-on-accent outline-none hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-white"
                     >
                         Read the guides
                     </Link>

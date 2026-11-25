@@ -1,19 +1,11 @@
-import { ArticleDetails } from "@/components/tools/ArticleDetails";
-import { getArticleDates } from "@/data/seo";
-import { Footer } from "@/components/landing/Footer";
-import { Header } from "@/components/landing/Header";
+import { ArticleLayout } from "@/components/blog/ArticleLayout";
 import {
     Banknote,
     Calculator,
     ChevronRight,
     Clock,
-    DollarSign,
-    Info,
-    LineChart,
-    Scale,
     Target,
     TrendingUp,
-    Zap,
 } from "@/components/content-icons";
 import { Metadata } from "next";
 import Link from "next/link";
@@ -44,57 +36,46 @@ export const metadata: Metadata = {
     },
 };
 
+const TOC = [
+    {
+        id: "the-five-pillars-of-tvm",
+        label: "1. The Five Pillars of TVM"
+    },
+    {
+        id: "the-cash-flow-sign-convention",
+        label: "2. The Cash Flow Sign Convention"
+    },
+    {
+        id: "solving-real-world-problems",
+        label: "3. Solving Real-World Problems"
+    },
+    {
+        id: "end-vs-begin-mode-when-it-matters",
+        label: "4. \"End\" vs \"Begin\" Mode: When it Matters"
+    },
+    {
+        id: "integrating-tvm-into-your-dashboard",
+        label: "5. Integrating TVM into your Dashboard"
+    },
+    {
+        id: "unleash-the-power-of-math",
+        label: "Unleash the Power of Math"
+    },
+    {
+        id: "conclusion-the-reward-of-patience",
+        label: "Conclusion: The Reward of Patience"
+    }
+];
+
 export default function TVMBlog() {
-    const jsonLd = {
-        "@context": "https://schema.org",
-        "@type": "BlogPosting",
-        headline:
-            "The Ultimate Guide to Time Value of Money (TVM): Mastering Financial Mathematics",
-        description:
-            "A comprehensive analysis of the Time Value of Money, exploring the five key variables of financial problems and practical applications for wealth management.",
-        author: {
-            "@type": "Organization",
-            name: "CalQuanta Quantitative Finance Team",
-        },
-        ...getArticleDates("ultimate-finance-tvm-calculator-guide"),
-        mainEntityOfPage: {
-            "@type": "WebPage",
-            "@id": "https://www.calquanta.com/blog/ultimate-finance-tvm-calculator-guide",
-        },
-    };
 
     return (
-        <div className="cq-page">
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-            />
-            <Header />
-            <main className="flex-1">
-                
-                <article className="max-w-4xl mx-auto px-6 py-16 md:py-24">
-                    {/* Hero Section */}
-                    <header className="mb-12 text-center">
-                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 text-blue-600 dark:text-blue-400 text-sm font-bold mb-6 uppercase tracking-wider">
-                            <Calculator className="w-4 h-4" /> Quantitative
-                            Finance
-                        </div>
-                        <h1 className="cq-article-title">
-                            The Architecture of{" "}
-                            <span className="text-blue-500">Value</span>
-                        </h1>
-                        <p className="cq-article-intro">
-                            The Time Value of Money (TVM) is the DNA of finance.
-                            From mortgage rates to stock valuations, everything
-                            relies on one simple truth: money today is worth
-                            more than money tomorrow.
-                        </p>
-                    </header>
+        <ArticleLayout slug="ultimate-finance-tvm-calculator-guide" title="The Architecture of Value" intro="The Time Value of Money (TVM) is the DNA of finance. From mortgage rates to stock valuations, everything relies on one simple truth: money today is worth more than money tomorrow." toc={TOC}>
 
                     {/* Blog Content */}
-                    <div className="prose prose-lg dark:prose-invert mx-auto max-w-none">
+                    <div className="-lg">
                         <section className="space-y-6">
-                            <p className="lead border-l-4 border-blue-500 pl-6 italic font-medium text-slate-600 dark:text-slate-400">
+                            <p className="lead border-l-4 border-blue-500 italic">
                                 &quot;A bird in the hand is worth two in the
                                 bush. In finance, we simply quantify exactly how
                                 much that bird is worth using the Time Value of
@@ -129,10 +110,10 @@ export default function TVMBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <Zap className="text-blue-500 w-8 h-8" /> 1. The
+                            <h2 id="the-five-pillars-of-tvm">
+1. The
                                 Five Pillars of TVM
-                            </h2>
+</h2>
                             <p>
                                 Every financial problem—no matter how complex—is
                                 composed of five variables. If you know any four
@@ -140,48 +121,48 @@ export default function TVMBlog() {
                             </p>
 
                             <div className="grid md:grid-cols-2 gap-6 my-10">
-                                <div className="p-8 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-4xl group hover:border-blue-500/30 transition-all">
-                                    <h3 className="text-xl font-black mb-2 flex items-center gap-2">
-                                        <Target className="text-blue-500" />{" "}
+                                <div className="cq-callout">
+                                    <h3 className="flex items-center gap-2">
+                                        <Target className="text-blue-700" />{" "}
                                         Present Value (PV)
                                     </h3>
-                                    <p className="text-sm opacity-70">
+                                    <p className="opacity-70">
                                         The &quot;Now&quot; money. The current
                                         value of a future sum. If you receive a
                                         $100,000 inheritance today, your PV is
                                         100,000.
                                     </p>
                                 </div>
-                                <div className="p-8 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-4xl group hover:border-blue-500/30 transition-all">
-                                    <h3 className="text-xl font-black mb-2 flex items-center gap-2">
-                                        <TrendingUp className="text-emerald-500" />{" "}
+                                <div className="cq-callout">
+                                    <h3 className="flex items-center gap-2">
+                                        <TrendingUp className="text-emerald-700" />{" "}
                                         Future Value (FV)
                                     </h3>
-                                    <p className="text-sm opacity-70">
+                                    <p className="opacity-70">
                                         The &quot;Target&quot; money. What an
                                         investment will be worth at the end of
                                         the term. This is your &quot;nest
                                         egg&quot; goal.
                                     </p>
                                 </div>
-                                <div className="p-8 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-4xl group hover:border-blue-500/30 transition-all">
-                                    <h3 className="text-xl font-black mb-2 flex items-center gap-2">
-                                        <Banknote className="text-amber-500" />{" "}
+                                <div className="cq-callout">
+                                    <h3 className="flex items-center gap-2">
+                                        <Banknote className="text-amber-700" />{" "}
                                         Payment (PMT)
                                     </h3>
-                                    <p className="text-sm opacity-70">
+                                    <p className="opacity-70">
                                         The &quot;Stream&quot; money. A fixed
                                         amount paid or received every period.
                                         Your monthly mortgage payment or your
                                         monthly retirement contribution.
                                     </p>
                                 </div>
-                                <div className="p-8 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-4xl group hover:border-blue-500/30 transition-all">
-                                    <h3 className="text-xl font-black mb-2 flex items-center gap-2">
-                                        <Clock className="text-rose-500" />{" "}
+                                <div className="cq-callout">
+                                    <h3 className="flex items-center gap-2">
+                                        <Clock className="text-rose-700" />{" "}
                                         Periods (N)
                                     </h3>
-                                    <p className="text-sm opacity-70">
+                                    <p className="opacity-70">
                                         The &quot;Time&quot; lever. The total
                                         number of compounding periods. 30 years
                                         with monthly compounding means N = 360.
@@ -196,24 +177,24 @@ export default function TVMBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <Scale className="text-blue-500 w-8 h-8" /> 2.
+                            <h2 id="the-cash-flow-sign-convention">
+2.
                                 The Cash Flow Sign Convention
-                            </h2>
+</h2>
                             <p>
                                 One of the most common points of frustration
                                 with financial calculators is getting a &quot;No
                                 Solution&quot; error or a negative number. This
-                                is almost always due to the **Cash Flow Sign
-                                Convention**.
+                                is almost always due to the <strong>Cash Flow Sign
+                                Convention</strong>.
                             </p>
-                            <div className="bg-slate-50 dark:bg-slate-900 p-8 rounded-4xl border border-slate-200 dark:border-slate-800 my-10 font-sans">
+                            <div className="cq-callout my-10 font-sans">
                                 <div className="grid md:grid-cols-2 gap-10">
                                     <div className="space-y-4">
-                                        <h4 className="font-bold text-emerald-500 uppercase tracking-widest text-xs">
+                                        <h3 className="text-emerald-700 uppercase">
                                             Positive (+) Inflow
-                                        </h4>
-                                        <p className="text-sm">
+                                        </h3>
+                                        <p>
                                             Money that comes{" "}
                                             <strong>into</strong> your pocket.
                                             When you take out a loan, the bank
@@ -222,10 +203,10 @@ export default function TVMBlog() {
                                         </p>
                                     </div>
                                     <div className="space-y-4">
-                                        <h4 className="font-bold text-rose-500 uppercase tracking-widest text-xs">
+                                        <h4 className="text-rose-700 uppercase">
                                             Negative (-) Outflow
                                         </h4>
-                                        <p className="text-sm">
+                                        <p>
                                             Money that leaves your pocket. When
                                             you make a monthly payment (PMT) or
                                             make an initial investment (PV), it
@@ -243,10 +224,9 @@ export default function TVMBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <DollarSign className="text-blue-500 w-8 h-8" />{" "}
-                                3. Solving Real-World Problems
-                            </h2>
+                            <h2 id="solving-real-world-problems">
+3. Solving Real-World Problems
+</h2>
                             <p>
                                 Let&apos;s look at how the
                                 <Link
@@ -259,15 +239,15 @@ export default function TVMBlog() {
                             </p>
 
                             <div className="space-y-6">
-                                <div className="p-8 bg-slate-50 dark:bg-slate-900 rounded-4xl border border-slate-200 dark:border-slate-800">
-                                    <h4 className="text-xl font-bold mb-4">
+                                <div className="cq-callout">
+                                    <h3>
                                         Case Study: The Million-Dollar Goal
-                                    </h4>
-                                    <p className="text-sm opacity-80 mb-4 italic">
+                                    </h3>
+                                    <p className="opacity-80 mb-4 italic">
                                         How much do I need to save monthly to
                                         have $1M in 30 years at a 7% return?
                                     </p>
-                                    <ul className="text-sm space-y-2 opacity-70 mb-4">
+                                    <ul className="opacity-70 mb-4">
                                         <li>
                                             • <strong>FV:</strong> 1,000,000
                                         </li>
@@ -282,22 +262,22 @@ export default function TVMBlog() {
                                             • <strong>PV:</strong> 0
                                         </li>
                                     </ul>
-                                    <div className="p-4 bg-emerald-500/10 rounded-2xl border border-emerald-500/20">
-                                        <p className="text-emerald-600 dark:text-emerald-400 font-bold">
+                                    <div className="p-4 bg-emerald-500/10 rounded-cq-lg border border-emerald-500/20">
+                                        <p className="text-emerald-700">
                                             Solved PMT: -$820.21 per month
                                         </p>
                                     </div>
                                 </div>
 
-                                <div className="p-8 bg-slate-50 dark:bg-slate-900 rounded-4xl border border-slate-200 dark:border-slate-800">
-                                    <h4 className="text-xl font-bold mb-4">
+                                <div className="cq-callout">
+                                    <h4>
                                         Case Study: The Loan Payment
                                     </h4>
-                                    <p className="text-sm opacity-80 mb-4 italic">
+                                    <p className="opacity-80 mb-4 italic">
                                         What is the payment on a $30,000 car
                                         loan at 5% for 5 years?
                                     </p>
-                                    <ul className="text-sm space-y-2 opacity-70 mb-4">
+                                    <ul className="opacity-70 mb-4">
                                         <li>
                                             • <strong>PV:</strong> 30,000
                                         </li>
@@ -311,8 +291,8 @@ export default function TVMBlog() {
                                             • <strong>FV:</strong> 0
                                         </li>
                                     </ul>
-                                    <div className="p-4 bg-blue-500/10 rounded-2xl border border-blue-500/20">
-                                        <p className="text-blue-600 dark:text-blue-400 font-bold">
+                                    <div className="p-4 bg-blue-500/10 rounded-cq-lg border border-blue-500/20">
+                                        <p className="text-blue-700">
                                             Solved PMT: -$566.14 per month
                                         </p>
                                     </div>
@@ -321,24 +301,24 @@ export default function TVMBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <Info className="text-blue-500 w-8 h-8" /> 4.
+                            <h2 id="end-vs-begin-mode-when-it-matters">
+4.
                                 &quot;End&quot; vs &quot;Begin&quot; Mode: When
                                 it Matters
-                            </h2>
+</h2>
                             <p>
                                 In professional finance, the timing of a payment
                                 changes the interest profile.
                             </p>
                             <p>
-                                **End Mode** (Ordinary Annuity) assumes payments
+                                <strong>End Mode</strong> (Ordinary Annuity) assumes payments
                                 occur at the end of the period. This is standard
                                 for almost all loans (Mortgage, Auto, Student).
                                 You use the bank&apos;s money for a month, then
                                 you pay.
                             </p>
                             <p>
-                                **Begin Mode** (Annuity Due) assumes payments
+                                <strong>Begin Mode</strong> (Annuity Due) assumes payments
                                 occur on Day 1. This is standard for rent or
                                 tuition. Because the &quot;principal&quot; is
                                 reduced immediately, you pay slightly less total
@@ -355,15 +335,14 @@ export default function TVMBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <LineChart className="text-blue-500 w-8 h-8" />{" "}
-                                5. Integrating TVM into your Dashboard
-                            </h2>
+                            <h2 id="integrating-tvm-into-your-dashboard">
+5. Integrating TVM into your Dashboard
+</h2>
                             <p>
                                 TVM is the core engine, but it is most effective
                                 when paired with our specialized tools.
                             </p>
-                            <ul className="list-disc pl-6 space-y-4">
+                            <ul>
                                 <li>
                                     <strong>Inflation Tracking:</strong> Use our
                                     <Link
@@ -404,14 +383,13 @@ export default function TVMBlog() {
                             </ul>
                         </section>
 
-                        <section className="mt-16 bg-slate-900 text-white rounded-4xl p-10 relative overflow-hidden group border border-blue-500/20 shadow-2xl shadow-blue-500/10">
-                            <div className="absolute inset-0 bg-linear-to-br from-blue-500/10 to-transparent pointer-events-none"></div>
+                        <section className="cq-callout-accent mt-16">
                             <div className="relative z-10 flex flex-col md:flex-row items-center gap-10">
                                 <div className="flex-1 text-left">
-                                    <h2 className="text-3xl font-black mb-6">
-                                        Unleash the Power of Math
-                                    </h2>
-                                    <p className="text-lg opacity-80 mb-8 leading-relaxed">
+                                    <h2 id="unleash-the-power-of-math">
+Unleash the Power of Math
+</h2>
+                                    <p className="opacity-80 mb-8">
                                         Stop guessing and start solving. Whether
                                         it&apos;s retirement, a home loan, or an
                                         investment return—the CalQuanta TVM
@@ -420,14 +398,14 @@ export default function TVMBlog() {
                                     <div className="flex flex-col sm:flex-row gap-4">
                                         <Link
                                             href="/tools/finance-calculator"
-                                            className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-blue-500 hover:bg-white hover:text-blue-500 text-white font-black rounded-2xl transition-all active:scale-95 shadow-xl shadow-blue-500/20 text-sm md:text-base"
+                                            className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-blue-500 hover:bg-white hover:text-blue-700 text-cq-text font-black rounded-cq-lg transition-all active:scale-95 text-sm md:text-base"
                                         >
                                             Go to TVM Solver{" "}
                                             <ChevronRight className="w-5 h-5" />
                                         </Link>
                                         <Link
                                             href="/tools/compound-interest-calculator"
-                                            className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white/10 hover:bg-white/20 text-white font-black rounded-2xl transition-all active:scale-95 border border-white/10 text-sm md:text-base"
+                                            className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-cq-bg hover:bg-white/20 text-cq-text font-black rounded-cq-lg transition-all active:scale-95 border border-cq-blue/15 text-sm md:text-base"
                                         >
                                             Compound Engine{" "}
                                             <TrendingUp className="w-5 h-5" />
@@ -435,17 +413,17 @@ export default function TVMBlog() {
                                     </div>
                                 </div>
                                 <div className="shrink-0 hidden lg:block">
-                                    <div className="w-48 h-48 rounded-full border-4 border-blue-500/20 flex items-center justify-center p-6 bg-slate-800/50 backdrop-blur-sm shadow-inner group-hover:scale-110 transition-transform duration-700">
-                                        <Calculator className="w-20 h-20 text-blue-500" />
+                                    <div className="w-48 h-48 rounded-full border-4 border-blue-500/20 flex items-center justify-center p-6 bg-cq-bg group-hover:scale-110 transition-transform duration-700">
+                                        <Calculator className="w-20 h-20 text-blue-700" />
                                     </div>
                                 </div>
                             </div>
                         </section>
 
                         <section className="mt-16 space-y-8 pb-10 text-left">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white">
-                                Conclusion: The Reward of Patience
-                            </h2>
+                            <h2 id="conclusion-the-reward-of-patience">
+Conclusion: The Reward of Patience
+</h2>
                             <p>
                                 The Time Value of Money is a double-edged sword.
                                 It can be the engine of your wealth through
@@ -486,28 +464,7 @@ export default function TVMBlog() {
                     </div>
 
                     {/* Footer / Author */}
-                    <footer className="mt-20 pt-10 border-t border-slate-200 dark:border-slate-800 text-left">
-                        <div className="flex items-center gap-6">
-                            <div className="w-20 h-20 rounded-3xl bg-linear-to-br from-blue-500 to-indigo-700 flex items-center justify-center text-white shadow-lg shadow-blue-500/20 tracking-tighter font-black text-3xl shrink-0">
-                                CQ
-                            </div>
-                            <div>
-                                <h4 className="font-black text-slate-900 dark:text-white text-lg">
-                                    Written by CalQuanta Quantitative Lab
-                                </h4>
-                                <p className="text-slate-500 max-w-sm">
-                                    Focusing on the industrial-strength
-                                    mathematics of asset valuation and debt
-                                    engineering.
-                                </p>
-                            </div>
-                        </div>
-                    </footer>
-                <ArticleDetails slug="ultimate-finance-tvm-calculator-guide" />
-                    </article>
-                
-            </main>
-            <Footer />
-        </div>
+                    
+        </ArticleLayout>
     );
 }

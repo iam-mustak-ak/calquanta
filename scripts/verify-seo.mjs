@@ -74,9 +74,11 @@ for (const file of await walk(app)) {
   );
 }
 if (origin) {
-  const response = await fetch(`${origin}/tools`);
-  assert.equal(response.status, 200);
-  htmlByPath.set("/tools", await response.text());
+  for (const dynamicRoute of ["/tools", "/blog"]) {
+    const response = await fetch(`${origin}${dynamicRoute}`);
+    assert.equal(response.status, 200);
+    htmlByPath.set(dynamicRoute, await response.text());
+  }
 }
 for (const before of pages) {
   const route = new URL(before.url).pathname.replace(/\/$/, "") || "/";
@@ -290,6 +292,15 @@ if (origin) {
       ),
       "Build timestamp used as lastmod",
     );
+  });
+  const blogTopic = await (await fetch(`${origin}/blog?topic=health-fitness`)).text();
+  const blogSearch = await (await fetch(`${origin}/blog?q=subnet`)).text();
+  test("Blog server filters", () => {
+    assert.ok(blogTopic.includes('href="/blog/understanding-bmi-health-metrics-guide"'));
+    assert.ok(!blogTopic.includes('href="/blog/ultimate-mortgage-calculator-guide"'));
+    assert.equal(metadata(blogTopic).canonical, `${production}/blog`);
+    assert.ok(blogSearch.includes('href="/blog/ultimate-ip-subnet-mask-guide"'));
+    assert.ok(!blogSearch.includes('href="/blog/ultimate-tip-calculator-guide"'));
   });
   const filtered = await (await fetch(`${origin}/tools?q=mortgage`)).text();
   test("Server search", () => {

@@ -280,7 +280,7 @@ function RadioGroup<T extends string>({
                 key={option.value}
                 className={cqCn(
                   "relative cursor-pointer rounded-[calc(var(--cq-radius-md)-3px)] px-3.5 py-2 font-cq-sans text-cq-small font-semibold transition-colors duration-(--cq-duration-fast) ease-cq",
-                  "has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-1 has-[:focus-visible]:outline-cq-blue",
+                  "has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-solid has-[:focus-visible]:outline-offset-1 has-[:focus-visible]:outline-cq-blue",
                   "has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-50",
                   checked ? "bg-cq-blue text-cq-on-accent shadow-cq-xs" : "text-cq-text hover:bg-cq-bg-muted",
                 )}

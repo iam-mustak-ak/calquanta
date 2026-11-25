@@ -1,20 +1,13 @@
-import { ArticleDetails } from "@/components/tools/ArticleDetails";
-import { getArticleDates } from "@/data/seo";
-import { Footer } from "@/components/landing/Footer";
-import { Header } from "@/components/landing/Header";
+import { ArticleLayout } from "@/components/blog/ArticleLayout";
 import {
     AlertCircle,
-    Building2,
-    Calendar,
     CheckCircle2,
     ChevronRight,
     Home,
-    Info,
     Landmark,
     LineChart,
     Percent,
     PieChart,
-    Scale,
     ShieldCheck,
     Wallet,
     Zap,
@@ -48,56 +41,46 @@ export const metadata: Metadata = {
     },
 };
 
+const TOC = [
+    {
+        id: "the-anatomy-of-piti",
+        label: "1. The Anatomy of PITI"
+    },
+    {
+        id: "amortization-the-math-of-wealth",
+        label: "2. Amortization: The Math of Wealth"
+    },
+    {
+        id: "the-down-payment-and-pmi-trap",
+        label: "3. The Down Payment & PMI Trap"
+    },
+    {
+        id: "s-15-year-vs-30-year-the-cost-of-time",
+        label: "4. 15-Year vs. 30-Year: The Cost of Time"
+    },
+    {
+        id: "the-28-rule-of-affordability",
+        label: "5. The \"28% Rule\" of Affordability"
+    },
+    {
+        id: "quantify-your-dream-home",
+        label: "Quantify Your Dream Home"
+    },
+    {
+        id: "conclusion-control-the-contract",
+        label: "Conclusion: Control the Contract"
+    }
+];
+
 export default function MortgageBlog() {
-    const jsonLd = {
-        "@context": "https://schema.org",
-        "@type": "BlogPosting",
-        headline:
-            "The Ultimate Guide to Mortgages: Mastering PITI, Amortization, and Equity",
-        description:
-            "A comprehensive analysis of mortgage financing, exploring principal, interest, taxes, insurance, and long-term equity building strategies.",
-        author: {
-            "@type": "Organization",
-            name: "CalQuanta Real Estate Lab",
-        },
-        ...getArticleDates("ultimate-mortgage-calculator-guide"),
-        mainEntityOfPage: {
-            "@type": "WebPage",
-            "@id": "https://www.calquanta.com/blog/ultimate-mortgage-calculator-guide",
-        },
-    };
 
     return (
-        <div className="bg-bg-light dark:bg-bg-dark text-slate-900 dark:text-slate-100 font-sans min-h-screen flex flex-col text-left">
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-            />
-            <Header />
-            <main className="flex-1">
-                
-                <article className="max-w-4xl mx-auto px-6 py-16 md:py-24">
-                    {/* Hero Section */}
-                    <header className="mb-12">
-                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 text-blue-600 dark:text-blue-400 text-sm font-bold mb-6 uppercase tracking-wider">
-                            <Home className="w-4 h-4" /> Real Estate Strategy
-                        </div>
-                        <h1 className="cq-article-title">
-                            The Math of{" "}
-                            <span className="text-blue-500">Ownership</span>
-                        </h1>
-                        <p className="text-xl text-slate-600 dark:text-slate-400 max-w-3xl leading-relaxed font-medium">
-                            A home is likely the largest financial transaction
-                            of your life. Understanding the components of your
-                            monthly payment is the difference between a secure
-                            investment and a financial burden.
-                        </p>
-                    </header>
+        <ArticleLayout slug="ultimate-mortgage-calculator-guide" title="The Math of Ownership" intro="A home is likely the largest financial transaction of your life. Understanding the components of your monthly payment is the difference between a secure investment and a financial burden." toc={TOC}>
 
                     {/* Blog Content */}
-                    <div className="prose prose-lg dark:prose-invert mx-auto max-w-none">
+                    <div className="-lg">
                         <section className="space-y-6">
-                            <p className="lead border-l-4 border-blue-500 pl-6 italic font-medium text-slate-600 dark:text-slate-400">
+                            <p className="lead border-l-4 border-blue-500 italic">
                                 &quot;Your mortgage is not just a monthly bill;
                                 it is a mathematical tug-of-war between the
                                 bank&apos;s interest and your growing
@@ -131,10 +114,9 @@ export default function MortgageBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <Building2 className="text-blue-500 w-8 h-8" />{" "}
-                                1. The Anatomy of PITI
-                            </h2>
+                            <h2 id="the-anatomy-of-piti">
+1. The Anatomy of PITI
+</h2>
                             <p>
                                 Most homeowners don&apos;t just write a check
                                 for their loan; they contribute to an{" "}
@@ -144,45 +126,45 @@ export default function MortgageBlog() {
                             </p>
 
                             <div className="grid md:grid-cols-2 gap-6 my-10">
-                                <div className="p-8 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-4xl group hover:border-blue-500/30 transition-all">
-                                    <h3 className="text-xl font-black mb-2 flex items-center gap-2">
-                                        <Wallet className="text-blue-500" />{" "}
+                                <div className="cq-callout">
+                                    <h3 className="flex items-center gap-2">
+                                        <Wallet className="text-blue-700" />{" "}
                                         Principal
                                     </h3>
-                                    <p className="text-sm opacity-70">
+                                    <p className="opacity-70">
                                         The money that actually goes toward
                                         owning your home. This reduces your loan
                                         balance and increases your equity.
                                     </p>
                                 </div>
-                                <div className="p-8 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-4xl group hover:border-blue-500/30 transition-all">
-                                    <h3 className="text-xl font-black mb-2 flex items-center gap-2">
-                                        <Percent className="text-amber-500" />{" "}
+                                <div className="cq-callout">
+                                    <h3 className="flex items-center gap-2">
+                                        <Percent className="text-amber-700" />{" "}
                                         Interest
                                     </h3>
-                                    <p className="text-sm opacity-70">
+                                    <p className="opacity-70">
                                         The rent you pay to the bank to use
                                         their money. In the early years, this is
                                         the largest portion of your payment.
                                     </p>
                                 </div>
-                                <div className="p-8 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-4xl group hover:border-blue-500/30 transition-all">
-                                    <h3 className="text-xl font-black mb-2 flex items-center gap-2">
-                                        <Landmark className="text-emerald-500" />{" "}
+                                <div className="cq-callout">
+                                    <h3 className="flex items-center gap-2">
+                                        <Landmark className="text-emerald-700" />{" "}
                                         Taxes
                                     </h3>
-                                    <p className="text-sm opacity-70">
+                                    <p className="opacity-70">
                                         Property taxes collected by your local
                                         government. These vary wildly by zip
                                         code and can increase over time.
                                     </p>
                                 </div>
-                                <div className="p-8 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-4xl group hover:border-blue-500/30 transition-all">
-                                    <h3 className="text-xl font-black mb-2 flex items-center gap-2">
-                                        <ShieldCheck className="text-rose-500" />{" "}
+                                <div className="cq-callout">
+                                    <h3 className="flex items-center gap-2">
+                                        <ShieldCheck className="text-rose-700" />{" "}
                                         Insurance
                                     </h3>
-                                    <p className="text-sm opacity-70">
+                                    <p className="opacity-70">
                                         Includes Homeowners Insurance and, if
                                         your down payment is less than 20%,
                                         Private Mortgage Insurance (PMI).
@@ -192,10 +174,9 @@ export default function MortgageBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <Calendar className="text-blue-500 w-8 h-8" />{" "}
-                                2. Amortization: The Math of Wealth
-                            </h2>
+                            <h2 id="amortization-the-math-of-wealth">
+2. Amortization: The Math of Wealth
+</h2>
                             <p>
                                 Mortgages are &quot;front-loaded.&quot; Because
                                 the interest is calculated on the remaining
@@ -218,28 +199,28 @@ export default function MortgageBlog() {
                                 larger than your interest payment—the
                                 &quot;Tipping Point&quot; of equity.
                             </p>
-                            <div className="bg-slate-900 text-white p-10 rounded-4xl my-10 border border-blue-500/30 font-sans">
-                                <h4 className="text-indigo-400 font-black uppercase tracking-widest text-xs mb-4 text-center">
+                            <div className="cq-callout-accent my-10 font-sans">
+                                <h3 className="text-indigo-700 uppercase text-center">
                                     Standard 30-Year Breakdown
-                                </h4>
+                                </h3>
                                 <div className="flex flex-col md:flex-row justify-around gap-10 items-center">
                                     <div className="text-center">
                                         <div className="text-xs opacity-50 mb-1">
                                             Early Years
                                         </div>
-                                        <div className="text-2xl font-black text-rose-500">
+                                        <div className="text-2xl font-black text-rose-700">
                                             ~80% Interest
                                         </div>
                                         <div className="text-xs opacity-40">
                                             20% Principal
                                         </div>
                                     </div>
-                                    <div className="hidden md:block w-px h-16 bg-white/10"></div>
+                                    <div className="hidden md:block w-px h-16 bg-cq-bg"></div>
                                     <div className="text-center">
                                         <div className="text-xs opacity-50 mb-1">
                                             Final Years
                                         </div>
-                                        <div className="text-2xl font-black text-emerald-500">
+                                        <div className="text-2xl font-black text-emerald-700">
                                             ~95% Principal
                                         </div>
                                         <div className="text-xs opacity-40">
@@ -251,10 +232,9 @@ export default function MortgageBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <ShieldCheck className="text-blue-500 w-8 h-8" />{" "}
-                                3. The Down Payment & PMI Trap
-                            </h2>
+                            <h2 id="the-down-payment-and-pmi-trap">
+3. The Down Payment & PMI Trap
+</h2>
                             <p>
                                 The &quot;20% Rule&quot; isn&apos;t just about
                                 tradition; it&apos;s about mathematics. Buying a
@@ -279,11 +259,11 @@ export default function MortgageBlog() {
                                 the 20% threshold.
                             </p>
                             <div className="p-8 bg-amber-500/5 border-l-4 border-amber-500 rounded-r-4xl">
-                                <h4 className="font-bold flex items-center gap-2 mb-2">
-                                    <AlertCircle className="text-amber-500 w-5 h-5" />{" "}
+                                <h3 className="flex items-center gap-2">
+                                    <AlertCircle className="text-amber-700 w-5 h-5" />{" "}
                                     The PMI Removal Strategy
-                                </h4>
-                                <p className="text-sm leading-relaxed">
+                                </h3>
+                                <p>
                                     If you can&apos;t afford 20% now, track your
                                     equity closely. In most cases, you can
                                     request to have PMI removed once your
@@ -295,52 +275,52 @@ export default function MortgageBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <Scale className="text-blue-500 w-8 h-8" /> 4.
+                            <h2 id="s-15-year-vs-30-year-the-cost-of-time">
+4.
                                 15-Year vs. 30-Year: The Cost of Time
-                            </h2>
+</h2>
                             <p>
                                 Choosing your loan term is the most impactful
                                 decision you will make in home finance.
                             </p>
                             <div className="grid md:grid-cols-2 gap-8 my-10 font-sans">
                                 <div className="cq-panel">
-                                    <h4 className="font-bold mb-4 flex items-center gap-2">
-                                        <Zap className="text-emerald-500" /> The
+                                    <h3 className="flex items-center gap-2">
+                                        <Zap className="text-emerald-700" /> The
                                         15-Year Term
-                                    </h4>
-                                    <ul className="text-sm space-y-3 opacity-70">
+                                    </h3>
+                                    <ul className="opacity-70">
                                         <li className="flex items-start gap-2">
-                                            <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />{" "}
+                                            <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />{" "}
                                             Significantly lower interest rates
                                         </li>
                                         <li className="flex items-start gap-2">
-                                            <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />{" "}
+                                            <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />{" "}
                                             Save $100k+ in interest over time
                                         </li>
                                         <li className="flex items-start gap-2">
-                                            <AlertCircle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />{" "}
+                                            <AlertCircle className="w-4 h-4 text-rose-700 shrink-0 mt-0.5" />{" "}
                                             Higher monthly payment requires more
                                             cash flow
                                         </li>
                                     </ul>
                                 </div>
                                 <div className="cq-panel">
-                                    <h4 className="font-bold mb-4 flex items-center gap-2">
-                                        <PieChart className="text-blue-500" />{" "}
+                                    <h4 className="flex items-center gap-2">
+                                        <PieChart className="text-blue-700" />{" "}
                                         The 30-Year Term
                                     </h4>
-                                    <ul className="text-sm space-y-3 opacity-70">
+                                    <ul className="opacity-70">
                                         <li className="flex items-start gap-2">
-                                            <CheckCircle2 className="w-4 h-4 text-blue-500 shrink-0 mt-0.5" />{" "}
+                                            <CheckCircle2 className="w-4 h-4 text-blue-700 shrink-0 mt-0.5" />{" "}
                                             Maximum monthly flexibility
                                         </li>
                                         <li className="flex items-start gap-2">
-                                            <CheckCircle2 className="w-4 h-4 text-blue-500 shrink-0 mt-0.5" />{" "}
+                                            <CheckCircle2 className="w-4 h-4 text-blue-700 shrink-0 mt-0.5" />{" "}
                                             Easier to qualify for a larger home
                                         </li>
                                         <li className="flex items-start gap-2">
-                                            <AlertCircle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />{" "}
+                                            <AlertCircle className="w-4 h-4 text-rose-700 shrink-0 mt-0.5" />{" "}
                                             Massive total interest cost over
                                             decades
                                         </li>
@@ -349,19 +329,19 @@ export default function MortgageBlog() {
                             </div>
                         </section>
 
-                        <section className="mt-16 space-y-8 border-t border-slate-200 dark:border-slate-800 pt-16">
-                            <h2 className="cq-section-heading">
-                                <Info className="text-blue-500 w-8 h-8" /> 5.
+                        <section className="mt-16 space-y-8 border-t border-cq-border pt-16">
+                            <h2 id="the-28-rule-of-affordability">
+5.
                                 The &quot;28% Rule&quot; of Affordability
-                            </h2>
+</h2>
                             <p>
                                 Lenders use various ratios to determine your
-                                eligibility, but the most common is the **28/36
-                                Rule**.
+                                eligibility, but the most common is the <strong>28/36
+                                Rule</strong>.
                             </p>
                             <p>
                                 This suggests that your total PITI payment
-                                should not exceed **28%** of your gross monthly
+                                should not exceed <strong>28%</strong> of your gross monthly
                                 income, and your total debt obligations
                                 (including car loans and credit cards) should
                                 not exceed 36%. If you are above these ratios,
@@ -384,14 +364,13 @@ export default function MortgageBlog() {
                             </p>
                         </section>
 
-                        <section className="mt-16 bg-slate-900 text-white rounded-4xl p-10 relative overflow-hidden group border border-blue-500/20 shadow-2xl shadow-blue-500/10">
-                            <div className="absolute inset-0 bg-linear-to-br from-blue-500/10 to-transparent pointer-events-none"></div>
+                        <section className="cq-callout-accent mt-16">
                             <div className="relative z-10 flex flex-col md:flex-row items-center gap-10">
                                 <div className="flex-1 text-left">
-                                    <h2 className="text-3xl font-black mb-6">
-                                        Quantify Your Dream Home
-                                    </h2>
-                                    <p className="text-lg opacity-80 mb-8 leading-relaxed">
+                                    <h2 id="quantify-your-dream-home">
+Quantify Your Dream Home
+</h2>
+                                    <p className="opacity-80 mb-8">
                                         Don&apos;t wait for the bank to tell you
                                         what you can afford. Use the CalQuanta
                                         Mortgage Lab to run scenarios and build
@@ -400,14 +379,14 @@ export default function MortgageBlog() {
                                     <div className="flex flex-col sm:flex-row gap-4">
                                         <Link
                                             href="/tools/mortgage-calculator"
-                                            className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-blue-500 hover:bg-white hover:text-blue-500 text-white font-black rounded-2xl transition-all active:scale-95 shadow-xl shadow-blue-500/20 text-sm md:text-base"
+                                            className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-blue-500 hover:bg-white hover:text-blue-700 text-cq-text font-black rounded-cq-lg transition-all active:scale-95 text-sm md:text-base"
                                         >
                                             Check My Payment{" "}
                                             <ChevronRight className="w-5 h-5" />
                                         </Link>
                                         <Link
                                             href="/tools/finance-calculator"
-                                            className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white/10 hover:bg-white/20 text-white font-black rounded-2xl transition-all active:scale-95 border border-white/10 text-sm md:text-base"
+                                            className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-cq-bg hover:bg-white/20 text-cq-text font-black rounded-cq-lg transition-all active:scale-95 border border-cq-blue/15 text-sm md:text-base"
                                         >
                                             Loan Analysis{" "}
                                             <LineChart className="w-5 h-5" />
@@ -415,17 +394,17 @@ export default function MortgageBlog() {
                                     </div>
                                 </div>
                                 <div className="shrink-0 hidden lg:block">
-                                    <div className="w-48 h-48 rounded-full border-4 border-blue-500/20 flex items-center justify-center p-6 bg-slate-800/50 backdrop-blur-sm shadow-inner group-hover:scale-110 transition-transform duration-700">
-                                        <Home className="w-20 h-20 text-blue-500" />
+                                    <div className="w-48 h-48 rounded-full border-4 border-blue-500/20 flex items-center justify-center p-6 bg-cq-bg group-hover:scale-110 transition-transform duration-700">
+                                        <Home className="w-20 h-20 text-blue-700" />
                                     </div>
                                 </div>
                             </div>
                         </section>
 
                         <section className="mt-16 space-y-8 pb-10 text-left">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white">
-                                Conclusion: Control the Contract
-                            </h2>
+                            <h2 id="conclusion-control-the-contract">
+Conclusion: Control the Contract
+</h2>
                             <p>
                                 A mortgage is more than a loan; it is a
                                 long-term engineering project for your personal
@@ -460,28 +439,7 @@ export default function MortgageBlog() {
                     </div>
 
                     {/* Footer / Author */}
-                    <footer className="mt-20 pt-10 border-t border-slate-200 dark:border-slate-800 text-left">
-                        <div className="flex items-center gap-6">
-                            <div className="w-20 h-20 rounded-3xl bg-linear-to-br from-blue-500 to-cyan-700 flex items-center justify-center text-white shadow-lg shadow-blue-500/20 tracking-tighter font-black text-3xl shrink-0">
-                                CQ
-                            </div>
-                            <div>
-                                <h4 className="font-black text-slate-900 dark:text-white text-lg">
-                                    Written by CalQuanta Real Estate Lab
-                                </h4>
-                                <p className="text-slate-500 max-w-sm">
-                                    Specilizing in mortgage mathematics, equity
-                                    optimization, and residential investment
-                                    analysis.
-                                </p>
-                            </div>
-                        </div>
-                    </footer>
-                <ArticleDetails slug="ultimate-mortgage-calculator-guide" />
-                    </article>
-                
-            </main>
-            <Footer />
-        </div>
+                    
+        </ArticleLayout>
     );
 }

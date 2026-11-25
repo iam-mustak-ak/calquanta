@@ -1,19 +1,11 @@
-import { ArticleDetails } from "@/components/tools/ArticleDetails";
-import { getArticleDates } from "@/data/seo";
-import { Footer } from "@/components/landing/Footer";
-import { Header } from "@/components/landing/Header";
+import { ArticleLayout } from "@/components/blog/ArticleLayout";
 import {
-    Banknote,
     ChevronRight,
     Clock,
     Coins,
     Gem,
-    LineChart,
     PieChart,
     Plus,
-    Scale,
-    Sparkles,
-    Target,
     TrendingUp,
 } from "@/components/content-icons";
 import { Metadata } from "next";
@@ -45,55 +37,50 @@ export const metadata: Metadata = {
     },
 };
 
+const TOC = [
+    {
+        id: "the-anatomy-of-an-investment",
+        label: "1. The Anatomy of an Investment"
+    },
+    {
+        id: "simple-vs-compound-a-tale-of-two-futures",
+        label: "2. Simple vs. Compound: A Tale of Two Futures"
+    },
+    {
+        id: "the-power-of-regular-contributions",
+        label: "3. The Power of regular Contributions"
+    },
+    {
+        id: "the-rule-of-72-high-speed-planning",
+        label: "4. The Rule of 72: High-Speed Planning"
+    },
+    {
+        id: "the-real-enemy-inflation",
+        label: "5. The Real Enemy: Inflation"
+    },
+    {
+        id: "tax-advantaged-compounding",
+        label: "6. Tax-Advantaged Compounding"
+    },
+    {
+        id: "build-your-exponential-future",
+        label: "Build Your Exponential Future"
+    },
+    {
+        id: "conclusion-the-reward-of-patience",
+        label: "Conclusion: The Reward of Patience"
+    }
+];
+
 export default function CompoundInterestBlog() {
-    const jsonLd = {
-        "@context": "https://schema.org",
-        "@type": "BlogPosting",
-        headline:
-            "The Ultimate Guide to Compound Interest: Mastering the Eighth Wonder of the World",
-        description:
-            "A comprehensive analysis of compound interest, exploration of mathematical formulas, and practical strategies for exponential wealth accumulation.",
-        author: {
-            "@type": "Organization",
-            name: "CalQuanta Finance Team",
-        },
-        ...getArticleDates("ultimate-compound-interest-guide"),
-        mainEntityOfPage: {
-            "@type": "WebPage",
-            "@id": "https://www.calquanta.com/blog/ultimate-compound-interest-guide",
-        },
-    };
 
     return (
-        <div className="cq-page">
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-            />
-            <Header />
-            <main className="flex-1">
-                
-                <article className="max-w-4xl mx-auto px-6 py-16 md:py-24">
-                    {/* Hero Section */}
-                    <header className="mb-12 text-center">
-                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 text-sm font-bold mb-6 uppercase tracking-wider">
-                            <Sparkles className="w-4 h-4" /> Wealth Alchemy
-                        </div>
-                        <h1 className="cq-article-title">
-                            The Magic of{" "}
-                            <span className="text-indigo-500">Compounding</span>
-                        </h1>
-                        <p className="cq-article-intro">
-                            Albert Einstein called it the eighth wonder of the
-                            world. Understand the math that turns modest savings
-                            into legendary fortunes.
-                        </p>
-                    </header>
+        <ArticleLayout slug="ultimate-compound-interest-guide" title="The Magic of Compounding" intro="Albert Einstein called it the eighth wonder of the world. Understand the math that turns modest savings into legendary fortunes." toc={TOC}>
 
                     {/* Blog Content */}
-                    <div className="prose prose-lg dark:prose-invert mx-auto max-w-none">
+                    <div className="-lg">
                         <section className="space-y-6">
-                            <p className="lead border-l-4 border-indigo-500 pl-6 italic font-medium">
+                            <p className="lead border-l-4 border-indigo-500 italic">
                                 &quot;Compound interest is the eighth wonder of
                                 the world. He who understands it, earns it... he
                                 who doesn&apos;t... pays it.&quot;
@@ -110,7 +97,7 @@ export default function CompoundInterestBlog() {
                             </p>
                             <p>
                                 This is the most accurate visual representation
-                                of **Compound Interest**. It is not just about
+                                of <strong>Compound Interest</strong>. It is not just about
                                 the money you save; it is about the money your
                                 money makes, and the money *that* money makes.
                                 At CalQuanta, we believe that financial literacy
@@ -129,10 +116,10 @@ export default function CompoundInterestBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <Gem className="text-indigo-500 w-8 h-8" /> 1.
+                            <h2 id="the-anatomy-of-an-investment">
+1.
                                 The Anatomy of an Investment
-                            </h2>
+</h2>
                             <p>
                                 To master the
                                 <Link
@@ -147,12 +134,12 @@ export default function CompoundInterestBlog() {
                             </p>
 
                             <div className="grid md:grid-cols-2 gap-6 my-10">
-                                <div className="p-8 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-4xl group hover:border-indigo-500/30 transition-colors">
-                                    <h3 className="text-xl font-bold mb-2 flex items-center gap-2">
-                                        <Plus className="text-indigo-500" />{" "}
+                                <div className="cq-callout">
+                                    <h3 className="flex items-center gap-2">
+                                        <Plus className="text-indigo-700" />{" "}
                                         Principal
                                     </h3>
-                                    <p className="text-sm opacity-70">
+                                    <p className="opacity-70">
                                         Your &quot;Seed&quot; money. This is the
                                         initial capital you put to work. While a
                                         larger principal gives you a head start,
@@ -160,12 +147,12 @@ export default function CompoundInterestBlog() {
                                         the long term compared to time.
                                     </p>
                                 </div>
-                                <div className="p-8 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-4xl group hover:border-indigo-500/30 transition-colors">
-                                    <h3 className="text-xl font-bold mb-2 flex items-center gap-2">
-                                        <TrendingUp className="text-emerald-500" />{" "}
+                                <div className="cq-callout">
+                                    <h3 className="flex items-center gap-2">
+                                        <TrendingUp className="text-emerald-700" />{" "}
                                         Rate of Return
                                     </h3>
-                                    <p className="text-sm opacity-70">
+                                    <p className="opacity-70">
                                         The &quot;Speed&quot; of growth. A 10%
                                         return doesn&apos;t just grow your money
                                         3% faster than a 7% return—it can result
@@ -174,12 +161,12 @@ export default function CompoundInterestBlog() {
                                         exponential scaling.
                                     </p>
                                 </div>
-                                <div className="p-8 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-4xl group hover:border-indigo-500/30 transition-colors">
-                                    <h3 className="text-xl font-bold mb-2 flex items-center gap-2">
-                                        <Clock className="text-amber-500" />{" "}
+                                <div className="cq-callout">
+                                    <h3 className="flex items-center gap-2">
+                                        <Clock className="text-amber-700" />{" "}
                                         Time Horizon
                                     </h3>
-                                    <p className="text-sm opacity-70">
+                                    <p className="opacity-70">
                                         The &quot;Length&quot; of the mountain.
                                         Compounding is back-heavy. The majority
                                         of your gains occur in the final 20% of
@@ -188,12 +175,12 @@ export default function CompoundInterestBlog() {
                                         &quot;Timing the market.&quot;
                                     </p>
                                 </div>
-                                <div className="p-8 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-4xl group hover:border-indigo-500/30 transition-colors">
-                                    <h3 className="text-xl font-bold mb-2 flex items-center gap-2">
-                                        <PieChart className="text-rose-500" />{" "}
+                                <div className="cq-callout">
+                                    <h3 className="flex items-center gap-2">
+                                        <PieChart className="text-rose-700" />{" "}
                                         Frequency
                                     </h3>
-                                    <p className="text-sm opacity-70">
+                                    <p className="opacity-70">
                                         How often the engine turns. Daily
                                         compounding is mathematically superior
                                         to annual compounding because it allows
@@ -205,44 +192,44 @@ export default function CompoundInterestBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <Scale className="text-indigo-500 w-8 h-8" /> 2.
+                            <h2 id="simple-vs-compound-a-tale-of-two-futures">
+2.
                                 Simple vs. Compound: A Tale of Two Futures
-                            </h2>
+</h2>
                             <p>
                                 Most people intuitively understand linear growth
                                 (Simple Interest), but human brains are bad at
                                 conceptualizing exponential growth (Compound
                                 Interest).
                             </p>
-                            <div className="bg-slate-50 dark:bg-slate-900 p-8 rounded-4xl border border-slate-200 dark:border-slate-800 my-10">
+                            <div className="cq-callout my-10">
                                 <div className="grid md:grid-cols-2 gap-10">
                                     <div className="space-y-4">
-                                        <h4 className="font-bold text-slate-400 uppercase tracking-widest text-xs">
+                                        <h3 className="uppercase">
                                             Simple Interest
-                                        </h4>
-                                        <p className="text-sm">
+                                        </h3>
+                                        <p>
                                             Paid only on your original
                                             principal. If you invest $10,000 at
                                             10%, you earn $1,000 every year.
-                                            After 30 years, you have
-                                            **$40,000**.
+                                            After 30 years, you have{" "}
+                                            <strong>$40,000</strong>.
                                         </p>
-                                        <div className="h-2 w-full bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                                        <div className="h-2 w-full bg-slate-200 rounded-full overflow-hidden">
                                             <div className="h-full bg-slate-400 w-[15%]"></div>
                                         </div>
                                     </div>
                                     <div className="space-y-4">
-                                        <h4 className="font-bold text-indigo-500 uppercase tracking-widest text-xs">
+                                        <h4 className="text-indigo-700 uppercase">
                                             Compound Interest
                                         </h4>
-                                        <p className="text-sm">
+                                        <p>
                                             Paid on principal AND accumulated
                                             interest. After 30 years at 10%,
-                                            that same $10,000 becomes
-                                            **$174,494**.
+                                            that same $10,000 becomes{" "}
+                                            <strong>$174,494</strong>.
                                         </p>
-                                        <div className="h-2 w-full bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                                        <div className="h-2 w-full bg-slate-200 rounded-full overflow-hidden">
                                             <div className="h-full bg-indigo-500 w-full animate-pulse-slow"></div>
                                         </div>
                                     </div>
@@ -258,15 +245,14 @@ export default function CompoundInterestBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <Target className="text-indigo-500 w-8 h-8" />{" "}
-                                3. The Power of regular Contributions
-                            </h2>
+                            <h2 id="the-power-of-regular-contributions">
+3. The Power of regular Contributions
+</h2>
                             <p>
                                 While a lump sum is great, the real magic
                                 happens when you pair compounding with regular
-                                monthly additions. This is known as **Dollar
-                                Cost Averaging (DCA)**. Each month you
+                                monthly additions. This is known as <strong>Dollar
+                                Cost Averaging (DCA)</strong>. Each month you
                                 contribute, you are adding new &quot;seeds&quot;
                                 that immediately begin their own compounding
                                 journey.
@@ -274,10 +260,10 @@ export default function CompoundInterestBlog() {
                             <p>
                                 Consider this: Saving $500 a month into an index
                                 fund returning 10% annually for 35 years will
-                                result in **$1.6 million**. Over those 35 years,
+                                result in <strong>$1.6 million</strong>. Over those 35 years,
                                 you only actually &quot;worked&quot; for
-                                $210,000 of that money. The other **$1.4
-                                million** was gifted to you by the mathematics
+                                $210,000 of that money. The other <strong>$1.4
+                                million</strong> was gifted to you by the mathematics
                                 of the universe.
                             </p>
                             <p>
@@ -294,21 +280,20 @@ export default function CompoundInterestBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <Banknote className="text-indigo-500 w-8 h-8" />{" "}
-                                4. The Rule of 72: High-Speed Planning
-                            </h2>
+                            <h2 id="the-rule-of-72-high-speed-planning">
+4. The Rule of 72: High-Speed Planning
+</h2>
                             <p>
-                                Don&apos;t have a calculator handy? Use the
-                                **Rule of 72**. It is a mental shortcut to
+                                Don&apos;t have a calculator handy? Use the{" "}
+                                <strong>Rule of 72</strong>. It is a mental shortcut to
                                 estimate how many years it will take to double
                                 your money.
                             </p>
-                            <div className="bg-slate-900 text-white p-10 rounded-4xl text-center space-y-4 border border-indigo-500/30">
-                                <div className="text-4xl font-black text-indigo-400">
+                            <div className="cq-callout-accent text-center space-y-4">
+                                <div className="text-4xl font-black text-indigo-700">
                                     72 / Annual Return = Years to Double
                                 </div>
-                                <p className="text-sm opacity-60">
+                                <p className="opacity-60">
                                     At 8% interest, your money doubles every 9
                                     years (72 / 8 = 9).
                                 </p>
@@ -316,8 +301,8 @@ export default function CompoundInterestBlog() {
                             <p>
                                 This rule highlights why high-interest debt is
                                 so destructive. If you carry a credit card
-                                balance at 24% interest, your debt doubles every
-                                **3 years**. To avoid this, use our
+                                balance at 24% interest, your debt doubles every{" "}
+                                <strong>3 years</strong>. To avoid this, use our
                                 <Link
                                     href="/blog/understanding-amortization-schedules-guide"
                                     className="text-brand font-bold hover:underline mx-1"
@@ -330,15 +315,14 @@ export default function CompoundInterestBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <LineChart className="text-indigo-500 w-8 h-8" />{" "}
-                                5. The Real Enemy: Inflation
-                            </h2>
+                            <h2 id="the-real-enemy-inflation">
+5. The Real Enemy: Inflation
+</h2>
                             <p>
                                 While your bank balance may go up, the value of
                                 each dollar may go down. This is why we
-                                distinguish between **Nominal Return** and
-                                **Real Return**.
+                                distinguish between <strong>Nominal Return</strong> and{" "}
+                                <strong>Real Return</strong>.
                             </p>
                             <p>
                                 If your investments return 8% but inflation is
@@ -361,19 +345,18 @@ export default function CompoundInterestBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <Sparkles className="text-indigo-500 w-8 h-8" />{" "}
-                                6. Tax-Advantaged Compounding
-                            </h2>
+                            <h2 id="tax-advantaged-compounding">
+6. Tax-Advantaged Compounding
+</h2>
                             <p>
                                 The only thing more powerful than compound
-                                interest is **Tax-Free Compound Interest**.
+                                interest is <strong>Tax-Free Compound Interest</strong>.
                             </p>
                             <p>
                                 In a standard brokerage account, you pay taxes
                                 on your dividends and gains, which acts as a
                                 &quot;drag&quot; on your compounding engine. By
-                                using vehicles like a **Roth IRA**, you
+                                using vehicles like a <strong>Roth IRA</strong>, you
                                 eliminate this drag. Over 40 years, the
                                 difference between a taxed and tax-free account
                                 can be worth millions.
@@ -390,14 +373,13 @@ export default function CompoundInterestBlog() {
                             </p>
                         </section>
 
-                        <section className="mt-16 bg-slate-900 text-white rounded-4xl p-10 relative overflow-hidden group border border-indigo-500/20 shadow-2xl shadow-indigo-500/10">
-                            <div className="absolute inset-0 bg-linear-to-br from-indigo-500/10 to-transparent pointer-events-none"></div>
+                        <section className="cq-callout-accent mt-16">
                             <div className="relative z-10 flex flex-col md:flex-row items-center gap-10">
                                 <div className="flex-1">
-                                    <h2 className="text-3xl font-black mb-6">
-                                        Build Your Exponential Future
-                                    </h2>
-                                    <p className="text-lg opacity-80 mb-8 leading-relaxed">
+                                    <h2 id="build-your-exponential-future">
+Build Your Exponential Future
+</h2>
+                                    <p className="opacity-80 mb-8">
                                         The best time to start was yesterday.
                                         The second best time is now. See what
                                         your future looks like with CalQuanta.
@@ -405,14 +387,14 @@ export default function CompoundInterestBlog() {
                                     <div className="flex flex-col sm:flex-row gap-4">
                                         <Link
                                             href="/tools/compound-interest-calculator"
-                                            className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-indigo-500 hover:bg-white hover:text-indigo-500 text-white font-black rounded-2xl transition-all active:scale-95 shadow-xl shadow-indigo-500/20"
+                                            className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-indigo-500 hover:bg-white hover:text-indigo-700 text-cq-text font-black rounded-cq-lg transition-all active:scale-95"
                                         >
                                             Try the Calculator{" "}
                                             <ChevronRight className="w-5 h-5" />
                                         </Link>
                                         <Link
                                             href="/tools/roth-ira-calculator"
-                                            className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white/10 hover:bg-white/20 text-white font-black rounded-2xl transition-all active:scale-95 border border-white/10"
+                                            className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-cq-bg hover:bg-white/20 text-cq-text font-black rounded-cq-lg transition-all active:scale-95 border border-cq-blue/15"
                                         >
                                             Plan Retirement{" "}
                                             <Gem className="w-5 h-5" />
@@ -420,17 +402,17 @@ export default function CompoundInterestBlog() {
                                     </div>
                                 </div>
                                 <div className="shrink-0 hidden lg:block">
-                                    <div className="w-48 h-48 rounded-full border-4 border-indigo-500/20 flex items-center justify-center p-6 bg-slate-800/50 backdrop-blur-sm shadow-inner group-hover:scale-110 transition-transform duration-700">
-                                        <Coins className="w-20 h-20 text-indigo-500" />
+                                    <div className="w-48 h-48 rounded-full border-4 border-indigo-500/20 flex items-center justify-center p-6 bg-cq-bg group-hover:scale-110 transition-transform duration-700">
+                                        <Coins className="w-20 h-20 text-indigo-700" />
                                     </div>
                                 </div>
                             </div>
                         </section>
 
                         <section className="mt-16 space-y-8 pb-10">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white">
-                                Conclusion: The Reward of Patience
-                            </h2>
+                            <h2 id="conclusion-the-reward-of-patience">
+Conclusion: The Reward of Patience
+</h2>
                             <p>
                                 Compound interest is the mathematical reward for
                                 patience. It is an engine that takes time to
@@ -472,28 +454,7 @@ export default function CompoundInterestBlog() {
                     </div>
 
                     {/* Footer / Author */}
-                    <footer className="mt-20 pt-10 border-t border-slate-200 dark:border-slate-800">
-                        <div className="flex items-center gap-6">
-                            <div className="w-20 h-20 rounded-3xl bg-linear-to-br from-indigo-500 to-purple-700 flex items-center justify-center text-white shadow-lg shadow-indigo-500/20 tracking-tighter font-black text-3xl">
-                                CQ
-                            </div>
-                            <div>
-                                <h4 className="font-black text-slate-900 dark:text-white text-lg">
-                                    Written by CalQuanta Wealth Strategy Team
-                                </h4>
-                                <p className="text-slate-500 max-w-sm">
-                                    Specializing in the quantitative
-                                    optimization of individual and family net
-                                    worth.
-                                </p>
-                            </div>
-                        </div>
-                    </footer>
-                <ArticleDetails slug="ultimate-compound-interest-guide" />
-                    </article>
-                
-            </main>
-            <Footer />
-        </div>
+                    
+        </ArticleLayout>
     );
 }

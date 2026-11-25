@@ -113,7 +113,7 @@ export function SearchDialog({
                     <button
                         type="button"
                         onClick={onClose}
-                        className="rounded-cq-sm border border-cq-border px-2 py-1 text-cq-caption font-semibold text-cq-text-muted outline-none hover:text-cq-text focus-visible:outline-2 focus-visible:outline-cq-blue"
+                        className="rounded-cq-sm border border-cq-border px-2 py-1 text-cq-caption font-semibold text-cq-text-muted outline-none hover:text-cq-text focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-cq-blue"
                     >
                         Esc<span className="sr-only"> (close search)</span>
                     </button>
@@ -136,7 +136,7 @@ export function SearchDialog({
                                         <Link
                                             href={category.href}
                                             onClick={onClose}
-                                            className="flex flex-col rounded-cq-md px-3 py-2.5 outline-none hover:bg-cq-bg-subtle focus-visible:bg-cq-blue-subtle focus-visible:outline-2 focus-visible:outline-cq-blue"
+                                            className="flex flex-col rounded-cq-md px-3 py-2.5 outline-none hover:bg-cq-bg-subtle focus-visible:bg-cq-blue-subtle focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-cq-blue"
                                         >
                                             <span className="text-cq-small font-semibold">{category.label}</span>
                                             <span className="text-cq-caption text-cq-text-muted">{category.description}</span>

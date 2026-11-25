@@ -1,13 +1,6 @@
-import { ArticleDetails } from "@/components/tools/ArticleDetails";
-import { getArticleDates } from "@/data/seo";
-import { Footer } from "@/components/landing/Footer";
-import { Header } from "@/components/landing/Header";
+import { ArticleLayout } from "@/components/blog/ArticleLayout";
 import {
-    DollarSign,
     MoveRight,
-    PieChart,
-    ShieldCheck,
-    TrendingUp,
 } from "@/components/content-icons";
 import { Metadata } from "next";
 import Link from "next/link";
@@ -36,56 +29,48 @@ export const metadata: Metadata = {
     },
 };
 
+const TOC = [
+    {
+        id: "why-you-need-a-401-k-calculator",
+        label: "Why You Need a 401(k) Calculator"
+    },
+    {
+        id: "understanding-your-401-k-options",
+        label: "Understanding Your 401(k) Options"
+    },
+    {
+        id: "key-inputs-explained",
+        label: "Key Inputs Explained"
+    },
+    {
+        id: "investment-options-101",
+        label: "Investment Options 101"
+    },
+    {
+        id: "strategies-for-a-wealtheir-retirement",
+        label: "Strategies for a Wealtheir Retirement"
+    },
+    {
+        id: "common-questions",
+        label: "Common Questions"
+    },
+    {
+        id: "what-about-market-volatility",
+        label: "What About Market Volatility?"
+    },
+    {
+        id: "conclusion-start-today",
+        label: "Conclusion: Start Today"
+    }
+];
+
 export default function BlogPost() {
-    const jsonLd = {
-        "@context": "https://schema.org",
-        "@type": "BlogPosting",
-        headline:
-            "How to Maximize Your Retirement Savings with Our 401(k) Calculator",
-        description:
-            "A comprehensive guide on using a 401(k) calculator to project retirement savings, understand employer matching, and optimize contributions.",
-        author: {
-            "@type": "Organization",
-            name: "CalQuanta Systems Inc.",
-        },
-        ...getArticleDates("401k-retirement-calculator-guide"),
-        mainEntityOfPage: {
-            "@type": "WebPage",
-            "@id": "https://www.calquanta.com/blog/401k-retirement-calculator-guide",
-        },
-    };
 
     return (
-        <div className="cq-page">
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-            />
-            <Header />
-            <main className="flex-1">
-                
-                <article className="max-w-4xl mx-auto px-6 py-16 md:py-24">
-                    {/* Header */}
-                    <header className="mb-12 text-center">
-                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand/10 text-brand text-sm font-bold mb-6">
-                            <TrendingUp className="w-4 h-4" /> Retirement
-                            Planning
-                        </div>
-                        <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-slate-900 dark:text-white mb-6 leading-tight">
-                            How to Maximize Your Retirement Savings with Our{" "}
-                            <span className="text-brand">
-                                401(k) Calculator
-                            </span>
-                        </h1>
-                        <p className="text-xl text-slate-600 dark:text-slate-400 max-w-2xl mx-auto leading-relaxed">
-                            Planning for retirement can feel overwhelming, but
-                            the right tools make it simple. Discover how small
-                            adjustments today can lead to millions tomorrow.
-                        </p>
-                    </header>
+        <ArticleLayout slug="401k-retirement-calculator-guide" title="How to Maximize Your Retirement Savings with Our 401(k) Calculator" intro="Planning for retirement can feel overwhelming, but the right tools make it simple. Discover how small adjustments today can lead to millions tomorrow." toc={TOC}>
 
                     {/* Content */}
-                    <div className="prose prose-lg dark:prose-invert mx-auto">
+                    <div className="-lg">
                         <p>
                             Retirement is one of those life events that seems
                             far away until it isn&apos;t. Whether you are just
@@ -111,10 +96,10 @@ export default function BlogPost() {
                             strategies to secure your financial future.
                         </p>
 
-                        <h2 className="text-3xl font-bold mt-12 mb-6 text-slate-900 dark:text-white flex items-center gap-3">
-                            <PieChart className="text-brand" /> Why You Need a
+                        <h2 id="why-you-need-a-401-k-calculator">
+Why You Need a
                             401(k) Calculator
-                        </h2>
+</h2>
                         <p>
                             The human brain is notoriously bad at understanding
                             exponential growth. We tend to think linearly:
@@ -127,7 +112,7 @@ export default function BlogPost() {
                             A 401(k) calculator does the heavy mathematical
                             lifting for you. It accounts for:
                         </p>
-                        <ul className="list-disc pl-6 space-y-2">
+                        <ul>
                             <li>
                                 <strong>Compound Growth:</strong> Interest
                                 earning interest on top of interest.
@@ -160,10 +145,10 @@ export default function BlogPost() {
                             retirement tax structures and contribution limits.
                         </p>
 
-                        <h2 className="text-3xl font-bold mt-12 mb-6 text-slate-900 dark:text-white flex items-center gap-3">
-                            <ShieldCheck className="text-brand" /> Understanding
+                        <h2 id="understanding-your-401-k-options">
+Understanding
                             Your 401(k) Options
-                        </h2>
+</h2>
                         <p>
                             Before diving into the numbers, it&apos;s essential
                             to understand the vehicle you are driving. Most
@@ -172,7 +157,7 @@ export default function BlogPost() {
                             difference can save you thousands in taxes.
                         </p>
 
-                        <h3 className="text-2xl font-bold mt-8 mb-4 text-slate-800 dark:text-slate-200">
+                        <h3>
                             Traditional 401(k)
                         </h3>
                         <p>
@@ -181,7 +166,7 @@ export default function BlogPost() {
                             from your paycheck before income taxes are
                             calculated.
                         </p>
-                        <ul className="list-disc pl-6 space-y-2 mb-6">
+                        <ul className="mb-6">
                             <li>
                                 <strong>Benefit:</strong> You lower your taxable
                                 income today. If you earn $80,000 and contribute
@@ -199,7 +184,7 @@ export default function BlogPost() {
                             </li>
                         </ul>
 
-                        <h3 className="text-2xl font-bold mt-8 mb-4 text-slate-800 dark:text-slate-200">
+                        <h3>
                             Roth 401(k)
                         </h3>
                         <p>
@@ -207,7 +192,7 @@ export default function BlogPost() {
                             You pay income tax on the money now, but it grows
                             tax-free forever.
                         </p>
-                        <ul className="list-disc pl-6 space-y-2 mb-6">
+                        <ul className="mb-6">
                             <li>
                                 <strong>Benefit:</strong> Qualified withdrawals
                                 in retirement are 100% tax-free. You keep every
@@ -236,10 +221,10 @@ export default function BlogPost() {
                             contribution types affect your immediate net pay.
                         </p>
 
-                        <h2 className="text-3xl font-bold mt-12 mb-6 text-slate-900 dark:text-white flex items-center gap-3">
-                            <DollarSign className="text-brand" /> Key Inputs
+                        <h2 id="key-inputs-explained">
+Key Inputs
                             Explained
-                        </h2>
+</h2>
                         <p>
                             To get the most accurate result from the{" "}
                             <Link
@@ -252,7 +237,7 @@ export default function BlogPost() {
                             break them down:
                         </p>
 
-                        <h3 className="text-2xl font-bold mt-8 mb-4 text-slate-800 dark:text-slate-200">
+                        <h3>
                             Current Age & Retirement Age
                         </h3>
                         <p>
@@ -263,7 +248,7 @@ export default function BlogPost() {
                             to the extra decade of compounding.
                         </p>
 
-                        <h3 className="text-2xl font-bold mt-8 mb-4 text-slate-800 dark:text-slate-200">
+                        <h3>
                             Current Salary & Contribution %
                         </h3>
                         <p>
@@ -283,7 +268,7 @@ export default function BlogPost() {
                             wealth.
                         </p>
 
-                        <h3 className="text-2xl font-bold mt-8 mb-4 text-slate-800 dark:text-slate-200">
+                        <h3>
                             Employer Match
                         </h3>
                         <p>
@@ -298,7 +283,7 @@ export default function BlogPost() {
                             </strong>
                         </p>
 
-                        <h3 className="text-2xl font-bold mt-8 mb-4 text-slate-800 dark:text-slate-200">
+                        <h3>
                             Annual Return
                         </h3>
                         <p>
@@ -306,20 +291,20 @@ export default function BlogPost() {
                             about 10% annually before inflation. However, for
                             planning purposes, it&apos;s safer to use a
                             conservative estimate like 7% or 8%. If you are
-                            closer to to 5% or 6%.
+                            closer to retirement, a lower estimate such as 5% or 6% is more cautious.
                         </p>
 
-                        <h2 className="text-3xl font-bold mt-12 mb-6 text-slate-900 dark:text-white flex items-center gap-3">
-                            <TrendingUp className="text-brand" /> Investment
+                        <h2 id="investment-options-101">
+Investment
                             Options 101
-                        </h2>
+</h2>
                         <p>
                             Once you contribute money, you must choose where it
                             goes. Your 401(k) provider will offer a menu of
                             investment funds. Here is a simplified breakdown:
                         </p>
 
-                        <h3 className="text-2xl font-bold mt-8 mb-4 text-slate-800 dark:text-slate-200">
+                        <h3>
                             Target Date Funds (The &quot;Easy Button&quot;)
                         </h3>
                         <p>
@@ -336,7 +321,7 @@ export default function BlogPost() {
                             age.
                         </p>
 
-                        <h3 className="text-2xl font-bold mt-8 mb-4 text-slate-800 dark:text-slate-200">
+                        <h3>
                             Index Funds
                         </h3>
                         <p>
@@ -347,7 +332,7 @@ export default function BlogPost() {
                             managed funds over the long term.
                         </p>
 
-                        <h3 className="text-2xl font-bold mt-8 mb-4 text-slate-800 dark:text-slate-200">
+                        <h3>
                             Bond Funds
                         </h3>
                         <p>
@@ -360,12 +345,12 @@ export default function BlogPost() {
                             10 years of retirement.
                         </p>
 
-                        <h2 className="text-3xl font-bold mt-12 mb-6 text-slate-900 dark:text-white flex items-center gap-3">
-                            <ShieldCheck className="text-brand" /> Strategies
+                        <h2 id="strategies-for-a-wealtheir-retirement">
+Strategies
                             for a Wealtheir Retirement
-                        </h2>
+</h2>
 
-                        <h3 className="text-2xl font-bold mt-8 mb-4 text-brand">
+                        <h3 className="text-brand">
                             1. The &quot;1% Raise&quot; Trick
                         </h3>
                         <p>
@@ -377,7 +362,7 @@ export default function BlogPost() {
                             time.
                         </p>
 
-                        <h3 className="text-2xl font-bold mt-8 mb-4 text-brand">
+                        <h3 className="text-brand">
                             2. Max Out When Possible
                         </h3>
                         <p>
@@ -390,7 +375,7 @@ export default function BlogPost() {
                             bracket.
                         </p>
 
-                        <h3 className="text-2xl font-bold mt-8 mb-4 text-brand">
+                        <h3 className="text-brand">
                             3. Don&apos;t Forget &quot;Catch-Up&quot;
                             Contributions
                         </h3>
@@ -413,12 +398,12 @@ export default function BlogPost() {
                             lowers your required monthly income.
                         </p>
 
-                        <h2 className="text-3xl font-bold mt-12 mb-6 text-slate-900 dark:text-white flex items-center gap-3">
-                            <ShieldCheck className="text-brand" /> Common
+                        <h2 id="common-questions">
+Common
                             Questions
-                        </h2>
+</h2>
 
-                        <h3 className="text-2xl font-bold mt-8 mb-4 text-slate-800 dark:text-slate-200">
+                        <h3>
                             What is vesting?
                         </h3>
                         <p>
@@ -431,7 +416,7 @@ export default function BlogPost() {
                             match.
                         </p>
 
-                        <h3 className="text-2xl font-bold mt-8 mb-4 text-slate-800 dark:text-slate-200">
+                        <h3>
                             What about fees?
                         </h3>
                         <p>
@@ -443,7 +428,7 @@ export default function BlogPost() {
                             20% or more of your total returns.
                         </p>
 
-                        <h3 className="text-2xl font-bold mt-8 mb-4 text-slate-800 dark:text-slate-200">
+                        <h3>
                             When can I withdraw the money?
                         </h3>
                         <p>
@@ -452,9 +437,9 @@ export default function BlogPost() {
                             to income tax plus a 10% penalty.
                         </p>
 
-                        <h2 className="text-3xl font-bold mt-12 mb-6 text-slate-900 dark:text-white">
-                            What About Market Volatility?
-                        </h2>
+                        <h2 id="what-about-market-volatility">
+What About Market Volatility?
+</h2>
                         <p>
                             It&apos;s natural to worry about market crashes.
                             However, retirement investing is a marathon, not a
@@ -467,9 +452,9 @@ export default function BlogPost() {
                             losses.
                         </p>
 
-                        <h2 className="text-3xl font-bold mt-12 mb-6 text-slate-900 dark:text-white">
-                            Conclusion: Start Today
-                        </h2>
+                        <h2 id="conclusion-start-today">
+Conclusion: Start Today
+</h2>
                         <p>
                             The best time to plant a tree was 20 years ago. The
                             second best time is today. The same applies to
@@ -485,29 +470,24 @@ export default function BlogPost() {
                             now.
                         </p>
 
-                        <div className="mt-12 not-prose bg-brand/5 dark:bg-brand/10 p-8 rounded-2xl border border-brand/20 text-center">
-                            <h3 className="text-2xl font-black text-slate-900 dark:text-white mb-4">
+                        <div className="cq-callout-accent mt-12 not- text-center">
+                            <h3>
                                 Ready to see your future numbers?
                             </h3>
-                            <p className="text-slate-600 dark:text-slate-400 mb-8 max-w-lg mx-auto">
+                            <p className="mb-8 max-w-lg mx-auto">
                                 It takes less than 60 seconds to get a
                                 customized projection of your retirement
                                 savings. No sign-up required.
                             </p>
                             <Link
                                 href="/tools/401k-retirement-calculator"
-                                className="inline-flex items-center gap-2 bg-brand text-white px-8 py-4 rounded-xl font-bold text-lg hover:bg-brand/90 transition-all shadow-lg hover:shadow-brand/25 hover:-translate-y-1"
+                                className="inline-flex items-center gap-2 bg-brand text-white px-8 py-4 rounded-cq-md font-bold text-lg hover:bg-brand/90 transition-all shadow-lg hover:shadow-brand/25 hover:-translate-y-1"
                             >
                                 Launch 401(k) Calculator{" "}
                                 <MoveRight className="w-5 h-5" />
                             </Link>
                         </div>
                     </div>
-                <ArticleDetails slug="401k-retirement-calculator-guide" />
-                    </article>
-                
-            </main>
-            <Footer />
-        </div>
+        </ArticleLayout>
     );
 }

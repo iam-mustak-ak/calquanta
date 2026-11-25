@@ -11,7 +11,7 @@ import { SearchDialog } from "./SearchDialog";
 const noopSubscribe = () => () => {};
 const clientShortcut = () => (/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent) ? "⌘K" : "Ctrl K");
 
-const focusRing ="outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cq-blue";
+const focusRing ="outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-cq-blue";
 
 function SearchIcon({ className }: { className?: string }) {
     return (

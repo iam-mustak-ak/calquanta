@@ -1,13 +1,8 @@
-import { ArticleDetails } from "@/components/tools/ArticleDetails";
-import { getArticleDates } from "@/data/seo";
-import { Footer } from "@/components/landing/Footer";
-import { Header } from "@/components/landing/Header";
+import { ArticleLayout } from "@/components/blog/ArticleLayout";
 import {
     AlertCircle,
     ArrowRight,
-    Briefcase,
     Calendar,
-    TrendingUp,
 } from "@/components/content-icons";
 import { Metadata } from "next";
 import Link from "next/link";
@@ -35,54 +30,32 @@ export const metadata: Metadata = {
     },
 };
 
+const TOC = [
+    {
+        id: "why-this-increase-matters",
+        label: "Why This Increase Matters"
+    },
+    {
+        id: "total-contribution-limit-employee-employer",
+        label: "Total Contribution Limit (Employee + Employer)"
+    },
+    {
+        id: "strategies-to-hit-the-max",
+        label: "Strategies to Hit the Max"
+    },
+    {
+        id: "what-if-i-can-t-max-it-out",
+        label: "What If I Can't Max It Out?"
+    }
+];
+
 export default function BlogPost() {
-    const jsonLd = {
-        "@context": "https://schema.org",
-        "@type": "BlogPosting",
-        headline: "2026 401(k) Contribution Limits: How Much Can You Save?",
-        description:
-            "A detailed breakdown of the 2026 IRS contribution limits for 401(k) plans, including catch-up contributions and total plan maximums.",
-        author: {
-            "@type": "Organization",
-            name: "CalQuanta Systems Inc.",
-        },
-        ...getArticleDates("2026-401k-contribution-limits"),
-        mainEntityOfPage: {
-            "@type": "WebPage",
-            "@id": "https://www.calquanta.com/blog/2026-401k-contribution-limits",
-        },
-    };
 
     return (
-        <div className="cq-page">
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-            />
-            <Header />
-            <main className="flex-1">
-                
-                <article className="max-w-4xl mx-auto px-6 py-16 md:py-24">
-                    {/* Header */}
-                    <header className="mb-12 text-center">
-                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand/10 text-brand text-sm font-bold mb-6">
-                            <TrendingUp className="w-4 h-4" /> Retirement News
-                        </div>
-                        <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-slate-900 dark:text-white mb-6 leading-tight">
-                            2026 401(k) Contribution Limits:{" "}
-                            <span className="text-brand">
-                                How Much Can You Save?
-                            </span>
-                        </h1>
-                        <p className="text-xl text-slate-600 dark:text-slate-400 max-w-2xl mx-auto leading-relaxed">
-                            Good news for savers: The IRS has increased the
-                            amount you can stash away in your 401(k) this year.
-                            Here is everything you need to know.
-                        </p>
-                    </header>
+        <ArticleLayout slug="2026-401k-contribution-limits" title="2026 401(k) Contribution Limits: How Much Can You Save?" intro="Good news for savers: The IRS has increased the amount you can stash away in your 401(k) this year. Here is everything you need to know." toc={TOC}>
 
                     {/* Content */}
-                    <div className="prose prose-lg dark:prose-invert mx-auto">
+                    <div className="-lg">
                         <p>
                             Inflation has been a headache for everyone, but
                             there is a silver lining for retirement savers: the
@@ -92,38 +65,38 @@ export default function BlogPost() {
                             taxes today while building wealth for tomorrow.
                         </p>
 
-                        <div className="not-prose grid gap-6 md:grid-cols-2 my-12">
-                            <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                        <div className="not- grid gap-6 md:grid-cols-2 my-12">
+                            <div className="cq-callout">
                                 <div className="flex items-center gap-3 mb-4">
-                                    <div className="w-10 h-10 rounded-full bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center text-blue-600 dark:text-blue-400">
+                                    <div className="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-700">
                                         <Calendar className="w-5 h-5" />
                                     </div>
-                                    <h3 className="text-lg font-bold">
+                                    <p className="cq-subheading">
                                         Standard Limit
-                                    </h3>
+                                    </p>
                                 </div>
-                                <div className="text-4xl font-black text-slate-900 dark:text-white mb-2">
+                                <div className="text-4xl font-black text-cq-text mb-2">
                                     $24,500
                                 </div>
-                                <p className="text-slate-500 text-sm">
+                                <p>
                                     Up from $23,500 in 2025. This applies to
                                     employees under age 50.
                                 </p>
                             </div>
 
-                            <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                            <div className="cq-callout">
                                 <div className="flex items-center gap-3 mb-4">
-                                    <div className="w-10 h-10 rounded-full bg-purple-100 dark:bg-purple-900/30 flex items-center justify-center text-purple-600 dark:text-purple-400">
+                                    <div className="w-10 h-10 rounded-full bg-purple-100 flex items-center justify-center text-purple-700">
                                         <ArrowRight className="w-5 h-5" />
                                     </div>
-                                    <h3 className="text-lg font-bold">
+                                    <p className="cq-subheading">
                                         Catch-Up Limit (50+)
-                                    </h3>
+                                    </p>
                                 </div>
-                                <div className="text-4xl font-black text-slate-900 dark:text-white mb-2">
+                                <div className="text-4xl font-black text-cq-text mb-2">
                                     $32,500
                                 </div>
-                                <p className="text-slate-500 text-sm">
+                                <p>
                                     Includes the standard $24,500 + an $8,000
                                     catch-up contribution.
                                 </p>
@@ -136,9 +109,9 @@ export default function BlogPost() {
                             Check your plan eligibility. The annual-additions limit below excludes catch-up contributions.
                         </p>
 
-                        <h2 className="text-3xl font-bold mt-12 mb-6 text-slate-900 dark:text-white">
-                            Why This Increase Matters
-                        </h2>
+                        <h2 id="why-this-increase-matters">
+Why This Increase Matters
+</h2>
                         <p>
                             An extra $500 might not sound life-changing, but
                             thanks to{" "}
@@ -158,16 +131,16 @@ export default function BlogPost() {
                             immediately.
                         </p>
 
-                        <h2 className="text-3xl font-bold mt-12 mb-6 text-slate-900 dark:text-white">
-                            Total Contribution Limit (Employee + Employer)
-                        </h2>
+                        <h2 id="total-contribution-limit-employee-employer">
+Total Contribution Limit (Employee + Employer)
+</h2>
                         <p>
                             The limits mentioned above only apply to{" "}
                             <em>your</em> contributions (elective deferrals).
                             There is a separate, higher limit for total
                             contributions, which includes:
                         </p>
-                        <ul className="list-disc pl-6 space-y-2">
+                        <ul>
                             <li>Your elective deferrals (pre-tax or Roth)</li>
                             <li>Employer matching contributions</li>
                             <li>Employer profit-sharing contributions</li>
@@ -187,12 +160,12 @@ export default function BlogPost() {
                             profit-sharing agreements.
                         </p>
 
-                        <h2 className="text-3xl font-bold mt-12 mb-6 text-slate-900 dark:text-white flex items-center gap-3">
-                            <Briefcase className="text-brand" /> Strategies to
+                        <h2 id="strategies-to-hit-the-max">
+Strategies to
                             Hit the Max
-                        </h2>
+</h2>
 
-                        <h3 className="text-2xl font-bold mt-8 mb-4 text-slate-800 dark:text-slate-200">
+                        <h3>
                             1. Adjust Your Payroll Deductions Now
                         </h3>
                         <p>
@@ -215,7 +188,7 @@ export default function BlogPost() {
                             $942.31.
                         </p>
 
-                        <h3 className="text-2xl font-bold mt-8 mb-4 text-slate-800 dark:text-slate-200">
+                        <h3>
                             2. Utilize Your Bonus
                         </h3>
                         <p>
@@ -226,7 +199,7 @@ export default function BlogPost() {
                             regular monthly budget.
                         </p>
 
-                        <h3 className="text-2xl font-bold mt-8 mb-4 text-slate-800 dark:text-slate-200">
+                        <h3>
                             3. Check for &quot;True-Up&quot; Matching
                         </h3>
                         <p>
@@ -243,14 +216,14 @@ export default function BlogPost() {
                             limit exactly on your final paycheck of the year.
                         </p>
 
-                        <div className="bg-amber-50 dark:bg-amber-900/20 border-l-4 border-amber-500 p-6 my-8 rounded-r-lg">
+                        <div className="bg-amber-50 border-l-4 border-amber-500 p-6 my-8 rounded-r-lg">
                             <div className="flex items-start gap-3">
-                                <AlertCircle className="w-6 h-6 text-amber-600 dark:text-amber-400 shrink-0 mt-1" />
+                                <AlertCircle className="w-6 h-6 text-amber-700 shrink-0 mt-1" />
                                 <div>
-                                    <h4 className="font-bold text-amber-900 dark:text-amber-100 mb-2">
+                                    <h4 className="text-amber-900">
                                         High Earner Limit
                                     </h4>
-                                    <p className="text-amber-800 dark:text-amber-200 text-sm">
+                                    <p className="text-amber-800">
                                         The IRS also limits the amount of
                                         compensation that can be taken into
                                         account when determining employer and
@@ -261,9 +234,9 @@ export default function BlogPost() {
                             </div>
                         </div>
 
-                        <h2 className="text-3xl font-bold mt-12 mb-6 text-slate-900 dark:text-white">
-                            What If I Can&apos;t Max It Out?
-                        </h2>
+                        <h2 id="what-if-i-can-t-max-it-out">
+What If I Can&apos;t Max It Out?
+</h2>
                         <p>
                             That is perfectly okay. Start where you are. The
                             most important goal is to{" "}
@@ -273,7 +246,7 @@ export default function BlogPost() {
                             . That is free money.
                         </p>
                         <p>Once you have secured the match, consider:</p>
-                        <ol className="list-decimal pl-6 space-y-2">
+                        <ol>
                             <li>
                                 Paying off high-interest debt (check our{" "}
                                 <Link
@@ -300,28 +273,23 @@ export default function BlogPost() {
                             </li>
                         </ol>
 
-                        <div className="mt-12 not-prose bg-brand/5 dark:bg-brand/10 p-8 rounded-2xl border border-brand/20 text-center">
-                            <h3 className="text-2xl font-black text-slate-900 dark:text-white mb-4">
+                        <div className="cq-callout-accent mt-12 not- text-center">
+                            <h3>
                                 Plan Your 2026 Contributions
                             </h3>
-                            <p className="text-slate-600 dark:text-slate-400 mb-8 max-w-lg mx-auto">
+                            <p className="mb-8 max-w-lg mx-auto">
                                 See how your current contribution rate stacks up
                                 against your retirement goals.
                             </p>
                             <Link
                                 href="/tools/401k-retirement-calculator"
-                                className="inline-flex items-center gap-2 bg-brand text-white px-8 py-4 rounded-xl font-bold text-lg hover:bg-brand/90 transition-all shadow-lg hover:shadow-brand/25 hover:-translate-y-1"
+                                className="inline-flex items-center gap-2 bg-brand text-white px-8 py-4 rounded-cq-md font-bold text-lg hover:bg-brand/90 transition-all shadow-lg hover:shadow-brand/25 hover:-translate-y-1"
                             >
                                 Open 401(k) Calculator{" "}
                                 <ArrowRight className="w-5 h-5" />
                             </Link>
                         </div>
                     </div>
-                <ArticleDetails slug="2026-401k-contribution-limits" />
-                    </article>
-                
-            </main>
-            <Footer />
-        </div>
+        </ArticleLayout>
     );
 }

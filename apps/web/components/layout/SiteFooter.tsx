@@ -64,7 +64,10 @@ export function SiteFooter() {
                             { label: "Blog and guides", href: "/blog" },
                             { label: "About CalQuanta", href: "/about" },
                             { label: "How we calculate", href: "/about#methodology" },
+                            { label: "Editorial policy", href: "/editorial-policy" },
+                            { label: "Content review policy", href: "/content-review-policy" },
                             { label: "Bookmarks", href: "/bookmarks" },
+                            { label: "Contact", href: "/contact" },
                         ]}
                     />
 
@@ -73,6 +76,7 @@ export function SiteFooter() {
                         links={[
                             { label: "Privacy Policy", href: "/privacy-policy" },
                             { label: "Terms of Service", href: "/terms-of-service" },
+                            { label: "Disclaimer", href: "/disclaimer" },
                         ]}
                     />
                 </div>

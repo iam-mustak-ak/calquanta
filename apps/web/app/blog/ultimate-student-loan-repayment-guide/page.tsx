@@ -1,20 +1,13 @@
-import { ArticleDetails } from "@/components/tools/ArticleDetails";
-import { getArticleDates } from "@/data/seo";
-import { Footer } from "@/components/landing/Footer";
-import { Header } from "@/components/landing/Header";
+import { ArticleLayout } from "@/components/blog/ArticleLayout";
 import {
     ArrowRight,
     ArrowUpRight,
-    BadgePercent,
     Calculator,
     ChevronRight,
     GraduationCap,
     History,
-    Library,
     LineChart,
     Scale,
-    Target,
-    Zap,
 } from "@/components/content-icons";
 import { Metadata } from "next";
 import Link from "next/link";
@@ -45,57 +38,42 @@ export const metadata: Metadata = {
     },
 };
 
+const TOC = [
+    {
+        id: "the-physics-of-student-interest",
+        label: "1. The Physics of Student Interest"
+    },
+    {
+        id: "battle-royale-avalanche-vs-snowball",
+        label: "2. Battle Royale: Avalanche vs. Snowball"
+    },
+    {
+        id: "federal-guardrails-vs-private-realities",
+        label: "3. Federal Guardrails vs. Private Realities"
+    },
+    {
+        id: "the-power-of-one-extra-payment",
+        label: "4. The Power of One Extra Payment"
+    },
+    {
+        id: "own-your-education",
+        label: "Own Your Education"
+    },
+    {
+        id: "conclusion-move-the-needle",
+        label: "Conclusion: Move the Needle"
+    }
+];
+
 export default function StudentLoanBlog() {
-    const jsonLd = {
-        "@context": "https://schema.org",
-        "@type": "BlogPosting",
-        headline:
-            "The Ultimate Guide to Student Loans: Mastering Repayment and Interest",
-        description:
-            "A comprehensive analysis of student loan financing, exploring interest accrual, repayment strategies, and the structural differences between federal and private debt.",
-        author: {
-            "@type": "Organization",
-            name: "CalQuanta Financial Education Lab",
-        },
-        ...getArticleDates("ultimate-student-loan-repayment-guide"),
-        mainEntityOfPage: {
-            "@type": "WebPage",
-            "@id": "https://www.calquanta.com/blog/ultimate-student-loan-repayment-guide",
-        },
-    };
 
     return (
-        <div className="bg-bg-light dark:bg-bg-dark text-slate-900 dark:text-slate-100 font-sans min-h-screen flex flex-col text-left">
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-            />
-            <Header />
-            <main className="flex-1">
-                
-                <article className="max-w-4xl mx-auto px-6 py-16 md:py-24">
-                    {/* Hero Section */}
-                    <header className="mb-12">
-                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 text-sm font-bold mb-6 uppercase tracking-wider">
-                            <GraduationCap className="w-4 h-4" /> Academic
-                            Finance
-                        </div>
-                        <h1 className="cq-article-title">
-                            The Math of{" "}
-                            <span className="text-indigo-500">Graduation</span>
-                        </h1>
-                        <p className="text-xl text-slate-600 dark:text-slate-400 max-w-3xl leading-relaxed font-medium">
-                            Education is the most powerful tool you can use to
-                            change the world—but the debt used to acquire it can
-                            be a heavy shackle. Master the mathematics of
-                            repayment to unlock your full potential.
-                        </p>
-                    </header>
+        <ArticleLayout slug="ultimate-student-loan-repayment-guide" title="The Math of Graduation" intro="Education is the most powerful tool you can use to change the world—but the debt used to acquire it can be a heavy shackle. Master the mathematics of repayment to unlock your full potential." toc={TOC}>
 
                     {/* Blog Content */}
-                    <div className="prose prose-lg dark:prose-invert mx-auto max-w-none">
+                    <div className="-lg">
                         <section className="space-y-6">
-                            <p className="lead border-l-4 border-indigo-500 pl-6 italic font-medium text-slate-600 dark:text-slate-400">
+                            <p className="lead border-l-4 border-indigo-500 italic">
                                 &quot;Your student loan balance is a snapshot in
                                 time. Your repayment strategy is a trajectory
                                 into the future. Change the math, change your
@@ -130,24 +108,23 @@ export default function StudentLoanBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <BadgePercent className="text-indigo-500 w-8 h-8" />{" "}
-                                1. The Physics of Student Interest
-                            </h2>
+                            <h2 id="the-physics-of-student-interest">
+1. The Physics of Student Interest
+</h2>
                             <p>
                                 Unlike mortgages which are typically amortized
-                                monthly, most student loans accrue interest
-                                **daily**. This subtle difference has massive
+                                monthly, most student loans accrue interest{" "}
+                                <strong>daily</strong>. This subtle difference has massive
                                 implications for your payoff strategy.
                             </p>
 
                             <div className="grid md:grid-cols-2 gap-6 my-10">
-                                <div className="p-8 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-4xl group hover:border-indigo-500/30 transition-all">
-                                    <h3 className="text-xl font-black mb-2 flex items-center gap-2">
-                                        <History className="text-indigo-500" />{" "}
+                                <div className="cq-callout">
+                                    <h3 className="flex items-center gap-2">
+                                        <History className="text-indigo-700" />{" "}
                                         Daily Accrual
                                     </h3>
-                                    <p className="text-sm opacity-70">
+                                    <p className="opacity-70">
                                         Your interest is calculated every single
                                         day based on your current principal.
                                         This means even small extra payments
@@ -155,12 +132,12 @@ export default function StudentLoanBlog() {
                                         tomorrow.
                                     </p>
                                 </div>
-                                <div className="p-8 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-4xl group hover:border-indigo-500/30 transition-all">
-                                    <h3 className="text-xl font-black mb-2 flex items-center gap-2">
-                                        <Scale className="text-amber-500" />{" "}
+                                <div className="cq-callout">
+                                    <h3 className="flex items-center gap-2">
+                                        <Scale className="text-amber-700" />{" "}
                                         Payment Priority
                                     </h3>
-                                    <p className="text-sm opacity-70">
+                                    <p className="opacity-70">
                                         Payments are applied in a specific
                                         order: 1) Late Fees, 2) Accrued
                                         Interest, 3) Principal. Your goal is to
@@ -171,47 +148,46 @@ export default function StudentLoanBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <Target className="text-indigo-500 w-8 h-8" />{" "}
-                                2. Battle Royale: Avalanche vs. Snowball
-                            </h2>
+                            <h2 id="battle-royale-avalanche-vs-snowball">
+2. Battle Royale: Avalanche vs. Snowball
+</h2>
                             <p>
                                 There are two primary schools of thought when it
                                 comes to tackling multiple loans. The choice
-                                between them is a choice between **Math** and
-                                **Psychology**.
+                                between them is a choice between <strong>Math</strong> and{" "}
+                                <strong>Psychology</strong>.
                             </p>
                             <div className="grid md:grid-cols-2 gap-8 my-10 font-sans">
                                 <div className="cq-panel">
-                                    <h4 className="font-bold mb-4 flex items-center gap-2">
-                                        <ArrowUpRight className="text-emerald-500" />{" "}
+                                    <h3 className="flex items-center gap-2">
+                                        <ArrowUpRight className="text-emerald-700" />{" "}
                                         The Avalanche (Efficiency)
-                                    </h4>
-                                    <p className="text-sm opacity-70 mb-4">
+                                    </h3>
+                                    <p className="opacity-70 mb-4">
                                         Pay minimums on everything, then throw
-                                        every extra cent at the loan with the
-                                        **highest interest rate**. This
+                                        every extra cent at the loan with the{" "}
+                                        <strong>highest interest rate</strong>. This
                                         mathematically minimizes the total
                                         interest you pay to the bank.
                                     </p>
-                                    <div className="text-xs font-bold text-emerald-500 uppercase tracking-widest">
+                                    <div className="text-xs font-bold text-emerald-700 uppercase tracking-widest">
                                         Best for: The Logical Planner
                                     </div>
                                 </div>
                                 <div className="cq-panel">
-                                    <h4 className="font-bold mb-4 flex items-center gap-2">
-                                        <ArrowRight className="text-blue-500" />{" "}
+                                    <h4 className="flex items-center gap-2">
+                                        <ArrowRight className="text-blue-700" />{" "}
                                         The Snowball (Momentum)
                                     </h4>
-                                    <p className="text-sm opacity-70 mb-4">
+                                    <p className="opacity-70 mb-4">
                                         Pay minimums on everything, then attack
-                                        the loan with the **smallest balance**
+                                        the loan with the <strong>smallest balance</strong>{" "}
                                         first. The feeling of
                                         &quot;deleting&quot; a loan early
                                         provides the dopamine boost to stay the
                                         course.
                                     </p>
-                                    <div className="text-xs font-bold text-blue-500 uppercase tracking-widest">
+                                    <div className="text-xs font-bold text-blue-700 uppercase tracking-widest">
                                         Best for: Staying Motivated
                                     </div>
                                 </div>
@@ -233,40 +209,39 @@ export default function StudentLoanBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <Library className="text-indigo-500 w-8 h-8" />{" "}
-                                3. Federal Guardrails vs. Private Realities
-                            </h2>
+                            <h2 id="federal-guardrails-vs-private-realities">
+3. Federal Guardrails vs. Private Realities
+</h2>
                             <p>
                                 Not all debt is created equal. The source of
                                 your loan determines the tools available in your
                                 survival kit.
                             </p>
-                            <div className="bg-slate-900 text-white p-10 rounded-4xl my-10 border border-indigo-500/30">
+                            <div className="cq-callout-accent my-10">
                                 <div className="space-y-8">
                                     <div>
-                                        <h4 className="text-indigo-400 font-bold mb-2 flex items-center gap-2 uppercase tracking-widest text-xs">
+                                        <h3 className="text-indigo-700 flex items-center gap-2 uppercase">
                                             Federal Protections
-                                        </h4>
-                                        <p className="text-sm opacity-80 leading-relaxed">
-                                            Federal loans offer **Income-Driven
-                                            Repayment (IDR)**, which caps your
+                                        </h3>
+                                        <p className="opacity-80">
+                                            Federal loans offer <strong>Income-Driven
+                                            Repayment (IDR)</strong>, which caps your
                                             payment at a percentage of your
                                             discretionary income. They also
-                                            offer **Public Service Loan
-                                            Forgiveness (PSLF)**—the holy grail
+                                            offer <strong>Public Service Loan
+                                            Forgiveness (PSLF)</strong>—the holy grail
                                             of debt relief for government and
                                             non-profit employees.
                                         </p>
                                     </div>
-                                    <div className="h-px bg-white/10"></div>
+                                    <div className="h-px bg-cq-bg"></div>
                                     <div>
-                                        <h4 className="text-rose-400 font-bold mb-2 flex items-center gap-2 uppercase tracking-widest text-xs">
+                                        <h4 className="text-rose-700 flex items-center gap-2 uppercase">
                                             Private Flexibility
                                         </h4>
-                                        <p className="text-sm opacity-80 leading-relaxed">
+                                        <p className="opacity-80">
                                             Private loans lack federal safety
-                                            nets but allow for **Refinancing**.
+                                            nets but allow for <strong>Refinancing</strong>.
                                             If your credit has improved since
                                             you were 18, you may be able to cut
                                             your interest rate in half by moving
@@ -280,18 +255,18 @@ export default function StudentLoanBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <Zap className="text-indigo-500 w-8 h-8" /> 4.
+                            <h2 id="the-power-of-one-extra-payment">
+4.
                                 The Power of One Extra Payment
-                            </h2>
+</h2>
                             <p>
                                 The most underrated strategy in student loan
-                                management is the **Bi-Weekly Payment**.
+                                management is the <strong>Bi-Weekly Payment</strong>.
                             </p>
                             <p>
                                 By paying half your monthly bill every two
                                 weeks, you end up making 26 half-payments—the
-                                equivalent of **13 full payments per year**.
+                                equivalent of <strong>13 full payments per year</strong>.
                                 This simple synchronization with your bi-weekly
                                 paycheck results in a &quot;hidden&quot; extra
                                 payment annually, which can slash over a year
@@ -299,11 +274,11 @@ export default function StudentLoanBlog() {
                                 missing the money.
                             </p>
                             <div className="p-8 bg-indigo-500/5 border-l-4 border-indigo-500 rounded-r-4xl">
-                                <h4 className="font-bold flex items-center gap-2 mb-2">
-                                    <Calculator className="text-indigo-500 w-5 h-5" />{" "}
+                                <h3 className="flex items-center gap-2">
+                                    <Calculator className="text-indigo-700 w-5 h-5" />{" "}
                                     Calculate the Delta
-                                </h4>
-                                <p className="text-sm leading-relaxed">
+                                </h3>
+                                <p>
                                     Use our calculator to see the difference
                                     between your &quot;Required Payment&quot;
                                     and your &quot;Target Payment.&quot; Adding
@@ -314,14 +289,13 @@ export default function StudentLoanBlog() {
                             </div>
                         </section>
 
-                        <section className="mt-16 bg-slate-900 text-white rounded-4xl p-10 relative overflow-hidden group border border-indigo-500/20 shadow-2xl shadow-indigo-500/10">
-                            <div className="absolute inset-0 bg-linear-to-br from-indigo-500/10 to-transparent pointer-events-none"></div>
+                        <section className="cq-callout-accent mt-16">
                             <div className="relative z-10 flex flex-col md:flex-row items-center gap-10">
                                 <div className="flex-1 text-left">
-                                    <h2 className="text-3xl font-black mb-6">
-                                        Own Your Education
-                                    </h2>
-                                    <p className="text-lg opacity-80 mb-8 leading-relaxed">
+                                    <h2 id="own-your-education">
+Own Your Education
+</h2>
+                                    <p className="opacity-80 mb-8">
                                         Don&apos;t let the servicer dictate your
                                         timeline. Use the CalQuanta Debt Lab to
                                         run scenarios and build your path to a
@@ -330,14 +304,14 @@ export default function StudentLoanBlog() {
                                     <div className="flex flex-col sm:flex-row gap-4">
                                         <Link
                                             href="/tools/student-loan-calculator"
-                                            className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-indigo-500 hover:bg-white hover:text-indigo-500 text-white font-black rounded-2xl transition-all active:scale-95 shadow-xl shadow-indigo-500/20 text-sm md:text-base"
+                                            className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-indigo-500 hover:bg-white hover:text-indigo-700 text-cq-text font-black rounded-cq-lg transition-all active:scale-95 text-sm md:text-base"
                                         >
                                             Optimize My Plan{" "}
                                             <ChevronRight className="w-5 h-5" />
                                         </Link>
                                         <Link
                                             href="/tools/salary-calculator"
-                                            className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white/10 hover:bg-white/20 text-white font-black rounded-2xl transition-all active:scale-95 border border-white/10 text-sm md:text-base"
+                                            className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-cq-bg hover:bg-white/20 text-cq-text font-black rounded-cq-lg transition-all active:scale-95 border border-cq-blue/15 text-sm md:text-base"
                                         >
                                             Check Take-Home{" "}
                                             <LineChart className="w-5 h-5" />
@@ -345,17 +319,17 @@ export default function StudentLoanBlog() {
                                     </div>
                                 </div>
                                 <div className="shrink-0 hidden lg:block">
-                                    <div className="w-48 h-48 rounded-full border-4 border-indigo-500/20 flex items-center justify-center p-6 bg-slate-800/50 backdrop-blur-sm shadow-inner group-hover:scale-110 transition-transform duration-700">
-                                        <GraduationCap className="w-20 h-20 text-indigo-500" />
+                                    <div className="w-48 h-48 rounded-full border-4 border-indigo-500/20 flex items-center justify-center p-6 bg-cq-bg group-hover:scale-110 transition-transform duration-700">
+                                        <GraduationCap className="w-20 h-20 text-indigo-700" />
                                     </div>
                                 </div>
                             </div>
                         </section>
 
                         <section className="mt-16 space-y-8 pb-10 text-left">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white">
-                                Conclusion: Move the Needle
-                            </h2>
+                            <h2 id="conclusion-move-the-needle">
+Conclusion: Move the Needle
+</h2>
                             <p>
                                 A student loan is a mathematical problem with a
                                 mathematical solution. By mastering the
@@ -389,27 +363,7 @@ export default function StudentLoanBlog() {
                     </div>
 
                     {/* Footer / Author */}
-                    <footer className="mt-20 pt-10 border-t border-slate-200 dark:border-slate-800 text-left">
-                        <div className="flex items-center gap-6">
-                            <div className="w-20 h-20 rounded-3xl bg-linear-to-br from-indigo-500 to-indigo-700 flex items-center justify-center text-white shadow-lg shadow-indigo-500/20 tracking-tighter font-black text-3xl shrink-0">
-                                CQ
-                            </div>
-                            <div>
-                                <h4 className="font-black text-slate-900 dark:text-white text-lg">
-                                    Written by CalQuanta Financial Education Lab
-                                </h4>
-                                <p className="text-slate-500 max-w-sm">
-                                    Analyzing the architecture of debt, interest
-                                    physics, and student loan policy.
-                                </p>
-                            </div>
-                        </div>
-                    </footer>
-                <ArticleDetails slug="ultimate-student-loan-repayment-guide" />
-                    </article>
-                
-            </main>
-            <Footer />
-        </div>
+                    
+        </ArticleLayout>
     );
 }

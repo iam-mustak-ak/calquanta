@@ -20,14 +20,14 @@
 
 /* Global chrome: repeated class groups live once here instead of in every page's HTML and RSC payload. */
 @layer components {
-  .cq-focus { @apply outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cq-blue; }
+  .cq-focus { @apply outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-cq-blue; }
   .cq-nav-item {
     @apply relative inline-flex h-10 items-center rounded-cq-md px-3 text-cq-small font-semibold text-cq-text-muted transition-colors duration-(--cq-duration-fast) ease-cq hover:bg-cq-bg-subtle hover:text-cq-text;
     @apply after:absolute after:inset-x-3 after:-bottom-[12px] after:h-0.5 after:rounded-full after:content-[''];
   }
   .cq-nav-item[data-active] { @apply text-cq-navy after:bg-cq-blue hover:bg-transparent hover:text-cq-navy; }
-  .cq-panel-link { @apply flex flex-col gap-0.5 rounded-cq-md px-3 py-2.5 outline-none hover:bg-cq-bg-subtle focus-visible:outline-2 focus-visible:outline-cq-blue; }
-  .cq-logo { @apply inline-flex shrink-0 items-center gap-2.5 rounded-cq-md font-cq-sans text-[1.1875rem] font-bold tracking-[-0.02em] text-cq-navy outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cq-blue; }
+  .cq-panel-link { @apply flex flex-col gap-0.5 rounded-cq-md px-3 py-2.5 outline-none hover:bg-cq-bg-subtle focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-cq-blue; }
+  .cq-logo { @apply inline-flex shrink-0 items-center gap-2.5 rounded-cq-md font-cq-sans text-[1.1875rem] font-bold tracking-[-0.02em] text-cq-navy outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-4 focus-visible:outline-cq-blue; }
   .cq-panel-row { @apply flex items-baseline justify-between gap-3; }
   .cq-panel-title { @apply text-cq-small font-semibold text-cq-text; }
   .cq-panel-meta { @apply text-cq-caption text-cq-text-muted; }
@@ -36,14 +36,14 @@
   .cq-kbd { @apply rounded-cq-sm border border-cq-border bg-cq-bg px-1.5 py-0.5 font-cq-sans text-[0.6875rem] font-semibold text-cq-text-muted; }
   .cq-icon-btn { @apply inline-flex size-11 items-center justify-center rounded-cq-md text-cq-text hover:bg-cq-bg-subtle; }
   .cq-menu-btn { @apply inline-flex h-11 items-center gap-2 rounded-cq-md border border-cq-border-strong px-3 text-cq-small font-semibold text-cq-text hover:bg-cq-bg-subtle; }
-  .cq-skip-link { @apply sr-only z-[60] rounded-cq-md bg-cq-navy px-4 py-3 font-cq-sans text-cq-small font-semibold text-cq-on-accent focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:outline-2 focus:outline-offset-2 focus:outline-cq-blue; }
-  .cq-search-result { @apply flex flex-col gap-1 rounded-cq-md px-3 py-3 outline-none hover:bg-cq-bg-subtle focus-visible:bg-cq-blue-subtle focus-visible:outline-2 focus-visible:outline-cq-blue; }
+  .cq-skip-link { @apply sr-only z-[60] rounded-cq-md bg-cq-navy px-4 py-3 font-cq-sans text-cq-small font-semibold text-cq-on-accent focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:outline-2 focus:outline-solid focus:outline-offset-2 focus:outline-cq-blue; }
+  .cq-search-result { @apply flex flex-col gap-1 rounded-cq-md px-3 py-3 outline-none hover:bg-cq-bg-subtle focus-visible:bg-cq-blue-subtle focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-cq-blue; }
   /* Discovery cards: the title link is stretched over the card; focus shows on the whole card. */
-  .cq-calc-card { @apply relative flex h-full flex-col rounded-cq-lg border border-cq-border bg-cq-bg p-5 shadow-cq-xs transition-[border-color,box-shadow] duration-(--cq-duration-base) ease-cq hover:border-cq-blue hover:shadow-cq-md has-[.cq-stretched-link:focus-visible]:outline-2 has-[.cq-stretched-link:focus-visible]:outline-offset-2 has-[.cq-stretched-link:focus-visible]:outline-cq-blue sm:p-6; }
+  .cq-calc-card { @apply relative flex h-full flex-col rounded-cq-lg border border-cq-border bg-cq-bg p-5 shadow-cq-xs transition-[border-color,box-shadow] duration-(--cq-duration-base) ease-cq hover:border-cq-blue hover:shadow-cq-md has-[.cq-stretched-link:focus-visible]:outline-2 has-[.cq-stretched-link:focus-visible]:outline-solid has-[.cq-stretched-link:focus-visible]:outline-offset-2 has-[.cq-stretched-link:focus-visible]:outline-cq-blue sm:p-6; }
   .cq-stretched-link { @apply after:absolute after:inset-0 after:rounded-cq-lg after:content-['']; }
   .cq-section-title { @apply text-cq-h2 text-cq-text; }
   .cq-section-lead { @apply mt-2 max-w-2xl text-cq-body text-cq-text-muted; }
-  .cq-text-action { @apply outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cq-blue rounded-cq-sm text-cq-small font-semibold text-cq-blue underline-offset-4 hover:underline; }
+  .cq-text-action { @apply outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-cq-blue rounded-cq-sm text-cq-small font-semibold text-cq-blue underline-offset-4 hover:underline; }
   .cq-footer-link { @apply rounded-cq-sm text-cq-small text-cq-text-muted underline-offset-4 transition-colors duration-(--cq-duration-fast) ease-cq hover:text-cq-blue hover:underline; }
 
   /* Calculator page template (Phase 4 Batch 3): one frame, header, input card and result card for every custom calculator.
@@ -58,9 +58,9 @@
   .cq-tool-result-value { @apply mt-1 break-words text-cq-h1 tabular-nums text-cq-navy; }
   .cq-tool-tile { @apply min-w-0 rounded-cq-md border border-cq-border bg-cq-bg p-4; }
   /* Same field style as INPUT_CLASS in ToolUi; layout utilities on the element (padding for a $ prefix, text-center) still win. */
-  .cq-tool-input { @apply block min-h-11 min-w-0 w-full rounded-cq-md border border-cq-border-strong bg-cq-bg px-3.5 py-2.5 font-cq-sans text-cq-input text-cq-text outline-none hover:border-cq-text-muted focus-visible:border-cq-blue focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-cq-blue; }
-  .cq-tool-action { @apply outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cq-blue inline-flex min-h-11 items-center gap-2 rounded-cq-md border border-cq-border-strong bg-cq-bg px-4 text-cq-small font-semibold text-cq-text transition-colors hover:border-cq-blue hover:text-cq-blue disabled:opacity-50; }
-  .cq-tool-action-primary { @apply outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cq-blue inline-flex min-h-11 items-center justify-center gap-2 rounded-cq-md bg-cq-blue px-4 text-cq-small font-semibold text-cq-on-accent shadow-cq-xs transition-colors hover:bg-cq-blue-hover disabled:opacity-50; }
+  .cq-tool-input { @apply block min-h-11 min-w-0 w-full rounded-cq-md border border-cq-border-strong bg-cq-bg px-3.5 py-2.5 font-cq-sans text-cq-input text-cq-text outline-none hover:border-cq-text-muted focus-visible:border-cq-blue focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-0 focus-visible:outline-cq-blue; }
+  .cq-tool-action { @apply outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-cq-blue inline-flex min-h-11 items-center gap-2 rounded-cq-md border border-cq-border-strong bg-cq-bg px-4 text-cq-small font-semibold text-cq-text transition-colors hover:border-cq-blue hover:text-cq-blue disabled:opacity-50; }
+  .cq-tool-action-primary { @apply outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-cq-blue inline-flex min-h-11 items-center justify-center gap-2 rounded-cq-md bg-cq-blue px-4 text-cq-small font-semibold text-cq-on-accent shadow-cq-xs transition-colors hover:bg-cq-blue-hover disabled:opacity-50; }
   /* Explanatory sections below each calculator (Phase 4 content pass). */
   .cq-subheading { @apply font-cq-sans text-cq-h3 text-cq-text; }
   .cq-callout { @apply rounded-cq-md border border-cq-border bg-cq-bg-subtle p-5 text-cq-text; }
@@ -75,6 +75,51 @@
   .cq-prose :where(h3) { @apply mt-8 text-cq-h3 text-cq-text; }
   .cq-prose :where(a) { @apply font-semibold text-cq-blue underline-offset-4 hover:underline; }
   .cq-content :where(p > code, li > code, span > code) { @apply rounded-cq-sm bg-cq-bg-subtle px-1.5 py-0.5 font-mono text-[0.9em] text-cq-text; }
+  /* Blog and article template (Phase 5). */
+  .cq-article-page { @apply mx-auto w-full max-w-cq-xl px-(--cq-gutter) pb-16 pt-6 font-cq-sans text-cq-text; }
+  .cq-article-header { @apply mt-8 max-w-3xl; }
+  .cq-eyebrow-link { @apply text-cq-small font-semibold uppercase tracking-[0.06em] text-cq-blue; }
+  .cq-eyebrow-link a { @apply rounded-cq-sm underline-offset-4 outline-none hover:underline focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-cq-blue; }
+  .cq-article-h1 { @apply mt-3 text-cq-h1 text-cq-navy text-balance; }
+  .cq-article-lead { @apply mt-4 text-cq-body-lg text-cq-text-muted; }
+  .cq-article-meta { @apply mt-5 flex flex-wrap items-center gap-x-2 gap-y-1 border-t border-cq-border pt-4 text-cq-small text-cq-text-muted; }
+  .cq-article-grid { @apply mt-10 grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_15rem] lg:gap-12; }
+  .cq-article-grid-single { @apply lg:grid-cols-1; }
+  .cq-article-grid > :not(.cq-toc) { @apply max-w-3xl lg:row-start-1; }
+  .cq-toc { @apply self-start rounded-cq-md border border-cq-border bg-cq-bg-subtle p-4 text-cq-small lg:sticky lg:top-24 lg:col-start-2 lg:row-start-1 lg:border-0 lg:bg-transparent lg:p-0; }
+  .cq-toc-title { @apply mb-2 font-semibold text-cq-text; }
+  .cq-toc ol { @apply space-y-1.5 border-l border-cq-border pl-3; }
+  .cq-toc a { @apply block rounded-cq-sm text-cq-text-muted underline-offset-4 outline-none hover:text-cq-blue hover:underline focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-cq-blue; }
+  .cq-article-cta { @apply mb-8 flex flex-col gap-3 rounded-cq-md border border-cq-blue/25 bg-cq-blue-subtle p-4 text-cq-small text-cq-text-muted sm:flex-row sm:items-center sm:justify-between sm:p-5; }
+  .cq-article-footer { @apply mt-12 space-y-8 border-t border-cq-border pt-8; }
+  .cq-article-footer-title { @apply text-cq-h3 text-cq-text; }
+  .cq-chip { @apply inline-flex min-h-10 items-center gap-2 rounded-full border border-cq-border-strong bg-cq-bg px-4 text-cq-small font-semibold text-cq-text transition-colors outline-none hover:border-cq-blue hover:text-cq-blue focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-cq-blue; }
+  .cq-chip[aria-current="page"] { @apply border-cq-navy bg-cq-navy text-cq-on-accent hover:text-cq-on-accent; }
+  .cq-chip-count { @apply rounded-full bg-cq-bg-subtle px-2 text-cq-caption text-cq-text-muted; }
+  .cq-chip[aria-current="page"] .cq-chip-count { @apply bg-white/15 text-cq-on-accent; }
+  .cq-article-card-meta { @apply text-cq-caption font-semibold uppercase tracking-[0.06em] text-cq-blue; }
+  /* Article body typography. :where() keeps specificity at zero so any remaining layout utilities still win. */
+  .cq-article { @apply text-cq-body text-cq-text-muted; }
+  .cq-article :where(p, ul, ol, table, blockquote, figure, pre) { @apply my-5; }
+  .cq-article :where(p) { @apply leading-[1.75]; }
+  .cq-article :where(h2) { @apply mt-12 mb-4 scroll-mt-24 text-cq-h2 text-cq-text; }
+  .cq-article :where(h3) { @apply mt-8 mb-3 scroll-mt-24 text-cq-h3 text-cq-text; }
+  .cq-article :where(h4) { @apply mt-6 mb-2 font-semibold text-cq-text; }
+  .cq-article :where(ul) { @apply list-disc space-y-2 pl-6; }
+  .cq-article :where(ol) { @apply list-decimal space-y-2 pl-6; }
+  .cq-article :where(li)::marker { @apply text-cq-text-muted; }
+  .cq-article :where(strong, b) { @apply font-semibold text-cq-text; }
+  .cq-article :where(a:not([class])) { @apply font-semibold text-cq-blue underline underline-offset-4; }
+  .cq-article :where(blockquote) { @apply border-l-4 border-cq-blue/40 pl-5 italic; }
+  .cq-article :where(code) { @apply rounded-cq-sm bg-cq-bg-subtle px-1.5 py-0.5 font-mono text-[0.9em] text-cq-text; }
+  .cq-article :where(pre) { @apply overflow-x-auto rounded-cq-md bg-cq-bg-subtle p-4 text-cq-small; }
+  .cq-article :where(pre code) { @apply bg-transparent p-0; }
+  .cq-article :where(table) { @apply block w-full overflow-x-auto text-left text-cq-small sm:table; }
+  .cq-article :where(th) { @apply border-b border-cq-border-strong px-3 py-2 font-semibold text-cq-text; }
+  .cq-article :where(td) { @apply border-b border-cq-border px-3 py-2 align-top; }
+  .cq-article :where(caption) { @apply mb-2 text-left font-semibold text-cq-text; }
+  .cq-article :where(img) { @apply h-auto max-w-full rounded-cq-md; }
+  .cq-article :where(hr) { @apply my-10 border-cq-border; }
   .cq-tool-label { @apply flex items-center gap-2 text-cq-label text-cq-text; }
 }
 
@@ -110,10 +155,10 @@
 @layer components {
   .cq-page { @apply bg-bg-light dark:bg-bg-dark text-slate-900 dark:text-slate-100 font-sans min-h-screen flex flex-col; }
   .cq-content { @apply mx-auto w-full max-w-cq-md px-(--cq-gutter) py-12 space-y-12 font-cq-sans text-cq-body text-cq-text sm:py-16; }
-  .cq-section-heading { @apply text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3; }
+  .cq-section-heading { @apply font-cq-sans text-cq-h2 text-cq-text flex items-center gap-3; }
   .cq-heading { @apply font-cq-sans text-cq-h2 text-cq-text; }
-  .cq-article-title { @apply text-4xl md:text-5xl lg:text-7xl font-black text-slate-900 dark:text-white mb-8 leading-tight tracking-tighter text-balance; }
-  .cq-panel { @apply p-8 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-4xl; }
-  .cq-article-intro { @apply text-xl text-slate-600 dark:text-slate-400 max-w-3xl mx-auto leading-relaxed font-medium; }
-  .cq-text-link { @apply text-brand font-bold hover:underline; }
+  .cq-article-title { @apply font-cq-sans text-cq-h1 text-cq-navy text-balance; }
+  .cq-panel { @apply rounded-cq-md border border-cq-border bg-cq-bg-subtle p-5 sm:p-6; }
+  .cq-article-intro { @apply max-w-3xl text-cq-body-lg text-cq-text-muted; }
+  .cq-text-link { @apply font-semibold text-cq-blue underline-offset-4 hover:underline; }
 }

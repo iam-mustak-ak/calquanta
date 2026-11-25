@@ -1,15 +1,7 @@
-import { ArticleDetails } from "@/components/tools/ArticleDetails";
-import { getArticleDates } from "@/data/seo";
-import { Footer } from "@/components/landing/Footer";
-import { Header } from "@/components/landing/Header";
+import { ArticleLayout } from "@/components/blog/ArticleLayout";
 import {
-    Calculator,
     ChevronRight,
-    DollarSign,
-    Heart,
-    Receipt,
     TrendingUp,
-    Users,
     Utensils,
 } from "@/components/content-icons";
 import { Metadata } from "next";
@@ -41,57 +33,46 @@ export const metadata: Metadata = {
     },
 };
 
+const TOC = [
+    {
+        id: "the-economics-behind-tipping",
+        label: "1. The Economics Behind Tipping"
+    },
+    {
+        id: "tipping-rates-by-service-industry",
+        label: "2. Tipping Rates by Service Industry"
+    },
+    {
+        id: "the-fair-way-to-split-the-bill",
+        label: "3. The Fair Way to Split the Bill"
+    },
+    {
+        id: "the-psychology-of-generosity",
+        label: "4. The Psychology of Generosity"
+    },
+    {
+        id: "quick-mental-math-shortcuts",
+        label: "5. Quick Mental Math Shortcuts"
+    },
+    {
+        id: "calculate-the-perfect-tip",
+        label: "Calculate the Perfect Tip"
+    },
+    {
+        id: "conclusion-tip-with-confidence",
+        label: "Conclusion: Tip with Confidence"
+    }
+];
+
 export default function TipCalculatorBlog() {
-    const jsonLd = {
-        "@context": "https://schema.org",
-        "@type": "BlogPosting",
-        headline:
-            "The Ultimate Tip Calculator Guide: How Much Should You Tip?",
-        description:
-            "A comprehensive guide to tipping etiquette, gratuity math, and fair bill splitting for every service situation.",
-        author: {
-            "@type": "Organization",
-            name: "CalQuanta Finance Team",
-        },
-        ...getArticleDates("ultimate-tip-calculator-guide"),
-        mainEntityOfPage: {
-            "@type": "WebPage",
-            "@id": "https://www.calquanta.com/blog/ultimate-tip-calculator-guide",
-        },
-    };
 
     return (
-        <div className="cq-page">
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-            />
-            <Header />
-            <main className="flex-1">
-                
-                <article className="max-w-4xl mx-auto px-6 py-16 md:py-24">
-                    {/* Hero */}
-                    <header className="mb-12 text-center">
-                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400 text-sm font-bold mb-6 uppercase tracking-wider">
-                            <Utensils className="w-4 h-4" /> Dining & Personal
-                            Finance
-                        </div>
-                        <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-slate-900 dark:text-white mb-8 leading-tight tracking-tighter text-balance">
-                            The Art of the{" "}
-                            <span className="text-amber-500">Perfect Tip</span>
-                        </h1>
-                        <p className="cq-article-intro">
-                            Tipping is more than a percentage — it&apos;s an
-                            economic pillar for millions of service workers.
-                            Here&apos;s everything you need to tip confidently
-                            in any situation.
-                        </p>
-                    </header>
+        <ArticleLayout slug="ultimate-tip-calculator-guide" title="The Art of the Perfect Tip" intro={<>Tipping is more than a percentage — it&apos;s an economic pillar for millions of service workers. Here&apos;s everything you need to tip confidently in any situation.</>} toc={TOC}>
 
-                    <div className="prose prose-lg dark:prose-invert mx-auto max-w-none">
+                    <div className="-lg">
                         {/* Intro */}
                         <section className="space-y-6">
-                            <p className="lead border-l-4 border-amber-500 pl-6 italic">
+                            <p className="lead border-l-4 border-amber-500 italic">
                                 &quot;A tip is not a bonus for exceptional
                                 service — for most service workers, it is the
                                 majority of their income.&quot;
@@ -116,10 +97,9 @@ export default function TipCalculatorBlog() {
 
                         {/* Section 1 */}
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <DollarSign className="text-amber-500 w-8 h-8" />{" "}
-                                1. The Economics Behind Tipping
-                            </h2>
+                            <h2 id="the-economics-behind-tipping">
+1. The Economics Behind Tipping
+</h2>
                             <p>
                                 In the United States, the federal minimum wage
                                 for tipped employees is{" "}
@@ -138,11 +118,11 @@ export default function TipCalculatorBlog() {
                                 Understanding this context is key to tipping
                                 appropriately when you travel internationally.
                             </p>
-                            <div className="bg-amber-50 dark:bg-amber-900/10 border border-amber-200 dark:border-amber-800 rounded-2xl p-8 my-10">
-                                <h3 className="text-xl font-bold text-amber-700 dark:text-amber-400 mb-4">
+                            <div className="bg-amber-50 border border-amber-200 rounded-cq-lg p-8 my-10">
+                                <h3 className="text-amber-700">
                                     💡 The Math at a Glance
                                 </h3>
-                                <p className="text-sm">
+                                <p>
                                     On a <strong>$60 dinner bill</strong>:
                                 </p>
                                 <div className="grid grid-cols-3 gap-4 mt-4 text-center text-sm">
@@ -151,7 +131,7 @@ export default function TipCalculatorBlog() {
                                             pct: "15%",
                                             amount: "$9.00",
                                             label: "Acceptable",
-                                            color: "text-slate-600",
+                                            color: "text-cq-text-muted",
                                         },
                                         {
                                             pct: "18%",
@@ -163,12 +143,12 @@ export default function TipCalculatorBlog() {
                                             pct: "20%",
                                             amount: "$12.00",
                                             label: "Generous",
-                                            color: "text-green-600",
+                                            color: "text-green-700",
                                         },
                                     ].map((row) => (
                                         <div
                                             key={row.pct}
-                                            className="bg-white dark:bg-slate-800 rounded-xl p-4"
+                                            className="bg-white rounded-cq-md p-4"
                                         >
                                             <div
                                                 className={`text-2xl font-black ${row.color}`}
@@ -178,13 +158,13 @@ export default function TipCalculatorBlog() {
                                             <div className="font-bold mt-1">
                                                 {row.amount}
                                             </div>
-                                            <div className="text-xs text-slate-400 mt-1">
+                                            <div className="text-xs text-cq-text-muted mt-1">
                                                 {row.label}
                                             </div>
                                         </div>
                                     ))}
                                 </div>
-                                <p className="text-sm text-slate-500 mt-4">
+                                <p className="mt-4">
                                     Use our{" "}
                                     <Link
                                         href="/tools/tip-calculator"
@@ -199,10 +179,9 @@ export default function TipCalculatorBlog() {
 
                         {/* Section 2 — Tipping guide by sector */}
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <Receipt className="text-amber-500 w-8 h-8" />{" "}
-                                2. Tipping Rates by Service Industry
-                            </h2>
+                            <h2 id="tipping-rates-by-service-industry">
+2. Tipping Rates by Service Industry
+</h2>
                             <p>
                                 Not all service encounters follow the same
                                 rules. Here is a quick-reference guide built
@@ -211,7 +190,7 @@ export default function TipCalculatorBlog() {
                             <div className="overflow-x-auto">
                                 <table className="w-full text-sm border-collapse">
                                     <thead>
-                                        <tr className="bg-slate-100 dark:bg-slate-800">
+                                        <tr className="bg-cq-bg-subtle">
                                             <th className="text-left p-3 rounded-tl-xl font-bold">
                                                 Service
                                             </th>
@@ -279,18 +258,18 @@ export default function TipCalculatorBlog() {
                                         ].map((row, i) => (
                                             <tr
                                                 key={i}
-                                                className="border-b border-slate-100 dark:border-slate-800"
+                                                className="border-b border-cq-border"
                                             >
                                                 <td className="p-3 font-medium">
                                                     {row.s}
                                                 </td>
-                                                <td className="p-3 text-center text-slate-500">
+                                                <td className="p-3 text-center text-cq-text-muted">
                                                     {row.min}
                                                 </td>
                                                 <td className="p-3 text-center font-bold text-brand">
                                                     {row.std}
                                                 </td>
-                                                <td className="p-3 text-center text-green-600 font-bold">
+                                                <td className="p-3 text-center text-green-700 font-bold">
                                                     {row.gen}
                                                 </td>
                                             </tr>
@@ -302,31 +281,31 @@ export default function TipCalculatorBlog() {
 
                         {/* Section 3 — Splitting bills */}
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <Users className="text-amber-500 w-8 h-8" /> 3.
+                            <h2 id="the-fair-way-to-split-the-bill">
+3.
                                 The Fair Way to Split the Bill
-                            </h2>
+</h2>
                             <p>
                                 Group dinners are where tip anxiety reaches its
                                 peak. There are two schools of thought:
                             </p>
                             <div className="grid md:grid-cols-2 gap-6 my-8">
-                                <div className="p-6 bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
-                                    <h3 className="font-bold text-lg mb-3">
+                                <div className="cq-callout">
+                                    <h3>
                                         ✂️ Split Equally
                                     </h3>
-                                    <p className="text-sm text-slate-600 dark:text-slate-400">
+                                    <p>
                                         Divide the total (bill + tip) equally
                                         among guests. Simple, fast, and avoids
                                         awkward itemization. Best for
                                         well-established friend groups.
                                     </p>
                                 </div>
-                                <div className="p-6 bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
-                                    <h3 className="font-bold text-lg mb-3">
+                                <div className="cq-callout">
+                                    <h3>
                                         🧾 Pay What You Ordered
                                     </h3>
-                                    <p className="text-sm text-slate-600 dark:text-slate-400">
+                                    <p>
                                         Each person pays for their own items
                                         plus an equal share of the tip. Fairer
                                         when people ordered vastly different
@@ -360,10 +339,10 @@ export default function TipCalculatorBlog() {
 
                         {/* Section 4 — Psychology */}
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <Heart className="text-amber-500 w-8 h-8" /> 4.
+                            <h2 id="the-psychology-of-generosity">
+4.
                                 The Psychology of Generosity
-                            </h2>
+</h2>
                             <p>
                                 Research from Cornell University&apos;s Center
                                 for Hospitality Research found that generosity
@@ -400,10 +379,9 @@ export default function TipCalculatorBlog() {
 
                         {/* Section 5 — Tips for tip avoiders */}
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <Calculator className="text-amber-500 w-8 h-8" />{" "}
-                                5. Quick Mental Math Shortcuts
-                            </h2>
+                            <h2 id="quick-mental-math-shortcuts">
+5. Quick Mental Math Shortcuts
+</h2>
                             <p>
                                 No phone handy? These mental math shortcuts work
                                 for any bill size:
@@ -413,31 +391,31 @@ export default function TipCalculatorBlog() {
                                     {
                                         title: "10% — The Anchor",
                                         desc: 'Move the decimal point one place left. On a $84 bill, 10% = $8.40. Double it for 20% or add half for 15%.',
-                                        color: "bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-800",
+                                        color: "bg-cq-bg-subtle border-cq-border",
                                     },
                                     {
                                         title: "20% — Double the Tax",
                                         desc: "In most US states, sales tax is 8–10%. Double whatever tax you see on the receipt for a quick 20% tip. No math needed.",
-                                        color: "bg-brand/5 dark:bg-brand/10 border-brand/20",
+                                        color: "bg-brand/5 border-brand/20",
                                     },
                                     {
                                         title: "15% — Split the Difference",
                                         desc: "Find 10%, then find 5% (half of 10%), and add them together. On a $60 bill: $6 + $3 = $9.",
-                                        color: "bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-800",
+                                        color: "bg-cq-bg-subtle border-cq-border",
                                     },
                                 ].map((item, i) => (
                                     <div
                                         key={i}
                                         className={`flex gap-4 p-6 rounded-2xl border ${item.color}`}
                                     >
-                                        <div className="shrink-0 w-10 h-10 bg-amber-500/10 rounded-xl flex items-center justify-center text-amber-600 font-black text-lg">
+                                        <div className="shrink-0 w-10 h-10 bg-amber-500/10 rounded-cq-md flex items-center justify-center text-amber-700 font-black text-lg">
                                             {i + 1}
                                         </div>
                                         <div>
-                                            <h4 className="font-bold mb-1">
+                                            <h3>
                                                 {item.title}
-                                            </h4>
-                                            <p className="text-sm text-slate-600 dark:text-slate-400">
+                                            </h3>
+                                            <p>
                                                 {item.desc}
                                             </p>
                                         </div>
@@ -447,14 +425,13 @@ export default function TipCalculatorBlog() {
                         </section>
 
                         {/* CTA */}
-                        <section className="mt-16 bg-slate-900 text-white rounded-3xl p-10 relative overflow-hidden border border-amber-500/20 shadow-2xl shadow-amber-500/10">
-                            <div className="absolute inset-0 bg-linear-to-br from-amber-500/5 to-transparent pointer-events-none" />
+                        <section className="cq-callout-accent mt-16">
                             <div className="relative z-10 flex flex-col md:flex-row items-center gap-8">
                                 <div className="flex-1">
-                                    <h2 className="text-3xl font-black mb-4">
-                                        Calculate the Perfect Tip
-                                    </h2>
-                                    <p className="text-lg opacity-80 mb-6 leading-relaxed">
+                                    <h2 id="calculate-the-perfect-tip">
+Calculate the Perfect Tip
+</h2>
+                                    <p className="opacity-80 mb-6">
                                         Split with friends, pick your
                                         percentage, and get the exact amount per
                                         person — instantly.
@@ -462,14 +439,14 @@ export default function TipCalculatorBlog() {
                                     <div className="flex flex-col sm:flex-row gap-4">
                                         <Link
                                             href="/tools/tip-calculator"
-                                            className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-amber-500 hover:bg-amber-400 text-white font-black rounded-2xl transition-all active:scale-95 shadow-xl shadow-amber-500/20"
+                                            className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-amber-500 hover:bg-amber-400 text-cq-text font-black rounded-cq-lg transition-all active:scale-95"
                                         >
                                             Open Tip Calculator{" "}
                                             <ChevronRight className="w-5 h-5" />
                                         </Link>
                                         <Link
                                             href="/tools/inflation-calculator"
-                                            className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white/10 hover:bg-white/20 text-white font-black rounded-2xl transition-all active:scale-95 border border-white/10"
+                                            className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-cq-bg hover:bg-white/20 text-cq-text font-black rounded-cq-lg transition-all active:scale-95 border border-cq-blue/15"
                                         >
                                             Track Inflation{" "}
                                             <TrendingUp className="w-5 h-5" />
@@ -477,16 +454,16 @@ export default function TipCalculatorBlog() {
                                     </div>
                                 </div>
                                 <div className="hidden lg:flex w-40 h-40 rounded-full border-4 border-amber-500/30 items-center justify-center">
-                                    <Utensils className="w-16 h-16 text-amber-500" />
+                                    <Utensils className="w-16 h-16 text-amber-700" />
                                 </div>
                             </div>
                         </section>
 
                         {/* Conclusion */}
                         <section className="mt-16 space-y-6 pb-10">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white">
-                                Conclusion: Tip with Confidence
-                            </h2>
+                            <h2 id="conclusion-tip-with-confidence">
+Conclusion: Tip with Confidence
+</h2>
                             <p>
                                 Tipping well is one of the simplest forms of
                                 everyday generosity. Now that you understand the
@@ -516,27 +493,7 @@ export default function TipCalculatorBlog() {
                     </div>
 
                     {/* Author */}
-                    <footer className="mt-20 pt-10 border-t border-slate-200 dark:border-slate-800">
-                        <div className="flex items-center gap-6">
-                            <div className="w-20 h-20 rounded-3xl bg-linear-to-br from-amber-500 to-orange-600 flex items-center justify-center text-white shadow-lg shadow-amber-500/20">
-                                <Utensils className="w-10 h-10" />
-                            </div>
-                            <div>
-                                <h4 className="font-black text-slate-900 dark:text-white text-lg">
-                                    Written by CalQuanta Finance Team
-                                </h4>
-                                <p className="text-slate-500 max-w-sm">
-                                    Making everyday financial decisions simpler
-                                    with data and clear guides.
-                                </p>
-                            </div>
-                        </div>
-                    </footer>
-                <ArticleDetails slug="ultimate-tip-calculator-guide" />
-                    </article>
-                
-            </main>
-            <Footer />
-        </div>
+                    
+        </ArticleLayout>
     );
 }

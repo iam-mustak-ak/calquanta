@@ -1,16 +1,5 @@
-import { ArticleDetails } from "@/components/tools/ArticleDetails";
-import { getArticleDates } from "@/data/seo";
-import { Footer } from "@/components/landing/Footer";
-import { Header } from "@/components/landing/Header";
+import { ArticleLayout } from "@/components/blog/ArticleLayout";
 import {
-    Banknote,
-    BookOpen,
-    Calculator,
-    CircleDollarSign,
-    Info,
-    LineChart,
-    MilestoneIcon,
-    PieChart,
     ShieldCheck,
     TrendingDown,
     TrendingUp,
@@ -43,57 +32,58 @@ export const metadata: Metadata = {
     },
 };
 
-export default function AmortizationBlog() {
-    const jsonLd = {
-        "@context": "https://schema.org",
-        "@type": "BlogPosting",
-        headline:
-            "Understanding Amortization: The Comprehensive Guide to Loan Repayment",
-        description:
-            "An in-depth look at the mechanics of loan amortization, interest calculations, and strategies for accelerated debt repayment.",
-        author: {
-            "@type": "Organization",
-            name: "CalQuanta Team",
-        },
-        ...getArticleDates("understanding-amortization-schedules-guide"),
-        mainEntityOfPage: {
-            "@type": "WebPage",
-            "@id": "https://www.calquanta.com/blog/understanding-amortization-schedules-guide",
-        },
-    };
+const TOC = [
+    {
+        id: "what-is-an-amortization-schedule",
+        label: "1. What is an Amortization Schedule?"
+    },
+    {
+        id: "anatomy-of-a-loan-payment",
+        label: "2. Anatomy of a Loan Payment"
+    },
+    {
+        id: "the-math-behind-the-table",
+        label: "3. The Math Behind the Table"
+    },
+    {
+        id: "strategy-how-to-save-thousands",
+        label: "4. Strategy: How to Save Thousands"
+    },
+    {
+        id: "amortization-and-taxes",
+        label: "5. Amortization and Taxes"
+    },
+    {
+        id: "common-myths-about-amortization",
+        label: "6. Common Myths About Amortization"
+    },
+    {
+        id: "amortization-and-wealth-building",
+        label: "7. Amortization and Wealth Building"
+    },
+    {
+        id: "historical-context-from-usury-to-fintech",
+        label: "8. Historical Context: From Usury to Fintech"
+    },
+    {
+        id: "see-your-debt-vanish",
+        label: "See Your Debt Vanish"
+    },
+    {
+        id: "conclusion",
+        label: "Conclusion"
+    }
+];
+
+export default function AmortizationBlog() {
 
     return (
-        <div className="cq-page">
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-            />
-            <Header />
-            <main className="flex-1">
-                
-                <article className="max-w-4xl mx-auto px-6 py-16 md:py-24">
-                    {/* Hero Section */}
-                    <header className="mb-12 text-center">
-                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand/10 text-brand text-sm font-bold mb-6 uppercase tracking-wider">
-                            <Banknote className="w-4 h-4" /> Personal Finance &
-                            Debt
-                        </div>
-                        <h1 className="cq-article-title">
-                            The Comprehensive Guide to{" "}
-                            <span className="text-brand">Amortization</span>
-                        </h1>
-                        <p className="cq-article-intro">
-                            Ever wondered why your mortgage balance barely moves
-                            in the first few years? Discover the hidden math of
-                            amortization and learn how to save thousands in
-                            interest.
-                        </p>
-                    </header>
+        <ArticleLayout slug="understanding-amortization-schedules-guide" title="The Comprehensive Guide to Amortization" intro="Ever wondered why your mortgage balance barely moves in the first few years? Discover the hidden math of amortization and learn how to save thousands in interest." toc={TOC}>
 
                     {/* Blog Content */}
-                    <div className="prose prose-lg dark:prose-invert mx-auto max-w-none">
+                    <div className="-lg">
                         <section className="space-y-6">
-                            <p className="lead border-l-4 border-brand pl-6 italic">
+                            <p className="lead border-l-4 border-brand italic">
                                 &quot;Amortization sounds like a complex medical
                                 term, but in reality, it is the single most
                                 important mathematical concept for anyone with a
@@ -127,10 +117,10 @@ export default function AmortizationBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <Calculator className="text-brand w-8 h-8" /> 1.
+                            <h2 id="what-is-an-amortization-schedule">
+1.
                                 What is an Amortization Schedule?
-                            </h2>
+</h2>
                             <p>
                                 An amortization schedule is a complete table of
                                 periodic loan payments, showing the amount of
@@ -157,21 +147,21 @@ export default function AmortizationBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <PieChart className="text-brand w-8 h-8" /> 2.
+                            <h2 id="anatomy-of-a-loan-payment">
+2.
                                 Anatomy of a Loan Payment
-                            </h2>
+</h2>
                             <p>
                                 Every standard amortized payment is split into
                                 two primary buckets:
                             </p>
                             <div className="grid md:grid-cols-2 gap-8 my-8">
-                                <div className="p-8 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl">
-                                    <h3 className="text-xl font-bold mb-4 flex items-center gap-2">
-                                        <TrendingDown className="text-red-500" />{" "}
+                                <div className="cq-callout">
+                                    <h3 className="flex items-center gap-2">
+                                        <TrendingDown className="text-red-700" />{" "}
                                         Interest
                                     </h3>
-                                    <p className="text-sm">
+                                    <p>
                                         This is the cost of borrowing. It is
                                         calculated by multiplying the current
                                         loan balance by your periodic interest
@@ -186,12 +176,12 @@ export default function AmortizationBlog() {
                                         balance is huge.
                                     </p>
                                 </div>
-                                <div className="p-8 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl">
-                                    <h3 className="text-xl font-bold mb-4 flex items-center gap-2">
-                                        <TrendingUp className="text-green-500" />{" "}
+                                <div className="cq-callout">
+                                    <h3 className="flex items-center gap-2">
+                                        <TrendingUp className="text-green-700" />{" "}
                                         Principal
                                     </h3>
-                                    <p className="text-sm">
+                                    <p>
                                         This is the portion of your payment that
                                         actually goes toward paying back the
                                         original amount you borrowed. This is
@@ -201,8 +191,8 @@ export default function AmortizationBlog() {
                                 </div>
                             </div>
                             <p>
-                                Some loans also include **Escrow** (for taxes
-                                and insurance) or **PMI** (Private Mortgage
+                                Some loans also include <strong>Escrow</strong> (for taxes
+                                and insurance) or <strong>PMI</strong> (Private Mortgage
                                 Insurance). While these are part of your monthly
                                 check to the bank, they are *not* part of the
                                 amortization calculation itself. They are
@@ -211,19 +201,19 @@ export default function AmortizationBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <LineChart className="text-brand w-8 h-8" /> 3.
+                            <h2 id="the-math-behind-the-table">
+3.
                                 The Math Behind the Table
-                            </h2>
+</h2>
                             <p>
                                 The formula for a fixed-rate amortized payment
                                 (A) is:
                             </p>
-                            <div className="bg-slate-900 text-brand p-8 rounded-3xl font-mono text-center text-xl my-8">
+                            <div className="bg-slate-900 text-brand p-8 rounded-cq-lg font-mono text-center text-xl my-8">
                                 A = P [ i(1 + i)^n ] / [ (1 + i)^n - 1 ]
                             </div>
                             <p>Where:</p>
-                            <ul className="list-disc pl-6 space-y-2">
+                            <ul>
                                 <li>
                                     <strong>P</strong> = Principal amount (the
                                     loan size)
@@ -254,21 +244,20 @@ export default function AmortizationBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <MilestoneIcon className="text-brand w-8 h-8" />{" "}
-                                4. Strategy: How to Save Thousands
-                            </h2>
+                            <h2 id="strategy-how-to-save-thousands">
+4. Strategy: How to Save Thousands
+</h2>
                             <p>
                                 The most powerful lesson an amortization
-                                schedule teaches you is the impact of **extra
-                                payments**. Because interest is calculated on
+                                schedule teaches you is the impact of <strong>extra
+                                payments</strong>. Because interest is calculated on
                                 the remaining balance, any extra dollar you pay
                                 toward the principal *today* reduces the
                                 interest you owe for *every single month*
                                 remaining on the loan.
                             </p>
-                            <div className="bg-brand/5 dark:bg-brand/10 border border-brand/20 p-8 rounded-3xl my-8">
-                                <h3 className="text-xl font-bold mb-4 flex items-center gap-2">
+                            <div className="cq-callout-accent my-8">
+                                <h3 className="flex items-center gap-2">
                                     <ShieldCheck className="text-brand" /> The
                                     Snowball Effect
                                 </h3>
@@ -276,10 +265,10 @@ export default function AmortizationBlog() {
                                     Imagine a $300,000 mortgage at 6%. If you
                                     make just one extra payment per year toward
                                     the principal, you could shorten that
-                                    30-year loan by **over 4 years** and save
-                                    roughly **$65,000 in interest**.
+                                    30-year loan by <strong>over 4 years</strong> and save
+                                    roughly <strong>$65,000 in interest</strong>.
                                 </p>
-                                <p className="mb-0 text-sm opacity-80 italic">
+                                <p className="mb-0 opacity-80 italic">
                                     *Calculation based on a standard amortizing
                                     model. Use our tool to run your specific
                                     numbers.
@@ -306,10 +295,9 @@ export default function AmortizationBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <CircleDollarSign className="text-brand w-8 h-8" />{" "}
-                                5. Amortization and Taxes
-                            </h2>
+                            <h2 id="amortization-and-taxes">
+5. Amortization and Taxes
+</h2>
                             <p>
                                 For some, particularly homeowners in various
                                 jurisdictions, the interest portion of an
@@ -336,18 +324,18 @@ export default function AmortizationBlog() {
                             </p>
                         </section>
 
-                        <section className="mt-16 space-y-8 text-slate-700 dark:text-slate-300">
-                            <h2 className="cq-section-heading">
-                                <Info className="text-brand w-8 h-8" /> 6.
+                        <section className="mt-16 space-y-8 text-cq-text">
+                            <h2 id="common-myths-about-amortization">
+6.
                                 Common Myths About Amortization
-                            </h2>
+</h2>
                             <div className="space-y-6">
                                 <div>
-                                    <h4 className="font-black text-slate-900 dark:text-white text-xl">
+                                    <h3>
                                         Myth: &quot;I&apos;m paying mostly
                                         interest because the bank is
                                         cheating.&quot;
-                                    </h4>
+                                    </h3>
                                     <p>
                                         Reality: The bank is simply charging
                                         interest on what you owe *right now*. In
@@ -357,7 +345,7 @@ export default function AmortizationBlog() {
                                     </p>
                                 </div>
                                 <div>
-                                    <h4 className="font-black text-slate-900 dark:text-white text-xl">
+                                    <h4>
                                         Myth: &quot;Auto loans don&apos;t use
                                         amortization.&quot;
                                     </h4>
@@ -378,7 +366,7 @@ export default function AmortizationBlog() {
                                     </p>
                                 </div>
                                 <div>
-                                    <h4 className="font-black text-slate-900 dark:text-white text-xl">
+                                    <h4>
                                         Myth: &quot;Extra payments don&apos;t
                                         matter on low-interest loans.&quot;
                                     </h4>
@@ -395,14 +383,14 @@ export default function AmortizationBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <TrendingUp className="text-brand w-8 h-8" /> 7.
+                            <h2 id="amortization-and-wealth-building">
+7.
                                 Amortization and Wealth Building
-                            </h2>
+</h2>
                             <p>
                                 Debt is the inverse of investment. While
                                 amortization describes the process of a debt
-                                decreasing, **Compound Interest** describes the
+                                decreasing, <strong>Compound Interest</strong> describes the
                                 process of wealth increasing.
                             </p>
                             <p>
@@ -444,10 +432,10 @@ export default function AmortizationBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <BookOpen className="text-brand w-8 h-8" /> 8.
+                            <h2 id="historical-context-from-usury-to-fintech">
+8.
                                 Historical Context: From Usury to Fintech
-                            </h2>
+</h2>
                             <p>
                                 The concept of paying off debt over time has
                                 existed for millennia, but the mathematical
@@ -476,12 +464,10 @@ export default function AmortizationBlog() {
                             </p>
                         </section>
 
-                        <section className="mt-16 bg-slate-900 text-white rounded-4xl p-10 relative overflow-hidden group">
-                            <div className="absolute top-0 right-0 w-64 h-64 bg-brand/10 rounded-full -mr-32 -mt-32 transition-transform duration-700 group-hover:scale-125"></div>
-                            <h2 className="text-3xl font-black mb-6 relative z-10">
-                                See Your Debt Vanish
-                            </h2>
-                            <p className="text-lg opacity-80 mb-8 relative z-10 leading-relaxed">
+                        <section className="cq-callout-accent mt-16">                            <h2 id="see-your-debt-vanish" className="relative z-10">
+See Your Debt Vanish
+</h2>
+                            <p className="opacity-80 mb-8 relative z-10">
                                 Don&apos;t pay a cent more in interest than you
                                 have to. Generate your personalized amortization
                                 schedule now and discover your fastest path to
@@ -489,7 +475,7 @@ export default function AmortizationBlog() {
                             </p>
                             <Link
                                 href="/tools/amortization-schedule"
-                                className="inline-flex items-center gap-2 px-8 py-4 bg-brand hover:bg-white hover:text-brand text-white font-black rounded-2xl transition-all relative z-10 active:scale-95"
+                                className="inline-flex items-center gap-2 px-8 py-4 bg-brand hover:bg-white hover:text-brand text-cq-text font-black rounded-cq-lg transition-all relative z-10 active:scale-95"
                             >
                                 View My Schedule{" "}
                                 <TrendingDown className="w-5 h-5 fill-current" />
@@ -497,9 +483,9 @@ export default function AmortizationBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8 pb-10">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white">
-                                Conclusion
-                            </h2>
+                            <h2 id="conclusion">
+Conclusion
+</h2>
                             <p>
                                 An amortization schedule is more than a list of
                                 numbers; it&apos;s a roadmap. It shows you where
@@ -534,27 +520,7 @@ export default function AmortizationBlog() {
                     </div>
 
                     {/* Footer / Author */}
-                    <footer className="mt-20 pt-10 border-t border-slate-200 dark:border-slate-800">
-                        <div className="flex items-center gap-4">
-                            <div className="w-16 h-16 rounded-full bg-brand/10 flex items-center justify-center text-brand font-black text-xl">
-                                CQ
-                            </div>
-                            <div>
-                                <h4 className="font-black text-slate-900 dark:text-white">
-                                    Written by CalQuanta Team
-                                </h4>
-                                <p className="text-sm text-slate-500">
-                                    Empowering your financial journey through
-                                    mathematical clarity.
-                                </p>
-                            </div>
-                        </div>
-                    </footer>
-                <ArticleDetails slug="understanding-amortization-schedules-guide" />
-                    </article>
-                
-            </main>
-            <Footer />
-        </div>
+                    
+        </ArticleLayout>
     );
 }

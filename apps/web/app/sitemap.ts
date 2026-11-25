@@ -13,6 +13,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
         "/privacy-policy",
         "/terms-of-service",
         "/blog",
+        "/editorial-policy",
+        "/content-review-policy",
+        "/disclaimer",
+        "/contact",
     ].map((route) => ({
         url: `${baseUrl}${route}`,
         changeFrequency: "weekly" as const,

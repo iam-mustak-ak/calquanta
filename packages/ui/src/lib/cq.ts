@@ -28,4 +28,4 @@ export function cqCn(...inputs: ClassValue[]) {
 
 /** Shared focus ring: visible on keyboard focus only, 2px blue outline offset from the element. */
 export const cqFocusRing =
-  "outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cq-blue"
+  "outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-cq-blue"

@@ -1,16 +1,9 @@
-import { ArticleDetails } from "@/components/tools/ArticleDetails";
-import { getArticleDates } from "@/data/seo";
-import { Footer } from "@/components/landing/Footer";
-import { Header } from "@/components/landing/Header";
+import { ArticleLayout } from "@/components/blog/ArticleLayout";
 import {
     Activity,
-    Calculator,
     ChevronRight,
-    Compass,
     Gauge,
     Move,
-    Rocket,
-    Target,
 } from "@/components/content-icons";
 import { Metadata } from "next";
 import Link from "next/link";
@@ -41,57 +34,42 @@ export const metadata: Metadata = {
     },
 };
 
+const TOC = [
+    {
+        id: "scalar-vs-vector-the-great-distinction",
+        label: "1. Scalar vs. Vector: The Great Distinction"
+    },
+    {
+        id: "constant-acceleration-the-prerequisite",
+        label: "2. Constant Acceleration: The Prerequisite"
+    },
+    {
+        id: "the-big-four-kinematic-equations",
+        label: "3. The \"Big Four\" Kinematic Equations"
+    },
+    {
+        id: "real-world-application-solving-a-crash-scenario",
+        label: "4. Real World Application: Solving a Crash Scenario"
+    },
+    {
+        id: "automate-the-physics",
+        label: "Automate the Physics"
+    },
+    {
+        id: "final-thoughts-understanding-your-universe",
+        label: "Final Thoughts: Understanding Your Universe"
+    }
+];
+
 export default function VelocityBlog() {
-    const jsonLd = {
-        "@context": "https://schema.org",
-        "@type": "BlogPosting",
-        headline:
-            "The Ultimate Guide to Kinematics & Velocity: Mastering the Equations of Motion",
-        description:
-            "Deconstruct the laws of one-dimensional motion. From braking cars to orbital rockets, learn the math that governs velocity, displacement, and constant acceleration.",
-        author: {
-            "@type": "Organization",
-            name: "CalQuanta Physics Lab",
-        },
-        ...getArticleDates("ultimate-velocity-kinematics-guide"),
-        mainEntityOfPage: {
-            "@type": "WebPage",
-            "@id": "https://www.calquanta.com/blog/ultimate-velocity-kinematics-guide",
-        },
-    };
 
     return (
-        <div className="bg-bg-light dark:bg-bg-dark text-slate-900 dark:text-slate-100 font-sans min-h-screen flex flex-col text-left">
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-            />
-            <Header />
-            <main className="flex-1">
-                
-                <article className="max-w-4xl mx-auto px-6 py-16 md:py-24">
-                    {/* Hero Section */}
-                    <header className="mb-12">
-                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-sm font-bold mb-6 uppercase tracking-wider">
-                            <Rocket className="w-4 h-4" /> Mechanics Lab
-                        </div>
-                        <h1 className="cq-article-title">
-                            The Architecture of{" "}
-                            <span className="text-emerald-500">Kinematics</span>
-                        </h1>
-                        <p className="text-xl text-slate-600 dark:text-slate-400 max-w-3xl leading-relaxed font-medium">
-                            It is one thing to know how fast you are going. It
-                            is an entirely different mastery to understand how
-                            your speed changes over time and space. Welcome to
-                            the definitive guide to one-dimensional kinematics
-                            and velocity.
-                        </p>
-                    </header>
+        <ArticleLayout slug="ultimate-velocity-kinematics-guide" title="The Architecture of Kinematics" intro="It is one thing to know how fast you are going. It is an entirely different mastery to understand how your speed changes over time and space. Welcome to the definitive guide to one-dimensional kinematics and velocity." toc={TOC}>
 
                     {/* Blog Content */}
-                    <div className="prose prose-lg dark:prose-invert mx-auto max-w-none">
+                    <div className="-lg">
                         <section className="space-y-6">
-                            <p className="lead border-l-4 border-emerald-500 pl-6 italic font-medium text-slate-600 dark:text-slate-400">
+                            <p className="lead border-l-4 border-emerald-500 italic">
                                 &quot;Kinematics is the geometry of motion. It
                                 doesn&apos;t ask why an object moves—it simply
                                 maps exactly where the object will be, and how
@@ -128,7 +106,7 @@ export default function VelocityBlog() {
                                 </Link>{" "}
                                 is designed to compute any missing variable the
                                 moment you provide three knowns. In this guide,
-                                we'll break down the mathematical architecture
+                                we&apos;ll break down the mathematical architecture
                                 behind velocity, the &quot;Big Four&quot;
                                 equations, and how you can master the physics of
                                 movement.
@@ -136,10 +114,9 @@ export default function VelocityBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <Compass className="text-emerald-500 w-8 h-8" />{" "}
-                                1. Scalar vs. Vector: The Great Distinction
-                            </h2>
+                            <h2 id="scalar-vs-vector-the-great-distinction">
+1. Scalar vs. Vector: The Great Distinction
+</h2>
                             <p>
                                 The most common mistake made in introductory
                                 physics is confusing <em>Speed</em> with{" "}
@@ -152,18 +129,18 @@ export default function VelocityBlog() {
                             </p>
 
                             <div className="grid md:grid-cols-2 gap-8 my-10">
-                                <div className="p-8 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl group">
-                                    <h3 className="text-xl font-black text-slate-900 dark:text-white mb-3">
+                                <div className="cq-callout">
+                                    <h3>
                                         Scalar Quantities
                                     </h3>
-                                    <p className="text-slate-600 dark:text-slate-300 text-sm mb-4">
+                                    <p className="mb-4">
                                         A scalar is a simple magnitude. It cares
                                         about &quot;how much&quot; or &quot;how
                                         fast,&quot; but it is entirely blind to
                                         direction. You can&apos;t have a
                                         &quot;negative&quot; speed.
                                     </p>
-                                    <ul className="space-y-2 text-sm max-w-md mx-auto">
+                                    <ul className="max-w-md mx-auto">
                                         <li className="flex items-center gap-2">
                                             <div className="w-1.5 h-1.5 rounded-full bg-slate-400"></div>
                                             <strong>Speed:</strong> 60 MPH
@@ -180,17 +157,17 @@ export default function VelocityBlog() {
                                         </li>
                                     </ul>
                                 </div>
-                                <div className="p-8 bg-emerald-50 dark:bg-[#061711] border border-emerald-200 dark:border-emerald-800/50 rounded-3xl group">
-                                    <h3 className="text-xl font-black text-emerald-900 dark:text-emerald-100 mb-3">
+                                <div className="p-8 bg-emerald-50 border border-emerald-200 rounded-cq-lg group">
+                                    <h3 className="text-emerald-900">
                                         Vector Quantities
                                     </h3>
-                                    <p className="text-emerald-800 dark:text-emerald-200/80 text-sm mb-4">
+                                    <p className="text-emerald-800 mb-4">
                                         A vector is a magnitude <em>with</em> a
                                         direction. In 1D kinematics, direction
                                         is usually mapped to positive (+) and
                                         negative (-) signs on an axis.
                                     </p>
-                                    <ul className="space-y-2 text-sm text-emerald-900 dark:text-emerald-100 max-w-md mx-auto">
+                                    <ul className="text-emerald-900 max-w-md mx-auto">
                                         <li className="flex items-center gap-2">
                                             <div className="w-1.5 h-1.5 rounded-full bg-emerald-500"></div>
                                             <strong>Velocity:</strong> -60 MPH
@@ -229,10 +206,9 @@ export default function VelocityBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <Activity className="text-emerald-500 w-8 h-8" />{" "}
-                                2. Constant Acceleration: The Prerequisite
-                            </h2>
+                            <h2 id="constant-acceleration-the-prerequisite">
+2. Constant Acceleration: The Prerequisite
+</h2>
                             <p>
                                 The standard kinematic equations govern a very
                                 specific, yet incredibly common type of motion:{" "}
@@ -246,17 +222,17 @@ export default function VelocityBlog() {
                                 second, you are experiencing constant
                                 acceleration.
                             </p>
-                            <div className="my-8 bg-slate-900 rounded-3xl p-8 border border-slate-700 text-slate-300">
-                                <h4 className="text-white font-black mb-4 flex items-center gap-2">
-                                    <Move className="w-5 h-5 text-amber-400" />{" "}
+                            <div className="my-8 bg-slate-900 rounded-cq-lg p-8 border border-slate-700 text-slate-300">
+                                <h3 className="text-white flex items-center gap-2">
+                                    <Move className="w-5 h-5 text-amber-700" />{" "}
                                     The Most Famous Constant: Gravity
-                                </h4>
+                                </h3>
                                 <p className="mb-0">
                                     The easiest way to observe constant
                                     acceleration is to drop an object. Ignoring
                                     air resistance, the Earth pulls terrestrial
                                     objects downward at a constant rate of{" "}
-                                    <code className="text-amber-400 bg-amber-400/10 px-2 py-0.5 rounded ml-1">
+                                    <code className="text-amber-700 bg-amber-400/10 px-2 py-0.5 rounded ml-1">
                                         -9.8 m/s²
                                     </code>
                                     . This means that for every second an object
@@ -280,10 +256,9 @@ export default function VelocityBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <Calculator className="text-emerald-500 w-8 h-8" />{" "}
-                                3. The &quot;Big Four&quot; Kinematic Equations
-                            </h2>
+                            <h2 id="the-big-four-kinematic-equations">
+3. The &quot;Big Four&quot; Kinematic Equations
+</h2>
                             <p>
                                 In 1D kinematics, there are five core variables
                                 that we track. If you can identify{" "}
@@ -291,33 +266,33 @@ export default function VelocityBlog() {
                                 scenario, you can mathematically solve for the
                                 remaining <strong>two</strong>.
                             </p>
-                            <ul className="grid grid-cols-2 md:grid-cols-3 gap-4 font-mono text-sm mb-8">
-                                <li className="bg-slate-100 dark:bg-slate-800 p-3 rounded-xl border border-slate-200 dark:border-slate-700">
-                                    <span className="font-bold text-emerald-600 dark:text-emerald-400 block">
+                            <ul className="grid grid-cols-2 md:grid-cols-3 gap-4 font-mono mb-8">
+                                <li className="cq-callout">
+                                    <span className="font-bold text-emerald-700 block">
                                         v₀
                                     </span>
                                     Initial Velocity (m/s)
                                 </li>
-                                <li className="bg-slate-100 dark:bg-slate-800 p-3 rounded-xl border border-slate-200 dark:border-slate-700">
-                                    <span className="font-bold text-emerald-600 dark:text-emerald-400 block">
+                                <li className="cq-callout">
+                                    <span className="font-bold text-emerald-700 block">
                                         v
                                     </span>
                                     Final Velocity (m/s)
                                 </li>
-                                <li className="bg-slate-100 dark:bg-slate-800 p-3 rounded-xl border border-slate-200 dark:border-slate-700">
-                                    <span className="font-bold text-emerald-600 dark:text-emerald-400 block">
+                                <li className="cq-callout">
+                                    <span className="font-bold text-emerald-700 block">
                                         a
                                     </span>
                                     Acceleration (m/s²)
                                 </li>
-                                <li className="bg-slate-100 dark:bg-slate-800 p-3 rounded-xl border border-slate-200 dark:border-slate-700">
-                                    <span className="font-bold text-emerald-600 dark:text-emerald-400 block">
+                                <li className="cq-callout">
+                                    <span className="font-bold text-emerald-700 block">
                                         t
                                     </span>
                                     Time (s)
                                 </li>
-                                <li className="bg-slate-100 dark:bg-slate-800 p-3 rounded-xl border border-slate-200 dark:border-slate-700">
-                                    <span className="font-bold text-emerald-600 dark:text-emerald-400 block">
+                                <li className="cq-callout">
+                                    <span className="font-bold text-emerald-700 block">
                                         d
                                     </span>
                                     Displacement (m)
@@ -337,16 +312,16 @@ export default function VelocityBlog() {
                             </p>
 
                             <div className="space-y-6">
-                                <div className="p-6 bg-white dark:bg-[#0b131e] rounded-2xl border-l-4 border-l-emerald-500 shadow-sm border border-slate-200 dark:border-slate-800">
+                                <div className="cq-callout border-l-4 border-l-emerald-500">
                                     <div className="flex justify-between items-center mb-2">
-                                        <h4 className="text-lg font-bold m-0 font-mono tracking-tighter">
+                                        <h3 className="m-0 font-mono">
                                             v = v₀ + at
-                                        </h4>
+                                        </h3>
                                         <span className="text-xs font-bold uppercase tracking-wider opacity-50">
                                             Missing: Displacement (d)
                                         </span>
                                     </div>
-                                    <p className="text-sm m-0 opacity-80">
+                                    <p className="m-0 opacity-80">
                                         Use this formula when you don&apos;t
                                         care how far the object traveled. It
                                         simply says that your final speed is
@@ -356,16 +331,16 @@ export default function VelocityBlog() {
                                     </p>
                                 </div>
 
-                                <div className="p-6 bg-white dark:bg-[#0b131e] rounded-2xl border-l-4 border-l-emerald-500 shadow-sm border border-slate-200 dark:border-slate-800">
+                                <div className="cq-callout border-l-4 border-l-emerald-500">
                                     <div className="flex justify-between items-center mb-2">
-                                        <h4 className="text-lg font-bold m-0 font-mono tracking-tighter">
+                                        <h4 className="m-0 font-mono">
                                             d = v₀t + ½at²
                                         </h4>
                                         <span className="text-xs font-bold uppercase tracking-wider opacity-50">
                                             Missing: Final Velocity (v)
                                         </span>
                                     </div>
-                                    <p className="text-sm m-0 opacity-80">
+                                    <p className="m-0 opacity-80">
                                         The classic distance formula. It
                                         calculates your displacement by summing
                                         up your baseline coasting baseline (v₀t)
@@ -374,16 +349,16 @@ export default function VelocityBlog() {
                                     </p>
                                 </div>
 
-                                <div className="p-6 bg-white dark:bg-[#0b131e] rounded-2xl border-l-4 border-l-emerald-500 shadow-sm border border-slate-200 dark:border-slate-800">
+                                <div className="cq-callout border-l-4 border-l-emerald-500">
                                     <div className="flex justify-between items-center mb-2">
-                                        <h4 className="text-lg font-bold m-0 font-mono tracking-tighter">
+                                        <h4 className="m-0 font-mono">
                                             v² = v₀² + 2ad
                                         </h4>
                                         <span className="text-xs font-bold uppercase tracking-wider opacity-50">
                                             Missing: Time (t)
                                         </span>
                                     </div>
-                                    <p className="text-sm m-0 opacity-80">
+                                    <p className="m-0 opacity-80">
                                         The &quot;timeless&quot; equation.
                                         Highly useful in crash forensics and
                                         ballistics where you can measure skid
@@ -394,16 +369,16 @@ export default function VelocityBlog() {
                                     </p>
                                 </div>
 
-                                <div className="p-6 bg-white dark:bg-[#0b131e] rounded-2xl border-l-4 border-l-emerald-500 shadow-sm border border-slate-200 dark:border-slate-800">
+                                <div className="cq-callout border-l-4 border-l-emerald-500">
                                     <div className="flex justify-between items-center mb-2">
-                                        <h4 className="text-lg font-bold m-0 font-mono tracking-tighter">
+                                        <h4 className="m-0 font-mono">
                                             d = ½(v + v₀)t
                                         </h4>
                                         <span className="text-xs font-bold uppercase tracking-wider opacity-50">
                                             Missing: Acceleration (a)
                                         </span>
                                     </div>
-                                    <p className="text-sm m-0 opacity-80">
+                                    <p className="m-0 opacity-80">
                                         The simple average. Because acceleration
                                         is constant, you can just average your
                                         start and end speeds, and multiply by
@@ -414,11 +389,10 @@ export default function VelocityBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <Target className="text-emerald-500 w-8 h-8" />{" "}
-                                4. Real World Application: Solving a Crash
+                            <h2 id="real-world-application-solving-a-crash-scenario">
+4. Real World Application: Solving a Crash
                                 Scenario
-                            </h2>
+</h2>
                             <p>
                                 Let&apos;s put the math to the test. Imagine you
                                 are an investigator at a collision site.
@@ -438,7 +412,7 @@ export default function VelocityBlog() {
                             </p>
                             <p>Was the driver speeding?</p>
 
-                            <ol className="list-decimal pl-6 space-y-4 font-medium opacity-90 pb-8">
+                            <ol className="opacity-90 pb-8">
                                 <li>
                                     <strong>Known 1:</strong> Final Velocity (v)
                                     = 0 m/s
@@ -462,7 +436,7 @@ export default function VelocityBlog() {
                                 &quot;timeless&quot; equation:{" "}
                                 <code>v² = v₀² + 2ad</code>.
                             </p>
-                            <p className="font-mono bg-slate-100 dark:bg-slate-800 p-4 rounded-xl text-center">
+                            <p className="cq-callout font-mono text-center">
                                 0 = v₀² + 2(-7.0)(60)
                                 <br />0 = v₀² - 840
                                 <br /> v₀² = 840
@@ -477,14 +451,13 @@ export default function VelocityBlog() {
                             </p>
                         </section>
 
-                        <section className="mt-16 bg-slate-900 text-white rounded-4xl p-10 relative overflow-hidden group border border-emerald-500/20 shadow-2xl shadow-emerald-500/10">
-                            <div className="absolute inset-0 bg-linear-to-br from-emerald-500/10 to-transparent pointer-events-none"></div>
+                        <section className="cq-callout-accent mt-16">
                             <div className="relative z-10 flex flex-col md:flex-row items-center gap-10">
                                 <div className="flex-1 text-left">
-                                    <h2 className="text-3xl font-black mb-6">
-                                        Automate the Physics
-                                    </h2>
-                                    <p className="text-lg opacity-80 mb-8 leading-relaxed">
+                                    <h2 id="automate-the-physics">
+Automate the Physics
+</h2>
+                                    <p className="opacity-80 mb-8">
                                         Why do the algebra and square roots
                                         manually? The CalQuanta Kinematics
                                         Solver iterates through all four
@@ -494,14 +467,14 @@ export default function VelocityBlog() {
                                     <div className="flex flex-col sm:flex-row gap-4">
                                         <Link
                                             href="/tools/velocity-calculator"
-                                            className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-emerald-500 hover:bg-white hover:text-emerald-500 text-white font-black rounded-2xl transition-all active:scale-95 shadow-xl shadow-emerald-500/20 text-sm md:text-base"
+                                            className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-emerald-500 hover:bg-white hover:text-emerald-700 text-cq-text font-black rounded-cq-lg transition-all active:scale-95 text-sm md:text-base"
                                         >
                                             Solve Kinematics{" "}
                                             <ChevronRight className="w-5 h-5" />
                                         </Link>
                                         <Link
                                             href="/tools/speed-calculator"
-                                            className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white/10 hover:bg-white/20 text-white font-black rounded-2xl transition-all active:scale-95 border border-white/10 text-sm md:text-base"
+                                            className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-cq-bg hover:bg-white/20 text-cq-text font-black rounded-cq-lg transition-all active:scale-95 border border-cq-blue/15 text-sm md:text-base"
                                         >
                                             Basic Speed Math{" "}
                                             <Gauge className="w-5 h-5" />
@@ -509,17 +482,17 @@ export default function VelocityBlog() {
                                     </div>
                                 </div>
                                 <div className="shrink-0 hidden lg:block">
-                                    <div className="w-48 h-48 rounded-full border-4 border-emerald-500/20 flex items-center justify-center p-6 bg-slate-800/50 backdrop-blur-sm shadow-inner group-hover:scale-110 transition-transform duration-700">
-                                        <Activity className="w-20 h-20 text-emerald-500" />
+                                    <div className="w-48 h-48 rounded-full border-4 border-emerald-500/20 flex items-center justify-center p-6 bg-cq-bg group-hover:scale-110 transition-transform duration-700">
+                                        <Activity className="w-20 h-20 text-emerald-700" />
                                     </div>
                                 </div>
                             </div>
                         </section>
 
                         <section className="mt-16 space-y-8 pb-10 text-left">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white">
-                                Final Thoughts: Understanding Your Universe
-                            </h2>
+                            <h2 id="final-thoughts-understanding-your-universe">
+Final Thoughts: Understanding Your Universe
+</h2>
                             <p>
                                 Kinematics is the foundational math of our
                                 kinetic reality. Whether you are analyzing a car
@@ -557,28 +530,7 @@ export default function VelocityBlog() {
                     </div>
 
                     {/* Footer / Author */}
-                    <footer className="mt-20 pt-10 border-t border-slate-200 dark:border-slate-800 text-left">
-                        <div className="flex items-center gap-6">
-                            <div className="w-20 h-20 rounded-3xl bg-linear-to-br from-emerald-500 to-teal-700 flex items-center justify-center text-white shadow-lg shadow-emerald-500/20 tracking-tighter font-black text-3xl shrink-0">
-                                CQ
-                            </div>
-                            <div>
-                                <h4 className="font-black text-slate-900 dark:text-white text-lg">
-                                    Written by the CalQuanta Mechanics Lab
-                                </h4>
-                                <p className="text-slate-500 max-w-sm">
-                                    Engineering specialized quantitative tools
-                                    for physics, aerospace, and temporal
-                                    analytics.
-                                </p>
-                            </div>
-                        </div>
-                    </footer>
-                <ArticleDetails slug="ultimate-velocity-kinematics-guide" />
-                    </article>
-                
-            </main>
-            <Footer />
-        </div>
+                    
+        </ArticleLayout>
     );
 }

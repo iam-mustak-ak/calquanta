@@ -1,18 +1,10 @@
-import { ArticleDetails } from "@/components/tools/ArticleDetails";
-import { getArticleDates } from "@/data/seo";
-import { Footer } from "@/components/landing/Footer";
-import { Header } from "@/components/landing/Header";
+import { ArticleLayout } from "@/components/blog/ArticleLayout";
 import {
     Activity,
     Apple,
-    Calculator,
     ChevronRight,
-    Flame,
-    Pizza,
     Scale,
-    Target,
     TrendingUp,
-    Utensils,
     Zap,
 } from "@/components/content-icons";
 import { Metadata } from "next";
@@ -44,55 +36,50 @@ export const metadata: Metadata = {
     },
 };
 
+const TOC = [
+    {
+        id: "the-components-of-tdee",
+        label: "1. The Components of TDEE"
+    },
+    {
+        id: "the-mifflin-st-jeor-formula",
+        label: "2. The Mifflin-St Jeor Formula"
+    },
+    {
+        id: "defining-your-calorie-targets",
+        label: "3. Defining Your Calorie Targets"
+    },
+    {
+        id: "macros-vs-calories-does-quality-matter",
+        label: "4. Macros vs. Calories: Does Quality Matter?"
+    },
+    {
+        id: "the-truth-about-starvation-mode",
+        label: "5. The Truth About \"Starvation Mode\""
+    },
+    {
+        id: "troubleshooting-your-progress",
+        label: "6. Troubleshooting Your Progress"
+    },
+    {
+        id: "own-your-transformation",
+        label: "Own Your Transformation"
+    },
+    {
+        id: "conclusion-the-road-to-success",
+        label: "Conclusion: The Road to Success"
+    }
+];
+
 export default function CalorieBlog() {
-    const jsonLd = {
-        "@context": "https://schema.org",
-        "@type": "BlogPosting",
-        headline:
-            "The Ultimate Guide to Calorie Counting and TDEE: Mastering Your Metabolism",
-        description:
-            "A comprehensive deep dive into calories, energy balance, TDEE, BMR, and practical strategies for weight management and performance nutrition.",
-        author: {
-            "@type": "Organization",
-            name: "CalQuanta Nutrition Team",
-        },
-        ...getArticleDates("ultimate-calorie-tdee-nutrition-guide"),
-        mainEntityOfPage: {
-            "@type": "WebPage",
-            "@id": "https://www.calquanta.com/blog/ultimate-calorie-tdee-nutrition-guide",
-        },
-    };
 
     return (
-        <div className="cq-page">
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-            />
-            <Header />
-            <main className="flex-1">
-                
-                <article className="max-w-4xl mx-auto px-6 py-16 md:py-24">
-                    {/* Hero Section */}
-                    <header className="mb-12 text-center">
-                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-500/10 text-orange-600 dark:text-orange-400 text-sm font-bold mb-6 uppercase tracking-wider">
-                            <Flame className="w-4 h-4" /> Metabolic Science
-                        </div>
-                        <h1 className="cq-article-title">
-                            Master Your{" "}
-                            <span className="text-orange-500">Metabolism</span>
-                        </h1>
-                        <p className="cq-article-intro">
-                            Nutrition isn&apos;t magic—it&apos;s math. Learn the
-                            science of TDEE, BMR, and energy balance to finally
-                            take control of your physical transformation.
-                        </p>
-                    </header>
+        <ArticleLayout slug="ultimate-calorie-tdee-nutrition-guide" title="Master Your Metabolism" intro={<>Nutrition isn&apos;t magic—it&apos;s math. Learn the science of TDEE, BMR, and energy balance to finally take control of your physical transformation.</>} toc={TOC}>
 
                     {/* Blog Content */}
-                    <div className="prose prose-lg dark:prose-invert mx-auto max-w-none">
+                    <div className="-lg">
                         <section className="space-y-6">
-                            <p className="lead border-l-4 border-orange-500 pl-6 italic">
+                            <p className="lead border-l-4 border-orange-500 italic">
                                 &quot;If you aren&apos;t tracking, you are
                                 guessing. In the world of body transformation,
                                 the Total Daily Energy Expenditure (TDEE) is the
@@ -104,8 +91,8 @@ export default function CalorieBlog() {
                                 vegan and intermittent fasting, everyone has a
                                 &quot;secret&quot; to weight loss. But behind
                                 every successful diet—regardless of name—is a
-                                singular, immutable law of thermodynamics:
-                                **Energy Balance.**
+                                singular, immutable law of thermodynamics:{" "}
+                                <strong>Energy Balance.</strong>
                             </p>
                             <p>
                                 At CalQuanta, we cut through the hype with
@@ -116,8 +103,8 @@ export default function CalorieBlog() {
                                 >
                                     Calorie Calculator
                                 </Link>
-                                uses the industry-standard **Mifflin-St Jeor
-                                equation** to help you identify exactly where
+                                uses the industry-standard <strong>Mifflin-St Jeor
+                                equation</strong> to help you identify exactly where
                                 your body&apos;s energy needs sit today. In this
                                 guide, we will break down the components of
                                 metabolism and show you how to build a nutrition
@@ -126,10 +113,10 @@ export default function CalorieBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <Zap className="text-orange-500 w-8 h-8" /> 1.
+                            <h2 id="the-components-of-tdee">
+1.
                                 The Components of TDEE
-                            </h2>
+</h2>
                             <p>
                                 Total Daily Energy Expenditure (TDEE) is the sum
                                 total of all the calories your body burns in a
@@ -139,7 +126,7 @@ export default function CalorieBlog() {
 
                             <div className="space-y-6 my-10">
                                 <div className="cq-panel">
-                                    <h3 className="text-xl font-bold mb-4 flex items-center gap-2 text-brand">
+                                    <h3 className="flex items-center gap-2 text-brand">
                                         BMR: Basal Metabolic Rate (~70%)
                                     </h3>
                                     <p>
@@ -153,7 +140,7 @@ export default function CalorieBlog() {
                                 </div>
 
                                 <div className="cq-panel">
-                                    <h3 className="text-xl font-bold mb-4 flex items-center gap-2 text-emerald-500">
+                                    <h3 className="flex items-center gap-2 text-emerald-700">
                                         NEAT: Non-Exercise Activity
                                         Thermogenesis (~15%)
                                     </h3>
@@ -168,7 +155,7 @@ export default function CalorieBlog() {
                                 </div>
 
                                 <div className="cq-panel">
-                                    <h3 className="text-xl font-bold mb-4 flex items-center gap-2 text-indigo-500">
+                                    <h3 className="flex items-center gap-2 text-indigo-700">
                                         TEF: Thermic Effect of Food (~10%)
                                     </h3>
                                     <p>
@@ -181,7 +168,7 @@ export default function CalorieBlog() {
                                 </div>
 
                                 <div className="cq-panel">
-                                    <h3 className="text-xl font-bold mb-4 flex items-center gap-2 text-rose-500">
+                                    <h3 className="flex items-center gap-2 text-rose-700">
                                         EAT: Exercise Activity Thermogenesis
                                         (~5%)
                                     </h3>
@@ -197,10 +184,9 @@ export default function CalorieBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <Calculator className="text-orange-500 w-8 h-8" />{" "}
-                                2. The Mifflin-St Jeor Formula
-                            </h2>
+                            <h2 id="the-mifflin-st-jeor-formula">
+2. The Mifflin-St Jeor Formula
+</h2>
                             <p>
                                 To calculate your BMR, our
                                 <Link
@@ -214,7 +200,7 @@ export default function CalorieBlog() {
                                 older Harris-Benedict formula for modern
                                 populations.
                             </p>
-                            <p className="font-mono text-sm bg-slate-100 dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 text-center">
+                            <p className="cq-callout font-mono text-center">
                                 Men: (10 × weight in kg) + (6.25 × height in cm)
                                 - (5 × age in years) + 5
                                 <br />
@@ -237,45 +223,44 @@ export default function CalorieBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <Target className="text-orange-500 w-8 h-8" />{" "}
-                                3. Defining Your Calorie Targets
-                            </h2>
+                            <h2 id="defining-your-calorie-targets">
+3. Defining Your Calorie Targets
+</h2>
                             <p>
                                 Depending on your goal, you will need to adjust
                                 your intake relative to your maintenance TDEE.
                             </p>
                             <div className="grid md:grid-cols-3 gap-8 my-10">
-                                <div className="p-8 bg-linear-to-br from-emerald-500/5 to-emerald-500/10 border border-emerald-500/20 rounded-4xl">
-                                    <TrendingUp className="text-emerald-500 mb-4" />
-                                    <h4 className="font-black mb-2">
+                                <div className="p-8 bg-linear-to-br from-emerald-500/5 to-emerald-500/10 border border-emerald-500/20 rounded-cq-lg">
+                                    <TrendingUp className="text-emerald-700 mb-4" />
+                                    <h3>
                                         The Deficit (Lose Fat)
-                                    </h4>
-                                    <p className="text-sm opacity-80">
+                                    </h3>
+                                    <p className="opacity-80">
                                         Subtract 500 calories from your TDEE.
                                         This yields ~1 lb of weight loss per
                                         week, which is the &quot;gold
                                         standard&quot; for muscle retention.
                                     </p>
                                 </div>
-                                <div className="p-8 bg-linear-to-br from-brand/5 to-brand/10 border border-brand/20 rounded-4xl">
+                                <div className="p-8 bg-linear-to-br from-brand/5 to-brand/10 border border-brand/20 rounded-cq-lg">
                                     <Activity className="text-brand mb-4" />
-                                    <h4 className="font-black mb-2">
+                                    <h4>
                                         Maintenance
                                     </h4>
-                                    <p className="text-sm opacity-80">
+                                    <p className="opacity-80">
                                         Eat exactly your TDEE. This is best for
                                         improving performance or during
                                         high-stress periods where dieting would
                                         be counter-productive.
                                     </p>
                                 </div>
-                                <div className="p-8 bg-linear-to-br from-indigo-500/5 to-indigo-500/10 border border-indigo-500/20 rounded-4xl">
-                                    <Zap className="text-indigo-500 mb-4" />
-                                    <h4 className="font-black mb-2">
+                                <div className="p-8 bg-linear-to-br from-indigo-500/5 to-indigo-500/10 border border-indigo-500/20 rounded-cq-lg">
+                                    <Zap className="text-indigo-700 mb-4" />
+                                    <h4>
                                         The Surplus (Build Muscle)
                                     </h4>
-                                    <p className="text-sm opacity-80">
+                                    <p className="opacity-80">
                                         Add 250-500 calories to your TDEE. This
                                         provides the spare energy necessary for
                                         muscular hypertrophy while minimizing
@@ -286,10 +271,9 @@ export default function CalorieBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <Utensils className="text-orange-500 w-8 h-8" />{" "}
-                                4. Macros vs. Calories: Does Quality Matter?
-                            </h2>
+                            <h2 id="macros-vs-calories-does-quality-matter">
+4. Macros vs. Calories: Does Quality Matter?
+</h2>
                             <p>
                                 A common debate in nutrition is &quot;If It Fits
                                 Your Macros&quot; (IIFYM). From a weight loss
@@ -298,11 +282,11 @@ export default function CalorieBlog() {
                                 the same scale weight.
                             </p>
                             <p>
-                                However, from a **Body Composition**
+                                However, from a <strong>Body Composition</strong>{" "}
                                 perspective, they couldn&apos;t be more
                                 different.
                             </p>
-                            <ul className="list-disc pl-6 space-y-4">
+                            <ul>
                                 <li>
                                     <strong>Protein:</strong> Essential for
                                     repairing muscle. If you eat in a deficit
@@ -337,16 +321,15 @@ export default function CalorieBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <Activity className="text-orange-500 w-8 h-8" />{" "}
-                                5. The Truth About &quot;Starvation Mode&quot;
-                            </h2>
+                            <h2 id="the-truth-about-starvation-mode">
+5. The Truth About &quot;Starvation Mode&quot;
+</h2>
                             <p>
                                 Many people fear that eating too little will
                                 &quot;break&quot; their metabolism. While
                                 &quot;Starvation Mode&quot; is largely a myth in
-                                the context of healthy adults, **Adaptive
-                                Thermogenesis** is very real.
+                                the context of healthy adults, <strong>Adaptive
+                                Thermogenesis</strong> is very real.
                             </p>
                             <p>
                                 When you lose weight, you are literally becoming
@@ -373,17 +356,17 @@ export default function CalorieBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <Pizza className="text-orange-500 w-8 h-8" /> 6.
+                            <h2 id="troubleshooting-your-progress">
+6.
                                 Troubleshooting Your Progress
-                            </h2>
+</h2>
                             <p>
                                 If you have been eating at a &quot;calculated
                                 deficit&quot; for three weeks and the scale
                                 hasn&apos;t moved, one of three things is
                                 happening:
                             </p>
-                            <ol className="list-decimal pl-6 space-y-4">
+                            <ol>
                                 <li>
                                     <strong>Inaccurate Tracking:</strong>{" "}
                                     &quot;Hidden&quot; calories in oils,
@@ -410,14 +393,13 @@ export default function CalorieBlog() {
                             </ol>
                         </section>
 
-                        <section className="mt-16 bg-slate-900 text-white rounded-4xl p-10 relative overflow-hidden group border border-orange-500/20 shadow-2xl shadow-orange-500/10">
-                            <div className="absolute top-0 right-0 w-full h-full bg-linear-to-br from-orange-500/5 to-transparent pointer-events-none"></div>
+                        <section className="cq-callout-accent mt-16">
                             <div className="relative z-10 flex flex-col md:flex-row items-center gap-10">
                                 <div className="flex-1">
-                                    <h2 className="text-3xl font-black mb-6">
-                                        Own Your Transformation
-                                    </h2>
-                                    <p className="text-lg opacity-80 mb-8 leading-relaxed">
+                                    <h2 id="own-your-transformation">
+Own Your Transformation
+</h2>
+                                    <p className="opacity-80 mb-8">
                                         Data-driven nutrition is the most
                                         powerful tool you have for changing your
                                         life. Stop guessing and start counting
@@ -426,14 +408,14 @@ export default function CalorieBlog() {
                                     <div className="flex flex-col sm:flex-row gap-4">
                                         <Link
                                             href="/tools/calorie-calculator"
-                                            className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-orange-500 hover:bg-white hover:text-orange-500 text-white font-black rounded-2xl transition-all active:scale-95 shadow-xl shadow-orange-500/20"
+                                            className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-orange-500 hover:bg-white hover:text-orange-700 text-cq-text font-black rounded-cq-lg transition-all active:scale-95"
                                         >
                                             Find My TDEE{" "}
                                             <ChevronRight className="w-5 h-5" />
                                         </Link>
                                         <Link
                                             href="/tools/body-fat-calculator"
-                                            className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white/10 hover:bg-white/20 text-white font-black rounded-2xl transition-all active:scale-95 border border-white/10"
+                                            className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-cq-bg hover:bg-white/20 text-cq-text font-black rounded-cq-lg transition-all active:scale-95 border border-cq-blue/15"
                                         >
                                             Track Body Fat{" "}
                                             <Scale className="w-5 h-5" />
@@ -442,17 +424,16 @@ export default function CalorieBlog() {
                                 </div>
                                 <div className="shrink-0 hidden lg:block">
                                     <div className="w-48 h-48 rounded-full border-4 border-orange-500/20 flex items-center justify-center p-6 relative">
-                                        <div className="absolute inset-0 bg-orange-500/5 rounded-full animate-pulse"></div>
-                                        <Apple className="w-20 h-20 text-orange-500 relative z-10" />
+                                        <Apple className="w-20 h-20 text-orange-700 relative z-10" />
                                     </div>
                                 </div>
                             </div>
                         </section>
 
                         <section className="mt-16 space-y-8 pb-10">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white font-sans">
-                                Conclusion: The Road to Success
-                            </h2>
+                            <h2 id="conclusion-the-road-to-success" className="font-sans">
+Conclusion: The Road to Success
+</h2>
                             <p>
                                 Changing your physique requires discipline, but
                                 it shouldn&apos;t feel like a mystery. By
@@ -497,28 +478,7 @@ export default function CalorieBlog() {
                     </div>
 
                     {/* Footer / Author */}
-                    <footer className="mt-20 pt-10 border-t border-slate-200 dark:border-slate-800">
-                        <div className="flex items-center gap-6">
-                            <div className="w-20 h-20 rounded-3xl bg-linear-to-br from-orange-400 to-amber-600 flex items-center justify-center text-white shadow-lg shadow-orange-500/20">
-                                <Utensils className="w-10 h-10" />
-                            </div>
-                            <div>
-                                <h4 className="font-black text-slate-900 dark:text-white text-lg">
-                                    Written by CalQuanta Nutrition Team
-                                </h4>
-                                <p className="text-slate-500 max-w-md">
-                                    Specializing in evidence-based nutritional
-                                    analysis and performance-focused metabolic
-                                    tracking.
-                                </p>
-                            </div>
-                        </div>
-                    </footer>
-                <ArticleDetails slug="ultimate-calorie-tdee-nutrition-guide" />
-                    </article>
-                
-            </main>
-            <Footer />
-        </div>
+                    
+        </ArticleLayout>
     );
 }

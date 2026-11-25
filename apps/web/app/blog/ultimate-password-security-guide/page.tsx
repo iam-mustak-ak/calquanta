@@ -1,15 +1,7 @@
-import { ArticleDetails } from "@/components/tools/ArticleDetails";
-import { getArticleDates } from "@/data/seo";
-import { Footer } from "@/components/landing/Footer";
-import { Header } from "@/components/landing/Header";
+import { ArticleLayout } from "@/components/blog/ArticleLayout";
 import {
-    AlertTriangle,
     ChevronRight,
-    Eye,
     KeyRound,
-    Lock,
-    Server,
-    Shield,
     ShieldCheck,
 } from "@/components/content-icons";
 import { Metadata } from "next";
@@ -41,59 +33,46 @@ export const metadata: Metadata = {
     },
 };
 
+const TOC = [
+    {
+        id: "how-hackers-actually-crack-passwords",
+        label: "1. How Hackers Actually Crack Passwords"
+    },
+    {
+        id: "password-entropy-the-math-of-strength",
+        label: "2. Password Entropy: The Math of Strength"
+    },
+    {
+        id: "why-random-isn-t-always-random",
+        label: "3. Why \"Random\" Isn't Always Random"
+    },
+    {
+        id: "the-case-for-password-managers",
+        label: "4. The Case for Password Managers"
+    },
+    {
+        id: "passphrases-the-human-friendly-alternative",
+        label: "5. Passphrases: The Human-Friendly Alternative"
+    },
+    {
+        id: "generate-a-secure-password-now",
+        label: "Generate a Secure Password Now"
+    },
+    {
+        id: "conclusion-security-through-better-defaults",
+        label: "Conclusion: Security Through Better Defaults"
+    }
+];
+
 export default function PasswordSecurityBlog() {
-    const jsonLd = {
-        "@context": "https://schema.org",
-        "@type": "BlogPosting",
-        headline:
-            "The Ultimate Password Security Guide: How to Create Unbreakable Passwords",
-        description:
-            "A deep dive into password entropy, brute-force attack fundamentals, and best practices for digital security.",
-        author: {
-            "@type": "Organization",
-            name: "CalQuanta Security Team",
-        },
-        ...getArticleDates("ultimate-password-security-guide"),
-        mainEntityOfPage: {
-            "@type": "WebPage",
-            "@id": "https://www.calquanta.com/blog/ultimate-password-security-guide",
-        },
-    };
 
     return (
-        <div className="cq-page">
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-            />
-            <Header />
-            <main className="flex-1">
-                
-                <article className="max-w-4xl mx-auto px-6 py-16 md:py-24">
-                    {/* Hero */}
-                    <header className="mb-12 text-center">
-                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-green-500/10 text-green-600 dark:text-green-400 text-sm font-bold mb-6 uppercase tracking-wider">
-                            <Shield className="w-4 h-4" /> Cybersecurity &
-                            Privacy
-                        </div>
-                        <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-slate-900 dark:text-white mb-8 leading-tight tracking-tighter text-balance">
-                            Your Password is{" "}
-                            <span className="text-green-500">Weaker</span> Than
-                            You Think
-                        </h1>
-                        <p className="cq-article-intro">
-                            A modern GPU cluster can test{" "}
-                            <strong>350 billion passwords per second</strong>.
-                            &quot;Fluffy123!&quot; wouldn&apos;t last a
-                            millisecond. Here&apos;s what separates a crackable
-                            password from an unbreakable one.
-                        </p>
-                    </header>
+        <ArticleLayout slug="ultimate-password-security-guide" title="Your Password is Weaker Than You Think" intro={<>A modern GPU cluster can test <strong>350 billion passwords per second</strong>. &quot;Fluffy123!&quot; wouldn&apos;t last a millisecond. Here&apos;s what separates a crackable password from an unbreakable one.</>} toc={TOC}>
 
-                    <div className="prose prose-lg dark:prose-invert mx-auto max-w-none">
+                    <div className="-lg">
                         {/* Intro */}
                         <section className="space-y-6">
-                            <p className="lead border-l-4 border-green-500 pl-6 italic">
+                            <p className="lead border-l-4 border-green-500 italic">
                                 &quot;The weakest link in any security system is
                                 the human who chose the password. Make that link
                                 irrelevant — use a generator and a
@@ -119,10 +98,9 @@ export default function PasswordSecurityBlog() {
 
                         {/* Section 1 — How attacks work */}
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <AlertTriangle className="text-green-500 w-8 h-8" />{" "}
-                                1. How Hackers Actually Crack Passwords
-                            </h2>
+                            <h2 id="how-hackers-actually-crack-passwords">
+1. How Hackers Actually Crack Passwords
+</h2>
                             <p>
                                 There is a common misconception that hackers
                                 type guesses manually. In reality, they use
@@ -156,7 +134,7 @@ export default function PasswordSecurityBlog() {
                                 ].map((attack) => (
                                     <div
                                         key={attack.title}
-                                        className="p-6 bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800"
+                                        className="cq-callout"
                                     >
                                         <div className="flex items-start gap-4">
                                             <div className="text-3xl">
@@ -164,16 +142,16 @@ export default function PasswordSecurityBlog() {
                                             </div>
                                             <div className="flex-1">
                                                 <div className="flex items-center gap-3 mb-2">
-                                                    <h4 className="font-bold text-lg">
+                                                    <h3>
                                                         {attack.title}
-                                                    </h4>
+                                                    </h3>
                                                     <span
                                                         className={`text-xs text-white font-bold px-2 py-0.5 rounded-full ${attack.dangerColor}`}
                                                     >
                                                         {attack.danger}
                                                     </span>
                                                 </div>
-                                                <p className="text-sm text-slate-600 dark:text-slate-400">
+                                                <p>
                                                     {attack.desc}
                                                 </p>
                                             </div>
@@ -185,10 +163,10 @@ export default function PasswordSecurityBlog() {
 
                         {/* Section 2 — Entropy */}
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <Lock className="text-green-500 w-8 h-8" /> 2.
+                            <h2 id="password-entropy-the-math-of-strength">
+2.
                                 Password Entropy: The Math of Strength
-                            </h2>
+</h2>
                             <p>
                                 Password strength is measured in{" "}
                                 <strong>bits of entropy</strong>. Entropy
@@ -196,14 +174,14 @@ export default function PasswordSecurityBlog() {
                                 make on average to crack a password. The formula
                                 is:
                             </p>
-                            <div className="bg-slate-50 dark:bg-slate-900 p-8 rounded-2xl border border-slate-200 dark:border-slate-800 my-8 font-mono text-center">
+                            <div className="cq-callout my-8 font-mono text-center">
                                 <div className="text-sm opacity-50 mb-2 uppercase tracking-widest font-sans font-bold">
                                     Entropy Formula
                                 </div>
-                                <div className="text-2xl font-black text-green-500">
+                                <div className="text-2xl font-black text-green-700">
                                     H = L × log₂(N)
                                 </div>
-                                <div className="text-sm text-slate-500 mt-3 font-sans">
+                                <div className="text-sm text-cq-text-muted mt-3 font-sans">
                                     H = entropy in bits · L = password length ·
                                     N = character set size
                                 </div>
@@ -211,7 +189,7 @@ export default function PasswordSecurityBlog() {
                             <div className="overflow-x-auto">
                                 <table className="w-full text-sm border-collapse">
                                     <thead>
-                                        <tr className="bg-slate-100 dark:bg-slate-800">
+                                        <tr className="bg-cq-bg-subtle">
                                             <th className="text-left p-3 font-bold rounded-tl-xl">
                                                 Password Type
                                             </th>
@@ -237,7 +215,7 @@ export default function PasswordSecurityBlog() {
                                                 n: 26,
                                                 e: "37.6 bits",
                                                 c: "< 1 second",
-                                                cr: "text-red-500",
+                                                cr: "text-red-700",
                                             },
                                             {
                                                 t: "lowercase + numbers",
@@ -245,7 +223,7 @@ export default function PasswordSecurityBlog() {
                                                 n: 36,
                                                 e: "51.7 bits",
                                                 c: "~3 hours",
-                                                cr: "text-amber-500",
+                                                cr: "text-amber-700",
                                             },
                                             {
                                                 t: "mixed case + numbers",
@@ -261,12 +239,12 @@ export default function PasswordSecurityBlog() {
                                                 n: 95,
                                                 e: "105 bits",
                                                 c: "Trillions of years",
-                                                cr: "text-green-600 font-bold",
+                                                cr: "text-green-700 font-bold",
                                             },
                                         ].map((row, i) => (
                                             <tr
                                                 key={i}
-                                                className="border-b border-slate-100 dark:border-slate-800"
+                                                className="border-b border-cq-border"
                                             >
                                                 <td className="p-3 font-mono text-xs">
                                                     {row.t}
@@ -306,11 +284,10 @@ export default function PasswordSecurityBlog() {
 
                         {/* Section 3 — crypto.getRandomValues */}
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <ShieldCheck className="text-green-500 w-8 h-8" />{" "}
-                                3. Why &quot;Random&quot; Isn&apos;t Always
+                            <h2 id="why-random-isn-t-always-random">
+3. Why &quot;Random&quot; Isn&apos;t Always
                                 Random
-                            </h2>
+</h2>
                             <p>
                                 Many password generators online use{" "}
                                 <code>Math.random()</code> — JavaScript&apos;s
@@ -332,14 +309,14 @@ export default function PasswordSecurityBlog() {
                                 statistically indistinguishable from true
                                 randomness.
                             </p>
-                            <div className="bg-green-50 dark:bg-green-900/10 border border-green-200 dark:border-green-800 rounded-2xl p-8">
+                            <div className="bg-green-50 border border-green-200 rounded-cq-lg p-8">
                                 <div className="flex items-start gap-4">
-                                    <ShieldCheck className="w-8 h-8 text-green-600 shrink-0 mt-1" />
+                                    <ShieldCheck className="w-8 h-8 text-green-700 shrink-0 mt-1" />
                                     <div>
-                                        <h4 className="font-bold text-green-700 dark:text-green-400 text-lg mb-2">
+                                        <h3 className="text-green-700">
                                             100% Client-Side Generation
-                                        </h4>
-                                        <p className="text-sm text-slate-600 dark:text-slate-400">
+                                        </h3>
+                                        <p>
                                             All passwords generated by our tool
                                             are created entirely in your
                                             browser. No data is sent to our
@@ -357,10 +334,9 @@ export default function PasswordSecurityBlog() {
 
                         {/* Section 4 — Password managers */}
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <Server className="text-green-500 w-8 h-8" />{" "}
-                                4. The Case for Password Managers
-                            </h2>
+                            <h2 id="the-case-for-password-managers">
+4. The Case for Password Managers
+</h2>
                             <p>
                                 A 16-character cryptographically random password
                                 is impossible to memorize. And you need a
@@ -392,17 +368,17 @@ export default function PasswordSecurityBlog() {
                                 ].map((pm) => (
                                     <div
                                         key={pm.name}
-                                        className="p-6 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800"
+                                        className="cq-callout"
                                     >
                                         <span
                                             className={`text-xs text-white font-bold px-2 py-1 rounded-full ${pm.bc}`}
                                         >
                                             {pm.badge}
                                         </span>
-                                        <h4 className="font-black text-lg mt-3 mb-2">
+                                        <h3>
                                             {pm.name}
-                                        </h4>
-                                        <p className="text-sm text-slate-500">
+                                        </h3>
+                                        <p>
                                             {pm.desc}
                                         </p>
                                     </div>
@@ -420,10 +396,10 @@ export default function PasswordSecurityBlog() {
 
                         {/* Section 5 — Passphrases */}
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <Eye className="text-green-500 w-8 h-8" /> 5.
+                            <h2 id="passphrases-the-human-friendly-alternative">
+5.
                                 Passphrases: The Human-Friendly Alternative
-                            </h2>
+</h2>
                             <p>
                                 For passwords you must memorize (like your
                                 password manager master password), the Diceware
@@ -456,14 +432,13 @@ export default function PasswordSecurityBlog() {
                         </section>
 
                         {/* CTA */}
-                        <section className="mt-16 bg-slate-900 text-white rounded-3xl p-10 relative overflow-hidden border border-green-500/20 shadow-2xl shadow-green-500/10">
-                            <div className="absolute inset-0 bg-linear-to-br from-green-500/5 to-transparent pointer-events-none" />
+                        <section className="cq-callout-accent mt-16">
                             <div className="relative z-10 flex flex-col md:flex-row items-center gap-8">
                                 <div className="flex-1">
-                                    <h2 className="text-3xl font-black mb-4">
-                                        Generate a Secure Password Now
-                                    </h2>
-                                    <p className="text-lg opacity-80 mb-6 leading-relaxed">
+                                    <h2 id="generate-a-secure-password-now">
+Generate a Secure Password Now
+</h2>
+                                    <p className="opacity-80 mb-6">
                                         Cryptographically random, fully
                                         client-side, zero network requests. Five
                                         strong passwords in one click.
@@ -471,14 +446,14 @@ export default function PasswordSecurityBlog() {
                                     <div className="flex flex-col sm:flex-row gap-4">
                                         <Link
                                             href="/tools/password-generator"
-                                            className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-green-500 hover:bg-green-400 text-white font-black rounded-2xl transition-all active:scale-95 shadow-xl shadow-green-500/20"
+                                            className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-green-500 hover:bg-green-400 text-cq-text font-black rounded-cq-lg transition-all active:scale-95"
                                         >
                                             Generate Password{" "}
                                             <ChevronRight className="w-5 h-5" />
                                         </Link>
                                         <Link
                                             href="/tools"
-                                            className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white/10 hover:bg-white/20 text-white font-black rounded-2xl transition-all active:scale-95 border border-white/10"
+                                            className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-cq-bg hover:bg-white/20 text-cq-text font-black rounded-cq-lg transition-all active:scale-95 border border-cq-blue/15"
                                         >
                                             All Tools{" "}
                                             <KeyRound className="w-5 h-5" />
@@ -486,16 +461,16 @@ export default function PasswordSecurityBlog() {
                                     </div>
                                 </div>
                                 <div className="hidden lg:flex w-40 h-40 rounded-full border-4 border-green-500/30 items-center justify-center">
-                                    <ShieldCheck className="w-16 h-16 text-green-500" />
+                                    <ShieldCheck className="w-16 h-16 text-green-700" />
                                 </div>
                             </div>
                         </section>
 
                         {/* Conclusion */}
                         <section className="mt-16 space-y-6 pb-10">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white">
-                                Conclusion: Security Through Better Defaults
-                            </h2>
+                            <h2 id="conclusion-security-through-better-defaults">
+Conclusion: Security Through Better Defaults
+</h2>
                             <p>
                                 The vast majority of successful account
                                 compromises happen not through sophisticated
@@ -526,28 +501,7 @@ export default function PasswordSecurityBlog() {
                     </div>
 
                     {/* Author */}
-                    <footer className="mt-20 pt-10 border-t border-slate-200 dark:border-slate-800">
-                        <div className="flex items-center gap-6">
-                            <div className="w-20 h-20 rounded-3xl bg-linear-to-br from-green-500 to-teal-700 flex items-center justify-center text-white shadow-lg shadow-green-500/20">
-                                <Shield className="w-10 h-10" />
-                            </div>
-                            <div>
-                                <h4 className="font-black text-slate-900 dark:text-white text-lg">
-                                    Written by CalQuanta Security Team
-                                </h4>
-                                <p className="text-slate-500 max-w-sm">
-                                    Helping everyday users build strong digital
-                                    security habits through education and better
-                                    tools.
-                                </p>
-                            </div>
-                        </div>
-                    </footer>
-                <ArticleDetails slug="ultimate-password-security-guide" />
-                    </article>
-                
-            </main>
-            <Footer />
-        </div>
+                    
+        </ArticleLayout>
     );
 }

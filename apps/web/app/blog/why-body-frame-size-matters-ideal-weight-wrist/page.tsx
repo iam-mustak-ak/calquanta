@@ -1,15 +1,6 @@
-import { ArticleDetails } from "@/components/tools/ArticleDetails";
-import { getArticleDates } from "@/data/seo";
-import { Footer } from "@/components/landing/Footer";
-import { Header } from "@/components/landing/Header";
+import { ArticleLayout } from "@/components/blog/ArticleLayout";
 import {
-    Activity,
-    Award,
-    Scale,
-    Info,
     CheckCircle,
-    Sliders,
-    HelpCircle,
 } from "@/components/content-icons";
 import { Metadata } from "next";
 import Link from "next/link";
@@ -38,59 +29,41 @@ export const metadata: Metadata = {
     },
 };
 
+const TOC = [
+    {
+        id: "why-skeletal-frame-matters",
+        label: "1. Why Skeletal Frame Matters"
+    },
+    {
+        id: "how-to-measure-your-frame-size",
+        label: "2. How to Measure Your Frame Size"
+    },
+    {
+        id: "classification-thresholds",
+        label: "3. Classification Thresholds"
+    },
+    {
+        id: "adjusting-your-weight-targets",
+        label: "4. Adjusting Your Weight Targets"
+    }
+];
+
 export default function FrameSizeBlog() {
-    const jsonLd = {
-        "@context": "https://schema.org",
-        "@type": "BlogPosting",
-        headline:
-            "How to Determine Your Body Frame Size: The Science of Skeletal Structure",
-        description:
-            "A comprehensive guide on measuring wrist circumference, calculating the height-to-wrist ratio (r-value), and adjusting ideal body weight targets based on skeletal frame size.",
-        author: {
-            "@type": "Organization",
-            name: "CalQuanta Health Team",
-        },
-        ...getArticleDates("why-body-frame-size-matters-ideal-weight-wrist"),
-        mainEntityOfPage: {
-            "@type": "WebPage",
-            "@id": "https://www.calquanta.com/blog/why-body-frame-size-matters-ideal-weight-wrist",
-        },
-    };
 
     return (
-        <div className="cq-page">
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-            />
-            <Header />
-            <main className="flex-1">
-                
-                <article className="max-w-4xl mx-auto px-6 py-16 md:py-24">
-                    {/* Hero Section */}
-                    <header className="mb-12 text-center">
-                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-sm font-bold mb-6 uppercase tracking-wider">
-                            <Scale className="w-4 h-4" /> Skeletal Health
-                        </div>
-                        <h1 className="cq-article-title">
-                            Measure Your <span className="text-emerald-500">Frame Size</span>
-                        </h1>
-                        <p className="cq-article-intro">
-                            Not all skeletons are built the same. Learn how to calculate your body frame size using the height-to-wrist ratio, and understand how it shapes your ideal body weight goals.
-                        </p>
-                    </header>
+        <ArticleLayout slug="why-body-frame-size-matters-ideal-weight-wrist" title="Measure Your Frame Size" intro="Not all skeletons are built the same. Learn how to calculate your body frame size using the height-to-wrist ratio, and understand how it shapes your ideal body weight goals." toc={TOC}>
 
                     {/* Blog Content */}
-                    <div className="prose prose-lg dark:prose-invert mx-auto max-w-none">
+                    <div className="-lg">
                         <section className="space-y-6">
-                            <p className="lead border-l-4 border-emerald-500 pl-6 italic">
+                            <p className="lead border-l-4 border-emerald-500 italic">
                                 &quot;Your skeletal frame accounts for 10% to 15% of your total weight. Without adjusting for small or large bones, standard weight targets will always be inaccurate.&quot;
                             </p>
                             <p>
                                 When people try to reach their target weight, they often hit a wall. A person with broad shoulders and thick joints might find it impossible to drop below a certain weight without starving themselves, while a naturally petite person might look and feel healthy at a weight that seems low on paper.
                             </p>
                             <p>
-                                The reason for this is **body frame size**. Your skeletal frame size—the width and density of your bones—dictates how much lean mass you naturally carry. Standard medical weight formulas assume a medium frame size, but by using our online
+                                The reason for this is <strong>body frame size</strong>. Your skeletal frame size—the width and density of your bones—dictates how much lean mass you naturally carry. Standard medical weight formulas assume a medium frame size, but by using our online
                                 <Link
                                     href="/tools/ideal-weight-calculator"
                                     className="text-brand font-bold hover:underline mx-1"
@@ -102,10 +75,9 @@ export default function FrameSizeBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <Award className="text-emerald-500 w-8 h-8" />
-                                1. Why Skeletal Frame Matters
-                            </h2>
+                            <h2 id="why-skeletal-frame-matters">
+1. Why Skeletal Frame Matters
+</h2>
                             <p>
                                 Your body weight is composed of multiple tissues: water, muscle, organs, fat, and bone. While fat and muscle are dynamic and change with diet and training, your skeletal frame is largely determined by genetics once you reach adulthood.
                             </p>
@@ -118,76 +90,74 @@ export default function FrameSizeBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <Sliders className="text-emerald-500 w-8 h-8" />
-                                2. How to Measure Your Frame Size
-                            </h2>
+                            <h2 id="how-to-measure-your-frame-size">
+2. How to Measure Your Frame Size
+</h2>
                             <p>
-                                The most popular, scientifically validated way to estimate frame size at home is the **height-to-wrist ratio** (also known as the **r-value**). Because the wrist has minimal subcutaneous fat and muscle coverage, wrist circumference is a highly reliable proxy for overall bone breadth.
+                                The most popular, scientifically validated way to estimate frame size at home is the <strong>height-to-wrist ratio</strong> (also known as the <strong>r-value</strong>). Because the wrist has minimal subcutaneous fat and muscle coverage, wrist circumference is a highly reliable proxy for overall bone breadth.
                             </p>
 
-                            <div className="bg-slate-50 dark:bg-slate-900 p-8 rounded-4xl border border-slate-200 dark:border-slate-800 my-10 space-y-4">
-                                <h3 className="text-xl font-bold text-slate-900 dark:text-white border-b border-slate-200 dark:border-slate-850 pb-2">The Measurement Steps:</h3>
-                                <ol className="list-decimal pl-6 space-y-3 text-sm">
+                            <div className="cq-callout my-10 space-y-4">
+                                <h3 className="border-b border-cq-border pb-2">The Measurement Steps:</h3>
+                                <ol>
                                     <li>Get a flexible, non-stretch fabric measuring tape.</li>
                                     <li>Find the narrowest part of your wrist, just below the bony lumps on the pinky-side (distal to the styloid processes).</li>
                                     <li>Wrap the tape snugly around the wrist. Do not compress the skin; it should rest flush.</li>
                                     <li>Record your measurement in centimeters. Then, divide your height in cm by this wrist size.</li>
                                 </ol>
-                                <div className="text-center font-mono font-bold text-lg text-emerald-500 pt-4">
+                                <div className="text-center font-mono font-bold text-lg text-emerald-700 pt-4">
                                     Ratio (r-value) = Height (cm) / Wrist Size (cm)
                                 </div>
                             </div>
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <Info className="text-emerald-500 w-8 h-8" />
-                                3. Classification Thresholds
-                            </h2>
+                            <h2 id="classification-thresholds">
+3. Classification Thresholds
+</h2>
                             <p>
                                 Once you calculate your r-value ratio, match it against gender-specific benchmarks to determine if your frame is small, medium, or large:
                             </p>
 
                             <div className="grid md:grid-cols-2 gap-6 my-10">
                                 {/* Men */}
-                                <div className="p-8 bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 rounded-3xl space-y-3">
-                                    <h3 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                                <div className="cq-callout space-y-3">
+                                    <h3 className="flex items-center gap-2">
                                         For Men
                                     </h3>
-                                    <ul className="space-y-2 text-sm">
-                                        <li className="flex justify-between border-b border-slate-100 dark:border-slate-800 pb-1">
+                                    <ul>
+                                        <li className="flex justify-between border-b border-cq-border pb-1">
                                             <span><strong>Small Frame:</strong></span>
-                                            <span className="font-mono text-emerald-600 dark:text-emerald-400">Ratio &gt; 10.4</span>
+                                            <span className="font-mono text-emerald-700">Ratio &gt; 10.4</span>
                                         </li>
-                                        <li className="flex justify-between border-b border-slate-100 dark:border-slate-800 pb-1">
+                                        <li className="flex justify-between border-b border-cq-border pb-1">
                                             <span><strong>Medium Frame:</strong></span>
-                                            <span className="font-mono text-emerald-600 dark:text-emerald-400">Ratio 9.6 – 10.4</span>
+                                            <span className="font-mono text-emerald-700">Ratio 9.6 – 10.4</span>
                                         </li>
                                         <li className="flex justify-between pb-1">
                                             <span><strong>Large Frame:</strong></span>
-                                            <span className="font-mono text-emerald-600 dark:text-emerald-400">Ratio &lt; 9.6</span>
+                                            <span className="font-mono text-emerald-700">Ratio &lt; 9.6</span>
                                         </li>
                                     </ul>
                                 </div>
 
                                 {/* Women */}
-                                <div className="p-8 bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 rounded-3xl space-y-3">
-                                    <h3 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                                <div className="cq-callout space-y-3">
+                                    <h3 className="flex items-center gap-2">
                                         For Women
                                     </h3>
-                                    <ul className="space-y-2 text-sm">
-                                        <li className="flex justify-between border-b border-slate-100 dark:border-slate-800 pb-1">
+                                    <ul>
+                                        <li className="flex justify-between border-b border-cq-border pb-1">
                                             <span><strong>Small Frame:</strong></span>
-                                            <span className="font-mono text-emerald-600 dark:text-emerald-400">Ratio &gt; 11.0</span>
+                                            <span className="font-mono text-emerald-700">Ratio &gt; 11.0</span>
                                         </li>
-                                        <li className="flex justify-between border-b border-slate-100 dark:border-slate-800 pb-1">
+                                        <li className="flex justify-between border-b border-cq-border pb-1">
                                             <span><strong>Medium Frame:</strong></span>
-                                            <span className="font-mono text-emerald-600 dark:text-emerald-400">Ratio 10.1 – 11.0</span>
+                                            <span className="font-mono text-emerald-700">Ratio 10.1 – 11.0</span>
                                         </li>
                                         <li className="flex justify-between pb-1">
                                             <span><strong>Large Frame:</strong></span>
-                                            <span className="font-mono text-emerald-600 dark:text-emerald-400">Ratio &lt; 10.1</span>
+                                            <span className="font-mono text-emerald-700">Ratio &lt; 10.1</span>
                                         </li>
                                     </ul>
                                 </div>
@@ -195,25 +165,24 @@ export default function FrameSizeBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <HelpCircle className="text-emerald-500 w-8 h-8" />
-                                4. Adjusting Your Weight Targets
-                            </h2>
+                            <h2 id="adjusting-your-weight-targets">
+4. Adjusting Your Weight Targets
+</h2>
                             <p>
-                                In clinical dietetics, standard ideal weight formulas are adjusted by **plus or minus 10%** based on frame size:
+                                In clinical dietetics, standard ideal weight formulas are adjusted by <strong>plus or minus 10%</strong> based on frame size:
                             </p>
                             <div className="space-y-4">
-                                <div className="flex gap-4 p-6 bg-slate-50 dark:bg-slate-900/50 rounded-2xl border border-slate-100 dark:border-slate-800">
-                                    <CheckCircle className="w-6 h-6 text-emerald-500 shrink-0 mt-0.5" />
+                                <div className="cq-callout flex gap-4">
+                                    <CheckCircle className="w-6 h-6 text-emerald-700 shrink-0 mt-0.5" />
                                     <div>
-                                        <strong className="block text-slate-900 dark:text-white">Small Frame Adjustments</strong>
+                                        <strong className="block text-cq-text">Small Frame Adjustments</strong>{" "}
                                         If the calculator classifies you as small-framed, multiply your standard ideal body weight by 0.9. This accounts for a lighter skeleton and smaller muscle cross-sections.
                                     </div>
                                 </div>
-                                <div className="flex gap-4 p-6 bg-slate-50 dark:bg-slate-900/50 rounded-2xl border border-slate-100 dark:border-slate-800">
-                                    <CheckCircle className="w-6 h-6 text-emerald-500 shrink-0 mt-0.5" />
+                                <div className="cq-callout flex gap-4">
+                                    <CheckCircle className="w-6 h-6 text-emerald-700 shrink-0 mt-0.5" />
                                     <div>
-                                        <strong className="block text-slate-900 dark:text-white">Large Frame Adjustments</strong>
+                                        <strong className="block text-cq-text">Large Frame Adjustments</strong>{" "}
                                         If classified as large-framed, multiply the result by 1.1 (adding 10%). This ensures you do not set an unnaturally low weight goal.
                                     </div>
                                 </div>
@@ -236,11 +205,6 @@ export default function FrameSizeBlog() {
                             </p>
                         </section>
                     </div>
-                <ArticleDetails slug="why-body-frame-size-matters-ideal-weight-wrist" />
-                    </article>
-                
-            </main>
-            <Footer />
-        </div>
+        </ArticleLayout>
     );
 }

@@ -1,16 +1,5 @@
-import { ArticleDetails } from "@/components/tools/ArticleDetails";
-import { getArticleDates } from "@/data/seo";
-import { Footer } from "@/components/landing/Footer";
-import { Header } from "@/components/landing/Header";
-import {
-    CheckCircle,
-    Compass,
-    Contrast,
-    Eye,
-    HelpCircle,
-    Maximize2,
-    Printer,
-} from "@/components/content-icons";
+import { ArticleLayout } from "@/components/blog/ArticleLayout";
+
 import { Metadata } from "next";
 import Link from "next/link";
 
@@ -38,53 +27,38 @@ export const metadata: Metadata = {
     },
 };
 
+const TOC = [
+    {
+        id: "the-10-1-sizing-rule",
+        label: "1. The 10:1 Sizing Rule"
+    },
+    {
+        id: "contrast-and-color-rules",
+        label: "2. Contrast & Color Rules"
+    },
+    {
+        id: "data-density-keep-it-simple",
+        label: "3. Data Density: Keep it Simple"
+    },
+    {
+        id: "file-formats-svg-vs-png",
+        label: "4. File Formats: SVG vs. PNG"
+    },
+    {
+        id: "quick-troubleshooting-checklist",
+        label: "5. Quick Troubleshooting Checklist"
+    }
+];
+
 export default function QrCodeBestPracticesBlog() {
-    const jsonLd = {
-        "@context": "https://schema.org",
-        "@type": "BlogPosting",
-        headline:
-            "QR Code Best Practices: How to Ensure Your QR Codes Scan Every Time",
-        description:
-            "A comprehensive technical guide for designers and businesses detailing QR code sizing formulas, contrast requirements, and print optimization.",
-        author: {
-            "@type": "Organization",
-            name: "CalQuanta Team",
-        },
-        ...getArticleDates("qr-code-best-practices-scanning-guide"),
-        mainEntityOfPage: {
-            "@type": "WebPage",
-            "@id": "https://www.calquanta.com/blog/qr-code-best-practices-scanning-guide",
-        },
-    };
 
     return (
-        <div className="cq-page">
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-            />
-            <Header />
-            <main className="flex-1">
-                
-                <article className="max-w-4xl mx-auto px-6 py-16 md:py-24">
-                    {/* Hero */}
-                    <header className="mb-12 text-center">
-                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand/10 text-brand text-sm font-bold mb-6 uppercase tracking-wider">
-                            <Printer className="w-4 h-4" /> Best Practices
-                        </div>
-                        <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-slate-900 dark:text-white mb-8 leading-tight tracking-tighter text-balance">
-                            Why Your QR Code Won&apos;t Scan: <span className="text-brand">Best Practices Guide</span>
-                        </h1>
-                        <p className="cq-article-intro">
-                            Don&apos;t waste ad spend on un-scannable barcodes. Learn the exact physics, dimensions, 
-                            contrast levels, and print formats required to guarantee a 100% scan success rate.
-                        </p>
-                    </header>
+        <ArticleLayout slug="qr-code-best-practices-scanning-guide" title="Why Your QR Code Won't Scan: Best Practices Guide" intro={<>Don&apos;t waste ad spend on un-scannable barcodes. Learn the exact physics, dimensions, contrast levels, and print formats required to guarantee a 100% scan success rate.</>} toc={TOC}>
 
-                    <div className="prose prose-lg dark:prose-invert mx-auto max-w-none">
+                    <div className="-lg">
                         {/* Intro */}
                         <section className="space-y-6">
-                            <p className="lead border-l-4 border-brand pl-6 italic">
+                            <p className="lead border-l-4 border-brand italic">
                                 &quot;In QR code deployments, a 99% scan rate is a failure. 
                                 Sizing, contrast, and file formats determine whether your campaign succeeds or falls flat.&quot;
                             </p>
@@ -108,32 +82,31 @@ export default function QrCodeBestPracticesBlog() {
 
                         {/* Section 1 — Sizing Formula */}
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <Maximize2 className="text-brand w-8 h-8" />{" "}
-                                1. The 10:1 Sizing Rule
-                            </h2>
+                            <h2 id="the-10-1-sizing-rule">
+1. The 10:1 Sizing Rule
+</h2>
                             <p>
-                                How large should your QR code be? Sizing is determined by the **scanning distance** — the physical distance 
+                                How large should your QR code be? Sizing is determined by the <strong>scanning distance</strong> — the physical distance 
                                 between the camera lens and the printed code. 
                             </p>
                             <p>
-                                The industry standard is the **10:1 ratio rule**:
+                                The industry standard is the <strong>10:1 ratio rule</strong>:
                             </p>
-                            <div className="bg-slate-50 dark:bg-slate-900 p-8 rounded-2xl border border-slate-200 dark:border-slate-800 my-8 font-mono text-center">
+                            <div className="cq-callout my-8 font-mono text-center">
                                 <div className="text-sm opacity-50 mb-2 uppercase tracking-widest font-sans font-bold">
                                     QR Code Sizing Formula
                                 </div>
                                 <div className="text-2xl font-black text-brand">
                                     Minimum Size = Scanning Distance / 10
                                 </div>
-                                <div className="text-sm text-slate-500 mt-3 font-sans">
+                                <div className="text-sm text-cq-text-muted mt-3 font-sans">
                                     E.g., if scanning from 10 feet away, the QR code must be at least 1 foot (12 inches) wide.
                                 </div>
                             </div>
                             <div className="overflow-x-auto">
                                 <table className="w-full text-sm border-collapse">
                                     <thead>
-                                        <tr className="bg-slate-100 dark:bg-slate-800">
+                                        <tr className="bg-cq-bg-subtle">
                                             <th className="text-left p-3 font-bold rounded-tl-xl">Use Case</th>
                                             <th className="text-center p-3 font-bold">Typical Scan Distance</th>
                                             <th className="text-center p-3 font-bold rounded-tr-xl">Minimum Printed Size</th>
@@ -147,30 +120,30 @@ export default function QrCodeBestPracticesBlog() {
                                             { u: "Storefront Window Poster", d: "4 - 6 feet (1.2-1.8 m)", s: "6.0 x 6.0 inches (15 x 15 cm)" },
                                             { u: "Outdoor Billboard", d: "30 - 50 feet (9-15 m)", s: "4 - 5 feet (1.2-1.5 m)" },
                                         ].map((row, idx) => (
-                                            <tr key={idx} className="border-b border-slate-100 dark:border-slate-800">
-                                                <td className="p-3 font-semibold text-slate-700 dark:text-slate-300">{row.u}</td>
-                                                <td className="p-3 text-center text-slate-600 dark:text-slate-400">{row.d}</td>
-                                                <td className="p-3 text-center text-slate-600 dark:text-slate-400 font-mono">{row.s}</td>
+                                            <tr key={idx} className="border-b border-cq-border">
+                                                <td className="p-3 font-semibold text-cq-text">{row.u}</td>
+                                                <td className="p-3 text-center text-cq-text-muted">{row.d}</td>
+                                                <td className="p-3 text-center text-cq-text-muted font-mono">{row.s}</td>
                                             </tr>
                                         ))}
                                     </tbody>
                                 </table>
                             </div>
-                            <p className="text-xs text-slate-500 italic mt-2">
+                            <p className="italic mt-2">
                                 Note: If you are embedding a logo or using high-density data, increase the size by 20% to compensate.
                             </p>
                         </section>
 
                         {/* Section 2 — Contrast */}
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <Contrast className="text-brand w-8 h-8" /> 2. Contrast & Color Rules
-                            </h2>
+                            <h2 id="contrast-and-color-rules">
+2. Contrast & Color Rules
+</h2>
                             <p>
                                 Mobile cameras read QR codes by measuring light levels reflected from different segments. 
                                 If the camera sensor cannot clearly distinguish between a module (foreground) and the background, the scan fails.
                             </p>
-                            <ul className="list-disc pl-6 space-y-3">
+                            <ul>
                                 <li>
                                     <strong>Avoid Inverted Backgrounds:</strong> While smartphones can read white QR codes on dark backgrounds, physical reflections on paper, vinyl, or plastic often interfere. Standardize on dark foregrounds on light backgrounds.
                                 </li>
@@ -192,9 +165,9 @@ export default function QrCodeBestPracticesBlog() {
 
                         {/* Section 3 — Data Density */}
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <Compass className="text-brand w-8 h-8" /> 3. Data Density: Keep it Simple
-                            </h2>
+                            <h2 id="data-density-keep-it-simple">
+3. Data Density: Keep it Simple
+</h2>
                             <p>
                                 The amount of data encoded determines the size and density of the QR code grid. More characters mean more columns 
                                 and rows, which results in smaller modules.
@@ -203,15 +176,15 @@ export default function QrCodeBestPracticesBlog() {
                                 A code with high data density (such as a 200-character URL with parameters) is much harder to scan on older phones 
                                 or in poor lighting than a simple 25-character URL. 
                             </p>
-                            <div className="p-6 bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
-                                <h4 className="font-bold text-lg mb-2">How to combat data density:</h4>
-                                <ul className="list-disc pl-6 space-y-2 text-sm text-slate-600 dark:text-slate-400">
+                            <div className="cq-callout">
+                                <h3>How to combat data density:</h3>
+                                <ul>
                                     <li><strong>Use short URLs:</strong> Clean, short URLs make the QR code grid larger and easier to scan.</li>
                                     <li><strong>Redirect links:</strong> Utilize short redirection links rather than pasting long URLs with tracking parameters.</li>
                                     <li><strong>Clean vCards:</strong> If creating a business contact code, only include essential fields (name, phone, email, website) rather than full physical addresses or notes.</li>
                                 </ul>
                             </div>
-                            <p className="text-sm">
+                            <p>
                                 QR code grids are mathematical arrays, similar to binary logic. To understand how computers convert raw binary data into blocks, read our{" "}
                                 <Link href="/blog/ultimate-binary-converter-guide" className="cq-text-link">
                                     Ultimate Binary Conversion Guide
@@ -221,24 +194,24 @@ export default function QrCodeBestPracticesBlog() {
 
                         {/* Section 4 — Print Formats */}
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <Eye className="text-brand w-8 h-8" /> 4. File Formats: SVG vs. PNG
-                            </h2>
+                            <h2 id="file-formats-svg-vs-png">
+4. File Formats: SVG vs. PNG
+</h2>
                             <p>
                                 Before downloading your QR code, choose the format appropriate for your medium:
                             </p>
                             <div className="grid md:grid-cols-2 gap-6 my-6">
-                                <div className="p-5 border border-slate-200 dark:border-slate-800 rounded-xl bg-white dark:bg-slate-900">
-                                    <h4 className="font-bold text-brand mb-1">Vector format (SVG)</h4>
-                                    <p className="text-xs uppercase tracking-widest text-slate-400 font-bold block mb-2">For Print Media</p>
-                                    <p className="text-sm text-slate-600 dark:text-slate-400">
+                                <div className="cq-callout">
+                                    <h3 className="text-brand">Vector format (SVG)</h3>
+                                    <p className="uppercase block mb-2">For Print Media</p>
+                                    <p>
                                         SVG codes are defined mathematically as geometric paths. They can scale infinitely — from a stamp to an outdoor billboard — without losing sharpness or pixelating. Always provide SVG files to your printing company.
                                     </p>
                                 </div>
-                                <div className="p-5 border border-slate-200 dark:border-slate-800 rounded-xl bg-white dark:bg-slate-900">
-                                    <h4 className="font-bold text-brand mb-1">Raster format (PNG)</h4>
-                                    <p className="text-xs uppercase tracking-widest text-slate-400 font-bold block mb-2">For Digital Media</p>
-                                    <p className="text-sm text-slate-600 dark:text-slate-400">
+                                <div className="cq-callout">
+                                    <h4 className="text-brand">Raster format (PNG)</h4>
+                                    <p className="uppercase block mb-2">For Digital Media</p>
+                                    <p>
                                         PNG codes are made of fixed pixels. They are perfect for email signatures, websites, social media posts, and PowerPoint slides where the resolution is predetermined.
                                     </p>
                                 </div>
@@ -247,9 +220,9 @@ export default function QrCodeBestPracticesBlog() {
 
                         {/* Section 5 — Troubleshooting FAQs */}
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <HelpCircle className="text-brand w-8 h-8" /> 5. Quick Troubleshooting Checklist
-                            </h2>
+                            <h2 id="quick-troubleshooting-checklist">
+5. Quick Troubleshooting Checklist
+</h2>
                             <div className="space-y-4">
                                 {[
                                     {
@@ -265,31 +238,26 @@ export default function QrCodeBestPracticesBlog() {
                                         a: "No, a white or solid colored background shield behind the logo is recommended. Without it, the dark modules of the QR code might overlap with your logo, making it illegible to both users and scanners.",
                                     },
                                 ].map((faq, idx) => (
-                                    <div key={idx} className="p-5 bg-slate-50 dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800">
-                                        <h4 className="font-bold text-slate-900 dark:text-white mb-2">{faq.q}</h4>
-                                        <p className="text-sm text-slate-600 dark:text-slate-400 leading-normal">{faq.a}</p>
+                                    <div key={idx} className="cq-callout">
+                                        <h3>{faq.q}</h3>
+                                        <p>{faq.a}</p>
                                     </div>
                                 ))}
                             </div>
-                            <div className="mt-8 p-6 bg-brand/5 border border-brand/20 rounded-2xl">
-                                <h4 className="font-bold text-lg mb-2">Ready to Generate and Print?</h4>
-                                <p className="text-slate-600 dark:text-slate-400 mb-4">
+                            <div className="cq-callout-accent mt-8">
+                                <h4>Ready to Generate and Print?</h4>
+                                <p className="mb-4">
                                     Use our generator to customize, test, and export high-resolution SVG or PNG QR codes that scan correctly every time.
                                 </p>
                                 <Link
                                     href="/tools/qr-code-generator"
-                                    className="inline-flex items-center justify-center bg-brand text-white font-bold px-6 py-3 rounded-xl hover:bg-brand/90 transition-colors"
+                                    className="inline-flex items-center justify-center bg-brand text-white font-bold px-6 py-3 rounded-cq-md hover:bg-brand/90 transition-colors"
                                 >
                                     Generate Print-Ready QR Code
                                 </Link>
                             </div>
                         </section>
                     </div>
-                <ArticleDetails slug="qr-code-best-practices-scanning-guide" />
-                    </article>
-                
-            </main>
-            <Footer />
-        </div>
+        </ArticleLayout>
     );
 }

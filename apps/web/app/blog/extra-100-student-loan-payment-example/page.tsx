@@ -9,11 +9,38 @@ import {
 const slug = "extra-100-student-loan-payment-example";
 export const metadata = getGuideMetadata(slug);
 
+const TOC = [
+    {
+        id: "what-does-an-extra-100-actually-change",
+        label: "What does an extra $100 actually change?"
+    },
+    {
+        id: "the-example-30-000-at-5-5-over-10-years",
+        label: "The example: $30,000 at 5.5% over 10 years"
+    },
+    {
+        id: "why-the-saving-is-more-than-a-shorter-final-year",
+        label: "Why the saving is more than a shorter final year"
+    },
+    {
+        id: "how-to-check-the-example-with-your-own-inputs",
+        label: "How to check the example with your own inputs"
+    },
+    {
+        id: "ask-how-your-servicer-will-allocate-the-extra-money",
+        label: "Ask how your servicer will allocate the extra money"
+    },
+    {
+        id: "when-this-model-does-not-answer-the-whole-question",
+        label: "When this model does not answer the whole question"
+    }
+];
+
 export default function Page() {
   return (
-    <GuideArticle slug={slug}>
+    <GuideArticle slug={slug} toc={TOC}>
       <section>
-        <h2>What does an extra $100 actually change?</h2>
+        <h2 id="what-does-an-extra-100-actually-change">What does an extra $100 actually change?</h2>
         <p>
           In a fixed-rate repayment model, paying an extra $100 each month
           reduces the balance faster. Later interest is then calculated on a
@@ -36,7 +63,7 @@ export default function Page() {
         conclusion from someone else&apos;s example.
       </CalculatorCallout>
       <section>
-        <h2>The example: $30,000 at 5.5% over 10 years</h2>
+        <h2 id="the-example-30-000-at-5-5-over-10-years">The example: $30,000 at 5.5% over 10 years</h2>
         <p>
           Assume $30,000 of principal, a constant 5.5% annual rate, 120 monthly
           payments, no fees, and no additional borrowing. The model calculates
@@ -65,7 +92,7 @@ export default function Page() {
         </p>
       </section>
       <section>
-        <h2>Why the saving is more than a shorter final year</h2>
+        <h2 id="why-the-saving-is-more-than-a-shorter-final-year">Why the saving is more than a shorter final year</h2>
         <p>
           In the first month, interest in this model is $137.50: $30,000
           multiplied by 0.055 and divided by 12. With the standard payment,
@@ -82,7 +109,7 @@ export default function Page() {
         </p>
       </section>
       <section>
-        <h2>How to check the example with your own inputs</h2>
+        <h2 id="how-to-check-the-example-with-your-own-inputs">How to check the example with your own inputs</h2>
         <ol>
           <li>
             Open the student loan calculator and enter $30,000, 5.5%, and 10
@@ -111,7 +138,7 @@ export default function Page() {
         </p>
       </section>
       <section>
-        <h2>Ask how your servicer will allocate the extra money</h2>
+        <h2 id="ask-how-your-servicer-will-allocate-the-extra-money">Ask how your servicer will allocate the extra money</h2>
         <p>
           The{" "}
           <a href="https://www.consumerfinance.gov/ask-cfpb/how-is-my-student-loan-payment-applied-to-my-account-en-605/">
@@ -130,7 +157,7 @@ export default function Page() {
         </p>
       </section>
       <section>
-        <h2>When this model does not answer the whole question</h2>
+        <h2 id="when-this-model-does-not-answer-the-whole-question">When this model does not answer the whole question</h2>
         <p>
           Daily interest, variable rates, fees, payment pauses, multiple loan
           groups, and changing monthly payments can all change the result. This

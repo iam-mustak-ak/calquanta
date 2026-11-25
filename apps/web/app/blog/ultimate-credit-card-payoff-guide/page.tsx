@@ -1,18 +1,10 @@
-import { ArticleDetails } from "@/components/tools/ArticleDetails";
-import { getArticleDates } from "@/data/seo";
-import { Footer } from "@/components/landing/Footer";
-import { Header } from "@/components/landing/Header";
+import { ArticleLayout } from "@/components/blog/ArticleLayout";
 import {
-    AlertCircle,
-    BadgePercent,
     ChevronRight,
     CreditCard,
     Flame,
     Info,
-    Rocket,
-    Scale,
     TrendingDown,
-    Zap,
 } from "@/components/content-icons";
 import { Metadata } from "next";
 import Link from "next/link";
@@ -43,56 +35,46 @@ export const metadata: Metadata = {
     },
 };
 
+const TOC = [
+    {
+        id: "the-math-of-apr-why-debt-breeds",
+        label: "1. The Math of APR: Why Debt \"Breeds\""
+    },
+    {
+        id: "avalanche-vs-snowball-choose-your-weapon",
+        label: "2. Avalanche vs. Snowball: Choose Your Weapon"
+    },
+    {
+        id: "the-power-of-the-extra-100",
+        label: "3. The Power of the \"Extra $100\""
+    },
+    {
+        id: "should-you-consolidate",
+        label: "4. Should You Consolidate?"
+    },
+    {
+        id: "common-pitfalls-to-avoid",
+        label: "5. Common Pitfalls to Avoid"
+    },
+    {
+        id: "build-your-escape-plan",
+        label: "Build Your Escape Plan"
+    },
+    {
+        id: "conclusion-life-after-debt",
+        label: "Conclusion: Life After Debt"
+    }
+];
+
 export default function CreditCardBlog() {
-    const jsonLd = {
-        "@context": "https://schema.org",
-        "@type": "BlogPosting",
-        headline:
-            "The Ultimate Guide to Credit Card Debt Payoff: Strategies for Financial Freedom",
-        description:
-            "A technical and psychological deep dive into credit card debt, featuring mathematical comparisons of payoff methods and practical advice for rapid debt elimination.",
-        author: {
-            "@type": "Organization",
-            name: "CalQuanta Finance Team",
-        },
-        ...getArticleDates("ultimate-credit-card-payoff-guide"),
-        mainEntityOfPage: {
-            "@type": "WebPage",
-            "@id": "https://www.calquanta.com/blog/ultimate-credit-card-payoff-guide",
-        },
-    };
 
     return (
-        <div className="cq-page">
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-            />
-            <Header />
-            <main className="flex-1">
-                
-                <article className="max-w-4xl mx-auto px-6 py-16 md:py-24">
-                    {/* Hero Section */}
-                    <header className="mb-12 text-center">
-                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/10 text-rose-600 dark:text-rose-400 text-sm font-bold mb-6 uppercase tracking-wider">
-                            <Rocket className="w-4 h-4" /> Financial Liberation
-                        </div>
-                        <h1 className="cq-article-title">
-                            Escape the{" "}
-                            <span className="text-rose-500">Debt Trap</span>
-                        </h1>
-                        <p className="cq-article-intro">
-                            High-interest credit card debt is a mathematical
-                            anchor on your future. Learn how to cut the chain,
-                            stop the compounding, and claim your financial
-                            independence.
-                        </p>
-                    </header>
+        <ArticleLayout slug="ultimate-credit-card-payoff-guide" title="Escape the Debt Trap" intro="High-interest credit card debt is a mathematical anchor on your future. Learn how to cut the chain, stop the compounding, and claim your financial independence." toc={TOC}>
 
                     {/* Blog Content */}
-                    <div className="prose prose-lg dark:prose-invert mx-auto max-w-none">
+                    <div className="-lg">
                         <section className="space-y-6">
-                            <p className="lead border-l-4 border-rose-500 pl-6 italic font-medium">
+                            <p className="lead border-l-4 border-rose-500 italic">
                                 &quot;Credit card debt is the inverse of the
                                 eighth wonder of the world. Compound interest
                                 works for you in an investment, but it works
@@ -128,10 +110,9 @@ export default function CreditCardBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <BadgePercent className="text-rose-500 w-8 h-8" />{" "}
-                                1. The Math of APR: Why Debt &quot;Breeds&quot;
-                            </h2>
+                            <h2 id="the-math-of-apr-why-debt-breeds">
+1. The Math of APR: Why Debt &quot;Breeds&quot;
+</h2>
                             <p>
                                 Most people look at their statement and see a
                                 &quot;minimum payment.&quot; This number is
@@ -145,15 +126,15 @@ export default function CreditCardBlog() {
                                 is deceptive because credit card interest
                                 actually compounds daily.
                             </p>
-                            <div className="bg-slate-50 dark:bg-slate-900 p-8 rounded-4xl border border-slate-200 dark:border-slate-800 my-10 font-mono">
+                            <div className="cq-callout my-10 font-mono">
                                 <div className="text-center space-y-4">
-                                    <h4 className="font-sans font-bold text-slate-400 uppercase tracking-widest text-xs">
+                                    <h3 className="font-sans uppercase">
                                         The Daily Interest Rate Index
-                                    </h4>
-                                    <div className="text-3xl font-black text-rose-500">
+                                    </h3>
+                                    <div className="text-3xl font-black text-rose-700">
                                         APR / 365 = Daily Interest
                                     </div>
-                                    <p className="text-sm opacity-60 font-sans">
+                                    <p className="opacity-60 font-sans">
                                         Every single day, the bank looks at your
                                         balance and adds a small percentage of
                                         it back on top. This is the logarithmic
@@ -173,10 +154,10 @@ export default function CreditCardBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <Scale className="text-rose-500 w-8 h-8" /> 2.
+                            <h2 id="avalanche-vs-snowball-choose-your-weapon">
+2.
                                 Avalanche vs. Snowball: Choose Your Weapon
-                            </h2>
+</h2>
                             <p>
                                 When it comes to paying off multiple cards,
                                 there are two primary &quot;schools of
@@ -185,14 +166,14 @@ export default function CreditCardBlog() {
                             </p>
 
                             <div className="grid md:grid-cols-2 gap-8 my-10">
-                                <div className="p-8 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-4xl group hover:border-blue-500/30 transition-all">
+                                <div className="cq-callout">
                                     <div className="flex items-center gap-2 mb-4">
-                                        <TrendingDown className="text-blue-500 w-6 h-6" />
-                                        <h3 className="text-xl font-bold">
+                                        <TrendingDown className="text-blue-700 w-6 h-6" />
+                                        <h3>
                                             The Debt Avalanche
                                         </h3>
                                     </div>
-                                    <p className="text-sm opacity-70 mb-4">
+                                    <p className="opacity-70 mb-4">
                                         You pay the minimum on all cards, but
                                         put every extra dollar toward the card
                                         with the{" "}
@@ -201,29 +182,29 @@ export default function CreditCardBlog() {
                                         </strong>
                                         .
                                     </p>
-                                    <div className="p-3 bg-blue-50 dark:bg-blue-900/10 rounded-xl border border-blue-200 dark:border-blue-800">
-                                        <p className="text-xs font-bold text-blue-600 dark:text-blue-400">
+                                    <div className="p-3 bg-blue-50 rounded-cq-md border border-blue-200">
+                                        <p className="text-blue-700">
                                             MATH WIN: Minimizes total interest
                                             paid and results in the fastest
                                             possible payoff time.
                                         </p>
                                     </div>
                                 </div>
-                                <div className="p-8 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-4xl group hover:border-orange-500/30 transition-all">
+                                <div className="cq-callout">
                                     <div className="flex items-center gap-2 mb-4">
-                                        <Flame className="text-orange-500 w-6 h-6" />
-                                        <h3 className="text-xl font-bold">
+                                        <Flame className="text-orange-700 w-6 h-6" />
+                                        <h3>
                                             The Debt Snowball
                                         </h3>
                                     </div>
-                                    <p className="text-sm opacity-70 mb-4">
+                                    <p className="opacity-70 mb-4">
                                         You pay the minimum on all cards, but
                                         put every extra dollar toward the card
                                         with the <strong>lowest balance</strong>
                                         , regardless of interest rate.
                                     </p>
-                                    <div className="p-3 bg-orange-50 dark:bg-orange-900/10 rounded-xl border border-orange-200 dark:border-orange-800">
-                                        <p className="text-xs font-bold text-orange-600 dark:text-orange-400">
+                                    <div className="p-3 bg-orange-50 rounded-cq-md border border-orange-200">
+                                        <p className="text-orange-700">
                                             PSYCHOLOGY WIN: Gives you quick wins
                                             and &quot;closure&quot; on accounts,
                                             which helps maintain motivation.
@@ -249,10 +230,10 @@ export default function CreditCardBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <Zap className="text-rose-500 w-8 h-8" /> 3. The
+                            <h2 id="the-power-of-the-extra-100">
+3. The
                                 Power of the &quot;Extra $100&quot;
-                            </h2>
+</h2>
                             <p>
                                 Most people underestimate the geometric impact
                                 of small extra payments. Because credit card
@@ -265,22 +246,22 @@ export default function CreditCardBlog() {
                                 Consider a $5,000 balance at 21% APR with a $125
                                 minimum payment:
                             </p>
-                            <div className="overflow-x-auto my-8 border border-slate-200 dark:border-slate-800 rounded-3xl">
+                            <div className="overflow-x-auto my-8 border border-cq-border rounded-cq-lg">
                                 <table className="w-full text-left border-collapse">
-                                    <thead className="bg-slate-50 dark:bg-slate-900">
+                                    <thead className="bg-cq-bg-subtle">
                                         <tr>
-                                            <th className="p-4 font-bold border-b border-slate-200 dark:border-slate-800">
+                                            <th className="p-4 font-bold border-b border-cq-border">
                                                 Monthly Payment
                                             </th>
-                                            <th className="p-4 font-bold border-b border-slate-200 dark:border-slate-800 text-rose-500">
+                                            <th className="p-4 font-bold border-b border-cq-border text-rose-700">
                                                 Payoff Time
                                             </th>
-                                            <th className="p-4 font-bold border-b border-slate-200 dark:border-slate-800 text-slate-500">
+                                            <th className="p-4 font-bold border-b border-cq-border text-cq-text-muted">
                                                 Total Interest Paid
                                             </th>
                                         </tr>
                                     </thead>
-                                    <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                                    <tbody className="divide-y divide-slate-100">
                                         <tr>
                                             <td className="p-4 font-bold">
                                                 $125 (Min)
@@ -296,10 +277,10 @@ export default function CreditCardBlog() {
                                             <td className="p-4 font-bold">
                                                 $225 (+$100)
                                             </td>
-                                            <td className="p-4 text-sm font-bold text-rose-500">
+                                            <td className="p-4 text-sm font-bold text-rose-700">
                                                 ~2.5 Years
                                             </td>
-                                            <td className="p-4 text-sm text-rose-500 font-bold">
+                                            <td className="p-4 text-sm text-rose-700 font-bold">
                                                 $1,450 (Save $2,395!)
                                             </td>
                                         </tr>
@@ -314,14 +295,14 @@ export default function CreditCardBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <Info className="text-rose-500 w-8 h-8" /> 4.
+                            <h2 id="should-you-consolidate">
+4.
                                 Should You Consolidate?
-                            </h2>
+</h2>
                             <p>
                                 If your APR is above 18%, you may be a candidate
-                                for a **Debt Consolidation Loan** or a **0% APR
-                                Balance Transfer Card**.
+                                for a <strong>Debt Consolidation Loan</strong> or a <strong>0% APR
+                                Balance Transfer Card</strong>.
                             </p>
                             <p>
                                 These tools work by lowering your &quot;Cost of
@@ -331,7 +312,7 @@ export default function CreditCardBlog() {
                                 headwind that can accelerate your payoff by
                                 months or even years.
                             </p>
-                            <p className="text-sm border-l-4 border-amber-500 pl-4 py-2 bg-amber-500/5 text-slate-600 dark:text-slate-400">
+                            <p className="border-l-4 border-amber-500 py-2 bg-amber-500/5">
                                 <strong>WARNING:</strong> Consolidation only
                                 works if you fix the behavior. Many people
                                 consolidate their cards, see a zero balance, and
@@ -342,15 +323,14 @@ export default function CreditCardBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <AlertCircle className="text-rose-500 w-8 h-8" />{" "}
-                                5. Common Pitfalls to Avoid
-                            </h2>
+                            <h2 id="common-pitfalls-to-avoid">
+5. Common Pitfalls to Avoid
+</h2>
                             <p>
                                 The debt industry is designed to keep you
                                 profitable for them. Be wary of these traps:
                             </p>
-                            <ul className="list-disc pl-6 space-y-4">
+                            <ul>
                                 <li>
                                     <strong>
                                         The &quot;Points&quot; Trap:
@@ -383,14 +363,13 @@ export default function CreditCardBlog() {
                             </ul>
                         </section>
 
-                        <section className="mt-16 bg-slate-900 text-white rounded-4xl p-10 relative overflow-hidden group border border-rose-500/20 shadow-2xl shadow-rose-500/10">
-                            <div className="absolute inset-0 bg-linear-to-br from-rose-500/10 to-transparent pointer-events-none"></div>
+                        <section className="cq-callout-accent mt-16">
                             <div className="relative z-10 flex flex-col md:flex-row items-center gap-10">
                                 <div className="flex-1">
-                                    <h2 className="text-3xl font-black mb-6">
-                                        Build Your Escape Plan
-                                    </h2>
-                                    <p className="text-lg opacity-80 mb-8 leading-relaxed">
+                                    <h2 id="build-your-escape-plan">
+Build Your Escape Plan
+</h2>
+                                    <p className="opacity-80 mb-8">
                                         The first step to winning is knowing the
                                         score. Map out your path to debt-free
                                         living with our industrial-strength
@@ -399,14 +378,14 @@ export default function CreditCardBlog() {
                                     <div className="flex flex-col sm:flex-row gap-4">
                                         <Link
                                             href="/tools/credit-card-payoff-calculator"
-                                            className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-rose-500 hover:bg-white hover:text-rose-500 text-white font-black rounded-2xl transition-all active:scale-95 shadow-xl shadow-rose-500/20"
+                                            className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-rose-500 hover:bg-white hover:text-rose-700 text-cq-text font-black rounded-cq-lg transition-all active:scale-95"
                                         >
                                             Calculate Payoff{" "}
                                             <ChevronRight className="w-5 h-5" />
                                         </Link>
                                         <Link
                                             href="/blog/understanding-amortization-schedules-guide"
-                                            className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white/10 hover:bg-white/20 text-white font-black rounded-2xl transition-all active:scale-95 border border-white/10"
+                                            className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-cq-bg hover:bg-white/20 text-cq-text font-black rounded-cq-lg transition-all active:scale-95 border border-cq-blue/15"
                                         >
                                             Loan Analysis{" "}
                                             <Info className="w-5 h-5" />
@@ -414,17 +393,17 @@ export default function CreditCardBlog() {
                                     </div>
                                 </div>
                                 <div className="shrink-0">
-                                    <div className="w-40 h-40 rounded-3xl border-2 border-white/20 flex items-center justify-center bg-white/5 backdrop-blur-sm transform -rotate-6 group-hover:rotate-0 transition-transform duration-500">
-                                        <CreditCard className="w-20 h-20 text-rose-500" />
+                                    <div className="w-40 h-40 rounded-cq-lg border-2 border-cq-blue/15 flex items-center justify-center bg-cq-bg transform -rotate-6 group-hover:rotate-0 transition-transform duration-500">
+                                        <CreditCard className="w-20 h-20 text-rose-700" />
                                     </div>
                                 </div>
                             </div>
                         </section>
 
                         <section className="mt-16 space-y-8 pb-10">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white">
-                                Conclusion: Life After Debt
-                            </h2>
+                            <h2 id="conclusion-life-after-debt">
+Conclusion: Life After Debt
+</h2>
                             <p>
                                 Debt is not just a financial state; it is a
                                 mental weight. Once you free up that monthly
@@ -459,28 +438,7 @@ export default function CreditCardBlog() {
                     </div>
 
                     {/* Footer / Author */}
-                    <footer className="mt-20 pt-10 border-t border-slate-200 dark:border-slate-800">
-                        <div className="flex items-center gap-6">
-                            <div className="w-20 h-20 rounded-3xl bg-linear-to-br from-rose-500 to-red-700 flex items-center justify-center text-white shadow-lg shadow-rose-500/20 tracking-tighter font-black text-3xl">
-                                CQ
-                            </div>
-                            <div>
-                                <h4 className="font-black text-slate-900 dark:text-white text-lg">
-                                    Written by CalQuanta Debt Strategies Lab
-                                </h4>
-                                <p className="text-slate-500 max-w-sm">
-                                    Dedicated to providing the mathematical
-                                    tools and psychological clarity needed to
-                                    eliminate high-interest debt.
-                                </p>
-                            </div>
-                        </div>
-                    </footer>
-                <ArticleDetails slug="ultimate-credit-card-payoff-guide" />
-                    </article>
-                
-            </main>
-            <Footer />
-        </div>
+                    
+        </ArticleLayout>
     );
 }

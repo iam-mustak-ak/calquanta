@@ -1,8 +1,7 @@
-import { ArticleDetails } from "@/components/tools/ArticleDetails";
-import { getArticleDates } from "@/data/seo";
-import { Footer } from "@/components/landing/Footer";
-import { Header } from "@/components/landing/Header";
-import { Clock, Hourglass, Milestone, Star, Zap } from "@/components/content-icons";
+import { ArticleLayout } from "@/components/blog/ArticleLayout";
+import {
+    Zap,
+} from "@/components/content-icons";
 import { Metadata } from "next";
 import Link from "next/link";
 
@@ -30,60 +29,62 @@ export const metadata: Metadata = {
     },
 };
 
+const TOC = [
+    {
+        id: "what-is-chronological-age",
+        label: "1. What is Chronological Age?"
+    },
+    {
+        id: "the-complexity-of-the-calendar",
+        label: "2. The Complexity of the Calendar"
+    },
+    {
+        id: "historical-and-cultural-approaches-to-age",
+        label: "3. Historical and Cultural Approaches to Age"
+    },
+    {
+        id: "age-and-the-financial-journey",
+        label: "4. Age and the Financial Journey"
+    },
+    {
+        id: "generational-cohorts-where-do-you-fit",
+        label: "5. Generational Cohorts: Where Do You Fit?"
+    },
+    {
+        id: "precision-age-in-modern-science",
+        label: "6. Precision Age in Modern Science"
+    },
+    {
+        id: "fun-facts-measuring-life-in-different-units",
+        label: "7. Fun Facts: Measuring Life in Different Units"
+    },
+    {
+        id: "step-by-step-guide-to-the-calquanta-age-calculator",
+        label: "8. Step-by-Step Guide to the CalQuanta Age Calculator"
+    },
+    {
+        id: "start-tracking-your-journey",
+        label: "Start Tracking Your Journey"
+    },
+    {
+        id: "conclusion",
+        label: "Conclusion"
+    }
+];
+
 export default function AgeCalculatorBlog() {
-    const jsonLd = {
-        "@context": "https://schema.org",
-        "@type": "BlogPosting",
-        headline:
-            "The Ultimate Guide to Age Calculation: More Than Just a Number",
-        description:
-            "A deep dive into chronological age calculation, the impact of calendar variations, and the psychology of life milestones.",
-        author: {
-            "@type": "Organization",
-            name: "CalQuanta Team",
-        },
-        ...getArticleDates("ultimate-age-calculator-guide"),
-        mainEntityOfPage: {
-            "@type": "WebPage",
-            "@id": "https://www.calquanta.com/blog/ultimate-age-calculator-guide",
-        },
-    };
 
     return (
-        <div className="cq-page">
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-            />
-            <Header />
-            <main className="flex-1">
-                
-                <article className="max-w-4xl mx-auto px-6 py-16 md:py-24">
-                    {/* Hero Section */}
-                    <header className="mb-12 text-center">
-                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand/10 text-brand text-sm font-bold mb-6 uppercase tracking-wider">
-                            <Clock className="w-4 h-4" /> Productivity & Life
-                        </div>
-                        <h1 className="text-4xl md:text-5xl lg:text-7xl font-black text-slate-900 dark:text-white mb-8 leading-tight tracking-tighter">
-                            The Ultimate Guide to{" "}
-                            <span className="text-brand">Age Calculation</span>
-                        </h1>
-                        <p className="cq-article-intro">
-                            How old are you, really? While the answer seems
-                            simple, the math behind our calendar is complex.
-                            Discover how to track your life with precision—from
-                            years down to the very second.
-                        </p>
-                    </header>
+        <ArticleLayout slug="ultimate-age-calculator-guide" title="The Ultimate Guide to Age Calculation" intro="How old are you, really? While the answer seems simple, the math behind our calendar is complex. Discover how to track your life with precision—from years down to the very second." toc={TOC}>
 
                     {/* Blog Content */}
-                    <div className="prose prose-lg dark:prose-invert mx-auto max-w-none">
+                    <div className="-lg">
                         <section className="space-y-6">
                             <p className="lead">
                                 We measure our lives in years, but time is a
                                 continuous flow of moments. In our modern,
-                                data-driven world, knowing your exact
-                                **chronological age** is increasingly important
+                                data-driven world, knowing your exact{" "}
+                                <strong>chronological age</strong> is increasingly important
                                 for everything from legal documentation to
                                 health assessments. But have you ever stopped to
                                 consider how that number is actually calculated?
@@ -108,10 +109,10 @@ export default function AgeCalculatorBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <Hourglass className="text-brand w-8 h-8" /> 1.
+                            <h2 id="what-is-chronological-age">
+1.
                                 What is Chronological Age?
-                            </h2>
+</h2>
                             <p>
                                 Chronological age is the measure of time elapsed
                                 from a person&apos;s birth to a given date.
@@ -162,18 +163,18 @@ export default function AgeCalculatorBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <Zap className="text-brand w-8 h-8" /> 2. The
+                            <h2 id="the-complexity-of-the-calendar">
+2. The
                                 Complexity of the Calendar
-                            </h2>
+</h2>
                             <p>
                                 Why do we need a digital tool to tell us our
                                 age? The answer lies in the quirks of our
                                 timekeeping system. The Gregorian calendar is
                                 not a perfectly linear progression.
                             </p>
-                            <div className="bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-8 rounded-3xl my-8">
-                                <h3 className="text-xl font-bold mb-4">
+                            <div className="cq-callout my-8">
+                                <h3>
                                     The Leap Year Factor
                                 </h3>
                                 <p className="mb-4">
@@ -189,7 +190,7 @@ export default function AgeCalculatorBlog() {
                                     wouldn&apos;t exist in a simple 365-day
                                     model.
                                 </p>
-                                <p className="mb-0 italic text-slate-500 text-sm font-medium">
+                                <p className="mb-0 italic">
                                     Did you know? The Gregorian calendar rule
                                     is: A year is a leap year if it is divisible
                                     by 4, but not divisible by 100, unless it is
@@ -228,23 +229,23 @@ export default function AgeCalculatorBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <Milestone className="text-brand w-8 h-8" /> 3.
+                            <h2 id="historical-and-cultural-approaches-to-age">
+3.
                                 Historical and Cultural Approaches to Age
-                            </h2>
+</h2>
                             <p>
                                 How we calculate age hasn&apos;t always been
                                 universal. Different cultures have adopted
                                 unique systems that reflect their philosophical
                                 views on life and time.
                             </p>
-                            <h3 className="text-2xl font-bold text-slate-800 dark:text-slate-200">
+                            <h3>
                                 East Asian Age Reckoning
                             </h3>
                             <p>
                                 In many East Asian cultures (historically in
                                 China, Korea, Vietnam, and Japan), a person is
-                                considered **one year old at birth**.
+                                considered <strong>one year old at birth</strong>.
                                 Furthermore, everyone adds a year to their age
                                 on New Year&apos;s Day (Lunar or Solar), rather
                                 than on their actual birthday. This means a baby
@@ -254,7 +255,7 @@ export default function AgeCalculatorBlog() {
                                 the international system, traditional ages are
                                 still used in social contexts.
                             </p>
-                            <h3 className="text-2xl font-bold text-slate-800 dark:text-slate-200">
+                            <h3>
                                 Roman and Medieval Calendars
                             </h3>
                             <p>
@@ -285,51 +286,51 @@ export default function AgeCalculatorBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <Star className="text-brand w-8 h-8" /> 4. Age
+                            <h2 id="age-and-the-financial-journey">
+4. Age
                                 and the Financial Journey
-                            </h2>
+</h2>
                             <p>
                                 Your chronological age is the primary driver of
                                 your financial strategy. As you age, your risk
                                 tolerance and investment goals naturally evolve.
                             </p>
                             <div className="grid md:grid-cols-3 gap-6 my-10">
-                                <div className="p-6 bg-slate-50 dark:bg-slate-800/50 rounded-2xl border border-slate-100 dark:border-slate-800">
+                                <div className="cq-callout">
                                     <div className="text-brand font-black text-4xl mb-2">
                                         20s
                                     </div>
-                                    <h4 className="font-bold mb-2">
+                                    <h3>
                                         The Growth Era
-                                    </h4>
-                                    <p className="text-sm">
+                                    </h3>
+                                    <p>
                                         High risk tolerance. Focus on compound
                                         interest. Use our 401(k) calculator to
                                         see how early starts payoff.
                                     </p>
                                 </div>
-                                <div className="p-6 bg-slate-50 dark:bg-slate-800/50 rounded-2xl border border-slate-100 dark:border-slate-800">
+                                <div className="cq-callout">
                                     <div className="text-brand font-black text-4xl mb-2">
                                         40s
                                     </div>
-                                    <h4 className="font-bold mb-2">
+                                    <h4>
                                         The Peak Era
                                     </h4>
-                                    <p className="text-sm">
+                                    <p>
                                         Balance between mortgage debt and
                                         retirement. Exact age helps determine
                                         &quot;catch-up&quot; contribution
                                         eligibility.
                                     </p>
                                 </div>
-                                <div className="p-6 bg-slate-50 dark:bg-slate-800/50 rounded-2xl border border-slate-100 dark:border-slate-800">
+                                <div className="cq-callout">
                                     <div className="text-brand font-black text-4xl mb-2">
                                         60s
                                     </div>
-                                    <h4 className="font-bold mb-2">
+                                    <h4>
                                         The Harvest Era
                                     </h4>
-                                    <p className="text-sm">
+                                    <p>
                                         Safe assets and withdrawal plans. Age to
                                         the month determines social security
                                         payouts.
@@ -355,17 +356,17 @@ export default function AgeCalculatorBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <Zap className="text-brand w-8 h-8" /> 5.
+                            <h2 id="generational-cohorts-where-do-you-fit">
+5.
                                 Generational Cohorts: Where Do You Fit?
-                            </h2>
+</h2>
                             <p>
                                 While age is a personal number, it also defines
                                 which generational cohort you belong to. These
                                 definitions are often fluid, but the Pew
                                 Research Center provides standard brackets:
                             </p>
-                            <ul className="list-disc pl-6 space-y-2">
+                            <ul>
                                 <li>
                                     <strong>Baby Boomers:</strong> Born
                                     1946–1964. They are currently transitioning
@@ -407,14 +408,14 @@ export default function AgeCalculatorBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <Milestone className="text-brand w-8 h-8" /> 6.
+                            <h2 id="precision-age-in-modern-science">
+6.
                                 Precision Age in Modern Science
-                            </h2>
+</h2>
                             <p>
                                 Beyond personal interest, precision age is a
                                 critical variable in modern scientific research.
-                                Biological research into **Aging (Geroscience)**
+                                Biological research into <strong>Aging (Geroscience)</strong>{" "}
                                 relies on comparing chronological age with
                                 epigenetic clocks. Researchers look at DNA
                                 methylation to see if your cells are
@@ -441,37 +442,37 @@ export default function AgeCalculatorBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <Star className="text-brand w-8 h-8" /> 7. Fun
+                            <h2 id="fun-facts-measuring-life-in-different-units">
+7. Fun
                                 Facts: Measuring Life in Different Units
-                            </h2>
+</h2>
                             <p>
                                 Sometimes, looking at age in years is boring.
                                 Why not see your life through a different lens?
                                 By the time you reach middle age, your life
                                 stats are staggering:
                             </p>
-                            <div className="bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-8 rounded-3xl my-8 space-y-4 font-medium">
+                            <div className="cq-callout my-8 space-y-4 font-medium">
                                 <p>
-                                    • In **Weeks**: A 40-year-old has lived
+                                    • In <strong>Weeks</strong>: A 40-year-old has lived
                                     approximately 2,087 weeks. That is roughly
                                     4,000 weekends!
                                 </p>
                                 <p>
-                                    • In **Days**: That same person has seen
+                                    • In <strong>Days</strong>: That same person has seen
                                     over 14,610 sunrises.
                                 </p>
                                 <p>
-                                    • In **Minutes**: You have spent roughly 21
+                                    • In <strong>Minutes</strong>: You have spent roughly 21
                                     million minutes on Earth by age 40.
                                 </p>
                                 <p>
-                                    • In **Seconds**: At age 31 years, 8 months,
-                                    and 8 days, you hit the **1 Billion Second
-                                    mark**.
+                                    • In <strong>Seconds</strong>: At age 31 years, 8 months,
+                                    and 8 days, you hit the <strong>1 Billion Second
+                                    mark</strong>.
                                 </p>
                                 <p>
-                                    • In **Heartbeats**: At an average of 80
+                                    • In <strong>Heartbeats</strong>: At an average of 80
                                     bpm, a 50-year-old heart has beaten over 2
                                     billion times.
                                 </p>
@@ -490,11 +491,11 @@ export default function AgeCalculatorBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <Clock className="text-brand w-8 h-8" /> 8.
+                            <h2 id="step-by-step-guide-to-the-calquanta-age-calculator">
+8.
                                 Step-by-Step Guide to the CalQuanta Age
                                 Calculator
-                            </h2>
+</h2>
                             <p>
                                 Using our tool is designed to be as frictionless
                                 as possible. Here is how you can maximize the
@@ -502,14 +503,14 @@ export default function AgeCalculatorBlog() {
                             </p>
                             <div className="space-y-6">
                                 <div className="flex gap-4">
-                                    <div className="w-8 h-8 rounded-full bg-brand text-white flex items-center justify-center font-bold shrink-0">
+                                    <div className="cq-keep cq-keep cq-keep cq-keep cq-keep cq-keep cq-keep cq-keep cq-keep cq-keep cq-keep cq-keep cq-keep cq-keep cq-keep cq-keep cq-keep cq-keep cq-keep cq-keep w-8 h-8 rounded-full bg-brand text-white flex items-center justify-center font-bold shrink-0">
                                         1
                                     </div>
                                     <div>
-                                        <h4 className="font-bold text-slate-900 dark:text-white">
+                                        <h3>
                                             Enter Your Birth Date
-                                        </h4>
-                                        <p className="text-sm">
+                                        </h3>
+                                        <p>
                                             Start by inputting your day, month,
                                             and year of birth. Our validation
                                             engine ensures the date is
@@ -522,10 +523,10 @@ export default function AgeCalculatorBlog() {
                                         2
                                     </div>
                                     <div>
-                                        <h4 className="font-bold text-slate-900 dark:text-white">
+                                        <h4>
                                             Select a Target Date
                                         </h4>
-                                        <p className="text-sm">
+                                        <p>
                                             By default, this is set to
                                             &quot;Today,&quot; but you can
                                             choose any date in the future (to
@@ -539,10 +540,10 @@ export default function AgeCalculatorBlog() {
                                         3
                                     </div>
                                     <div>
-                                        <h4 className="font-bold text-slate-900 dark:text-white">
+                                        <h4>
                                             Explore the Detail Cards
                                         </h4>
-                                        <p className="text-sm">
+                                        <p>
                                             Once calculated, scroll through your
                                             results. You&apos;ll find your age
                                             in various units, your zodiac sign,
@@ -555,10 +556,10 @@ export default function AgeCalculatorBlog() {
                                         4
                                     </div>
                                     <div>
-                                        <h4 className="font-bold text-slate-900 dark:text-white">
+                                        <h4>
                                             Plan Your Next Milestone
                                         </h4>
-                                        <p className="text-sm">
+                                        <p>
                                             Use the &quot;Days Remaining&quot;
                                             stat to plan your next major party
                                             or quiet reflection period.
@@ -568,12 +569,12 @@ export default function AgeCalculatorBlog() {
                             </div>
                         </section>
 
-                        <section className="mt-16 bg-slate-900 text-white rounded-4xl p-10 relative overflow-hidden group">
+                        <section className="mt-16 bg-slate-900 text-white rounded-cq-lg p-10 relative overflow-hidden group">
                             <div className="absolute top-0 right-0 w-64 h-64 bg-brand/10 rounded-full -mr-32 -mt-32 transition-transform duration-700 group-hover:scale-125"></div>
-                            <h2 className="text-3xl font-black mb-6 relative z-10">
-                                Start Tracking Your Journey
-                            </h2>
-                            <p className="text-lg opacity-80 mb-8 relative z-10 leading-relaxed">
+                            <h2 id="start-tracking-your-journey" className="relative z-10">
+Start Tracking Your Journey
+</h2>
+                            <p className="opacity-80 mb-8 relative z-10">
                                 Ready to see your life in a whole new
                                 perspective? Use our precision engine to
                                 discover your exact age and start planning for
@@ -581,7 +582,7 @@ export default function AgeCalculatorBlog() {
                             </p>
                             <Link
                                 href="/tools/age-calculator"
-                                className="inline-flex items-center gap-2 px-8 py-4 bg-brand hover:bg-white hover:text-brand text-white font-black rounded-2xl transition-all relative z-10 active:scale-95"
+                                className="inline-flex items-center gap-2 px-8 py-4 bg-brand hover:bg-white hover:text-brand text-white font-black rounded-cq-lg transition-all relative z-10 active:scale-95"
                             >
                                 Open Age Calculator{" "}
                                 <Zap className="w-5 h-5 fill-current" />
@@ -589,9 +590,9 @@ export default function AgeCalculatorBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8 pb-10">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white">
-                                Conclusion
-                            </h2>
+                            <h2 id="conclusion">
+Conclusion
+</h2>
                             <p>
                                 Age is more than just a number on a
                                 driver&apos;s license; it is the fundamental
@@ -634,27 +635,7 @@ export default function AgeCalculatorBlog() {
                     </div>
 
                     {/* Footer / Author */}
-                    <footer className="mt-20 pt-10 border-t border-slate-200 dark:border-slate-800">
-                        <div className="flex items-center gap-4">
-                            <div className="w-16 h-16 rounded-full bg-brand/10 flex items-center justify-center text-brand font-black text-xl">
-                                CQ
-                            </div>
-                            <div>
-                                <h4 className="font-black text-slate-900 dark:text-white">
-                                    Written by CalQuanta Team
-                                </h4>
-                                <p className="text-sm text-slate-500">
-                                    Helping you quantify your life with
-                                    precision engineering.
-                                </p>
-                            </div>
-                        </div>
-                    </footer>
-                <ArticleDetails slug="ultimate-age-calculator-guide" />
-                    </article>
-                
-            </main>
-            <Footer />
-        </div>
+                    
+        </ArticleLayout>
     );
 }

@@ -1,14 +1,7 @@
-import { ArticleDetails } from "@/components/tools/ArticleDetails";
-import { getArticleDates } from "@/data/seo";
-import { Footer } from "@/components/landing/Footer";
-import { Header } from "@/components/landing/Header";
+import { ArticleLayout } from "@/components/blog/ArticleLayout";
 import {
-    BookOpen,
     ChevronRight,
     GraduationCap,
-    LineChart,
-    Star,
-    Target,
     TrendingUp,
 } from "@/components/content-icons";
 import { Metadata } from "next";
@@ -40,57 +33,42 @@ export const metadata: Metadata = {
     },
 };
 
+const TOC = [
+    {
+        id: "how-gpa-is-actually-calculated",
+        label: "1. How GPA Is Actually Calculated"
+    },
+    {
+        id: "the-4-0-vs-4-33-scale-what-s-the-difference",
+        label: "2. The 4.0 vs 4.33 Scale — What's the Difference?"
+    },
+    {
+        id: "latin-honors-cum-laude-magna-summa",
+        label: "3. Latin Honors: Cum Laude, Magna, Summa"
+    },
+    {
+        id: "proven-strategies-to-raise-your-gpa",
+        label: "4. Proven Strategies to Raise Your GPA"
+    },
+    {
+        id: "calculate-your-gpa-now",
+        label: "Calculate Your GPA Now"
+    },
+    {
+        id: "conclusion-your-gpa-is-not-fixed",
+        label: "Conclusion: Your GPA is Not Fixed"
+    }
+];
+
 export default function GpaCalculatorBlog() {
-    const jsonLd = {
-        "@context": "https://schema.org",
-        "@type": "BlogPosting",
-        headline:
-            "The Ultimate GPA Calculator Guide: Understand and Improve Your GPA",
-        description:
-            "A comprehensive guide to GPA calculation, grading scales, Latin honors, and actionable improvement strategies.",
-        author: {
-            "@type": "Organization",
-            name: "CalQuanta Education Team",
-        },
-        ...getArticleDates("ultimate-gpa-calculator-guide"),
-        mainEntityOfPage: {
-            "@type": "WebPage",
-            "@id": "https://www.calquanta.com/blog/ultimate-gpa-calculator-guide",
-        },
-    };
 
     return (
-        <div className="cq-page">
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-            />
-            <Header />
-            <main className="flex-1">
-                
-                <article className="max-w-4xl mx-auto px-6 py-16 md:py-24">
-                    {/* Hero */}
-                    <header className="mb-12 text-center">
-                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 text-sm font-bold mb-6 uppercase tracking-wider">
-                            <GraduationCap className="w-4 h-4" /> Education &
-                            Academic Planning
-                        </div>
-                        <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-slate-900 dark:text-white mb-8 leading-tight tracking-tighter text-balance">
-                            Decode Your{" "}
-                            <span className="text-indigo-500">GPA</span>
-                        </h1>
-                        <p className="cq-article-intro">
-                            Your GPA is one of the most consequential numbers in
-                            your academic career. Understanding the math behind
-                            it — and how to move it — can open doors to
-                            scholarships, graduate schools, and internships.
-                        </p>
-                    </header>
+        <ArticleLayout slug="ultimate-gpa-calculator-guide" title="Decode Your GPA" intro="Your GPA is one of the most consequential numbers in your academic career. Understanding the math behind it — and how to move it — can open doors to scholarships, graduate schools, and internships." toc={TOC}>
 
-                    <div className="prose prose-lg dark:prose-invert mx-auto max-w-none">
+                    <div className="-lg">
                         {/* Intro */}
                         <section className="space-y-6">
-                            <p className="lead border-l-4 border-indigo-500 pl-6 italic">
+                            <p className="lead border-l-4 border-indigo-500 italic">
                                 &quot;A 3.5 GPA and a 3.9 GPA may feel close,
                                 but they represent entirely different
                                 opportunities. The math is straightforward — the
@@ -116,10 +94,9 @@ export default function GpaCalculatorBlog() {
 
                         {/* Section 1 */}
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <LineChart className="text-indigo-500 w-8 h-8" />{" "}
-                                1. How GPA Is Actually Calculated
-                            </h2>
+                            <h2 id="how-gpa-is-actually-calculated">
+1. How GPA Is Actually Calculated
+</h2>
                             <p>
                                 GPA is a <strong>weighted average</strong>,
                                 where the &quot;weight&quot; of each course is
@@ -128,18 +105,18 @@ export default function GpaCalculatorBlog() {
                                 bombing a lab section matters far less than
                                 failing your 4-credit Chemistry lecture.
                             </p>
-                            <div className="bg-slate-50 dark:bg-slate-900 p-8 rounded-2xl border border-slate-200 dark:border-slate-800 my-10 font-mono">
+                            <div className="cq-callout my-10 font-mono">
                                 <div className="text-center">
                                     <div className="text-sm opacity-50 mb-2 uppercase tracking-widest font-sans font-bold">
                                         The Formula
                                     </div>
-                                    <div className="text-xl font-black text-indigo-500">
+                                    <div className="text-xl font-black text-indigo-700">
                                         GPA = Σ (Grade Points × Credits) ÷ Σ
                                         Credits
                                     </div>
                                 </div>
-                                <hr className="my-6 border-slate-200 dark:border-slate-700" />
-                                <div className="text-sm text-slate-500 text-center font-sans">
+                                <hr className="my-6 border-cq-border" />
+                                <div className="text-sm text-cq-text-muted text-center font-sans">
                                     Example: Calculus (A, 4 credits) + English
                                     (B, 3 credits) + PE (A, 1 credit)
                                     <br />= (4.0×4 + 3.0×3 + 4.0×1) ÷ (4+3+1)
@@ -160,11 +137,10 @@ export default function GpaCalculatorBlog() {
 
                         {/* Section 2 — Scales */}
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <BookOpen className="text-indigo-500 w-8 h-8" />{" "}
-                                2. The 4.0 vs 4.33 Scale — What&apos;s the
+                            <h2 id="the-4-0-vs-4-33-scale-what-s-the-difference">
+2. The 4.0 vs 4.33 Scale — What&apos;s the
                                 Difference?
-                            </h2>
+</h2>
                             <p>
                                 Most US universities use the{" "}
                                 <strong>4.0 scale</strong>, where an A = 4.0 and
@@ -189,7 +165,7 @@ export default function GpaCalculatorBlog() {
                                             { l: "D", p: "1.0" },
                                             { l: "F", p: "0.0" },
                                         ],
-                                        color: "border-indigo-200 dark:border-indigo-800 bg-indigo-50/50 dark:bg-indigo-900/10",
+                                        color: "border-indigo-200 bg-indigo-50/50",
                                     },
                                     {
                                         title: "4.33 Scale (Plus/Minus)",
@@ -203,14 +179,14 @@ export default function GpaCalculatorBlog() {
                                             { l: "C", p: "2.0" },
                                             { l: "F", p: "0.0" },
                                         ],
-                                        color: "border-brand/20 bg-brand/5 dark:bg-brand/10",
+                                        color: "border-brand/20 bg-brand/5",
                                     },
                                 ].map((scale) => (
                                     <div
                                         key={scale.title}
                                         className={`p-6 rounded-2xl border ${scale.color}`}
                                     >
-                                        <h3 className="font-bold text-lg mb-4">
+                                        <h3>
                                             {scale.title}
                                         </h3>
                                         <div className="space-y-2 text-sm">
@@ -247,10 +223,10 @@ export default function GpaCalculatorBlog() {
 
                         {/* Section 3 — Latin Honors */}
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <Star className="text-indigo-500 w-8 h-8" /> 3.
+                            <h2 id="latin-honors-cum-laude-magna-summa">
+3.
                                 Latin Honors: Cum Laude, Magna, Summa
-                            </h2>
+</h2>
                             <p>
                                 Latin honors are awarded at graduation based on
                                 cumulative GPA thresholds. They vary by
@@ -262,22 +238,22 @@ export default function GpaCalculatorBlog() {
                                         title: "Cum Laude",
                                         latin: "With Praise",
                                         gpa: "≥ 3.5",
-                                        color: "border-yellow-200 bg-yellow-50 dark:bg-yellow-900/10 dark:border-yellow-800",
-                                        tc: "text-yellow-700 dark:text-yellow-400",
+                                        color: "border-yellow-200 bg-yellow-50",
+                                        tc: "text-yellow-700",
                                     },
                                     {
                                         title: "Magna Cum Laude",
                                         latin: "With Great Praise",
                                         gpa: "≥ 3.7",
-                                        color: "border-orange-200 bg-orange-50 dark:bg-orange-900/10 dark:border-orange-800",
-                                        tc: "text-orange-700 dark:text-orange-400",
+                                        color: "border-orange-200 bg-orange-50",
+                                        tc: "text-orange-700",
                                     },
                                     {
                                         title: "Summa Cum Laude",
                                         latin: "With Highest Praise",
                                         gpa: "≥ 3.9",
-                                        color: "border-indigo-200 bg-indigo-50 dark:bg-indigo-900/10 dark:border-indigo-800",
-                                        tc: "text-indigo-700 dark:text-indigo-400",
+                                        color: "border-indigo-200 bg-indigo-50",
+                                        tc: "text-indigo-700",
                                     },
                                 ].map((h) => (
                                     <div
@@ -289,13 +265,13 @@ export default function GpaCalculatorBlog() {
                                         >
                                             {h.title}
                                         </div>
-                                        <div className="text-xs text-slate-400 italic mb-3">
+                                        <div className="text-xs text-cq-text-muted italic mb-3">
                                             {h.latin}
                                         </div>
                                         <div className="text-3xl font-black">
                                             {h.gpa}
                                         </div>
-                                        <div className="text-xs text-slate-500 mt-1">
+                                        <div className="text-xs text-cq-text-muted mt-1">
                                             Typical GPA threshold (4.0 scale)
                                         </div>
                                     </div>
@@ -319,29 +295,28 @@ export default function GpaCalculatorBlog() {
 
                         {/* Section 4 — Strategies */}
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <Target className="text-indigo-500 w-8 h-8" />{" "}
-                                4. Proven Strategies to Raise Your GPA
-                            </h2>
+                            <h2 id="proven-strategies-to-raise-your-gpa">
+4. Proven Strategies to Raise Your GPA
+</h2>
                             <div className="space-y-4">
                                 {[
                                     {
                                         n: "01",
                                         title: "Prioritize High-Credit Courses",
                                         desc: "A 4-credit A adds more GPA points than a 1-credit A. Simulate this using our calculator — add a course, change grading, and watch your GPA shift. Focus your effort where the math rewards you most.",
-                                        color: "bg-indigo-500/10 text-indigo-500",
+                                        color: "bg-indigo-500/10 text-indigo-700",
                                     },
                                     {
                                         n: "02",
                                         title: "Grade Replacement",
                                         desc: "Many universities allow course repeats where the new grade replaces the old. One strategic retake of a failed 3-credit course can add 0.25–0.40 GPA points. Check your school's policy.",
-                                        color: "bg-green-500/10 text-green-600",
+                                        color: "bg-green-500/10 text-green-700",
                                     },
                                     {
                                         n: "03",
                                         title: "Withdrawal Before the Deadline",
                                         desc: "A W (Withdrawal) is invisible to GPA calculations but leaves a record. A WF (Withdraw Failing) counts as an F. Knowing this distinction from your academic calendar can save a semester.",
-                                        color: "bg-amber-500/10 text-amber-600",
+                                        color: "bg-amber-500/10 text-amber-700",
                                     },
                                     {
                                         n: "04",
@@ -353,12 +328,12 @@ export default function GpaCalculatorBlog() {
                                         n: "05",
                                         title: "Plan with the Calculator First",
                                         desc: "Before each semester, use our GPA calculator to model your goal. Enter your current courses and grades, set a target GPA, and work backward to see what grades you need.",
-                                        color: "bg-indigo-500/10 text-indigo-500",
+                                        color: "bg-indigo-500/10 text-indigo-700",
                                     },
                                 ].map((item) => (
                                     <div
                                         key={item.n}
-                                        className="flex gap-6 p-6 bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800"
+                                        className="cq-callout flex gap-6"
                                     >
                                         <div
                                             className={`shrink-0 w-12 h-12 ${item.color} rounded-2xl flex items-center justify-center font-black`}
@@ -366,10 +341,10 @@ export default function GpaCalculatorBlog() {
                                             {item.n}
                                         </div>
                                         <div>
-                                            <h4 className="font-bold mb-1">
+                                            <h3>
                                                 {item.title}
-                                            </h4>
-                                            <p className="text-sm text-slate-600 dark:text-slate-400">
+                                            </h3>
+                                            <p>
                                                 {item.desc}
                                             </p>
                                         </div>
@@ -379,14 +354,13 @@ export default function GpaCalculatorBlog() {
                         </section>
 
                         {/* CTA */}
-                        <section className="mt-16 bg-slate-900 text-white rounded-3xl p-10 relative overflow-hidden border border-indigo-500/20 shadow-2xl shadow-indigo-500/10">
-                            <div className="absolute inset-0 bg-linear-to-br from-indigo-500/5 to-transparent pointer-events-none" />
+                        <section className="cq-callout-accent mt-16">
                             <div className="relative z-10 flex flex-col md:flex-row items-center gap-8">
                                 <div className="flex-1">
-                                    <h2 className="text-3xl font-black mb-4">
-                                        Calculate Your GPA Now
-                                    </h2>
-                                    <p className="text-lg opacity-80 mb-6 leading-relaxed">
+                                    <h2 id="calculate-your-gpa-now">
+Calculate Your GPA Now
+</h2>
+                                    <p className="opacity-80 mb-6">
                                         Add your courses, pick your grading
                                         scale, and get your weighted cumulative
                                         GPA with Latin honors status instantly.
@@ -394,14 +368,14 @@ export default function GpaCalculatorBlog() {
                                     <div className="flex flex-col sm:flex-row gap-4">
                                         <Link
                                             href="/tools/gpa-calculator"
-                                            className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-indigo-500 hover:bg-indigo-400 text-white font-black rounded-2xl transition-all active:scale-95 shadow-xl shadow-indigo-500/20"
+                                            className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-indigo-500 hover:bg-indigo-400 text-cq-text font-black rounded-cq-lg transition-all active:scale-95"
                                         >
                                             Open GPA Calculator{" "}
                                             <ChevronRight className="w-5 h-5" />
                                         </Link>
                                         <Link
                                             href="/tools/student-loan-calculator"
-                                            className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white/10 hover:bg-white/20 text-white font-black rounded-2xl transition-all active:scale-95 border border-white/10"
+                                            className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-cq-bg hover:bg-white/20 text-cq-text font-black rounded-cq-lg transition-all active:scale-95 border border-cq-blue/15"
                                         >
                                             Student Loan Calculator{" "}
                                             <TrendingUp className="w-5 h-5" />
@@ -409,16 +383,16 @@ export default function GpaCalculatorBlog() {
                                     </div>
                                 </div>
                                 <div className="hidden lg:flex w-40 h-40 rounded-full border-4 border-indigo-500/30 items-center justify-center">
-                                    <GraduationCap className="w-16 h-16 text-indigo-500" />
+                                    <GraduationCap className="w-16 h-16 text-indigo-700" />
                                 </div>
                             </div>
                         </section>
 
                         {/* Conclusion */}
                         <section className="mt-16 space-y-6 pb-10">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white">
-                                Conclusion: Your GPA is Not Fixed
-                            </h2>
+                            <h2 id="conclusion-your-gpa-is-not-fixed">
+Conclusion: Your GPA is Not Fixed
+</h2>
                             <p>
                                 GPA is a lagging indicator — it reflects past
                                 decisions, not future potential. But it responds
@@ -448,27 +422,7 @@ export default function GpaCalculatorBlog() {
                     </div>
 
                     {/* Author */}
-                    <footer className="mt-20 pt-10 border-t border-slate-200 dark:border-slate-800">
-                        <div className="flex items-center gap-6">
-                            <div className="w-20 h-20 rounded-3xl bg-linear-to-br from-indigo-500 to-purple-700 flex items-center justify-center text-white shadow-lg shadow-indigo-500/20">
-                                <GraduationCap className="w-10 h-10" />
-                            </div>
-                            <div>
-                                <h4 className="font-black text-slate-900 dark:text-white text-lg">
-                                    Written by CalQuanta Education Team
-                                </h4>
-                                <p className="text-slate-500 max-w-sm">
-                                    Helping students navigate academic metrics
-                                    and financial planning with clarity.
-                                </p>
-                            </div>
-                        </div>
-                    </footer>
-                <ArticleDetails slug="ultimate-gpa-calculator-guide" />
-                    </article>
-                
-            </main>
-            <Footer />
-        </div>
+                    
+        </ArticleLayout>
     );
 }

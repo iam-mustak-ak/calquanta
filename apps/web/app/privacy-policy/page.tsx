@@ -1,19 +1,17 @@
-import { Footer } from "@/components/landing/Footer";
-import { Header } from "@/components/landing/Header";
 import { Metadata } from "next";
 import Link from "next/link";
+import { InfoPage } from "@/components/layout/InfoPage";
 
 export const metadata: Metadata = {
     title: "Privacy Policy",
     description:
-        "Learn how CalQuanta collects, uses, and protects your personal information. Read our Privacy Policy.",
+        "What CalQuanta collects and stores: calculator inputs stay in your browser, Google Analytics measures visits, and a few features save data on your device.",
     alternates: {
         canonical: "/privacy-policy",
     },
     openGraph: {
         title: "Privacy Policy - CalQuanta",
-        description:
-            "We are committed to protecting your privacy. Read our detailed Privacy Policy.",
+        description: "What CalQuanta collects, what stays in your browser, and which third-party services the site uses.",
         type: "website",
         url: "https://www.calquanta.com/privacy-policy",
     },
@@ -21,141 +19,78 @@ export const metadata: Metadata = {
 
 export default function PrivacyPolicyPage() {
     return (
-        <div className="cq-page">
-            <Header />
-            <main className="flex-1 max-w-4xl mx-auto w-full px-6 py-12 md:py-20">
-                <h1 className="text-3xl md:text-5xl font-black mb-4 text-slate-900 dark:text-white tracking-tight">
-                    Privacy Policy
-                </h1>
-                <p className="text-slate-500 dark:text-slate-400 mb-12 font-medium">
-                    Last Updated: March 20, 2026
-                </p>
+        <InfoPage
+            path="/privacy-policy"
+            title="Privacy Policy"
+            updated="2026-11-25"
+            intro="This page describes what information CalQuanta handles when you use the site, based on how the site is built today."
+        >
+            <h2 id="calculator-inputs">Calculator inputs stay in your browser</h2>
+            <p>
+                Every calculator runs in your web browser. The values you enter (loan amounts, salaries, weights, dates, text you
+                paste into the word counter, and so on) are processed on your device and are not sent to CalQuanta&apos;s servers.
+                CalQuanta has no user accounts and does not ask for your name or email address.
+            </p>
 
-                <div className="prose prose-slate dark:prose-invert max-w-none space-y-12">
-                    <section>
-                        <h2 className="text-2xl font-black mb-4 text-slate-900 dark:text-white underline decoration-brand decoration-4 underline-offset-8">
-                            1. Commitment to Privacy
-                        </h2>
-                        <p className="text-slate-600 dark:text-slate-300 leading-relaxed text-lg">
-                            At CalQuanta, your privacy is not just a
-                            policy—it&apos;s a core engineering principle. We
-                            specialize in high-precision tools across finance,
-                            health, and technology. Unlike traditional
-                            platforms, we prioritize{" "}
-                            <strong>edge-side processing</strong>, meaning your
-                            calculations often happen entirely within your own
-                            browser.
-                        </p>
-                    </section>
+            <h2 id="analytics">Analytics</h2>
+            <p>
+                CalQuanta uses <strong>Google Analytics 4</strong>, provided by Google, to understand which pages are visited and how
+                the site is used. Google Analytics sets cookies in your browser and receives information such as the pages you view,
+                your approximate location derived from your IP address, your browser and device type, and the page that referred
+                you. It does not receive the values you type into calculators. Google&apos;s handling of this data is described in{" "}
+                <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">
+                    How Google uses information from sites that use its services
+                </a>
+                .
+            </p>
+            <p>
+                You can limit analytics by blocking cookies in your browser settings or by installing the{" "}
+                <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener">
+                    Google Analytics opt-out browser add-on
+                </a>
+                .
+            </p>
 
-                    <section>
-                        <h2 className="text-2xl font-black mb-4 text-slate-900 dark:text-white underline decoration-brand decoration-4 underline-offset-8">
-                            2. Information We Do NOT Collect
-                        </h2>
-                        <p className="text-slate-600 dark:text-slate-300 leading-relaxed text-lg mb-4">
-                            CalQuanta is designed to be usable without an
-                            account. We do not store:
-                        </p>
-                        <ul className="list-disc pl-6 space-y-3 text-slate-600 dark:text-slate-300 text-lg">
-                            <li>
-                                <strong>Financial Data:</strong> Any inputs you
-                                provide for mortgage or loan calculations.
-                            </li>
-                            <li>
-                                <strong>Health Metrics:</strong> Data points
-                                like BMI, weight, or age in health calculators.
-                            </li>
-                            <li>
-                                <strong>User Identity:</strong> We do not
-                                require registration, names, or email addresses
-                                for tool usage.
-                            </li>
-                        </ul>
-                    </section>
+            <h2 id="stored-on-your-device">Data stored on your device</h2>
+            <p>Some features save information in your own browser so it is still there next time. This data stays on your device:</p>
+            <ul>
+                <li>
+                    <strong>Bookmarks.</strong> Calculators you bookmark are saved in your browser&apos;s storage under the key{" "}
+                    <code>calquanta-bookmarks</code>.
+                </li>
+                <li>
+                    <strong>Barcode generator.</strong> Custom label fields and saved inventory items are kept in your browser&apos;s
+                    local storage (<code>calquanta-barcode-custom-fields</code> and <code>calquanta-barcode-inventory</code>).
+                </li>
+            </ul>
+            <p>Clearing your browser&apos;s site data for calquanta.com removes this information.</p>
 
-                    <section>
-                        <h2 className="text-2xl font-black mb-4 text-slate-900 dark:text-white underline decoration-brand decoration-4 underline-offset-8">
-                            3. Technical Data & Analytics
-                        </h2>
-                        <p className="text-slate-600 dark:text-slate-300 leading-relaxed text-lg mb-4">
-                            To maintain site performance and security, we may
-                            collect minimal technical data:
-                        </p>
-                        <ul className="list-disc pl-6 space-y-3 text-slate-600 dark:text-slate-300 text-lg">
-                            <li>IP addresses (anonymized where possible).</li>
-                            <li>
-                                Browser type and version for compatibility
-                                checks.
-                            </li>
-                            <li>
-                                Anonymous usage patterns to improve tool design.
-                            </li>
-                        </ul>
-                    </section>
+            <h2 id="third-party-services">Other third-party services</h2>
+            <ul>
+                <li>
+                    <strong>Internet speed test.</strong> When you start a test on the{" "}
+                    <Link href="/tools/internet-speed-test">internet speed test</Link> page, your browser downloads and uploads test
+                    data directly to Cloudflare&apos;s speed test service. Cloudflare receives your IP address and connection
+                    measurements as part of the test. Nothing is sent until you press the start button.
+                </li>
+                <li>
+                    <strong>Hosting.</strong> Like any website, the servers that deliver CalQuanta&apos;s pages receive standard request
+                    information (such as IP address, browser type and the page requested) in order to serve them.
+                </li>
+            </ul>
+            <p>CalQuanta does not show advertising and does not sell personal information.</p>
 
-                    <section>
-                        <h2 className="text-2xl font-black mb-4 text-slate-900 dark:text-white underline decoration-brand decoration-4 underline-offset-8">
-                            4. Cookies and Advertising
-                        </h2>
-                        <p className="text-slate-600 dark:text-slate-300 leading-relaxed text-lg mb-4">
-                            We may use cookies to enhance your experience.
-                            Third-party partners like Google AdSense may use
-                            cookies to serve relevant advertisements based on
-                            your visits to CalQuanta and other sites.
-                        </p>
-                        <p className="text-slate-600 dark:text-slate-300 leading-relaxed text-lg">
-                            You can opt out of personalized advertising by
-                            visiting your browser settings or referring to our{" "}
-                            <Link
-                                href="/terms-of-service"
-                                className="text-brand hover:underline font-bold"
-                            >
-                                Terms of Service
-                            </Link>{" "}
-                            for usage guidelines.
-                        </p>
-                    </section>
+            <h2 id="links">Links to other websites</h2>
+            <p>
+                Guides link to sources such as government agencies. Those sites have their own privacy practices, which this policy
+                does not cover.
+            </p>
 
-                    <section>
-                        <h2 className="text-2xl font-black mb-4 text-slate-900 dark:text-white underline decoration-brand decoration-4 underline-offset-8">
-                            5. Data Security
-                        </h2>
-                        <p className="text-slate-600 dark:text-slate-300 leading-relaxed text-lg">
-                            We implement industry-standard security measures to
-                            protect the integrity of our platform. Since we do
-                            not store your calculation data, there is no
-                            centralized database of your personal metrics for
-                            hackers to target.
-                        </p>
-                    </section>
-
-                    <section className="bg-slate-50 dark:bg-slate-900 p-8 rounded-3xl border border-slate-100 dark:border-slate-800">
-                        <h2 className="text-2xl font-black mb-4 text-slate-900 dark:text-white">
-                            Contact Our Privacy Team
-                        </h2>
-                        <p className="text-slate-600 dark:text-slate-300 leading-relaxed text-lg mb-6">
-                            If you have specific concerns about how your data is
-                            handled, we are here to help.
-                        </p>
-                        <div className="flex flex-col sm:flex-row gap-4">
-                            <a
-                                href="mailto:privacy@calquanta.com"
-                                className="px-6 py-3 bg-brand text-white font-bold rounded-xl text-center"
-                            >
-                                Email Privacy Team
-                            </a>
-                            <Link
-                                href="/about"
-                                className="px-6 py-3 bg-white dark:bg-slate-800 text-slate-900 dark:text-white border border-slate-200 dark:border-slate-700 font-bold rounded-xl text-center"
-                            >
-                                Learn More About Us
-                            </Link>
-                        </div>
-                    </section>
-                </div>
-            </main>
-            
-            <Footer />
-        </div>
+            <h2 id="changes">Changes to this policy</h2>
+            <p>
+                If the services the site uses change, this page will be updated and the &ldquo;Last updated&rdquo; date above will
+                change. See the <Link href="/contact">contact page</Link> for how to reach CalQuanta.
+            </p>
+        </InfoPage>
     );
 }

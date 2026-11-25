@@ -9,11 +9,38 @@ import {
 const slug = "cron-every-15-minutes-examples-time-zones";
 export const metadata = getGuideMetadata(slug);
 
+const TOC = [
+    {
+        id: "the-five-field-expression-is-15",
+        label: "The five-field expression is */15 * * * *"
+    },
+    {
+        id: "read-the-fields-from-left-to-right",
+        label: "Read the fields from left to right"
+    },
+    {
+        id: "common-schedules-to-compare",
+        label: "Common schedules to compare"
+    },
+    {
+        id: "check-the-scheduler-s-time-zone-not-just-the-browser-clock",
+        label: "Check the scheduler's time zone, not just the browser clock"
+    },
+    {
+        id: "a-schedule-does-not-prevent-overlapping-work",
+        label: "A schedule does not prevent overlapping work"
+    },
+    {
+        id: "a-short-validation-workflow",
+        label: "A short validation workflow"
+    }
+];
+
 export default function Page() {
   return (
-    <GuideArticle slug={slug}>
+    <GuideArticle slug={slug} toc={TOC}>
       <section>
-        <h2>
+        <h2 id="the-five-field-expression-is-15">
           The five-field expression is <code>*/15 * * * *</code>
         </h2>
         <p>
@@ -38,7 +65,7 @@ export default function Page() {
         fields individually.
       </CalculatorCallout>
       <section>
-        <h2>Read the fields from left to right</h2>
+        <h2 id="read-the-fields-from-left-to-right">Read the fields from left to right</h2>
         <GuideTable
           caption="Five-field cron layout used by the CalQuanta builder"
           headers={["Position", "Field", "Value in the example"]}
@@ -59,7 +86,7 @@ export default function Page() {
         </p>
       </section>
       <section>
-        <h2>Common schedules to compare</h2>
+        <h2 id="common-schedules-to-compare">Common schedules to compare</h2>
         <GuideTable
           caption="Clock-based examples for a conventional five-field scheduler"
           headers={["Expression", "Meaning", "Example matching times"]}
@@ -101,7 +128,7 @@ export default function Page() {
         </p>
       </section>
       <section>
-        <h2>
+        <h2 id="check-the-scheduler-s-time-zone-not-just-the-browser-clock">
           Check the scheduler&apos;s time zone, not just the browser clock
         </h2>
         <p>
@@ -124,7 +151,7 @@ export default function Page() {
         </p>
       </section>
       <section>
-        <h2>A schedule does not prevent overlapping work</h2>
+        <h2 id="a-schedule-does-not-prevent-overlapping-work">A schedule does not prevent overlapping work</h2>
         <p>
           Suppose a scheduled task starts at 10:00 and needs 22 minutes. Another
           quarter-hour boundary arrives at 10:15 while the earlier invocation is
@@ -141,7 +168,7 @@ export default function Page() {
         </p>
       </section>
       <section>
-        <h2>A short validation workflow</h2>
+        <h2 id="a-short-validation-workflow">A short validation workflow</h2>
         <ol>
           <li>
             Confirm the destination uses five fields. Do not paste a

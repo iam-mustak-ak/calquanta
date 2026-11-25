@@ -1,19 +1,10 @@
-import { ArticleDetails } from "@/components/tools/ArticleDetails";
-import { getArticleDates } from "@/data/seo";
-import { Footer } from "@/components/landing/Footer";
-import { Header } from "@/components/landing/Header";
+import { ArticleLayout } from "@/components/blog/ArticleLayout";
 import {
-    Anchor,
-    Award,
     ChevronRight,
     Coins,
     GanttChartSquare,
-    Heart,
-    Info,
-    Library,
     LineChart,
     Lock,
-    ShieldCheck,
     Target,
     Zap,
 } from "@/components/content-icons";
@@ -46,58 +37,46 @@ export const metadata: Metadata = {
     },
 };
 
+const TOC = [
+    {
+        id: "the-gross-estate-beyond-the-bank-balance",
+        label: "1. The Gross Estate: Beyond the Bank Balance"
+    },
+    {
+        id: "the-exemption-wall-why-99-pay-0",
+        label: "2. The Exemption Wall: Why 99% Pay $0"
+    },
+    {
+        id: "the-unlimited-marital-deduction",
+        label: "3. The Unlimited Marital Deduction"
+    },
+    {
+        id: "strategy-chipping-away-at-the-estate",
+        label: "4. Strategy: Chipping Away at the Estate"
+    },
+    {
+        id: "the-state-tax-tripwire",
+        label: "5. The \"State Tax Tripwire\""
+    },
+    {
+        id: "build-your-family-fortress",
+        label: "Build Your Family Fortress"
+    },
+    {
+        id: "conclusion-control-your-impact",
+        label: "Conclusion: Control Your Impact"
+    }
+];
+
 export default function EstateTaxBlog() {
-    const jsonLd = {
-        "@context": "https://schema.org",
-        "@type": "BlogPosting",
-        headline:
-            "The Ultimate Guide to Federal Estate Tax: Protecting Your Legacy and Heirs",
-        description:
-            "A deep-dive into the Federal Estate Tax, exemption thresholds, valuation methods, and legal strategies for multi-generational wealth preservation.",
-        author: {
-            "@type": "Organization",
-            name: "CalQuanta Wealth Management Team",
-        },
-        ...getArticleDates("ultimate-estate-tax-calculator-guide"),
-        mainEntityOfPage: {
-            "@type": "WebPage",
-            "@id": "https://www.calquanta.com/blog/ultimate-estate-tax-calculator-guide",
-        },
-    };
 
     return (
-        <div className="cq-page">
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-            />
-            <Header />
-            <main className="flex-1">
-                
-                <article className="max-w-4xl mx-auto px-6 py-16 md:py-24">
-                    {/* Hero Section */}
-                    <header className="mb-12 text-center">
-                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400 text-sm font-bold mb-6 uppercase tracking-wider">
-                            <Award className="w-4 h-4" /> Legacy Preservation
-                        </div>
-                        <h1 className="cq-article-title">
-                            The Math of{" "}
-                            <span className="text-amber-500">
-                                Generational Wealth
-                            </span>
-                        </h1>
-                        <p className="cq-article-intro">
-                            Your life&apos;s work is more than just a balance
-                            sheet. It is a legacy. Learn the mathematical
-                            strategies used to protect your estate from the 40%
-                            federal tax bracket.
-                        </p>
-                    </header>
+        <ArticleLayout slug="ultimate-estate-tax-calculator-guide" title="The Math of Generational Wealth" intro={<>Your life&apos;s work is more than just a balance sheet. It is a legacy. Learn the mathematical strategies used to protect your estate from the 40% federal tax bracket.</>} toc={TOC}>
 
                     {/* Blog Content */}
-                    <div className="prose prose-lg dark:prose-invert mx-auto max-w-none">
+                    <div className="-lg">
                         <section className="space-y-6">
-                            <p className="lead border-l-4 border-amber-500 pl-6 italic font-medium">
+                            <p className="lead border-l-4 border-amber-500 italic">
                                 &quot;In this world, nothing is certain except
                                 death and taxes. But in the world of
                                 high-net-worth planning, the *timing* and
@@ -133,25 +112,24 @@ export default function EstateTaxBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <Library className="text-amber-500 w-8 h-8" />{" "}
-                                1. The Gross Estate: Beyond the Bank Balance
-                            </h2>
+                            <h2 id="the-gross-estate-beyond-the-bank-balance">
+1. The Gross Estate: Beyond the Bank Balance
+</h2>
                             <p>
                                 The IRS doesn&apos;t just look at the cash in
                                 your checking account. The &quot;Gross
-                                Estate&quot; is an accounting of the **Fair
-                                Market Value (FMV)** of everything you have an
+                                Estate&quot; is an accounting of the <strong>Fair
+                                Market Value (FMV)</strong> of everything you have an
                                 interest in at the time of your passing.
                             </p>
 
                             <div className="grid md:grid-cols-2 gap-6 my-10">
                                 <div className="cq-panel">
-                                    <h4 className="font-bold mb-4 flex items-center gap-2">
-                                        <GanttChartSquare className="text-amber-500" />{" "}
+                                    <h3 className="flex items-center gap-2">
+                                        <GanttChartSquare className="text-amber-700" />{" "}
                                         Hard Assets
-                                    </h4>
-                                    <ul className="text-sm opacity-70 space-y-2">
+                                    </h3>
+                                    <ul className="opacity-70">
                                         <li>
                                             • Primary residences and vacation
                                             homes
@@ -170,11 +148,11 @@ export default function EstateTaxBlog() {
                                     </ul>
                                 </div>
                                 <div className="cq-panel">
-                                    <h4 className="font-bold mb-4 flex items-center gap-2">
-                                        <Coins className="text-blue-500" />{" "}
+                                    <h4 className="flex items-center gap-2">
+                                        <Coins className="text-blue-700" />{" "}
                                         Financial Interests
                                     </h4>
-                                    <ul className="text-sm opacity-70 space-y-2">
+                                    <ul className="opacity-70">
                                         <li>
                                             • Brokerage accounts and
                                             crypto-assets
@@ -190,7 +168,7 @@ export default function EstateTaxBlog() {
                                     </ul>
                                 </div>
                             </div>
-                            <p className="text-sm border-l-4 border-amber-500 pl-4 py-2 bg-amber-500/5 text-slate-600 dark:text-slate-400">
+                            <p className="border-l-4 border-amber-500 py-2 bg-amber-500/5">
                                 <strong>STRATEGY TIP:</strong> Many people are
                                 surprised to find that life insurance is part of
                                 their taxable estate. By moving policies into an{" "}
@@ -203,45 +181,45 @@ export default function EstateTaxBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <Anchor className="text-amber-500 w-8 h-8" /> 2.
+                            <h2 id="the-exemption-wall-why-99-pay-0">
+2.
                                 The Exemption Wall: Why 99% Pay $0
-                            </h2>
+</h2>
                             <p>
                                 While the 40% tax rate sounds terrifying, the
                                 vast majority of Americans will never pay a dime
-                                in federal estate tax. This is due to the
-                                **Unified Credit**, or the lifetime exemption
+                                in federal estate tax. This is due to the{" "}
+                                <strong>Unified Credit</strong>, or the lifetime exemption
                                 amount.
                             </p>
-                            <div className="bg-slate-900 text-white p-10 rounded-4xl my-10 border border-amber-500/30">
+                            <div className="cq-callout-accent my-10">
                                 <div className="flex flex-col md:flex-row gap-10 items-center justify-around text-center">
                                     <div className="space-y-2">
-                                        <h4 className="text-xs uppercase tracking-widest opacity-50 font-bold">
+                                        <h3 className="uppercase opacity-50">
                                             Single Person (2026)
-                                        </h4>
-                                        <div className="text-3xl font-black text-amber-500">
+                                        </h3>
+                                        <div className="text-3xl font-black text-amber-700">
                                             $15,000,000
                                         </div>
-                                        <p className="text-xs opacity-60">
+                                        <p className="opacity-60">
                                             Threshold for initial tax exposure
                                         </p>
                                     </div>
-                                    <div className="hidden md:block w-px h-16 bg-white/10"></div>
+                                    <div className="hidden md:block w-px h-16 bg-cq-bg"></div>
                                     <div className="space-y-2">
-                                        <h4 className="text-xs uppercase tracking-widest opacity-50 font-bold">
+                                        <h4 className="uppercase opacity-50">
                                             Married Couple (Combined)
                                         </h4>
-                                        <div className="text-3xl font-black text-amber-500">
+                                        <div className="text-3xl font-black text-amber-700">
                                             $30,000,000
                                         </div>
-                                        <p className="text-xs opacity-60">
+                                        <p className="opacity-60">
                                             Via Portability (DSUE)
                                         </p>
                                     </div>
                                 </div>
                             </div>
-                            <p className="text-sm text-slate-600 dark:text-slate-400">
+                            <p>
                                 The federal basic exclusion is $15 million per person for 2026 under current law.
                                 Do not use older sunset projections as the current exemption. Future years can change with
                                 inflation adjustments or legislation; check the IRS source for the year of death.
@@ -249,10 +227,10 @@ export default function EstateTaxBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <Heart className="text-amber-500 w-8 h-8" /> 3.
+                            <h2 id="the-unlimited-marital-deduction">
+3.
                                 The Unlimited Marital Deduction
-                            </h2>
+</h2>
                             <p>
                                 One of the most powerful tools in American tax
                                 law is the ability to transfer an unlimited
@@ -261,7 +239,7 @@ export default function EstateTaxBlog() {
                             </p>
                             <p>
                                 While this provides immediate relief, it is
-                                often a **deferral** rather than an elimination
+                                often a <strong>deferral</strong> rather than an elimination
                                 of tax. When the second spouse passes away, the
                                 entire combined estate is assessed. This is
                                 where &quot;Portability&quot; comes into play.
@@ -273,10 +251,9 @@ export default function EstateTaxBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <ShieldCheck className="text-amber-500 w-8 h-8" />{" "}
-                                4. Strategy: Chipping Away at the Estate
-                            </h2>
+                            <h2 id="strategy-chipping-away-at-the-estate">
+4. Strategy: Chipping Away at the Estate
+</h2>
                             <p>
                                 High-net-worth planning is about controlled
                                 &quot;estate leakage.&quot; The goal is to move
@@ -286,12 +263,12 @@ export default function EstateTaxBlog() {
                             </p>
                             <div className="grid md:grid-cols-2 gap-8 my-10">
                                 <div className="cq-panel">
-                                    <h4 className="font-bold mb-2 flex items-center gap-2">
-                                        <Zap className="text-amber-500" />{" "}
+                                    <h3 className="flex items-center gap-2">
+                                        <Zap className="text-amber-700" />{" "}
                                         Annual Gifting
-                                    </h4>
-                                    <p className="text-sm opacity-70">
-                                        In 2026, you can give **$19,000** to as
+                                    </h3>
+                                    <p className="opacity-70">
+                                        In 2026, you can give <strong>$19,000</strong> to as
                                         many people as you want without it
                                         counting toward your lifetime limit. A
                                         married couple could give $36,000 to
@@ -301,15 +278,15 @@ export default function EstateTaxBlog() {
                                     </p>
                                 </div>
                                 <div className="cq-panel">
-                                    <h4 className="font-bold mb-2 flex items-center gap-2">
-                                        <Target className="text-blue-500" />{" "}
+                                    <h4 className="flex items-center gap-2">
+                                        <Target className="text-blue-700" />{" "}
                                         Direct Education/Medical
                                     </h4>
-                                    <p className="text-sm opacity-70">
+                                    <p className="opacity-70">
                                         Payments made directly to a school for
                                         tuition or to a hospital for medical
-                                        care of another person are **completely
-                                        exempt** and have no dollar limit. This
+                                        care of another person are <strong>completely
+                                        exempt</strong> and have no dollar limit. This
                                         is a superior way to fund a
                                         grandchild&apos;s medical school without
                                         increasing your tax bill.
@@ -319,20 +296,20 @@ export default function EstateTaxBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <Info className="text-amber-500 w-8 h-8" /> 5.
+                            <h2 id="the-state-tax-tripwire">
+5.
                                 The &quot;State Tax Tripwire&quot;
-                            </h2>
+</h2>
                             <p>
                                 Even if you fall safely under the $15 million
-                                federal limit, you may still owe **State Estate
-                                Tax**.
+                                federal limit, you may still owe <strong>State Estate
+                                Tax</strong>.
                             </p>
                             <p>
                                 States like Oregon, Massachusetts, and
                                 Washington have exemption limits far lower than
-                                the federal government—sometimes as low as **$1
-                                million**. If you own a home in a high-tax state
+                                the federal government—sometimes as low as <strong>$1
+                                million</strong>. If you own a home in a high-tax state
                                 and have a modest retirement account, your heirs
                                 might be forced to sell the family home just to
                                 pay the state tax bill.
@@ -351,14 +328,13 @@ export default function EstateTaxBlog() {
                             </p>
                         </section>
 
-                        <section className="mt-16 bg-slate-900 text-white rounded-4xl p-10 relative overflow-hidden group border border-amber-500/20 shadow-2xl shadow-amber-500/10">
-                            <div className="absolute inset-0 bg-linear-to-br from-amber-500/10 to-transparent pointer-events-none"></div>
+                        <section className="cq-callout-accent mt-16">
                             <div className="relative z-10 flex flex-col md:flex-row items-center gap-10">
                                 <div className="flex-1">
-                                    <h2 className="text-3xl font-black mb-6">
-                                        Build Your Family Fortress
-                                    </h2>
-                                    <p className="text-lg opacity-80 mb-8 leading-relaxed">
+                                    <h2 id="build-your-family-fortress">
+Build Your Family Fortress
+</h2>
+                                    <p className="opacity-80 mb-8">
                                         Wealth preservation is a marathon, not a
                                         sprint. Start your legacy planning today
                                         with a comprehensive assessment of your
@@ -367,14 +343,14 @@ export default function EstateTaxBlog() {
                                     <div className="flex flex-col sm:flex-row gap-4">
                                         <Link
                                             href="/tools/estate-tax-calculator"
-                                            className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-amber-500 hover:bg-white hover:text-amber-500 text-white font-black rounded-2xl transition-all active:scale-95 shadow-xl shadow-amber-500/20"
+                                            className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-amber-500 hover:bg-white hover:text-amber-700 text-cq-text font-black rounded-cq-lg transition-all active:scale-95"
                                         >
                                             Estimate My Tax{" "}
                                             <ChevronRight className="w-5 h-5" />
                                         </Link>
                                         <Link
                                             href="/tools/roth-ira-calculator"
-                                            className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white/10 hover:bg-white/20 text-white font-black rounded-2xl transition-all active:scale-95 border border-white/10"
+                                            className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-cq-bg hover:bg-white/20 text-cq-text font-black rounded-cq-lg transition-all active:scale-95 border border-cq-blue/15"
                                         >
                                             Retirement Planning{" "}
                                             <LineChart className="w-5 h-5" />
@@ -382,17 +358,17 @@ export default function EstateTaxBlog() {
                                     </div>
                                 </div>
                                 <div className="shrink-0 hidden lg:block">
-                                    <div className="w-48 h-48 rounded-full border-4 border-amber-500/20 flex items-center justify-center p-6 bg-slate-800/50 backdrop-blur-sm shadow-inner group-hover:scale-110 transition-transform duration-700">
-                                        <Lock className="w-20 h-20 text-amber-500" />
+                                    <div className="w-48 h-48 rounded-full border-4 border-amber-500/20 flex items-center justify-center p-6 bg-cq-bg group-hover:scale-110 transition-transform duration-700">
+                                        <Lock className="w-20 h-20 text-amber-700" />
                                     </div>
                                 </div>
                             </div>
                         </section>
 
                         <section className="mt-16 space-y-8 pb-10">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white">
-                                Conclusion: Control Your Impact
-                            </h2>
+                            <h2 id="conclusion-control-your-impact">
+Conclusion: Control Your Impact
+</h2>
                             <p>
                                 The goal of estate planning isn&apos;t just to
                                 dodge taxes; it&apos;s to ensure that the value
@@ -437,28 +413,7 @@ export default function EstateTaxBlog() {
                     </div>
 
                     {/* Footer / Author */}
-                    <footer className="mt-20 pt-10 border-t border-slate-200 dark:border-slate-800">
-                        <div className="flex items-center gap-6">
-                            <div className="w-20 h-20 rounded-3xl bg-linear-to-br from-amber-500 to-orange-700 flex items-center justify-center text-white shadow-lg shadow-amber-500/20 tracking-tighter font-black text-3xl">
-                                CQ
-                            </div>
-                            <div>
-                                <h4 className="font-black text-slate-900 dark:text-white text-lg">
-                                    Written by CalQuanta Wealth Preservation
-                                    Team
-                                </h4>
-                                <p className="text-slate-500 max-w-sm">
-                                    Analyzing the intersection of generational
-                                    wealth, tax compliance, and legal strategy.
-                                </p>
-                            </div>
-                        </div>
-                    </footer>
-                <ArticleDetails slug="ultimate-estate-tax-calculator-guide" />
-                    </article>
-                
-            </main>
-            <Footer />
-        </div>
+                    
+        </ArticleLayout>
     );
 }

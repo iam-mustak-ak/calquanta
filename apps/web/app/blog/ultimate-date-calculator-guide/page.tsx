@@ -1,15 +1,9 @@
-import { ArticleDetails } from "@/components/tools/ArticleDetails";
-import { getArticleDates } from "@/data/seo";
-import { Footer } from "@/components/landing/Footer";
-import { Header } from "@/components/landing/Header";
+import { ArticleLayout } from "@/components/blog/ArticleLayout";
 import {
     Calendar,
     CalendarClock,
     CalendarDays,
     ChevronRight,
-    History,
-    Network,
-    Target,
 } from "@/components/content-icons";
 import { Metadata } from "next";
 import Link from "next/link";
@@ -39,56 +33,38 @@ export const metadata: Metadata = {
     },
 };
 
+const TOC = [
+    {
+        id: "the-gregorian-chaos-engine",
+        label: "1. The Gregorian Chaos Engine"
+    },
+    {
+        id: "the-month-end-clipping-paradox",
+        label: "2. The Month-End Clipping Paradox"
+    },
+    {
+        id: "subtracting-time-reverse-engineering-the-past",
+        label: "3. Subtracting Time: Reverse Engineering the Past"
+    },
+    {
+        id: "automate-the-subtraction",
+        label: "Automate the Subtraction"
+    },
+    {
+        id: "final-thoughts-complete-control-of-time",
+        label: "Final Thoughts: Complete Control of Time"
+    }
+];
+
 export default function DateCalculatorBlog() {
-    const jsonLd = {
-        "@context": "https://schema.org",
-        "@type": "BlogPosting",
-        headline: "The Ultimate Guide to Calendar Math & Date Calculation",
-        description:
-            "Master the complexities of the Gregorian calendar. Learn why adding a month isn't just adding 30 days, and how to precisely map deadlines.",
-        author: {
-            "@type": "Organization",
-            name: "CalQuanta Analytics Lab",
-        },
-        ...getArticleDates("ultimate-date-calculator-guide"),
-        mainEntityOfPage: {
-            "@type": "WebPage",
-            "@id": "https://www.calquanta.com/blog/ultimate-date-calculator-guide",
-        },
-    };
 
     return (
-        <div className="bg-bg-light dark:bg-bg-dark text-slate-900 dark:text-slate-100 font-sans min-h-screen flex flex-col text-left">
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-            />
-            <Header />
-            <main className="flex-1">
-                
-                <article className="max-w-4xl mx-auto px-6 py-16 md:py-24">
-                    {/* Hero Section */}
-                    <header className="mb-12">
-                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 text-blue-600 dark:text-blue-400 text-sm font-bold mb-6 uppercase tracking-wider">
-                            <CalendarDays className="w-4 h-4" /> Temporal
-                            Mechanics
-                        </div>
-                        <h1 className="cq-article-title">
-                            The Architecture of{" "}
-                            <span className="text-blue-500">Calendar Math</span>
-                        </h1>
-                        <p className="text-xl text-slate-600 dark:text-slate-400 max-w-3xl leading-relaxed font-medium">
-                            Time flows continuously, but the way we measure it
-                            is deeply flawed and historically disjointed. Master
-                            the complexities of leap years, irregular months,
-                            and exact deadline projection.
-                        </p>
-                    </header>
+        <ArticleLayout slug="ultimate-date-calculator-guide" title="The Architecture of Calendar Math" intro="Time flows continuously, but the way we measure it is deeply flawed and historically disjointed. Master the complexities of leap years, irregular months, and exact deadline projection." toc={TOC}>
 
                     {/* Blog Content */}
-                    <div className="prose prose-lg dark:prose-invert mx-auto max-w-none">
+                    <div className="-lg">
                         <section className="space-y-6">
-                            <p className="lead border-l-4 border-blue-500 pl-6 italic font-medium text-slate-600 dark:text-slate-400">
+                            <p className="lead border-l-4 border-blue-500 italic">
                                 &quot;The calendar is not an equation; it is a
                                 negotiated truce between mathematics and
                                 astronomy.&quot;
@@ -127,10 +103,10 @@ export default function DateCalculatorBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <Network className="text-blue-500 w-8 h-8" /> 1.
+                            <h2 id="the-gregorian-chaos-engine">
+1.
                                 The Gregorian Chaos Engine
-                            </h2>
+</h2>
                             <p>
                                 Standard algebra is highly predictable. If you
                                 add 10 to 20, you get 30. But when dealing with
@@ -151,17 +127,17 @@ export default function DateCalculatorBlog() {
                             </p>
 
                             <div className="grid md:grid-cols-2 gap-8 my-10">
-                                <div className="p-8 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl group">
-                                    <h3 className="text-xl font-black text-slate-900 dark:text-white mb-3">
+                                <div className="cq-callout">
+                                    <h3>
                                         Fixed Units (Predictable)
                                     </h3>
-                                    <p className="text-slate-600 dark:text-slate-300 text-sm mb-4">
+                                    <p className="mb-4">
                                         These units of time are mathematically
                                         rigid. Adding them will always yield the
                                         exact same absolute displacement of
                                         time, regardless of the starting date.
                                     </p>
-                                    <ul className="space-y-2 text-sm max-w-md mx-auto">
+                                    <ul className="max-w-md mx-auto">
                                         <li className="flex items-center gap-2">
                                             <div className="w-1.5 h-1.5 rounded-full bg-slate-400"></div>
                                             <strong>Days:</strong> Exactly 24
@@ -174,17 +150,17 @@ export default function DateCalculatorBlog() {
                                         </li>
                                     </ul>
                                 </div>
-                                <div className="p-8 bg-blue-50 dark:bg-[#0b162c] border border-blue-200 dark:border-blue-800/50 rounded-3xl group">
-                                    <h3 className="text-xl font-black text-blue-900 dark:text-blue-100 mb-3">
+                                <div className="p-8 bg-blue-50 border border-blue-200 rounded-cq-lg group">
+                                    <h3 className="text-blue-900">
                                         Variable Units (Chaotic)
                                     </h3>
-                                    <p className="text-blue-800 dark:text-blue-200/80 text-sm mb-4">
+                                    <p className="text-blue-800 mb-4">
                                         These units flex in duration. To
                                         calculate their exact distance, you must
                                         track the anchor date, the target date,
                                         and look up leap year tables.
                                     </p>
-                                    <ul className="space-y-2 text-sm text-blue-900 dark:text-blue-100 max-w-md mx-auto">
+                                    <ul className="text-blue-900 max-w-md mx-auto">
                                         <li className="flex items-center gap-2">
                                             <div className="w-1.5 h-1.5 rounded-full bg-blue-500"></div>
                                             <strong>Months:</strong> Ranging
@@ -201,10 +177,10 @@ export default function DateCalculatorBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <Target className="text-blue-500 w-8 h-8" /> 2.
+                            <h2 id="the-month-end-clipping-paradox">
+2.
                                 The Month-End Clipping Paradox
-                            </h2>
+</h2>
                             <p>
                                 Let&apos;s return to the January 31st &quot;plus
                                 one month&quot; scenario. Modern programming
@@ -220,32 +196,32 @@ export default function DateCalculatorBlog() {
                                 overflow and anchors directly to the last valid
                                 day of the target month.
                             </p>
-                            <div className="my-8 bg-slate-900 rounded-3xl p-8 border border-slate-700 text-slate-300">
-                                <h4 className="text-white font-black mb-4 flex items-center gap-2">
-                                    <Calendar className="w-5 h-5 text-amber-400" />{" "}
+                            <div className="my-8 bg-slate-900 rounded-cq-lg p-8 border border-slate-700 text-slate-300">
+                                <h3 className="text-white flex items-center gap-2">
+                                    <Calendar className="w-5 h-5 text-amber-700" />{" "}
                                     The Clipping Matrix
-                                </h4>
-                                <ul className="space-y-3 font-mono text-sm leading-relaxed">
+                                </h3>
+                                <ul className="font-mono">
                                     <li>
-                                        <span className="text-emerald-400">
+                                        <span className="text-emerald-700">
                                             Jan 31 + 1 Month
                                         </span>{" "}
                                         = Feb 28 (or Feb 29 on Leap Year)
                                     </li>
                                     <li>
-                                        <span className="text-emerald-400">
+                                        <span className="text-emerald-700">
                                             Mar 31 + 1 Month
                                         </span>{" "}
                                         = Apr 30
                                     </li>
                                     <li>
-                                        <span className="text-emerald-400">
+                                        <span className="text-emerald-700">
                                             Aug 31 + 1 Month
                                         </span>{" "}
                                         = Sep 30
                                     </li>
                                 </ul>
-                                <p className="mt-4 mb-0 text-sm opacity-80 border-t border-slate-700 pt-4">
+                                <p className="mt-4 mb-0 opacity-80 border-t border-slate-700 pt-4">
                                     This logic prevents dates from cascading
                                     into the entirely wrong month. If we merely
                                     added 30 days to Jan 31st, we would land on
@@ -257,10 +233,10 @@ export default function DateCalculatorBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <History className="text-blue-500 w-8 h-8" /> 3.
+                            <h2 id="subtracting-time-reverse-engineering-the-past">
+3.
                                 Subtracting Time: Reverse Engineering the Past
-                            </h2>
+</h2>
                             <p>
                                 Chronological subtraction carries the exact same
                                 pitfalls as addition, but in reverse. It is
@@ -276,17 +252,17 @@ export default function DateCalculatorBlog() {
                                 subtract 3 months. Three months back is August
                                 12th. But 90 Days exactly?
                             </p>
-                            <ul className="grid grid-cols-1 md:grid-cols-2 gap-4 font-mono text-sm mb-8">
-                                <li className="bg-slate-100 dark:bg-slate-800 p-4 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm">
-                                    <span className="font-bold text-blue-600 dark:text-blue-400 block mb-2 uppercase tracking-wide text-xs">
+                            <ul className="grid grid-cols-1 md:grid-cols-2 gap-4 font-mono mb-8">
+                                <li className="cq-callout">
+                                    <span className="font-bold text-blue-700 block mb-2 uppercase tracking-wide text-xs">
                                         Trial Date
                                     </span>
                                     <span className="text-lg">
                                         November 12th
                                     </span>
                                 </li>
-                                <li className="bg-slate-100 dark:bg-slate-800 p-4 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm">
-                                    <span className="font-bold text-red-600 dark:text-red-400 block mb-2 uppercase tracking-wide text-xs">
+                                <li className="cq-callout">
+                                    <span className="font-bold text-red-700 block mb-2 uppercase tracking-wide text-xs">
                                         Minus 90 Days
                                     </span>
                                     <span className="text-lg">August 14th</span>
@@ -308,14 +284,13 @@ export default function DateCalculatorBlog() {
                             </p>
                         </section>
 
-                        <section className="mt-16 bg-slate-900 text-white rounded-4xl p-10 relative overflow-hidden group border border-blue-500/20 shadow-2xl shadow-blue-500/10">
-                            <div className="absolute inset-0 bg-linear-to-br from-blue-500/10 to-transparent pointer-events-none"></div>
+                        <section className="cq-callout-accent mt-16">
                             <div className="relative z-10 flex flex-col md:flex-row items-center gap-10">
                                 <div className="flex-1 text-left">
-                                    <h2 className="text-3xl font-black mb-6">
-                                        Automate the Subtraction
-                                    </h2>
-                                    <p className="text-lg opacity-80 mb-8 leading-relaxed">
+                                    <h2 id="automate-the-subtraction">
+Automate the Subtraction
+</h2>
+                                    <p className="opacity-80 mb-8">
                                         Stop looking at physical calendars to
                                         count weeks and days. The CalQuanta Date
                                         Engine shifts time instantly while
@@ -324,14 +299,14 @@ export default function DateCalculatorBlog() {
                                     <div className="flex flex-col sm:flex-row gap-4">
                                         <Link
                                             href="/tools/date-calculator"
-                                            className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-blue-600 hover:bg-white hover:text-blue-600 text-white font-black rounded-2xl transition-all active:scale-95 shadow-xl shadow-blue-500/20 text-sm md:text-base"
+                                            className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-blue-600 hover:bg-white hover:text-blue-700 text-cq-text font-black rounded-cq-lg transition-all active:scale-95 text-sm md:text-base"
                                         >
                                             Shift Dates{" "}
                                             <ChevronRight className="w-5 h-5" />
                                         </Link>
                                         <Link
                                             href="/tools/date-duration-calculator"
-                                            className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white/10 hover:bg-white/20 text-white font-black rounded-2xl transition-all active:scale-95 border border-white/10 text-sm md:text-base"
+                                            className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-cq-bg hover:bg-white/20 text-cq-text font-black rounded-cq-lg transition-all active:scale-95 border border-cq-blue/15 text-sm md:text-base"
                                         >
                                             Measure Duration{" "}
                                             <CalendarClock className="w-5 h-5" />
@@ -339,17 +314,17 @@ export default function DateCalculatorBlog() {
                                     </div>
                                 </div>
                                 <div className="shrink-0 hidden lg:block">
-                                    <div className="w-48 h-48 rounded-full border-4 border-blue-500/20 flex items-center justify-center p-6 bg-slate-800/50 backdrop-blur-sm shadow-inner group-hover:scale-110 transition-transform duration-700">
-                                        <CalendarDays className="w-20 h-20 text-blue-500" />
+                                    <div className="w-48 h-48 rounded-full border-4 border-blue-500/20 flex items-center justify-center p-6 bg-cq-bg group-hover:scale-110 transition-transform duration-700">
+                                        <CalendarDays className="w-20 h-20 text-blue-700" />
                                     </div>
                                 </div>
                             </div>
                         </section>
 
                         <section className="mt-16 space-y-8 pb-10 text-left">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white">
-                                Final Thoughts: Complete Control of Time
-                            </h2>
+                            <h2 id="final-thoughts-complete-control-of-time">
+Final Thoughts: Complete Control of Time
+</h2>
                             <p>
                                 Navigating dates, durations, and clock
                                 timestamps requires offloading the heavy
@@ -388,28 +363,7 @@ export default function DateCalculatorBlog() {
                     </div>
 
                     {/* Footer / Author */}
-                    <footer className="mt-20 pt-10 border-t border-slate-200 dark:border-slate-800 text-left">
-                        <div className="flex items-center gap-6">
-                            <div className="w-20 h-20 rounded-3xl bg-linear-to-br from-blue-600 to-indigo-800 flex items-center justify-center text-white shadow-lg shadow-blue-500/20 tracking-tighter font-black text-3xl shrink-0">
-                                CQ
-                            </div>
-                            <div>
-                                <h4 className="font-black text-slate-900 dark:text-white text-lg">
-                                    Written by the CalQuanta Analytics Lab
-                                </h4>
-                                <p className="text-slate-500 max-w-sm">
-                                    Engineering specialized quantitative tools
-                                    for financial, operational, and temporal
-                                    analytics.
-                                </p>
-                            </div>
-                        </div>
-                    </footer>
-                <ArticleDetails slug="ultimate-date-calculator-guide" />
-                    </article>
-                
-            </main>
-            <Footer />
-        </div>
+                    
+        </ArticleLayout>
     );
 }

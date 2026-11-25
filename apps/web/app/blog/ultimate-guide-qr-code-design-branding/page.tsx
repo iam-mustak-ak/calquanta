@@ -1,14 +1,6 @@
-import { ArticleDetails } from "@/components/tools/ArticleDetails";
-import { getArticleDates } from "@/data/seo";
-import { Footer } from "@/components/landing/Footer";
-import { Header } from "@/components/landing/Header";
+import { ArticleLayout } from "@/components/blog/ArticleLayout";
 import {
     CheckCircle2,
-    Image,
-    Paintbrush,
-    QrCode,
-    Sliders,
-    Sparkles,
     ShieldAlert,
 } from "@/components/content-icons";
 import { Metadata } from "next";
@@ -38,56 +30,34 @@ export const metadata: Metadata = {
     },
 };
 
+const TOC = [
+    {
+        id: "the-anatomy-of-a-customizable-qr-code",
+        label: "1. The Anatomy of a Customizable QR Code"
+    },
+    {
+        id: "designing-with-colors-and-gradients",
+        label: "2. Designing with Colors & Gradients"
+    },
+    {
+        id: "embedding-your-logo-the-math-behind-the-magic",
+        label: "3. Embedding Your Logo: The Math Behind the Magic"
+    },
+    {
+        id: "design-checklist-for-high-conversion-rates",
+        label: "4. Design Checklist for High Conversion Rates"
+    }
+];
+
 export default function QrCodeDesignBlog() {
-    const jsonLd = {
-        "@context": "https://schema.org",
-        "@type": "BlogPosting",
-        headline:
-            "The Ultimate Guide to QR Code Design: How to Customize QR Codes for Your Brand",
-        description:
-            "A deep dive into QR code customization, covering eye styling, custom colors, logo embedding, and error correction maths.",
-        author: {
-            "@type": "Organization",
-            name: "CalQuanta Team",
-        },
-        ...getArticleDates("ultimate-guide-qr-code-design-branding"),
-        mainEntityOfPage: {
-            "@type": "WebPage",
-            "@id": "https://www.calquanta.com/blog/ultimate-guide-qr-code-design-branding",
-        },
-    };
 
     return (
-        <div className="cq-page">
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-            />
-            <Header />
-            <main className="flex-1">
-                
-                <article className="max-w-4xl mx-auto px-6 py-16 md:py-24">
-                    {/* Hero */}
-                    <header className="mb-12 text-center">
-                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand/10 text-brand text-sm font-bold mb-6 uppercase tracking-wider">
-                            <Sparkles className="w-4 h-4" /> Design & Branding
-                        </div>
-                        <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-slate-900 dark:text-white mb-8 leading-tight tracking-tighter text-balance">
-                            Transforming QR Codes from{" "}
-                            <span className="text-brand">Boring Barcodes</span> into{" "}
-                            <span className="text-brand">Branded Assets</span>
-                        </h1>
-                        <p className="cq-article-intro">
-                            Standard black-and-white QR codes are a missed opportunity.
-                            Discover how module shapes, eye styles, custom gradients, and center logos
-                            can skyrocket your brand recognition while maintaining flawless scan rates.
-                        </p>
-                    </header>
+        <ArticleLayout slug="ultimate-guide-qr-code-design-branding" title="Transforming QR Codes from Boring Barcodes into Branded Assets" intro="Standard black-and-white QR codes are a missed opportunity. Discover how module shapes, eye styles, custom gradients, and center logos can skyrocket your brand recognition while maintaining flawless scan rates." toc={TOC}>
 
-                    <div className="prose prose-lg dark:prose-invert mx-auto max-w-none">
+                    <div className="-lg">
                         {/* Intro */}
                         <section className="space-y-6">
-                            <p className="lead border-l-4 border-brand pl-6 italic">
+                            <p className="lead border-l-4 border-brand italic">
                                 &quot;In marketing, every customer touchpoint is a branding opportunity. 
                                 A custom QR code builds trust, increases engagement, and drives scan rates.&quot;
                             </p>
@@ -112,10 +82,9 @@ export default function QrCodeDesignBlog() {
 
                         {/* Section 1 — The Anatomy */}
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <QrCode className="text-brand w-8 h-8" />{" "}
-                                1. The Anatomy of a Customizable QR Code
-                            </h2>
+                            <h2 id="the-anatomy-of-a-customizable-qr-code">
+1. The Anatomy of a Customizable QR Code
+</h2>
                             <p>
                                 To design a beautiful QR code that still scans perfectly, it helps to understand its key components. 
                                 Our generator lets you customize each of these parts:
@@ -140,17 +109,17 @@ export default function QrCodeDesignBlog() {
                                 ].map((component) => (
                                     <div
                                         key={component.title}
-                                        className="p-6 bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800"
+                                        className="cq-callout"
                                     >
                                         <div className="flex items-start gap-4">
                                             <div className="text-3xl">
                                                 {component.icon}
                                             </div>
                                             <div className="flex-1">
-                                                <h4 className="font-bold text-lg mb-2">
+                                                <h3>
                                                     {component.title}
-                                                </h4>
-                                                <p className="text-sm text-slate-600 dark:text-slate-400">
+                                                </h3>
+                                                <p>
                                                     {component.desc}
                                                 </p>
                                             </div>
@@ -162,14 +131,14 @@ export default function QrCodeDesignBlog() {
 
                         {/* Section 2 — Designing with Colors and Gradients */}
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <Paintbrush className="text-brand w-8 h-8" /> 2. Designing with Colors & Gradients
-                            </h2>
+                            <h2 id="designing-with-colors-and-gradients">
+2. Designing with Colors & Gradients
+</h2>
                             <p>
                                 Colors evoke emotions and reinforce brand association. Our generator supports solid colors and custom linear/radial gradients. 
                                 However, when choosing your palette, follow these essential design principles:
                             </p>
-                            <ul className="list-disc pl-6 space-y-3">
+                            <ul>
                                 <li>
                                     <strong>Contrast is King:</strong> Scanners differentiate data by comparing light reflection. The foreground modules must always be significantly darker than the background. For example, dark blue on a white background works brilliantly, while yellow on a white background will fail to scan.
                                 </li>
@@ -184,51 +153,51 @@ export default function QrCodeDesignBlog() {
 
                         {/* Section 3 — Adding a Custom Logo and Error Correction */}
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <Image className="text-brand w-8 h-8" /> 3. Embedding Your Logo: The Math Behind the Magic
-                            </h2>
+                            <h2 id="embedding-your-logo-the-math-behind-the-magic">
+3. Embedding Your Logo: The Math Behind the Magic
+</h2>
                             <p>
                                 Adding a custom logo in the center of your QR code instantly builds trust. Users are hesitant to scan random, unbranded QR codes due to the threat of mobile phishing attacks. A logo reassures them of your authenticity.
                             </p>
                             <p>
-                                But how does a scanner read a QR code if part of it is covered by a logo? The answer lies in 
+                                But how does a scanner read a QR code if part of it is covered by a logo? The answer lies in{" "}
                                 <strong> Reed-Solomon Error Correction</strong>.
                             </p>
-                            <div className="bg-slate-50 dark:bg-slate-900 p-8 rounded-2xl border border-slate-200 dark:border-slate-800 my-8">
-                                <h4 className="font-bold text-lg mb-4 flex items-center gap-2">
+                            <div className="cq-callout my-8">
+                                <h3 className="flex items-center gap-2">
                                     <ShieldAlert className="text-brand w-5 h-5" /> Error Correction Levels Explained
-                                </h4>
-                                <p className="text-sm text-slate-600 dark:text-slate-400 mb-4">
+                                </h3>
+                                <p className="mb-4">
                                     QR codes write duplicate (redundant) data modules using algebraic error correction codes. 
                                     Depending on your environment, you can adjust the tolerance:
                                 </p>
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm font-semibold">
-                                    <div className="p-3 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700">
+                                    <div className="cq-callout">
                                         Level L (7% Recovery) — Best for raw, complex URLs with no logo.
                                     </div>
-                                    <div className="p-3 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700">
+                                    <div className="cq-callout">
                                         Level M (15% Recovery) — The standard default for clean digital codes.
                                     </div>
-                                    <div className="p-3 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700">
+                                    <div className="cq-callout">
                                         Level Q (25% Recovery) — Excellent for industrial menus or posters.
                                     </div>
-                                    <div className="p-3 bg-white dark:bg-slate-800 rounded-xl border border-brand/30 dark:border-brand/40 bg-brand/5">
+                                    <div className="cq-callout bg-brand/5">
                                         Level H (30% Recovery) — REQUIRED for custom logo overlays.
                                      </div>
                                 </div>
                             </div>
                             <p>
                                 When you upload a logo in our generator, we automatically overlay a background shield behind your logo to hide the underling data modules. 
-                                To compensate for this hidden data, we always configure the QR code to use **Level H Error Correction**. This guarantees that up to 30% of the QR code 
+                                To compensate for this hidden data, we always configure the QR code to use <strong>Level H Error Correction</strong>. This guarantees that up to 30% of the QR code 
                                 can be covered or damaged, and it will still scan flawlessly.
                             </p>
                         </section>
 
                         {/* Section 4 — Step by step optimization tips */}
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <Sliders className="text-brand w-8 h-8" /> 4. Design Checklist for High Conversion Rates
-                            </h2>
+                            <h2 id="design-checklist-for-high-conversion-rates">
+4. Design Checklist for High Conversion Rates
+</h2>
                             <p>
                                 Ready to create? Keep this quick list handy:
                             </p>
@@ -241,29 +210,24 @@ export default function QrCodeDesignBlog() {
                                 ].map((step, idx) => (
                                     <div key={idx} className="flex gap-3 items-start">
                                         <CheckCircle2 className="text-brand w-6 h-6 shrink-0 mt-0.5" />
-                                        <p className="text-slate-700 dark:text-slate-300 font-medium">{step}</p>
+                                        <p>{step}</p>
                                     </div>
                                 ))}
                             </div>
-                            <div className="mt-8 p-6 bg-brand/5 border border-brand/20 rounded-2xl">
-                                <h4 className="font-bold text-lg mb-2">Ready to Design Your Own?</h4>
-                                <p className="text-slate-600 dark:text-slate-400 mb-4">
+                            <div className="cq-callout-accent mt-8">
+                                <h3>Ready to Design Your Own?</h3>
+                                <p className="mb-4">
                                     Create a free, custom, permanent QR code with your brand logo in seconds using our browser-based tool. No registration, no watermarks, no limits.
                                 </p>
                                 <Link
                                     href="/tools/qr-code-generator"
-                                    className="inline-flex items-center justify-center bg-brand text-white font-bold px-6 py-3 rounded-xl hover:bg-brand/90 transition-colors"
+                                    className="inline-flex items-center justify-center bg-brand text-white font-bold px-6 py-3 rounded-cq-md hover:bg-brand/90 transition-colors"
                                 >
                                     Launch QR Code Generator
                                 </Link>
                             </div>
                         </section>
                     </div>
-                <ArticleDetails slug="ultimate-guide-qr-code-design-branding" />
-                    </article>
-                
-            </main>
-            <Footer />
-        </div>
+        </ArticleLayout>
     );
 }

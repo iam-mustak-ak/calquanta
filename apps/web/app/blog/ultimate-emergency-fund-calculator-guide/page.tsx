@@ -1,22 +1,14 @@
-import { ArticleDetails } from "@/components/tools/ArticleDetails";
-import { getArticleDates } from "@/data/seo";
-import { Footer } from "@/components/landing/Footer";
-import { Header } from "@/components/landing/Header";
+import { ArticleLayout } from "@/components/blog/ArticleLayout";
 import {
     AlertTriangle,
-    Banknote,
     Building,
     CheckCircle2,
     ChevronRight,
     Coins,
-    Info,
     LifeBuoy,
     LineChart,
     Lock,
-    PiggyBank,
-    ShieldCheck,
     Smartphone,
-    Target,
     TrendingUp,
     Zap,
 } from "@/components/content-icons";
@@ -49,57 +41,46 @@ export const metadata: Metadata = {
     },
 };
 
+const TOC = [
+    {
+        id: "the-stages-of-financial-fortification",
+        label: "1. The Stages of Financial Fortification"
+    },
+    {
+        id: "defining-essential-the-survival-budget",
+        label: "2. Defining \"Essential\": The Survival Budget"
+    },
+    {
+        id: "the-hierarchy-save-or-pay-debt",
+        label: "3. The Hierarchy: Save or Pay Debt?"
+    },
+    {
+        id: "where-to-park-your-fortress",
+        label: "4. Where to Park Your Fortress"
+    },
+    {
+        id: "the-is-this-an-emergency-test",
+        label: "5. The \"Is This an Emergency?\" Test"
+    },
+    {
+        id: "quantify-your-peace-of-mind",
+        label: "Quantify Your Peace of Mind"
+    },
+    {
+        id: "conclusion-the-freedom-of-no",
+        label: "Conclusion: The Freedom of \"No\""
+    }
+];
+
 export default function EmergencyFundBlog() {
-    const jsonLd = {
-        "@context": "https://schema.org",
-        "@type": "BlogPosting",
-        headline:
-            "The Ultimate Guide to Emergency Funds: Building Your Mathematical Safety Net",
-        description:
-            "A deep-dive into the strategies, psychology, and mathematics of building an emergency fund that protects your long-term wealth.",
-        author: {
-            "@type": "Organization",
-            name: "CalQuanta Finance Team",
-        },
-        ...getArticleDates("ultimate-emergency-fund-calculator-guide"),
-        mainEntityOfPage: {
-            "@type": "WebPage",
-            "@id": "https://www.calquanta.com/blog/ultimate-emergency-fund-calculator-guide",
-        },
-    };
 
     return (
-        <div className="cq-page">
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-            />
-            <Header />
-            <main className="flex-1">
-                
-                <article className="max-w-4xl mx-auto px-6 py-16 md:py-24">
-                    {/* Hero Section */}
-                    <header className="mb-12 text-center">
-                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-sm font-bold mb-6 uppercase tracking-wider">
-                            <ShieldCheck className="w-4 h-4" /> Financial
-                            Fortress
-                        </div>
-                        <h1 className="text-4xl md:text-5xl lg:text-7xl font-black text-slate-900 dark:text-white mb-8 leading-tight tracking-tighter text-balance text-left md:text-center">
-                            The Math of{" "}
-                            <span className="text-emerald-500">Security</span>
-                        </h1>
-                        <p className="text-xl text-slate-600 dark:text-slate-400 max-w-3xl mx-auto leading-relaxed font-medium text-left md:text-center">
-                            An emergency fund isn&apos;t just a savings account;
-                            it&apos;s a mathematical wall between you and
-                            life&apos;s unpredictability. Learn how to build a
-                            fortress that never crumbles.
-                        </p>
-                    </header>
+        <ArticleLayout slug="ultimate-emergency-fund-calculator-guide" title="The Math of Security" intro={<>An emergency fund isn&apos;t just a savings account; it&apos;s a mathematical wall between you and life&apos;s unpredictability. Learn how to build a fortress that never crumbles.</>} toc={TOC}>
 
                     {/* Blog Content */}
-                    <div className="prose prose-lg dark:prose-invert mx-auto max-w-none">
+                    <div className="-lg">
                         <section className="space-y-6 text-left">
-                            <p className="lead border-l-4 border-emerald-500 pl-6 italic font-medium">
+                            <p className="lead border-l-4 border-emerald-500 italic">
                                 &quot;Wealth is not just about how much you
                                 make, but how much you can endure. An emergency
                                 fund is your endurance engine.&quot;
@@ -134,10 +115,9 @@ export default function EmergencyFundBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8 text-left">
-                            <h2 className="cq-section-heading">
-                                <PiggyBank className="text-emerald-500 w-8 h-8" />{" "}
-                                1. The Stages of Financial Fortification
-                            </h2>
+                            <h2 id="the-stages-of-financial-fortification">
+1. The Stages of Financial Fortification
+</h2>
                             <p>
                                 Building an emergency fund isn&apos;t an
                                 all-or-nothing endeavor. It is a multi-stage
@@ -146,58 +126,58 @@ export default function EmergencyFundBlog() {
                             </p>
 
                             <div className="grid md:grid-cols-3 gap-6 my-10">
-                                <div className="p-8 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-4xl group hover:border-emerald-500/30 transition-all">
-                                    <h4 className="font-bold text-emerald-500 mb-2 uppercase tracking-widest text-xs">
+                                <div className="cq-callout">
+                                    <h3 className="text-emerald-700 uppercase">
                                         Stage 1
-                                    </h4>
-                                    <h3 className="text-xl font-black mb-4">
+                                    </h3>
+                                    <h3>
                                         The Starter Fund
                                     </h3>
-                                    <p className="text-sm opacity-70 mb-4">
-                                        A buffer of **$1,000 to $2,000**. Its
+                                    <p className="opacity-70 mb-4">
+                                        A buffer of <strong>$1,000 to $2,000</strong>. Its
                                         job is to handle the
                                         &quot;nuisances&quot; like a flat tire
                                         or a broken laptop screen without
                                         touching your credit cards.
                                     </p>
-                                    <div className="flex items-center gap-2 text-xs font-bold text-slate-400 italic">
+                                    <div className="flex items-center gap-2 text-xs font-bold text-cq-text-muted italic">
                                         <CheckCircle2 className="w-3 h-3" />{" "}
                                         Debt-Shield active
                                     </div>
                                 </div>
-                                <div className="p-8 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-4xl group hover:border-emerald-500/30 transition-all scale-105 shadow-xl shadow-emerald-500/5 ring-2 ring-emerald-500/20">
-                                    <h4 className="font-bold text-emerald-500 mb-2 uppercase tracking-widest text-xs">
+                                <div className="cq-callout scale-105 ring-2 ring-emerald-500/20">
+                                    <h4 className="text-emerald-700 uppercase">
                                         Stage 2
                                     </h4>
-                                    <h3 className="text-xl font-black mb-4">
+                                    <h3>
                                         The 3-6 Month Core
                                     </h3>
-                                    <p className="text-sm opacity-70 mb-4">
+                                    <p className="opacity-70 mb-4">
                                         This is the industry standard. It covers
-                                        your **vital expenses** for up to half a
+                                        your <strong>vital expenses</strong> for up to half a
                                         year, providing protection against job
                                         loss or prolonged illness.
                                     </p>
-                                    <div className="flex items-center gap-2 text-xs font-bold text-emerald-500 italic">
+                                    <div className="flex items-center gap-2 text-xs font-bold text-emerald-700 italic">
                                         <Zap className="w-3 h-3" /> Life-Support
                                         enabled
                                     </div>
                                 </div>
-                                <div className="p-8 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-4xl group hover:border-emerald-500/30 transition-all">
-                                    <h4 className="font-bold text-emerald-500 mb-2 uppercase tracking-widest text-xs">
+                                <div className="cq-callout">
+                                    <h4 className="text-emerald-700 uppercase">
                                         Stage 3
                                     </h4>
-                                    <h3 className="text-xl font-black mb-4">
+                                    <h3>
                                         The 12-Month Sabbatical
                                     </h3>
-                                    <p className="text-sm opacity-70 mb-4">
+                                    <p className="opacity-70 mb-4">
                                         For high-risk lifestyles (freelancers,
                                         business owners). One full year of
                                         expenses gives you the power to walk
                                         away from toxic situations or switch
                                         careers.
                                     </p>
-                                    <div className="flex items-center gap-2 text-xs font-bold text-slate-400 italic">
+                                    <div className="flex items-center gap-2 text-xs font-bold text-cq-text-muted italic">
                                         <Lock className="w-3 h-3" /> Full
                                         Autonomy reached
                                     </div>
@@ -206,11 +186,10 @@ export default function EmergencyFundBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8 text-left">
-                            <h2 className="cq-section-heading">
-                                <Banknote className="text-emerald-500 w-8 h-8" />{" "}
-                                2. Defining &quot;Essential&quot;: The Survival
+                            <h2 id="defining-essential-the-survival-budget">
+2. Defining &quot;Essential&quot;: The Survival
                                 Budget
-                            </h2>
+</h2>
                             <p>
                                 When calculating your emergency fund target, you
                                 shouldn&apos;t use your total current spending.
@@ -223,15 +202,15 @@ export default function EmergencyFundBlog() {
                             </p>
 
                             <div className="space-y-4 my-8">
-                                <div className="flex items-start gap-4 p-6 bg-slate-50 dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800">
-                                    <div className="shrink-0 w-12 h-12 bg-emerald-500/10 rounded-2xl flex items-center justify-center text-emerald-500">
+                                <div className="cq-callout flex items-start gap-4">
+                                    <div className="shrink-0 w-12 h-12 bg-emerald-500/10 rounded-cq-lg flex items-center justify-center text-emerald-700">
                                         <Building className="w-6 h-6" />
                                     </div>
                                     <div>
-                                        <h4 className="font-bold mb-1">
+                                        <h3>
                                             Housing & Utilities
-                                        </h4>
-                                        <p className="text-sm opacity-70">
+                                        </h3>
+                                        <p className="opacity-70">
                                             Mortgage/Rent, property taxes,
                                             insurance, and the power/water
                                             needed to keep a home functional.
@@ -239,15 +218,15 @@ export default function EmergencyFundBlog() {
                                         </p>
                                     </div>
                                 </div>
-                                <div className="flex items-start gap-4 p-6 bg-slate-50 dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800">
-                                    <div className="shrink-0 w-12 h-12 bg-blue-500/10 rounded-2xl flex items-center justify-center text-blue-500">
+                                <div className="cq-callout flex items-start gap-4">
+                                    <div className="shrink-0 w-12 h-12 bg-blue-500/10 rounded-cq-lg flex items-center justify-center text-blue-700">
                                         <Smartphone className="w-6 h-6" />
                                     </div>
                                     <div>
-                                        <h4 className="font-bold mb-1">
+                                        <h4>
                                             Health & Connectivity
                                         </h4>
-                                        <p className="text-sm opacity-70">
+                                        <p className="opacity-70">
                                             Health insurance premiums, essential
                                             prescriptions, and an internet
                                             connection. In the 21st century,
@@ -256,15 +235,15 @@ export default function EmergencyFundBlog() {
                                         </p>
                                     </div>
                                 </div>
-                                <div className="flex items-start gap-4 p-6 bg-slate-50 dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800">
-                                    <div className="shrink-0 w-12 h-12 bg-amber-500/10 rounded-2xl flex items-center justify-center text-amber-500">
+                                <div className="cq-callout flex items-start gap-4">
+                                    <div className="shrink-0 w-12 h-12 bg-amber-500/10 rounded-cq-lg flex items-center justify-center text-amber-700">
                                         <AlertTriangle className="w-6 h-6" />
                                     </div>
                                     <div>
-                                        <h4 className="font-bold mb-1">
+                                        <h4>
                                             Minimum Debt Repayments
                                         </h4>
-                                        <p className="text-sm opacity-70">
+                                        <p className="opacity-70">
                                             You must keep making minimum
                                             payments on your
                                             <Link
@@ -279,15 +258,15 @@ export default function EmergencyFundBlog() {
                                         </p>
                                     </div>
                                 </div>
-                                <div className="flex items-start gap-4 p-6 bg-slate-50 dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800">
-                                    <div className="shrink-0 w-12 h-12 bg-rose-500/10 rounded-2xl flex items-center justify-center text-rose-500">
+                                <div className="cq-callout flex items-start gap-4">
+                                    <div className="shrink-0 w-12 h-12 bg-rose-500/10 rounded-cq-lg flex items-center justify-center text-rose-700">
                                         <Zap className="w-6 h-6" />
                                     </div>
                                     <div>
-                                        <h4 className="font-bold mb-1">
+                                        <h4>
                                             Basic Nutrituion
                                         </h4>
-                                        <p className="text-sm opacity-70">
+                                        <p className="opacity-70">
                                             The raw cost of groceries for your
                                             household. Skip the restaurants;
                                             this is about biological fuel.
@@ -298,14 +277,13 @@ export default function EmergencyFundBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8 text-left">
-                            <h2 className="cq-section-heading">
-                                <Target className="text-emerald-500 w-8 h-8" />{" "}
-                                3. The Hierarchy: Save or Pay Debt?
-                            </h2>
+                            <h2 id="the-hierarchy-save-or-pay-debt">
+3. The Hierarchy: Save or Pay Debt?
+</h2>
                             <p>
-                                One of the most common questions is:
-                                **&quot;Should I save for an emergency OR pay
-                                off my 24% credit card?&quot;**
+                                One of the most common questions is:{" "}
+                                <strong>&quot;Should I save for an emergency OR pay
+                                off my 24% credit card?&quot;</strong>
                             </p>
                             <p>
                                 The answer is a mathematical sequence. If you
@@ -314,14 +292,14 @@ export default function EmergencyFundBlog() {
                                 card—resetting your progress and adding a layer
                                 of psychological defeat.
                             </p>
-                            <div className="bg-slate-900 text-white p-10 rounded-4xl my-10 border border-emerald-500/30">
+                            <div className="cq-callout-accent my-10">
                                 <ol className="space-y-6">
                                     <li className="flex gap-4">
                                         <span className="shrink-0 w-8 h-8 rounded-full bg-emerald-500 flex items-center justify-center font-black text-sm">
                                             1
                                         </span>
-                                        <p className="text-sm opacity-80 leading-relaxed">
-                                            <strong className="text-emerald-500 uppercase">
+                                        <p className="opacity-80">
+                                            <strong className="text-emerald-700 uppercase">
                                                 Starter Shield:
                                             </strong>{" "}
                                             Save $1,000 immediately. This breaks
@@ -330,11 +308,11 @@ export default function EmergencyFundBlog() {
                                         </p>
                                     </li>
                                     <li className="flex gap-4">
-                                        <span className="shrink-0 w-8 h-8 rounded-full bg-white/10 flex items-center justify-center font-black text-sm text-white">
+                                        <span className="shrink-0 w-8 h-8 rounded-full bg-cq-bg flex items-center justify-center font-black text-sm text-cq-text">
                                             2
                                         </span>
-                                        <p className="text-sm opacity-80 leading-relaxed">
-                                            <strong className="text-white uppercase">
+                                        <p className="opacity-80">
+                                            <strong className="text-cq-text uppercase">
                                                 Employer Match:
                                             </strong>{" "}
                                             Contribute to your 401k up to the
@@ -343,12 +321,12 @@ export default function EmergencyFundBlog() {
                                             ignore.
                                         </p>
                                     </li>
-                                    <li className="flex gap-4 border-l-2 border-emerald-500/30 ml-4 pl-4 py-2">
+                                    <li className="flex gap-4 border-l-2 border-emerald-500/30 ml-4 py-2">
                                         <span className="shrink-0 w-8 h-8 rounded-full bg-rose-500 flex items-center justify-center font-black text-sm">
                                             3
                                         </span>
-                                        <p className="text-sm opacity-80 leading-relaxed">
-                                            <strong className="text-rose-500 uppercase">
+                                        <p className="opacity-80">
+                                            <strong className="text-rose-700 uppercase">
                                                 High-Interest Debt:
                                             </strong>{" "}
                                             Be aggressive. Use our
@@ -365,8 +343,8 @@ export default function EmergencyFundBlog() {
                                         <span className="shrink-0 w-8 h-8 rounded-full bg-emerald-500 flex items-center justify-center font-black text-sm">
                                             4
                                         </span>
-                                        <p className="text-sm opacity-80 leading-relaxed">
-                                            <strong className="text-emerald-500 uppercase">
+                                        <p className="opacity-80">
+                                            <strong className="text-emerald-700 uppercase">
                                                 The Full Fortress:
                                             </strong>{" "}
                                             Once the high-interest debt is gone,
@@ -378,10 +356,9 @@ export default function EmergencyFundBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8 text-left">
-                            <h2 className="cq-section-heading">
-                                <LineChart className="text-emerald-500 w-8 h-8" />{" "}
-                                4. Where to Park Your Fortress
-                            </h2>
+                            <h2 id="where-to-park-your-fortress">
+4. Where to Park Your Fortress
+</h2>
                             <p>
                                 Efficiency matters. Your emergency fund
                                 shouldn&apos;t just sit in a 0.01% checking
@@ -390,11 +367,11 @@ export default function EmergencyFundBlog() {
                             </p>
                             <div className="grid md:grid-cols-2 gap-8 my-10">
                                 <div className="cq-panel">
-                                    <h4 className="font-bold mb-4 flex items-center gap-2">
-                                        <TrendingUp className="text-emerald-500" />{" "}
+                                    <h3 className="flex items-center gap-2">
+                                        <TrendingUp className="text-emerald-700" />{" "}
                                         High-Yield Savings (HYSA)
-                                    </h4>
-                                    <p className="text-sm opacity-70">
+                                    </h3>
+                                    <p className="opacity-70">
                                         The gold standard. FDIC insured and
                                         currently offering returns between 4-5%
                                         APR. Access to funds usually takes 1-3
@@ -402,11 +379,11 @@ export default function EmergencyFundBlog() {
                                     </p>
                                 </div>
                                 <div className="cq-panel">
-                                    <h4 className="font-bold mb-4 flex items-center gap-2">
-                                        <Coins className="text-blue-500" />{" "}
+                                    <h4 className="flex items-center gap-2">
+                                        <Coins className="text-blue-700" />{" "}
                                         Money Market Funds
                                     </h4>
-                                    <p className="text-sm opacity-70">
+                                    <p className="opacity-70">
                                         Offered through brokerage accounts. They
                                         invest in short-term debt and usually
                                         mirror the federal interest rate.
@@ -414,7 +391,7 @@ export default function EmergencyFundBlog() {
                                     </p>
                                 </div>
                             </div>
-                            <p className="text-sm border-l-4 border-rose-500 pl-4 py-2 bg-rose-500/5 text-slate-600 dark:text-slate-400">
+                            <p className="border-l-4 border-rose-500 py-2 bg-rose-500/5">
                                 <strong>WARNING:</strong> Never invest your
                                 emergency fund in the stock market. You
                                 don&apos;t want your safety net to be down 30%
@@ -423,16 +400,16 @@ export default function EmergencyFundBlog() {
                         </section>
 
                         <section className="mt-16 space-y-8 text-left">
-                            <h2 className="cq-section-heading">
-                                <Info className="text-emerald-500 w-8 h-8" /> 5.
+                            <h2 id="the-is-this-an-emergency-test">
+5.
                                 The &quot;Is This an Emergency?&quot; Test
-                            </h2>
+</h2>
                             <p>
                                 To maintain the integrity of your fund, you need
                                 strict rules for withdrawal. Ask yourself three
                                 questions before touching the glass:
                             </p>
-                            <ul className="list-disc pl-6 space-y-4 font-medium italic">
+                            <ul className="italic">
                                 <li>
                                     Is it <strong>Unexpected</strong>? (A tax
                                     bill isn&apos;t an emergency, it&apos;s a
@@ -449,14 +426,13 @@ export default function EmergencyFundBlog() {
                             </ul>
                         </section>
 
-                        <section className="mt-16 bg-slate-900 text-white rounded-4xl p-10 relative overflow-hidden group border border-emerald-500/20 shadow-2xl shadow-emerald-500/10">
-                            <div className="absolute inset-0 bg-linear-to-br from-emerald-500/10 to-transparent pointer-events-none"></div>
+                        <section className="cq-callout-accent mt-16">
                             <div className="relative z-10 flex flex-col md:flex-row items-center gap-10">
                                 <div className="flex-1">
-                                    <h2 className="text-3xl font-black mb-6">
-                                        Quantify Your Peace of Mind
-                                    </h2>
-                                    <p className="text-lg opacity-80 mb-8 leading-relaxed">
+                                    <h2 id="quantify-your-peace-of-mind">
+Quantify Your Peace of Mind
+</h2>
+                                    <p className="opacity-80 mb-8">
                                         Don&apos;t guesstimate your security.
                                         Use the CalQuanta engine to tally your
                                         true essential costs and set a target
@@ -465,14 +441,14 @@ export default function EmergencyFundBlog() {
                                     <div className="flex flex-col sm:flex-row gap-4">
                                         <Link
                                             href="/tools/emergency-fund-calculator"
-                                            className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-emerald-500 hover:bg-white hover:text-emerald-500 text-white font-black rounded-2xl transition-all active:scale-95 shadow-xl shadow-emerald-500/20"
+                                            className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-emerald-500 hover:bg-white hover:text-emerald-700 text-cq-text font-black rounded-cq-lg transition-all active:scale-95"
                                         >
                                             Calculate My Target{" "}
                                             <ChevronRight className="w-5 h-5" />
                                         </Link>
                                         <Link
                                             href="/tools/salary-calculator"
-                                            className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white/10 hover:bg-white/20 text-white font-black rounded-2xl transition-all active:scale-95 border border-white/10"
+                                            className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-cq-bg hover:bg-white/20 text-cq-text font-black rounded-cq-lg transition-all active:scale-95 border border-cq-blue/15"
                                         >
                                             Analyze Income{" "}
                                             <LineChart className="w-5 h-5" />
@@ -480,17 +456,17 @@ export default function EmergencyFundBlog() {
                                     </div>
                                 </div>
                                 <div className="shrink-0 hidden lg:block">
-                                    <div className="w-48 h-48 rounded-full border-4 border-emerald-500/20 flex items-center justify-center p-6 bg-slate-800/50 backdrop-blur-sm shadow-inner group-hover:scale-110 transition-transform duration-700">
-                                        <LifeBuoy className="w-20 h-20 text-emerald-500 animate-pulse-slow" />
+                                    <div className="w-48 h-48 rounded-full border-4 border-emerald-500/20 flex items-center justify-center p-6 bg-cq-bg group-hover:scale-110 transition-transform duration-700">
+                                        <LifeBuoy className="w-20 h-20 text-emerald-700 animate-pulse-slow" />
                                     </div>
                                 </div>
                             </div>
                         </section>
 
                         <section className="mt-16 space-y-8 pb-10 text-left">
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white">
-                                Conclusion: The Freedom of &quot;No&quot;
-                            </h2>
+                            <h2 id="conclusion-the-freedom-of-no">
+Conclusion: The Freedom of &quot;No&quot;
+</h2>
                             <p>
                                 An emergency fund is more than math; it is the
                                 &quot;Power of No.&quot; It is the power to say
@@ -499,7 +475,7 @@ export default function EmergencyFundBlog() {
                             </p>
                             <p>
                                 Once your fortress is built, you can finally
-                                move from **defense** to **offense**. You can
+                                move from <strong>defense</strong> to <strong>offense</strong>. You can
                                 start investing with confidence, knowing that a
                                 minor market dip or a broken water heater
                                 won&apos;t force you to sell your assets.
@@ -530,28 +506,7 @@ export default function EmergencyFundBlog() {
                     </div>
 
                     {/* Footer / Author */}
-                    <footer className="mt-20 pt-10 border-t border-slate-200 dark:border-slate-800 text-left">
-                        <div className="flex items-center gap-6">
-                            <div className="w-20 h-20 rounded-3xl bg-linear-to-br from-emerald-500 to-teal-700 flex items-center justify-center text-white shadow-lg shadow-emerald-500/20 tracking-tighter font-black text-3xl">
-                                CQ
-                            </div>
-                            <div>
-                                <h4 className="font-black text-slate-900 dark:text-white text-lg">
-                                    Written by CalQuanta Financial Resilience
-                                    Lab
-                                </h4>
-                                <p className="text-slate-500 max-w-sm">
-                                    Specializing in defensive financial strategy
-                                    and liquid wealth optimization.
-                                </p>
-                            </div>
-                        </div>
-                    </footer>
-                <ArticleDetails slug="ultimate-emergency-fund-calculator-guide" />
-                    </article>
-                
-            </main>
-            <Footer />
-        </div>
+                    
+        </ArticleLayout>
     );
 }

@@ -1,7 +1,4 @@
-import { ArticleDetails } from "@/components/tools/ArticleDetails";
-import { getArticleDates } from "@/data/seo";
-import { Footer } from "@/components/landing/Footer";
-import { Header } from "@/components/landing/Header";
+import { ArticleLayout } from "@/components/blog/ArticleLayout";
 import {
     CheckCircle,
     Download,
@@ -9,10 +6,6 @@ import {
     Globe,
     HelpCircle,
     Smartphone,
-    Star,
-    Trophy,
-    Tv,
-    Zap,
 } from "@/components/content-icons";
 import { Metadata } from "next";
 import Link from "next/link";
@@ -47,25 +40,38 @@ export const metadata: Metadata = {
     },
 };
 
-export default function FifaWorldCupStreamingBlog() {
-    const jsonLd = {
-        "@context": "https://schema.org",
-        "@type": "BlogPosting",
-        headline:
-            "How to Watch FIFA World Cup 2026 Live for Free — Complete Streaming Guide",
-        description:
-            "A comprehensive guide to streaming FIFA World Cup 2026 matches live and free using Camel Live (camel1.tv) and Sportzfy TV app.",
-        author: {
-            "@type": "Organization",
-            name: "CalQuanta Team",
-        },
-        ...getArticleDates("watch-fifa-world-cup-2026-live-free-streaming-guide"),
+const TOC = [
+    {
+        id: "fifa-world-cup-2026-tournament-at-a-glance",
+        label: "FIFA World Cup 2026: Tournament at a Glance"
+    },
+    {
+        id: "option-1-watch-on-camel-live-camel1-tv",
+        label: "Option 1: Watch on Camel Live (camel1.tv)"
+    },
+    {
+        id: "option-2-watch-on-sportzfy-tv-app",
+        label: "Option 2: Watch on Sportzfy TV App"
+    },
+    {
+        id: "camel-live-vs-sportzfy-tv-which-one-should-you-choose",
+        label: "Camel Live vs Sportzfy TV — Which One Should You Choose?"
+    },
+    {
+        id: "fifa-world-cup-2026-match-schedule",
+        label: "FIFA World Cup 2026 Match Schedule"
+    },
+    {
+        id: "frequently-asked-questions",
+        label: "Frequently Asked Questions"
+    },
+    {
+        id: "don-t-miss-a-single-world-cup-moment",
+        label: "Don't Miss a Single World Cup Moment"
+    }
+];
 
-        mainEntityOfPage: {
-            "@type": "WebPage",
-            "@id": "https://www.calquanta.com/blog/watch-fifa-world-cup-2026-live-free-streaming-guide",
-        },
-    };
+export default function FifaWorldCupStreamingBlog() {
 
     const faqJsonLd = {
         "@context": "https://schema.org",
@@ -115,43 +121,14 @@ export default function FifaWorldCupStreamingBlog() {
     };
 
     return (
-        <div className="cq-page">
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-            />
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
-            />
-            <Header />
-            <main className="flex-1">
-                
-                <article className="max-w-4xl mx-auto px-6 py-16 md:py-24">
-                    {/* Hero */}
-                    <header className="mb-12 text-center">
-                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-sm font-bold mb-6 uppercase tracking-wider">
-                            <Trophy className="w-4 h-4" /> FIFA World Cup 2026
-                        </div>
-                        <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-slate-900 dark:text-white mb-8 leading-tight tracking-tighter text-balance">
-                            Watch FIFA World Cup 2026{" "}
-                            <span className="text-emerald-500">
-                                Live &amp; Free
-                            </span>
-                        </h1>
-                        <p className="cq-article-intro">
-                            Don&apos;t miss a single goal. Stream every match in
-                            HD — completely free — on{" "}
-                            <strong>Camel Live</strong> and{" "}
-                            <strong>Sportzfy TV</strong>. Here&apos;s your
-                            complete guide.
-                        </p>
-                    </header>
+        <ArticleLayout slug="watch-fifa-world-cup-2026-live-free-streaming-guide" title="Watch FIFA World Cup 2026 Live & Free" intro={<>Don&apos;t miss a single goal. Stream every match in HD — completely free — on <strong>Camel Live</strong> and <strong>Sportzfy TV</strong>. Here&apos;s your complete guide.</>} toc={TOC}>
+            {/* FAQ structured data kept from the original page; this article is flagged for owner review. */}
+            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
 
-                    <div className="prose prose-lg dark:prose-invert mx-auto max-w-none">
+                    <div className="-lg">
                         {/* Intro */}
                         <section className="space-y-6">
-                            <p className="lead border-l-4 border-emerald-500 pl-6 italic">
+                            <p className="lead border-l-4 border-emerald-500 italic">
                                 &quot;The FIFA World Cup 2026 is the biggest
                                 edition in history — 48 teams, 104 matches, 3
                                 host nations. Billions are watching. Here&apos;s
@@ -183,14 +160,13 @@ export default function FifaWorldCupStreamingBlog() {
 
                         {/* Tournament Overview */}
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <Trophy className="text-emerald-500 w-8 h-8" />{" "}
-                                FIFA World Cup 2026: Tournament at a Glance
-                            </h2>
+                            <h2 id="fifa-world-cup-2026-tournament-at-a-glance">
+FIFA World Cup 2026: Tournament at a Glance
+</h2>
                             <div className="overflow-x-auto">
                                 <table className="w-full text-sm border-collapse">
                                     <thead>
-                                        <tr className="bg-slate-100 dark:bg-slate-800">
+                                        <tr className="bg-cq-bg-subtle">
                                             <th className="text-left p-3 rounded-tl-xl font-bold">
                                                 Detail
                                             </th>
@@ -224,7 +200,7 @@ export default function FifaWorldCupStreamingBlog() {
                                         ].map((row) => (
                                             <tr
                                                 key={row.label}
-                                                className="border-b border-slate-100 dark:border-slate-800"
+                                                className="border-b border-cq-border"
                                             >
                                                 <td className="p-3 font-bold">
                                                     {row.label}
@@ -240,8 +216,8 @@ export default function FifaWorldCupStreamingBlog() {
                         </section>
 
                         {/* CTA Banner 1 */}
-                        <div className="my-12 bg-linear-to-r from-emerald-600 to-teal-600 rounded-2xl p-8 text-white text-center">
-                            <h3 className="text-2xl font-black mb-3">
+                        <div className="my-12 bg-linear-to-r from-emerald-600 to-teal-600 rounded-cq-lg p-8 text-white text-center">
+                            <h3>
                                 ⚡ Start Watching Now
                             </h3>
                             <p className="text-emerald-100 mb-6 max-w-xl mx-auto">
@@ -253,7 +229,7 @@ export default function FifaWorldCupStreamingBlog() {
                                     href="https://www.camel1.tv/"
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="inline-flex items-center gap-2 bg-white text-emerald-700 px-6 py-3 rounded-xl font-bold hover:bg-emerald-50 transition-colors no-underline"
+                                    className="inline-flex items-center gap-2 bg-white text-emerald-700 px-6 py-3 rounded-cq-md font-bold hover:bg-emerald-50 transition-colors no-underline"
                                 >
                                     <Globe className="w-5 h-5" />
                                     Open Camel Live
@@ -263,7 +239,7 @@ export default function FifaWorldCupStreamingBlog() {
                                     href="https://www.sportzfys.com/"
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="inline-flex items-center gap-2 bg-emerald-800 text-white px-6 py-3 rounded-xl font-bold hover:bg-emerald-900 transition-colors border border-emerald-400/30 no-underline"
+                                    className="inline-flex items-center gap-2 bg-emerald-800 text-white px-6 py-3 rounded-cq-md font-bold hover:bg-emerald-900 transition-colors border border-emerald-400/30 no-underline"
                                 >
                                     <Download className="w-5 h-5" />
                                     Download Sportzfy TV
@@ -274,10 +250,9 @@ export default function FifaWorldCupStreamingBlog() {
 
                         {/* Option 1: Camel Live */}
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <Globe className="text-emerald-500 w-8 h-8" />{" "}
-                                Option 1: Watch on Camel Live (camel1.tv)
-                            </h2>
+                            <h2 id="option-1-watch-on-camel-live-camel1-tv">
+Option 1: Watch on Camel Live (camel1.tv)
+</h2>
                             <p>
                                 <a
                                     href="https://www.camel1.tv/"
@@ -294,8 +269,8 @@ export default function FifaWorldCupStreamingBlog() {
                                 sign-ups, no fees.
                             </p>
 
-                            <div className="bg-emerald-50 dark:bg-emerald-900/10 border border-emerald-200 dark:border-emerald-800 rounded-2xl p-8 my-10">
-                                <h3 className="text-xl font-bold text-emerald-700 dark:text-emerald-400 mb-6">
+                            <div className="bg-emerald-50 border border-emerald-200 rounded-cq-lg p-8 my-10">
+                                <h3 className="text-emerald-700">
                                     ✅ Key Features of Camel Live
                                 </h3>
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -343,16 +318,16 @@ export default function FifaWorldCupStreamingBlog() {
                                     ].map((feature) => (
                                         <div
                                             key={feature.title}
-                                            className="flex items-start gap-3 bg-white dark:bg-slate-800 rounded-xl p-4"
+                                            className="flex items-start gap-3 bg-white rounded-cq-md p-4"
                                         >
                                             <span className="text-2xl">
                                                 {feature.icon}
                                             </span>
                                             <div>
-                                                <div className="font-bold text-slate-900 dark:text-white">
+                                                <div className="font-bold text-cq-text">
                                                     {feature.title}
                                                 </div>
-                                                <div className="text-sm text-slate-500">
+                                                <div className="text-sm text-cq-text-muted">
                                                     {feature.desc}
                                                 </div>
                                             </div>
@@ -400,8 +375,8 @@ export default function FifaWorldCupStreamingBlog() {
                                 ))}
                             </div>
 
-                            <div className="bg-blue-50 dark:bg-blue-900/10 border border-blue-200 dark:border-blue-800 rounded-xl p-6 my-6">
-                                <p className="text-sm text-blue-800 dark:text-blue-300 my-0">
+                            <div className="bg-blue-50 border border-blue-200 rounded-cq-md p-6 my-6">
+                                <p className="text-blue-800 my-0">
                                     <strong>💡 Pro Tip:</strong> Camel Live also
                                     has a dedicated{" "}
                                     <a
@@ -437,7 +412,7 @@ export default function FifaWorldCupStreamingBlog() {
                                 ].map((league) => (
                                     <div
                                         key={league}
-                                        className="bg-slate-100 dark:bg-slate-800 rounded-xl p-3 text-center text-sm font-semibold"
+                                        className="cq-callout text-center text-sm font-semibold"
                                     >
                                         {league}
                                     </div>
@@ -447,10 +422,9 @@ export default function FifaWorldCupStreamingBlog() {
 
                         {/* Option 2: Sportzfy TV */}
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <Smartphone className="text-emerald-500 w-8 h-8" />{" "}
-                                Option 2: Watch on Sportzfy TV App
-                            </h2>
+                            <h2 id="option-2-watch-on-sportzfy-tv-app">
+Option 2: Watch on Sportzfy TV App
+</h2>
                             <p>
                                 If you prefer watching on your{" "}
                                 <strong>
@@ -472,8 +446,8 @@ export default function FifaWorldCupStreamingBlog() {
                                 streaming.
                             </p>
 
-                            <div className="bg-purple-50 dark:bg-purple-900/10 border border-purple-200 dark:border-purple-800 rounded-2xl p-8 my-10">
-                                <h3 className="text-xl font-bold text-purple-700 dark:text-purple-400 mb-6">
+                            <div className="bg-purple-50 border border-purple-200 rounded-cq-lg p-8 my-10">
+                                <h3 className="text-purple-700">
                                     ✅ Key Features of Sportzfy TV
                                 </h3>
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -531,16 +505,16 @@ export default function FifaWorldCupStreamingBlog() {
                                     ].map((feature) => (
                                         <div
                                             key={feature.title}
-                                            className="flex items-start gap-3 bg-white dark:bg-slate-800 rounded-xl p-4"
+                                            className="flex items-start gap-3 bg-white rounded-cq-md p-4"
                                         >
                                             <span className="text-2xl">
                                                 {feature.icon}
                                             </span>
                                             <div>
-                                                <div className="font-bold text-slate-900 dark:text-white">
+                                                <div className="font-bold text-cq-text">
                                                     {feature.title}
                                                 </div>
-                                                <div className="text-sm text-slate-500">
+                                                <div className="text-sm text-cq-text-muted">
                                                     {feature.desc}
                                                 </div>
                                             </div>
@@ -591,8 +565,8 @@ export default function FifaWorldCupStreamingBlog() {
                                 ))}
                             </div>
 
-                            <div className="bg-amber-50 dark:bg-amber-900/10 border border-amber-200 dark:border-amber-800 rounded-xl p-6 my-6">
-                                <p className="text-sm text-amber-800 dark:text-amber-300 my-0">
+                            <div className="bg-amber-50 border border-amber-200 rounded-cq-md p-6 my-6">
+                                <p className="text-amber-800 my-0">
                                     <strong>⚠️ Important:</strong> Always
                                     download Sportzfy from the{" "}
                                     <a
@@ -618,7 +592,7 @@ export default function FifaWorldCupStreamingBlog() {
                             <div className="overflow-x-auto">
                                 <table className="w-full text-sm border-collapse">
                                     <thead>
-                                        <tr className="bg-slate-100 dark:bg-slate-800">
+                                        <tr className="bg-cq-bg-subtle">
                                             <th className="text-left p-3 rounded-tl-xl font-bold">
                                                 Device
                                             </th>
@@ -644,7 +618,7 @@ export default function FifaWorldCupStreamingBlog() {
                                         ].map((row) => (
                                             <tr
                                                 key={row.device}
-                                                className="border-b border-slate-100 dark:border-slate-800"
+                                                className="border-b border-cq-border"
                                             >
                                                 <td className="p-3 font-bold">
                                                     {row.device}
@@ -661,15 +635,14 @@ export default function FifaWorldCupStreamingBlog() {
 
                         {/* Comparison Table */}
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <Star className="text-emerald-500 w-8 h-8" />{" "}
-                                Camel Live vs Sportzfy TV — Which One Should You
+                            <h2 id="camel-live-vs-sportzfy-tv-which-one-should-you-choose">
+Camel Live vs Sportzfy TV — Which One Should You
                                 Choose?
-                            </h2>
+</h2>
                             <div className="overflow-x-auto">
                                 <table className="w-full text-sm border-collapse">
                                     <thead>
-                                        <tr className="bg-slate-100 dark:bg-slate-800">
+                                        <tr className="bg-cq-bg-subtle">
                                             <th className="text-left p-3 rounded-tl-xl font-bold">
                                                 Feature
                                             </th>
@@ -746,7 +719,7 @@ export default function FifaWorldCupStreamingBlog() {
                                         ].map((row) => (
                                             <tr
                                                 key={row.f}
-                                                className="border-b border-slate-100 dark:border-slate-800"
+                                                className="border-b border-cq-border"
                                             >
                                                 <td className="p-3 font-bold">
                                                     {row.f}
@@ -764,29 +737,29 @@ export default function FifaWorldCupStreamingBlog() {
                             </div>
 
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 my-10">
-                                <div className="bg-emerald-50 dark:bg-emerald-900/10 border border-emerald-200 dark:border-emerald-800 rounded-2xl p-6">
-                                    <h4 className="font-black text-emerald-700 dark:text-emerald-400 text-lg mb-3 flex items-center gap-2">
+                                <div className="bg-emerald-50 border border-emerald-200 rounded-cq-lg p-6">
+                                    <h3 className="text-emerald-700 flex items-center gap-2">
                                         <Globe className="w-5 h-5" /> Choose
                                         Camel Live If…
-                                    </h4>
-                                    <ul className="space-y-2 text-sm">
+                                    </h3>
+                                    <ul>
                                         <li className="flex items-start gap-2">
-                                            <CheckCircle className="w-4 h-4 text-emerald-500 mt-0.5 shrink-0" />
+                                            <CheckCircle className="w-4 h-4 text-emerald-700 mt-0.5 shrink-0" />
                                             You want instant access — just open
                                             your browser
                                         </li>
                                         <li className="flex items-start gap-2">
-                                            <CheckCircle className="w-4 h-4 text-emerald-500 mt-0.5 shrink-0" />
+                                            <CheckCircle className="w-4 h-4 text-emerald-700 mt-0.5 shrink-0" />
                                             You&apos;re on iPhone, iPad, or
                                             desktop
                                         </li>
                                         <li className="flex items-start gap-2">
-                                            <CheckCircle className="w-4 h-4 text-emerald-500 mt-0.5 shrink-0" />
+                                            <CheckCircle className="w-4 h-4 text-emerald-700 mt-0.5 shrink-0" />
                                             You want match predictions &amp;
                                             news
                                         </li>
                                         <li className="flex items-start gap-2">
-                                            <CheckCircle className="w-4 h-4 text-emerald-500 mt-0.5 shrink-0" />
+                                            <CheckCircle className="w-4 h-4 text-emerald-700 mt-0.5 shrink-0" />
                                             You don&apos;t want to install
                                             anything
                                         </li>
@@ -795,35 +768,35 @@ export default function FifaWorldCupStreamingBlog() {
                                         href="https://www.camel1.tv/"
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="inline-flex items-center gap-2 mt-4 bg-emerald-600 text-white px-5 py-2.5 rounded-xl font-bold hover:bg-emerald-700 transition-colors text-sm no-underline"
+                                        className="inline-flex items-center gap-2 mt-4 bg-emerald-600 text-white px-5 py-2.5 rounded-cq-md font-bold hover:bg-emerald-700 transition-colors text-sm no-underline"
                                     >
                                         Visit Camel Live{" "}
                                         <ExternalLink className="w-4 h-4" />
                                     </a>
                                 </div>
-                                <div className="bg-purple-50 dark:bg-purple-900/10 border border-purple-200 dark:border-purple-800 rounded-2xl p-6">
-                                    <h4 className="font-black text-purple-700 dark:text-purple-400 text-lg mb-3 flex items-center gap-2">
+                                <div className="bg-purple-50 border border-purple-200 rounded-cq-lg p-6">
+                                    <h4 className="text-purple-700 flex items-center gap-2">
                                         <Smartphone className="w-5 h-5" />{" "}
                                         Choose Sportzfy TV If…
                                     </h4>
-                                    <ul className="space-y-2 text-sm">
+                                    <ul>
                                         <li className="flex items-start gap-2">
-                                            <CheckCircle className="w-4 h-4 text-purple-500 mt-0.5 shrink-0" />
+                                            <CheckCircle className="w-4 h-4 text-purple-700 mt-0.5 shrink-0" />
                                             You&apos;re on Android and want a
                                             dedicated app
                                         </li>
                                         <li className="flex items-start gap-2">
-                                            <CheckCircle className="w-4 h-4 text-purple-500 mt-0.5 shrink-0" />
+                                            <CheckCircle className="w-4 h-4 text-purple-700 mt-0.5 shrink-0" />
                                             You want push notifications before
                                             matches
                                         </li>
                                         <li className="flex items-start gap-2">
-                                            <CheckCircle className="w-4 h-4 text-purple-500 mt-0.5 shrink-0" />
+                                            <CheckCircle className="w-4 h-4 text-purple-700 mt-0.5 shrink-0" />
                                             You also follow cricket, basketball
                                             &amp; more
                                         </li>
                                         <li className="flex items-start gap-2">
-                                            <CheckCircle className="w-4 h-4 text-purple-500 mt-0.5 shrink-0" />
+                                            <CheckCircle className="w-4 h-4 text-purple-700 mt-0.5 shrink-0" />
                                             You want to watch on Android TV or
                                             FireStick
                                         </li>
@@ -832,7 +805,7 @@ export default function FifaWorldCupStreamingBlog() {
                                         href="https://www.sportzfys.com/"
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="inline-flex items-center gap-2 mt-4 bg-purple-600 text-white px-5 py-2.5 rounded-xl font-bold hover:bg-purple-700 transition-colors text-sm no-underline"
+                                        className="inline-flex items-center gap-2 mt-4 bg-purple-600 text-white px-5 py-2.5 rounded-cq-md font-bold hover:bg-purple-700 transition-colors text-sm no-underline"
                                     >
                                         Download Sportzfy TV{" "}
                                         <ExternalLink className="w-4 h-4" />
@@ -840,8 +813,8 @@ export default function FifaWorldCupStreamingBlog() {
                                 </div>
                             </div>
 
-                            <div className="bg-slate-100 dark:bg-slate-800 rounded-xl p-6 text-center">
-                                <p className="text-sm font-bold text-slate-700 dark:text-slate-300 my-0">
+                            <div className="cq-callout text-center">
+                                <p className="my-0">
                                     🏆 <strong>Best strategy?</strong> Use both!
                                     Watch on Camel Live at your desk and switch
                                     to Sportzfy TV on your phone when
@@ -852,17 +825,17 @@ export default function FifaWorldCupStreamingBlog() {
 
                         {/* Schedule */}
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <Tv className="text-emerald-500 w-8 h-8" /> FIFA
+                            <h2 id="fifa-world-cup-2026-match-schedule">
+FIFA
                                 World Cup 2026 Match Schedule
-                            </h2>
+</h2>
                             <p>
                                 Don&apos;t miss these crucial upcoming rounds:
                             </p>
                             <div className="overflow-x-auto">
                                 <table className="w-full text-sm border-collapse">
                                     <thead>
-                                        <tr className="bg-slate-100 dark:bg-slate-800">
+                                        <tr className="bg-cq-bg-subtle">
                                             <th className="text-left p-3 rounded-tl-xl font-bold">
                                                 Round
                                             </th>
@@ -914,7 +887,7 @@ export default function FifaWorldCupStreamingBlog() {
                                         ].map((row) => (
                                             <tr
                                                 key={row.round}
-                                                className={`border-b border-slate-100 dark:border-slate-800 ${row.round.includes("Final") && !row.round.includes("Semi") && !row.round.includes("Quarter") ? "bg-emerald-50 dark:bg-emerald-900/10 font-bold" : ""}`}
+                                                className={`border-b border-cq-border ${row.round.includes("Final") && !row.round.includes("Semi") && !row.round.includes("Quarter") ? "bg-emerald-50 font-bold" : ""}`}
                                             >
                                                 <td className="p-3 font-bold">
                                                     {row.round}
@@ -934,10 +907,9 @@ export default function FifaWorldCupStreamingBlog() {
 
                         {/* FAQ */}
                         <section className="mt-16 space-y-8">
-                            <h2 className="cq-section-heading">
-                                <HelpCircle className="text-emerald-500 w-8 h-8" />{" "}
-                                Frequently Asked Questions
-                            </h2>
+                            <h2 id="frequently-asked-questions">
+Frequently Asked Questions
+</h2>
                             <div className="space-y-6">
                                 {[
                                     {
@@ -1034,13 +1006,13 @@ export default function FifaWorldCupStreamingBlog() {
                                 ].map((faq, i) => (
                                     <div
                                         key={i}
-                                        className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6"
+                                        className="cq-callout"
                                     >
-                                        <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-3 flex items-start gap-2">
-                                            <HelpCircle className="w-5 h-5 text-emerald-500 mt-0.5 shrink-0" />
+                                        <h3 className="flex items-start gap-2">
+                                            <HelpCircle className="w-5 h-5 text-emerald-700 mt-0.5 shrink-0" />
                                             {faq.q}
                                         </h3>
-                                        <p className="text-slate-600 dark:text-slate-400 text-sm ml-7 my-0">
+                                        <p className="ml-7 my-0">
                                             {faq.a}
                                         </p>
                                     </div>
@@ -1050,10 +1022,9 @@ export default function FifaWorldCupStreamingBlog() {
 
                         {/* Final CTA */}
                         <section className="mt-16 space-y-6">
-                            <h2 className="cq-section-heading">
-                                <Zap className="text-emerald-500 w-8 h-8" />{" "}
-                                Don&apos;t Miss a Single World Cup Moment
-                            </h2>
+                            <h2 id="don-t-miss-a-single-world-cup-moment">
+Don&apos;t Miss a Single World Cup Moment
+</h2>
                             <p>
                                 The FIFA World Cup 2026 is a{" "}
                                 <strong>once-in-four-years</strong> event. Every
@@ -1066,8 +1037,8 @@ export default function FifaWorldCupStreamingBlog() {
                         </section>
 
                         {/* Final CTA Banner */}
-                        <div className="my-12 bg-linear-to-r from-emerald-600 to-teal-600 rounded-2xl p-8 text-white text-center">
-                            <h3 className="text-2xl font-black mb-3">
+                        <div className="my-12 bg-linear-to-r from-emerald-600 to-teal-600 rounded-cq-lg p-8 text-white text-center">
+                            <h3>
                                 🎯 Here&apos;s What to Do Right Now
                             </h3>
                             <div className="space-y-4 max-w-xl mx-auto text-left">
@@ -1122,7 +1093,7 @@ export default function FifaWorldCupStreamingBlog() {
                                     href="https://www.camel1.tv/"
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="inline-flex items-center gap-2 bg-white text-emerald-700 px-6 py-3 rounded-xl font-bold hover:bg-emerald-50 transition-colors no-underline"
+                                    className="inline-flex items-center gap-2 bg-white text-emerald-700 px-6 py-3 rounded-cq-md font-bold hover:bg-emerald-50 transition-colors no-underline"
                                 >
                                     <Globe className="w-5 h-5" />
                                     Open Camel Live
@@ -1132,7 +1103,7 @@ export default function FifaWorldCupStreamingBlog() {
                                     href="https://www.sportzfys.com/"
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="inline-flex items-center gap-2 bg-emerald-800 text-white px-6 py-3 rounded-xl font-bold hover:bg-emerald-900 transition-colors border border-emerald-400/30 no-underline"
+                                    className="inline-flex items-center gap-2 bg-emerald-800 text-white px-6 py-3 rounded-cq-md font-bold hover:bg-emerald-900 transition-colors border border-emerald-400/30 no-underline"
                                 >
                                     <Download className="w-5 h-5" />
                                     Download Sportzfy TV
@@ -1143,7 +1114,7 @@ export default function FifaWorldCupStreamingBlog() {
 
                         {/* Closing */}
                         <section className="space-y-6">
-                            <p className="text-center italic text-slate-500 text-lg">
+                            <p className="text-center italic">
                                 ⚽ The beautiful game deserves beautiful
                                 streaming. Watch FIFA World Cup 2026 live, free,
                                 and in HD — today.
@@ -1169,27 +1140,7 @@ export default function FifaWorldCupStreamingBlog() {
                     </div>
 
                     {/* Author */}
-                    <footer className="mt-20 pt-10 border-t border-slate-200 dark:border-slate-800">
-                        <div className="flex items-center gap-6">
-                            <div className="w-20 h-20 rounded-3xl bg-linear-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-white shadow-lg shadow-emerald-500/20">
-                                <Trophy className="w-10 h-10" />
-                            </div>
-                            <div>
-                                <h4 className="font-black text-slate-900 dark:text-white text-lg">
-                                    Written by CalQuanta Team
-                                </h4>
-                                <p className="text-slate-500 max-w-sm">
-                                    Helping you find the best free tools,
-                                    resources, and guides for everyday life.
-                                </p>
-                            </div>
-                        </div>
-                    </footer>
-                <ArticleDetails slug="watch-fifa-world-cup-2026-live-free-streaming-guide" />
-                    </article>
-                
-            </main>
-            <Footer />
-        </div>
+                    
+        </ArticleLayout>
     );
 }

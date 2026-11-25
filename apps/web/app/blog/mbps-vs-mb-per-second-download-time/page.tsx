@@ -9,11 +9,34 @@ import {
 const slug = "mbps-vs-mb-per-second-download-time";
 export const metadata = getGuideMetadata(slug);
 
+const TOC = [
+    {
+        id: "mbps-is-12-5-mb-s-before-overhead",
+        label: "100 Mbps is 12.5 MB/s before overhead"
+    },
+    {
+        id: "the-formula-file-bits-divided-by-bits-per-second",
+        label: "The formula: file bits divided by bits per second"
+    },
+    {
+        id: "why-1-gib-takes-about-85-9-seconds-instead",
+        label: "Why 1 GiB takes about 85.9 seconds instead"
+    },
+    {
+        id: "how-the-calquanta-file-size-inputs-work",
+        label: "How the CalQuanta file-size inputs work"
+    },
+    {
+        id: "why-an-actual-download-can-take-longer",
+        label: "Why an actual download can take longer"
+    }
+];
+
 export default function Page() {
   return (
-    <GuideArticle slug={slug}>
+    <GuideArticle slug={slug} toc={TOC}>
       <section>
-        <h2>100 Mbps is 12.5 MB/s before overhead</h2>
+        <h2 id="mbps-is-12-5-mb-s-before-overhead">100 Mbps is 12.5 MB/s before overhead</h2>
         <p>
           The lowercase <strong>b</strong> in Mbps means bits. The uppercase{" "}
           <strong>B</strong> in MB/s means bytes. There are eight bits in a
@@ -36,7 +59,7 @@ export default function Page() {
         with a storage label.
       </CalculatorCallout>
       <section>
-        <h2>The formula: file bits divided by bits per second</h2>
+        <h2 id="the-formula-file-bits-divided-by-bits-per-second">The formula: file bits divided by bits per second</h2>
         <p>
           For a decimal 1 GB file, the size is 1,000,000,000 bytes. Multiply by
           eight to get 8,000,000,000 bits. At 100,000,000 bits per second, the
@@ -59,7 +82,7 @@ export default function Page() {
         </p>
       </section>
       <section>
-        <h2>Why 1 GiB takes about 85.9 seconds instead</h2>
+        <h2 id="why-1-gib-takes-about-85-9-seconds-instead">Why 1 GiB takes about 85.9 seconds instead</h2>
         <p>
           Binary sizes use powers of 1,024. One gibibyte, written GiB, contains
           1,073,741,824 bytes. At 100 Mbps, its ideal transfer time is
@@ -92,7 +115,7 @@ export default function Page() {
         />
       </section>
       <section>
-        <h2>How the CalQuanta file-size inputs work</h2>
+        <h2 id="how-the-calquanta-file-size-inputs-work">How the CalQuanta file-size inputs work</h2>
         <p>
           Connection-speed inputs use decimal multiples: 1 Mbps is 1,000,000
           bits per second. The current file-size options labeled KB, MB, and GB
@@ -109,7 +132,7 @@ export default function Page() {
         </p>
       </section>
       <section>
-        <h2>Why an actual download can take longer</h2>
+        <h2 id="why-an-actual-download-can-take-longer">Why an actual download can take longer</h2>
         <p>
           The table assumes a constant useful transfer rate for the entire file.
           Real transfers may share capacity with other activity, pause,
