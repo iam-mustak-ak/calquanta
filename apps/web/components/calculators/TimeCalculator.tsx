@@ -1,13 +1,13 @@
 "use client";
 
+import { ToolHeader } from "@/components/tools/ToolUi";
 import {
     calculateTimeDifference,
     parseClockTime,
     shiftTime,
     TimeDuration,
 } from "@workspace/date-time-engines";
-import { ArrowLeft, Clock, History, RotateCcw } from "@/components/content-icons";
-import Link from "next/link";
+import { Clock, History, RotateCcw } from "@/components/content-icons";
 import { useMemo, useState } from "react";
 
 type Mode = "difference" | "shift";
@@ -68,27 +68,11 @@ export function TimeCalculator() {
     };
 
     return (
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-            <header className="mb-10 text-center md:text-left">
-                <Link
-                    href="/tools"
-                    className="inline-flex items-center text-sm text-slate-500 hover:text-brand mb-4 print:hidden"
-                >
-                    <ArrowLeft className="w-4 h-4 mr-1" /> Back to Tools
-                </Link>
-                <div className="flex items-center justify-center md:justify-start gap-3 mb-3">
-                    <div className="p-3 bg-brand/10 rounded-xl">
-                        <Clock className="w-8 h-8 text-brand" />
-                    </div>
-                    <h1 className="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white mb-3 tracking-tight">
-                        Time Duration Calculator
-                    </h1>
-                </div>
-                <p className="text-[#4c739a] dark:text-slate-400 max-w-2xl font-medium">
-                    Calculate the exact duration between two times, or add and
-                    subtract hours and minutes from a specific starting time.
-                </p>
-            </header>
+        <div className="cq-tool">
+            <ToolHeader
+                title="Time Duration Calculator"
+                intro="Calculate the exact duration between two times, or add and subtract hours and minutes from a specific starting time."
+            />
 
             <div className="flex gap-4 mb-8">
                 <button
@@ -96,7 +80,7 @@ export function TimeCalculator() {
                     className={`px-6 py-3 rounded-lg font-bold text-sm transition-colors flex items-center gap-2 ${
                         mode === "difference"
                             ? "bg-brand text-white shadow-md"
-                            : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700"
+                            : "bg-slate-100 text-cq-text-muted hover:bg-slate-200"
                     }`}
                 >
                     <History className="w-4 h-4" /> Time Difference
@@ -106,7 +90,7 @@ export function TimeCalculator() {
                     className={`px-6 py-3 rounded-lg font-bold text-sm transition-colors flex items-center gap-2 ${
                         mode === "shift"
                             ? "bg-brand text-white shadow-md"
-                            : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700"
+                            : "bg-slate-100 text-cq-text-muted hover:bg-slate-200"
                     }`}
                 >
                     <Clock className="w-4 h-4" /> Add / Subtract Time
@@ -115,14 +99,14 @@ export function TimeCalculator() {
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
                 {/* Input Panel */}
-                <div className="bg-white dark:bg-[#0b131e] rounded-2xl shadow-xl shadow-slate-200/50 dark:shadow-none border border-slate-100 dark:border-slate-800/60 p-6 md:p-8">
+                <div className="cq-tool-panel">
                     <div className="flex justify-between items-center mb-6">
-                        <h2 className="text-xl font-bold text-slate-900 dark:text-white">
+                        <h2 className="text-xl font-bold text-cq-text">
                             Time Inputs
                         </h2>
                         <button
                             onClick={handleClear}
-                            className="text-sm text-slate-500 hover:text-brand flex items-center gap-1 transition-colors"
+                            className="text-sm text-cq-text-muted hover:text-brand flex items-center gap-1 transition-colors"
                         >
                             <RotateCcw className="w-4 h-4" /> Reset
                         </button>
@@ -131,51 +115,54 @@ export function TimeCalculator() {
                     {mode === "difference" ? (
                         <div className="space-y-6">
                             <div>
-                                <label className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                                <label htmlFor="time-start-time-e-g-08-30-am-or-14-00" className="block text-sm font-semibold text-cq-text mb-1.5">
                                     Start Time (e.g. 08:30 AM or 14:00)
                                 </label>
                                 <input
+ id="time-start-time-e-g-08-30-am-or-14-00"
                                     type="text"
                                     value={startTime}
                                     onChange={(e) =>
                                         setStartTime(e.target.value)
                                     }
                                     placeholder="08:00 AM"
-                                    className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-brand focus:border-brand transition-shadow text-slate-900 dark:text-white"
+                                    className="cq-tool-input"
                                 />
                             </div>
 
                             <div>
-                                <label className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                                <label htmlFor="time-end-time-e-g-05-00-pm-or-17-00" className="block text-sm font-semibold text-cq-text mb-1.5">
                                     End Time (e.g. 05:00 PM or 17:00)
                                 </label>
                                 <input
+ id="time-end-time-e-g-05-00-pm-or-17-00"
                                     type="text"
                                     value={endTime}
                                     onChange={(e) => setEndTime(e.target.value)}
                                     placeholder="05:00 PM"
-                                    className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-brand focus:border-brand transition-shadow text-slate-900 dark:text-white"
+                                    className="cq-tool-input"
                                 />
                             </div>
                         </div>
                     ) : (
                         <div className="space-y-6">
                             <div>
-                                <label className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                                <label htmlFor="time-start-time-e-g-12-00-pm" className="block text-sm font-semibold text-cq-text mb-1.5">
                                     Start Time (e.g. 12:00 PM)
                                 </label>
                                 <input
+ id="time-start-time-e-g-12-00-pm"
                                     type="text"
                                     value={baseTime}
                                     onChange={(e) =>
                                         setBaseTime(e.target.value)
                                     }
                                     placeholder="12:00 PM"
-                                    className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-brand focus:border-brand transition-shadow text-slate-900 dark:text-white"
+                                    className="cq-tool-input"
                                 />
                             </div>
 
-                            <div className="bg-slate-50 dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-700 space-y-4">
+                            <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-4">
                                 <div className="flex gap-4">
                                     <label className="flex items-center gap-2 font-semibold">
                                         <input
@@ -207,31 +194,33 @@ export function TimeCalculator() {
 
                                 <div className="grid grid-cols-2 gap-4">
                                     <div>
-                                        <label className="block text-xs font-semibold text-slate-500 uppercase tracking-widest mb-1">
+                                        <label htmlFor="time-hours" className="block text-xs font-semibold text-cq-text-muted uppercase tracking-widest mb-1">
                                             Hours
                                         </label>
                                         <input
+ id="time-hours"
                                             type="number"
                                             value={shiftHours}
                                             onChange={(e) =>
                                                 setShiftHours(e.target.value)
                                             }
                                             placeholder="5"
-                                            className="w-full px-4 py-2 bg-white dark:bg-[#0b131e] border border-slate-200 dark:border-slate-800 rounded-lg focus:ring-2 focus:ring-brand"
+                                            className="cq-tool-panel w-full px-4 py-2 focus:ring-2 focus:ring-brand"
                                         />
                                     </div>
                                     <div>
-                                        <label className="block text-xs font-semibold text-slate-500 uppercase tracking-widest mb-1">
+                                        <label htmlFor="time-minutes" className="block text-xs font-semibold text-cq-text-muted uppercase tracking-widest mb-1">
                                             Minutes
                                         </label>
                                         <input
+ id="time-minutes"
                                             type="number"
                                             value={shiftMinutes}
                                             onChange={(e) =>
                                                 setShiftMinutes(e.target.value)
                                             }
                                             placeholder="30"
-                                            className="w-full px-4 py-2 bg-white dark:bg-[#0b131e] border border-slate-200 dark:border-slate-800 rounded-lg focus:ring-2 focus:ring-brand"
+                                            className="cq-tool-panel w-full px-4 py-2 focus:ring-2 focus:ring-brand"
                                         />
                                     </div>
                                 </div>
@@ -241,23 +230,22 @@ export function TimeCalculator() {
                 </div>
 
                 {/* Results Panel */}
-                <div className="bg-brand text-white rounded-2xl shadow-xl p-6 md:p-8 flex flex-col justify-center min-h-[400px] relative overflow-hidden">
-                    <div className="absolute inset-0 bg-linear-to-br from-white/10 to-transparent pointer-events-none"></div>
+                <div className="cq-tool-result flex flex-col justify-center min-h-[400px] relative overflow-hidden">
                     <div className="relative z-10">
-                        <h2 className="text-xl font-bold text-brand-100 border-b border-brand-400/30 pb-4 mb-6">
+                        <h2 className="text-xl font-bold text-cq-text-muted border-b border-cq-blue/15 pb-4 mb-6">
                             Calculation Results
                         </h2>
 
                         {mode === "difference" && differenceResult && (
                             <div className="text-center space-y-4">
-                                <div className="text-sm uppercase tracking-widest text-brand-200 font-bold mb-2">
+                                <div className="text-sm uppercase tracking-widest text-cq-text-muted font-bold mb-2">
                                     Total Duration
                                 </div>
                                 <div className="text-5xl font-black tracking-tight">
                                     {differenceResult.duration.hours}h{" "}
                                     {differenceResult.duration.minutes}m
                                 </div>
-                                <div className="text-brand-100 font-medium">
+                                <div className="text-cq-text-muted font-medium">
                                     {differenceResult.duration.totalSeconds}{" "}
                                     total seconds
                                 </div>
@@ -266,17 +254,17 @@ export function TimeCalculator() {
 
                         {mode === "shift" && shiftResult && (
                             <div className="text-center space-y-4">
-                                <div className="text-sm uppercase tracking-widest text-brand-200 font-bold mb-2">
+                                <div className="text-sm uppercase tracking-widest text-cq-text-muted font-bold mb-2">
                                     Resulting Time
                                 </div>
                                 <div className="text-5xl font-black tracking-tight">
                                     {shiftResult.formatted12Hour}
                                 </div>
-                                <div className="text-xl text-brand-100 font-medium opacity-90 mt-2">
+                                <div className="text-xl text-cq-text-muted font-medium mt-2">
                                     {shiftResult.formatted24Hour} (24-hour)
                                 </div>
                                 {shiftResult.daysCrossed !== 0 && (
-                                    <div className="mt-6 inline-flex bg-white/20 px-4 py-2 rounded-xl text-sm font-bold shadow-inner">
+                                    <div className="mt-6 inline-flex bg-cq-bg px-4 py-2 rounded-xl text-sm font-bold">
                                         Crossed into{" "}
                                         {shiftResult.daysCrossed > 0
                                             ? "next day"

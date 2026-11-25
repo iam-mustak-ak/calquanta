@@ -45,6 +45,37 @@
   .cq-section-lead { @apply mt-2 max-w-2xl text-cq-body text-cq-text-muted; }
   .cq-text-action { @apply outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cq-blue rounded-cq-sm text-cq-small font-semibold text-cq-blue underline-offset-4 hover:underline; }
   .cq-footer-link { @apply rounded-cq-sm text-cq-small text-cq-text-muted underline-offset-4 transition-colors duration-(--cq-duration-fast) ease-cq hover:text-cq-blue hover:underline; }
+
+  /* Calculator page template (Phase 4 Batch 3): one frame, header, input card and result card for every custom calculator.
+     The frame matches the breadcrumb width so the heading lines up with the trail above it. */
+  .cq-tool { @apply mx-auto w-full max-w-cq-xl px-(--cq-gutter) pb-12 pt-6 font-cq-sans text-cq-text sm:pt-8; }
+  .cq-tool-header { @apply mb-8 flex flex-col gap-4 md:flex-row md:items-start md:justify-between; }
+  .cq-tool-title { @apply text-cq-h1 text-cq-navy; }
+  .cq-tool-intro { @apply mt-3 max-w-3xl text-cq-body-lg text-cq-text-muted; }
+  .cq-tool-panel { @apply min-w-0 rounded-cq-lg border border-cq-border bg-cq-bg p-5 shadow-cq-xs sm:p-6; }
+  .cq-tool-result { @apply min-w-0 rounded-cq-lg border border-cq-blue/25 bg-cq-blue-subtle p-5 text-cq-text sm:p-6; }
+  .cq-tool-result-label { @apply text-cq-label text-cq-text-muted; }
+  .cq-tool-result-value { @apply mt-1 break-words text-cq-h1 tabular-nums text-cq-navy; }
+  .cq-tool-tile { @apply min-w-0 rounded-cq-md border border-cq-border bg-cq-bg p-4; }
+  /* Same field style as INPUT_CLASS in ToolUi; layout utilities on the element (padding for a $ prefix, text-center) still win. */
+  .cq-tool-input { @apply block min-h-11 min-w-0 w-full rounded-cq-md border border-cq-border-strong bg-cq-bg px-3.5 py-2.5 font-cq-sans text-cq-input text-cq-text outline-none hover:border-cq-text-muted focus-visible:border-cq-blue focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-cq-blue; }
+  .cq-tool-action { @apply outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cq-blue inline-flex min-h-11 items-center gap-2 rounded-cq-md border border-cq-border-strong bg-cq-bg px-4 text-cq-small font-semibold text-cq-text transition-colors hover:border-cq-blue hover:text-cq-blue disabled:opacity-50; }
+  .cq-tool-action-primary { @apply outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cq-blue inline-flex min-h-11 items-center justify-center gap-2 rounded-cq-md bg-cq-blue px-4 text-cq-small font-semibold text-cq-on-accent shadow-cq-xs transition-colors hover:bg-cq-blue-hover disabled:opacity-50; }
+  /* Explanatory sections below each calculator (Phase 4 content pass). */
+  .cq-subheading { @apply font-cq-sans text-cq-h3 text-cq-text; }
+  .cq-callout { @apply rounded-cq-md border border-cq-border bg-cq-bg-subtle p-5 text-cq-text; }
+  .cq-callout-accent { @apply rounded-cq-md border border-cq-blue/25 bg-cq-blue-subtle p-5 text-cq-text; }
+  /* The Tailwind typography plugin is not installed, so `prose` never applied: give body copy real rhythm, bullets and emphasis. */
+  .cq-prose { @apply text-cq-body text-cq-text-muted; }
+  .cq-prose > * + * { @apply mt-4; }
+  .cq-prose :where(ul) { @apply list-disc space-y-2 pl-5; }
+  .cq-prose :where(ol) { @apply list-decimal space-y-2 pl-5; }
+  .cq-prose :where(li)::marker { @apply text-cq-text-muted; }
+  .cq-prose :where(strong) { @apply font-semibold text-cq-text; }
+  .cq-prose :where(h3) { @apply mt-8 text-cq-h3 text-cq-text; }
+  .cq-prose :where(a) { @apply font-semibold text-cq-blue underline-offset-4 hover:underline; }
+  .cq-content :where(p > code, li > code, span > code) { @apply rounded-cq-sm bg-cq-bg-subtle px-1.5 py-0.5 font-mono text-[0.9em] text-cq-text; }
+  .cq-tool-label { @apply flex items-center gap-2 text-cq-label text-cq-text; }
 }
 
 /* Respect the user's reduced-motion setting site-wide (WCAG 2.3.3). */
@@ -78,9 +109,9 @@
 /* Shared utility groups live once in CSS instead of every HTML/RSC tree. */
 @layer components {
   .cq-page { @apply bg-bg-light dark:bg-bg-dark text-slate-900 dark:text-slate-100 font-sans min-h-screen flex flex-col; }
-  .cq-content { @apply max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12 text-slate-700 dark:text-slate-300; }
+  .cq-content { @apply mx-auto w-full max-w-cq-md px-(--cq-gutter) py-12 space-y-12 font-cq-sans text-cq-body text-cq-text sm:py-16; }
   .cq-section-heading { @apply text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3; }
-  .cq-heading { @apply text-2xl font-bold text-slate-900 dark:text-white; }
+  .cq-heading { @apply font-cq-sans text-cq-h2 text-cq-text; }
   .cq-article-title { @apply text-4xl md:text-5xl lg:text-7xl font-black text-slate-900 dark:text-white mb-8 leading-tight tracking-tighter text-balance; }
   .cq-panel { @apply p-8 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-4xl; }
   .cq-article-intro { @apply text-xl text-slate-600 dark:text-slate-400 max-w-3xl mx-auto leading-relaxed font-medium; }

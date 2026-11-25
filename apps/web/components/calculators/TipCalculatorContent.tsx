@@ -2,10 +2,10 @@ export function TipCalculatorContent() {
     return (
         <div className="cq-content">
             <section className="space-y-6">
-                <h2 className="text-3xl font-bold text-slate-900 dark:text-white">
+                <h2 className="cq-heading mb-4">
                     How to calculate a tip and split the bill
                 </h2>
-                <div className="prose dark:prose-invert max-w-none">
+                <div className="cq-prose">
                     <p>
                         Multiply the bill by the tip percentage, then divide the bill plus tip by the number of people. On an $80 bill, a 20% tip is $16. The total is $96, so four people pay $24 each.
                     </p>
@@ -26,15 +26,15 @@ export function TipCalculatorContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="cq-heading">
+                <h2 className="cq-heading mb-4">
                     How Much Should You Tip?
                 </h2>
-                <div className="prose dark:prose-invert max-w-none">
+                <div className="cq-prose">
                     <p>
                         Tipping norms vary by country, industry, and type of service. In the United States,
                         the following guidelines are widely accepted:
                     </p>
-                    <div className="grid md:grid-cols-2 gap-6 mt-6">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
                         {[
                             { service: "Restaurant (Sit-Down)", range: "18% – 22%", note: "Based on pre-tax total" },
                             { service: "Food Delivery", range: "15% – 20%", note: "Minimum $3–$5 for small orders" },
@@ -43,10 +43,10 @@ export function TipCalculatorContent() {
                             { service: "Hair / Salon", range: "15% – 20%", note: "Standard beauty services" },
                             { service: "Spa / Massage", range: "15% – 20%", note: "Often already included" },
                         ].map((row) => (
-                            <div key={row.service} className="bg-slate-50 dark:bg-slate-800 p-4 rounded-lg border border-slate-100 dark:border-slate-700">
-                                <h3 className="font-bold text-slate-900 dark:text-white mb-1">{row.service}</h3>
+                            <div key={row.service} className="cq-callout rounded-lg">
+                                <h3 className="cq-subheading mb-3">{row.service}</h3>
                                 <p className="text-brand font-black text-lg">{row.range}</p>
-                                <p className="text-sm text-slate-500">{row.note}</p>
+                                <p className="text-sm text-cq-text-muted">{row.note}</p>
                             </div>
                         ))}
                     </div>
@@ -54,7 +54,7 @@ export function TipCalculatorContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="cq-heading">
+                <h2 className="cq-heading mb-4">
                     Frequently Asked Questions
                 </h2>
                 <div className="content-faq w-full">

@@ -1,8 +1,8 @@
 "use client";
 
+import { ToolHeader } from "@/components/tools/ToolUi";
 import { calculateIdealWeight, IdealWeightResult } from "@workspace/health-fitness-engines";
-import { ArrowLeft, RefreshCw, Ruler, Weight, Info, ShieldAlert } from "@/components/content-icons";
-import Link from "next/link";
+import { RefreshCw, Ruler, Weight, Info, ShieldAlert } from "@/components/content-icons";
 import { useState, useEffect } from "react";
 
 export function IdealWeightCalculator() {
@@ -145,47 +145,33 @@ export function IdealWeightCalculator() {
         if (currentKg < bmiRangeMinKg) {
             deviationType = "under";
             weightDifferenceStr = `You are ${diffStr} below your average ideal weight (below healthy BMI range).`;
-            differenceClass = "text-blue-500 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/30 border-blue-200 dark:border-blue-900";
+            differenceClass = "text-blue-500 bg-blue-50 border-blue-200";
         } else if (currentKg > bmiRangeMaxKg) {
             deviationType = "over";
             weightDifferenceStr = `You are ${diffStr} above your average ideal weight (above healthy BMI range).`;
-            differenceClass = "text-amber-500 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/30 border-amber-200 dark:border-amber-900";
+            differenceClass = "text-amber-700 bg-amber-50 border-amber-200";
         } else {
             deviationType = "normal";
             const diffPrefix = diffLbs > 0 ? "above" : "below";
             weightDifferenceStr = `You are within the healthy BMI weight range! (${diffStr} ${diffPrefix} your average ideal weight of ${unit === "imperial" ? `${idealLbs} lbs` : `${idealKg} kg`}).`;
-            differenceClass = "text-green-500 dark:text-green-400 bg-green-50 dark:bg-green-950/30 border-green-200 dark:border-green-900";
+            differenceClass = "text-green-700 bg-green-50 border-green-200";
         }
     }
 
     return (
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-            <header className="mb-10 text-center md:text-left">
-                <Link
-                    href="/tools"
-                    className="inline-flex items-center text-sm text-slate-500 hover:text-brand mb-4 print:hidden"
-                >
-                    <ArrowLeft className="w-4 h-4 mr-1" /> Back to Tools
-                </Link>
-                <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-                    <div>
-                        <h1 className="text-3xl md:text-4xl font-extrabold text-[#0d141b] dark:text-white mb-3">
-                            Ideal Body Weight Calculator
-                        </h1>
-                        <p className="text-[#4c739a] dark:text-slate-400 max-w-2xl">
-                            Compute your ideal body weight based on scientific formulas (Devine, Robinson, Miller, and Hamwi) and customize results according to your frame size.
-                        </p>
-                    </div>
-                </div>
-            </header>
+        <div className="cq-tool">
+            <ToolHeader
+                title="Ideal Body Weight Calculator"
+                intro="Compute your ideal body weight based on scientific formulas (Devine, Robinson, Miller, and Hamwi) and customize results according to your frame size."
+            />
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                 {/* Inputs Column */}
-                <div className="lg:col-span-5 bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-brand/10 p-6 md:p-8">
+                <div className="cq-tool-panel lg:col-span-5">
                     <div className="space-y-6">
                         {/* Gender selection */}
                         <div className="space-y-2">
-                            <label className="text-sm font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
+                            <label className="text-sm font-bold text-cq-text uppercase tracking-wider">
                                 Gender
                             </label>
                             <div className="grid grid-cols-2 gap-4">
@@ -193,8 +179,8 @@ export function IdealWeightCalculator() {
                                     onClick={() => setGender("male")}
                                     className={`py-3 rounded-lg border-2 font-bold text-sm transition-all ${
                                         gender === "male"
-                                            ? "border-blue-500 bg-blue-50/50 text-blue-700 dark:bg-blue-950/20 dark:text-blue-400 dark:border-blue-400"
-                                            : "border-slate-100 hover:border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400"
+                                            ? "border-blue-500 bg-blue-50/50 text-blue-700"
+                                            : "border-slate-100 hover:border-slate-200 text-cq-text-muted"
                                     }`}
                                 >
                                     Male
@@ -203,8 +189,8 @@ export function IdealWeightCalculator() {
                                     onClick={() => setGender("female")}
                                     className={`py-3 rounded-lg border-2 font-bold text-sm transition-all ${
                                         gender === "female"
-                                            ? "border-rose-500 bg-rose-50/50 text-rose-700 dark:bg-rose-950/20 dark:text-rose-400 dark:border-rose-400"
-                                            : "border-slate-100 hover:border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400"
+                                            ? "border-rose-500 bg-rose-50/50 text-rose-700"
+                                            : "border-slate-100 hover:border-slate-200 text-cq-text-muted"
                                     }`}
                                 >
                                     Female
@@ -214,16 +200,16 @@ export function IdealWeightCalculator() {
 
                         {/* Unit Toggle */}
                         <div className="space-y-2">
-                            <label className="text-sm font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
+                            <label className="text-sm font-bold text-cq-text uppercase tracking-wider">
                                 Measurement Unit
                             </label>
-                            <div className="flex bg-slate-100 dark:bg-slate-800 p-1 rounded-lg">
+                            <div className="flex bg-slate-100 p-1 rounded-lg">
                                 <button
                                     onClick={() => toggleUnit("imperial")}
                                     className={`flex-1 py-2 text-sm font-bold rounded-md transition-all ${
                                         unit === "imperial"
-                                            ? "bg-white dark:bg-slate-700 text-brand shadow-sm"
-                                            : "text-slate-500 hover:text-slate-700 dark:text-slate-400"
+                                            ? "bg-white text-brand shadow-sm"
+                                            : "text-cq-text-muted hover:text-cq-text"
                                     }`}
                                 >
                                     Imperial (US)
@@ -232,8 +218,8 @@ export function IdealWeightCalculator() {
                                     onClick={() => toggleUnit("metric")}
                                     className={`flex-1 py-2 text-sm font-bold rounded-md transition-all ${
                                         unit === "metric"
-                                            ? "bg-white dark:bg-slate-700 text-brand shadow-sm"
-                                            : "text-slate-500 hover:text-slate-700 dark:text-slate-400"
+                                            ? "bg-white text-brand shadow-sm"
+                                            : "text-cq-text-muted hover:text-cq-text"
                                     }`}
                                 >
                                     Metric (kg/cm)
@@ -244,35 +230,36 @@ export function IdealWeightCalculator() {
                         {/* Height Input */}
                         {unit === "imperial" ? (
                             <div className="space-y-2">
-                                <label className="flex items-center gap-2 text-sm font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
+                                <label htmlFor="ideal-weight-height" className="flex items-center gap-2 text-sm font-bold text-cq-text uppercase tracking-wider">
                                     <Ruler className="w-4 h-4 text-brand" /> Height
                                 </label>
                                 <div className="grid grid-cols-2 gap-4">
                                     <div className="relative">
                                         <input
+ id="ideal-weight-height"
                                             type="number"
                                             value={heightFt}
                                             onChange={(e) => setHeightFt(e.target.value)}
-                                            className="w-full pl-3 pr-8 py-3 bg-slate-50 dark:bg-slate-800 border-none rounded-lg focus:ring-2 focus:ring-brand text-slate-900 dark:text-white outline-none text-lg font-bold"
+                                            className="cq-tool-input pl-3 pr-8"
                                             placeholder="5"
                                             min="1"
                                             max="8"
                                         />
-                                        <span className="absolute right-3 top-3.5 text-slate-400 font-bold text-sm">
+                                        <span className="absolute right-3 top-3.5 text-cq-text-muted font-bold text-sm">
                                             ft
                                         </span>
                                     </div>
                                     <div className="relative">
-                                        <input
+                                        <input aria-label="Height (inches)"
                                             type="number"
                                             value={heightIn}
                                             onChange={(e) => setHeightIn(e.target.value)}
-                                            className="w-full pl-3 pr-8 py-3 bg-slate-50 dark:bg-slate-800 border-none rounded-lg focus:ring-2 focus:ring-brand text-slate-900 dark:text-white outline-none text-lg font-bold"
+                                            className="cq-tool-input pl-3 pr-8"
                                             placeholder="9"
                                             min="0"
                                             max="11"
                                         />
-                                        <span className="absolute right-3 top-3.5 text-slate-400 font-bold text-sm">
+                                        <span className="absolute right-3 top-3.5 text-cq-text-muted font-bold text-sm">
                                             in
                                         </span>
                                     </div>
@@ -280,20 +267,21 @@ export function IdealWeightCalculator() {
                             </div>
                         ) : (
                             <div className="space-y-2">
-                                <label className="flex items-center gap-2 text-sm font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
+                                <label htmlFor="ideal-weight-height-2" className="flex items-center gap-2 text-sm font-bold text-cq-text uppercase tracking-wider">
                                     <Ruler className="w-4 h-4 text-brand" /> Height
                                 </label>
                                 <div className="relative">
                                     <input
+ id="ideal-weight-height-2"
                                         type="number"
                                         value={heightCm}
                                         onChange={(e) => setHeightCm(e.target.value)}
-                                        className="w-full pl-3 pr-12 py-3 bg-slate-50 dark:bg-slate-800 border-none rounded-lg focus:ring-2 focus:ring-brand text-slate-900 dark:text-white outline-none text-lg font-bold"
+                                        className="cq-tool-input pl-3 pr-12"
                                         placeholder="175"
                                         min="30"
                                         max="250"
                                     />
-                                    <span className="absolute right-3 top-3.5 text-slate-400 font-bold text-sm">
+                                    <span className="absolute right-3 top-3.5 text-cq-text-muted font-bold text-sm">
                                         cm
                                     </span>
                                 </div>
@@ -302,19 +290,20 @@ export function IdealWeightCalculator() {
 
                         {/* Optional Current Weight Input */}
                         <div className="space-y-2">
-                            <label className="flex items-center gap-2 text-sm font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
-                                <Weight className="w-4 h-4 text-brand" /> Current Weight <span className="text-slate-400 text-xs font-normal lowercase">(optional)</span>
+                            <label htmlFor="ideal-weight-current-weight-optional" className="flex items-center gap-2 text-sm font-bold text-cq-text uppercase tracking-wider">
+                                <Weight className="w-4 h-4 text-brand" /> Current Weight <span className="text-cq-text-muted text-xs font-normal lowercase">(optional)</span>
                             </label>
                             <div className="relative">
                                 <input
+ id="ideal-weight-current-weight-optional"
                                     type="number"
                                     value={unit === "imperial" ? weightLbs : weightKg}
                                     onChange={(e) => unit === "imperial" ? setWeightLbs(e.target.value) : setWeightKg(e.target.value)}
-                                    className="w-full pl-3 pr-12 py-3 bg-slate-50 dark:bg-slate-800 border-none rounded-lg focus:ring-2 focus:ring-brand text-slate-900 dark:text-white outline-none text-lg font-bold"
+                                    className="cq-tool-input pl-3 pr-12"
                                     placeholder={unit === "imperial" ? "e.g. 165" : "e.g. 75"}
                                     min="0"
                                 />
-                                <span className="absolute right-3 top-3.5 text-slate-400 font-bold text-sm">
+                                <span className="absolute right-3 top-3.5 text-cq-text-muted font-bold text-sm">
                                     {unit === "imperial" ? "lbs" : "kg"}
                                 </span>
                             </div>
@@ -322,16 +311,16 @@ export function IdealWeightCalculator() {
 
                         {/* Body Frame Size Selection */}
                         <div className="space-y-2">
-                            <label className="text-sm font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
+                            <label className="text-sm font-bold text-cq-text uppercase tracking-wider">
                                 Body Frame Size
                             </label>
-                            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 bg-slate-50 dark:bg-slate-800 p-1.5 rounded-lg border border-slate-100 dark:border-slate-800">
+                            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 bg-slate-50 p-1.5 rounded-lg border border-slate-100">
                                 <button
                                     onClick={() => setFrameSelection("small")}
                                     className={`py-2 text-xs font-bold rounded-md transition-all ${
                                         frameSelection === "small"
-                                            ? "bg-white dark:bg-slate-750 text-brand shadow-sm border border-brand/10"
-                                            : "text-slate-500 hover:text-slate-700 dark:text-slate-400"
+                                            ? "bg-white text-brand shadow-sm border border-brand/10"
+                                            : "text-cq-text-muted hover:text-cq-text"
                                     }`}
                                 >
                                     Small
@@ -340,8 +329,8 @@ export function IdealWeightCalculator() {
                                     onClick={() => setFrameSelection("medium")}
                                     className={`py-2 text-xs font-bold rounded-md transition-all ${
                                         frameSelection === "medium"
-                                            ? "bg-white dark:bg-slate-750 text-brand shadow-sm border border-brand/10"
-                                            : "text-slate-500 hover:text-slate-700 dark:text-slate-400"
+                                            ? "bg-white text-brand shadow-sm border border-brand/10"
+                                            : "text-cq-text-muted hover:text-cq-text"
                                     }`}
                                 >
                                     Medium
@@ -350,8 +339,8 @@ export function IdealWeightCalculator() {
                                     onClick={() => setFrameSelection("large")}
                                     className={`py-2 text-xs font-bold rounded-md transition-all ${
                                         frameSelection === "large"
-                                            ? "bg-white dark:bg-slate-750 text-brand shadow-sm border border-brand/10"
-                                            : "text-slate-500 hover:text-slate-700 dark:text-slate-400"
+                                            ? "bg-white text-brand shadow-sm border border-brand/10"
+                                            : "text-cq-text-muted hover:text-cq-text"
                                     }`}
                                 >
                                     Large
@@ -360,8 +349,8 @@ export function IdealWeightCalculator() {
                                     onClick={() => setFrameSelection("wrist")}
                                     className={`py-2 text-xs font-bold rounded-md transition-all ${
                                         frameSelection === "wrist"
-                                            ? "bg-white dark:bg-slate-750 text-brand shadow-sm border border-brand/10"
-                                            : "text-slate-500 hover:text-slate-700 dark:text-slate-400"
+                                            ? "bg-white text-brand shadow-sm border border-brand/10"
+                                            : "text-cq-text-muted hover:text-cq-text"
                                     }`}
                                 >
                                     By Wrist
@@ -371,19 +360,20 @@ export function IdealWeightCalculator() {
 
                         {/* Wrist size input if Selected */}
                         {frameSelection === "wrist" && (
-                            <div className="p-4 bg-slate-50 dark:bg-slate-800/40 rounded-lg border border-slate-100 dark:border-slate-800 space-y-3">
-                                <p className="text-xs text-slate-500 dark:text-slate-400 leading-normal flex items-start gap-1.5">
+                            <div className="p-4 bg-slate-50 rounded-lg border border-slate-100 space-y-3">
+                                <p className="text-xs text-cq-text-muted leading-normal flex items-start gap-1.5">
                                     <Info className="w-3.5 h-3.5 text-brand shrink-0 mt-0.5" />
                                     <span>
                                         Skeletal frame size affects ideal weight limits (Small: -10%, Large: +10%). Measure the circumference of your wrist at its narrowest point, just below the bone.
                                     </span>
                                 </p>
                                 <div className="space-y-2">
-                                    <label className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
+                                    <label htmlFor="ideal-weight-wrist-circumference" className="text-xs font-bold text-cq-text uppercase tracking-wider">
                                         Wrist Circumference
                                     </label>
                                     <div className="relative">
                                         <input
+ id="ideal-weight-wrist-circumference"
                                             type="number"
                                             step="0.05"
                                             value={unit === "imperial" ? wristIn : wristCm}
@@ -395,11 +385,11 @@ export function IdealWeightCalculator() {
                                                 }
                                             }}
                                             onBlur={handleCalculate}
-                                            className="w-full pl-3 pr-12 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg focus:ring-2 focus:ring-brand text-slate-900 dark:text-white outline-none font-bold"
+                                            className="cq-tool-panel w-full pl-3 pr-12 py-2 focus:ring-2 focus:ring-brand text-cq-text outline-none font-bold"
                                             placeholder={unit === "imperial" ? "e.g. 6.5" : "e.g. 16.5"}
                                             min="0"
                                         />
-                                        <span className="absolute right-3 top-2 text-slate-400 font-bold text-xs">
+                                        <span className="absolute right-3 top-2 text-cq-text-muted font-bold text-xs">
                                             {unit === "imperial" ? "in" : "cm"}
                                         </span>
                                     </div>
@@ -426,17 +416,17 @@ export function IdealWeightCalculator() {
                     {result ? (
                         <div className="space-y-6">
                             {/* Main result panel */}
-                            <div className="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-brand/10 p-6 md:p-8 space-y-6">
-                                <div className="text-center pb-6 border-b border-slate-100 dark:border-slate-850">
-                                    <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-3">
+                            <div className="cq-tool-result space-y-6">
+                                <div className="text-center pb-6 border-b border-cq-blue/15">
+                                    <p className="text-xs font-bold text-cq-text-muted uppercase tracking-widest mb-3">
                                         Average Ideal Weight
                                     </p>
-                                    <h2 className="text-5xl font-black text-slate-900 dark:text-white tracking-tight mb-2">
+                                    <h2 className="text-5xl font-black text-cq-text tracking-tight mb-2">
                                         {unit === "imperial" 
                                             ? `${result.average.valueLbs} lbs` 
                                             : `${result.average.value} kg`}
                                     </h2>
-                                    <p className="text-sm font-semibold text-slate-500 dark:text-slate-400">
+                                    <p className="text-sm font-semibold text-cq-text-muted">
                                         Equivalent to {unit === "imperial" ? `${result.average.value} kg` : `${result.average.valueLbs} lbs`}
                                     </p>
                                     {result.frameSizeUsed !== "medium" && (
@@ -454,18 +444,18 @@ export function IdealWeightCalculator() {
                                 )}
 
                                 {/* Healthy weight range (BMI) */}
-                                <div className="flex items-center gap-4 p-4 bg-slate-50 dark:bg-slate-800/40 rounded-xl border border-slate-100 dark:border-slate-800">
+                                <div className="flex items-center gap-4 p-4 bg-slate-50 rounded-xl border border-slate-100">
                                     <div className="w-10 h-10 rounded-full bg-brand/10 flex items-center justify-center text-brand shrink-0">
                                         <Info className="w-5 h-5" />
                                     </div>
                                     <div>
-                                        <p className="text-xs text-slate-500 font-bold uppercase tracking-wider mb-0.5">
+                                        <p className="text-xs text-cq-text-muted font-bold uppercase tracking-wider mb-0.5">
                                             Healthy BMI Weight Range (18.5 - 24.9)
                                         </p>
-                                        <p className="font-extrabold text-lg text-slate-900 dark:text-white">
+                                        <p className="font-extrabold text-lg text-cq-text">
                                             {formatWeight(result.healthyBmiRange.min.value, result.healthyBmiRange.min.valueLbs)} - {formatWeight(result.healthyBmiRange.max.value, result.healthyBmiRange.max.valueLbs)}
                                         </p>
-                                        <p className="text-xs text-slate-400 mt-0.5 leading-normal">
+                                        <p className="text-xs text-cq-text-muted mt-0.5 leading-normal">
                                             Based on World Health Organization standards for your height.
                                         </p>
                                     </div>
@@ -473,7 +463,7 @@ export function IdealWeightCalculator() {
 
                                 {/* Disclaimer for heights under 5 feet */}
                                 {result.isHeightUnderLimit && (
-                                    <div className="p-4 bg-amber-50 dark:bg-amber-950/20 rounded-xl border border-amber-200 dark:border-amber-900/30 flex gap-3 text-amber-700 dark:text-amber-400 text-sm leading-normal">
+                                    <div className="p-4 bg-amber-50 rounded-xl border border-amber-200 flex gap-3 text-amber-700 text-sm leading-normal">
                                         <ShieldAlert className="w-5 h-5 shrink-0 mt-0.5" />
                                         <div>
                                             <strong className="font-bold block mb-1">Height Below 5 Feet (152.4 cm)</strong>
@@ -484,67 +474,67 @@ export function IdealWeightCalculator() {
                             </div>
 
                             {/* Detailed breakdown by formulas */}
-                            <div className="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-brand/10 p-6 md:p-8 space-y-6">
-                                <h3 className="text-lg font-extrabold text-slate-900 dark:text-white border-b border-slate-100 dark:border-slate-850 pb-3">
+                            <div className="cq-tool-panel space-y-6">
+                                <h3 className="text-lg font-extrabold text-cq-text border-b border-slate-100 pb-3">
                                     Breakdown by Formula
                                 </h3>
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                     {/* Devine */}
-                                    <div className="p-4 rounded-lg bg-slate-50 dark:bg-slate-800/30 border border-slate-100 dark:border-slate-800 space-y-1">
-                                        <p className="text-xs text-slate-400 font-bold uppercase tracking-wider">
+                                    <div className="p-4 rounded-lg bg-slate-50 border border-slate-100 space-y-1">
+                                        <p className="text-xs text-cq-text-muted font-bold uppercase tracking-wider">
                                             Devine Formula (1974)
                                         </p>
-                                        <p className="text-xl font-extrabold text-slate-900 dark:text-white">
+                                        <p className="text-xl font-extrabold text-cq-text">
                                             {unit === "imperial" 
                                                 ? `${result.devine.valueLbs} lbs` 
                                                 : `${result.devine.value} kg`}
                                         </p>
-                                        <p className="text-xs text-slate-400">
+                                        <p className="text-xs text-cq-text-muted">
                                             Equivalent to {unit === "imperial" ? `${result.devine.value} kg` : `${result.devine.valueLbs} lbs`}
                                         </p>
                                     </div>
 
                                     {/* Robinson */}
-                                    <div className="p-4 rounded-lg bg-slate-50 dark:bg-slate-800/30 border border-slate-100 dark:border-slate-800 space-y-1">
-                                        <p className="text-xs text-slate-400 font-bold uppercase tracking-wider">
+                                    <div className="p-4 rounded-lg bg-slate-50 border border-slate-100 space-y-1">
+                                        <p className="text-xs text-cq-text-muted font-bold uppercase tracking-wider">
                                             Robinson Formula (1983)
                                         </p>
-                                        <p className="text-xl font-extrabold text-slate-900 dark:text-white">
+                                        <p className="text-xl font-extrabold text-cq-text">
                                             {unit === "imperial" 
                                                 ? `${result.robinson.valueLbs} lbs` 
                                                 : `${result.robinson.value} kg`}
                                         </p>
-                                        <p className="text-xs text-slate-400">
+                                        <p className="text-xs text-cq-text-muted">
                                             Equivalent to {unit === "imperial" ? `${result.robinson.value} kg` : `${result.robinson.valueLbs} lbs`}
                                         </p>
                                     </div>
 
                                     {/* Miller */}
-                                    <div className="p-4 rounded-lg bg-slate-50 dark:bg-slate-800/30 border border-slate-100 dark:border-slate-800 space-y-1">
-                                        <p className="text-xs text-slate-400 font-bold uppercase tracking-wider">
+                                    <div className="p-4 rounded-lg bg-slate-50 border border-slate-100 space-y-1">
+                                        <p className="text-xs text-cq-text-muted font-bold uppercase tracking-wider">
                                             Miller Formula (1983)
                                         </p>
-                                        <p className="text-xl font-extrabold text-slate-900 dark:text-white">
+                                        <p className="text-xl font-extrabold text-cq-text">
                                             {unit === "imperial" 
                                                 ? `${result.miller.valueLbs} lbs` 
                                                 : `${result.miller.value} kg`}
                                         </p>
-                                        <p className="text-xs text-slate-400">
+                                        <p className="text-xs text-cq-text-muted">
                                             Equivalent to {unit === "imperial" ? `${result.miller.value} kg` : `${result.miller.valueLbs} lbs`}
                                         </p>
                                     </div>
 
                                     {/* Hamwi */}
-                                    <div className="p-4 rounded-lg bg-slate-50 dark:bg-slate-800/30 border border-slate-100 dark:border-slate-800 space-y-1">
-                                        <p className="text-xs text-slate-400 font-bold uppercase tracking-wider">
+                                    <div className="p-4 rounded-lg bg-slate-50 border border-slate-100 space-y-1">
+                                        <p className="text-xs text-cq-text-muted font-bold uppercase tracking-wider">
                                             Hamwi Formula (1964)
                                         </p>
-                                        <p className="text-xl font-extrabold text-slate-900 dark:text-white">
+                                        <p className="text-xl font-extrabold text-cq-text">
                                             {unit === "imperial" 
                                                 ? `${result.hamwi.valueLbs} lbs` 
                                                 : `${result.hamwi.value} kg`}
                                         </p>
-                                        <p className="text-xs text-slate-400">
+                                        <p className="text-xs text-cq-text-muted">
                                             Equivalent to {unit === "imperial" ? `${result.hamwi.value} kg` : `${result.hamwi.valueLbs} lbs`}
                                         </p>
                                     </div>
@@ -552,7 +542,7 @@ export function IdealWeightCalculator() {
                             </div>
                         </div>
                     ) : (
-                        <div className="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-brand/10 p-8 text-center text-[#4c739a] dark:text-slate-400 font-bold">
+                        <div className="cq-tool-panel text-center text-cq-text-muted font-bold">
                             Please enter a valid height to display calculations.
                         </div>
                     )}

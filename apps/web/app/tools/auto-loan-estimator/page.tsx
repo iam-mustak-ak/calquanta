@@ -1,3 +1,4 @@
+import { CalculationMethod } from "@/components/tools/CalculationMethod";
 import { ToolBreadcrumbs } from "@/components/tools/ToolBreadcrumbs";
 import { AutoLoanCalculator } from "@/components/calculators/AutoLoanCalculator";
 import { AutoLoanCalculatorContent } from "@/components/calculators/AutoLoanCalculatorContent";
@@ -26,6 +27,7 @@ export default function Page() {
             <main className="flex-1">
                 <ToolBreadcrumbs path="/tools/auto-loan-estimator" title={toolItem?.title ?? "Calculator"} />
                 <AutoLoanCalculator />
+                <CalculationMethod path="/tools/auto-loan-estimator" />
 
                 <div className="print:hidden">
                     <RelatedTools currentPath="/tools/auto-loan-estimator" />

@@ -1,13 +1,11 @@
 "use client";
 
+import { ToolHeader } from "@/components/tools/ToolUi";
 import {
-    Activity,
-    ArrowLeft,
     ArrowRight,
     RotateCcw,
 } from "@/components/content-icons";
 import { solveKinematics } from "@workspace/physics-engines";
-import Link from "next/link";
 import { useMemo, useState } from "react";
 
 export function VelocityCalculator() {
@@ -55,39 +53,22 @@ export function VelocityCalculator() {
     const isCalculated = (val: string) => val === "";
 
     return (
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-            <header className="mb-10 text-center md:text-left">
-                <Link
-                    href="/tools"
-                    className="inline-flex items-center text-sm text-slate-500 hover:text-brand mb-4 print:hidden"
-                >
-                    <ArrowLeft className="w-4 h-4 mr-1" /> Back to Tools
-                </Link>
-                <div className="flex items-center justify-center md:justify-start gap-3 mb-3">
-                    <div className="p-3 bg-brand/10 rounded-xl">
-                        <Activity className="w-8 h-8 text-brand" />
-                    </div>
-                    <h1 className="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white mb-3 tracking-tight">
-                        Velocity and Kinematics Calculator
-                    </h1>
-                </div>
-                <p className="text-[#4c739a] dark:text-slate-400 max-w-2xl font-medium">
-                    Solve linear motion physics problems. Enter any 3 known
-                    variables to instantly calculate the remaining values using
-                    standard kinematic equations.
-                </p>
-            </header>
+        <div className="cq-tool">
+            <ToolHeader
+                title="Velocity and Kinematics Calculator"
+                intro="Solve linear motion physics problems. Enter any 3 known variables to instantly calculate the remaining values using standard kinematic equations."
+            />
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
                 {/* Input Panel */}
-                <div className="bg-white dark:bg-[#0b131e] rounded-2xl shadow-xl shadow-slate-200/50 dark:shadow-none border border-slate-100 dark:border-slate-800/60 p-6 md:p-8">
+                <div className="cq-tool-panel">
                     <div className="flex justify-between items-center mb-6">
-                        <h2 className="text-xl font-bold text-slate-900 dark:text-white">
+                        <h2 className="text-xl font-bold text-cq-text">
                             Variables (SI strictly: m, s)
                         </h2>
                         <button
                             onClick={handleClear}
-                            className="text-sm text-slate-500 hover:text-brand flex items-center gap-1 transition-colors"
+                            className="text-sm text-cq-text-muted hover:text-brand flex items-center gap-1 transition-colors"
                         >
                             <RotateCcw className="w-4 h-4" /> Reset
                         </button>
@@ -95,83 +76,88 @@ export function VelocityCalculator() {
 
                     <div className="space-y-4">
                         <div>
-                            <label className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                            <label htmlFor="velocity-initial-velocity-v-m-s" className="block text-sm font-semibold text-cq-text mb-1.5">
                                 Initial Velocity (v₀) - m/s
                             </label>
                             <input
+ id="velocity-initial-velocity-v-m-s"
                                 type="number"
                                 value={initialVelocity}
                                 onChange={(e) =>
                                     setInitialVelocity(e.target.value)
                                 }
                                 placeholder="e.g., 0"
-                                className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-brand focus:border-brand transition-shadow text-slate-900 dark:text-white"
+                                className="cq-tool-input"
                             />
                         </div>
 
                         <div>
-                            <label className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                            <label htmlFor="velocity-final-velocity-v-m-s" className="block text-sm font-semibold text-cq-text mb-1.5">
                                 Final Velocity (v) - m/s
                             </label>
                             <input
+ id="velocity-final-velocity-v-m-s"
                                 type="number"
                                 value={finalVelocity}
                                 onChange={(e) =>
                                     setFinalVelocity(e.target.value)
                                 }
                                 placeholder="e.g., 25.5"
-                                className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-brand focus:border-brand transition-shadow text-slate-900 dark:text-white"
+                                className="cq-tool-input"
                             />
                         </div>
 
                         <div>
-                            <label className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                            <label htmlFor="velocity-acceleration-a-m-s" className="block text-sm font-semibold text-cq-text mb-1.5">
                                 Acceleration (a) - m/s²
                             </label>
                             <input
+ id="velocity-acceleration-a-m-s"
                                 type="number"
                                 value={acceleration}
                                 onChange={(e) =>
                                     setAcceleration(e.target.value)
                                 }
                                 placeholder="e.g., 9.8"
-                                className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-brand focus:border-brand transition-shadow text-slate-900 dark:text-white"
+                                className="cq-tool-input"
                             />
                         </div>
 
                         <div>
-                            <label className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                            <label htmlFor="velocity-time-t-seconds" className="block text-sm font-semibold text-cq-text mb-1.5">
                                 Time (t) - seconds
                             </label>
                             <input
+ id="velocity-time-t-seconds"
                                 type="number"
                                 value={time}
                                 onChange={(e) => setTime(e.target.value)}
                                 placeholder="e.g., 5"
-                                className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-brand focus:border-brand transition-shadow text-slate-900 dark:text-white"
+                                className="cq-tool-input"
                             />
                         </div>
 
                         <div>
-                            <label className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                            <label htmlFor="velocity-displacement-d-meters" className="block text-sm font-semibold text-cq-text mb-1.5">
                                 Displacement (d) - meters
                             </label>
                             <input
+ id="velocity-displacement-d-meters"
                                 type="number"
                                 value={displacement}
                                 onChange={(e) =>
                                     setDisplacement(e.target.value)
                                 }
                                 placeholder="e.g., 100"
-                                className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-brand focus:border-brand transition-shadow text-slate-900 dark:text-white"
+                                className="cq-tool-input"
                             />
                         </div>
                     </div>
                 </div>
 
                 {/* Results Panel */}
-                <div className="bg-brand text-white rounded-2xl shadow-xl p-6 md:p-8 flex flex-col justify-center min-h-100">
-                    <h2 className="text-xl font-bold text-brand-100 border-b border-brand-400/30 pb-4 mb-6">
+                <div className="cq-tool-result flex flex-col justify-center min-h-100">
+                    <h2 className="text-xl font-bold text-cq-text-muted border-b border-cq-blue/15 pb-4 mb-6">
                         Calculation Results
                     </h2>
 
@@ -211,15 +197,15 @@ export function VelocityCalculator() {
                             </ul>
 
                             {result.equationsUsed.length > 0 && (
-                                <div className="mt-6 pt-6 border-t border-brand-400/30">
-                                    <h3 className="text-sm font-semibold text-brand-200 uppercase tracking-wider mb-3">
+                                <div className="mt-6 pt-6 border-t border-cq-blue/15">
+                                    <h3 className="text-sm font-semibold text-cq-text-muted uppercase tracking-wider mb-3">
                                         Equations Utilized
                                     </h3>
                                     <div className="flex flex-wrap gap-2">
                                         {result.equationsUsed.map((eq, i) => (
                                             <span
                                                 key={i}
-                                                className="px-3 py-1 bg-white/10 rounded-lg text-sm font-mono tracking-tight"
+                                                className="px-3 py-1 bg-cq-bg rounded-lg text-sm font-mono tracking-tight"
                                             >
                                                 {eq}
                                             </span>
@@ -229,15 +215,15 @@ export function VelocityCalculator() {
                             )}
                         </div>
                     ) : (
-                        <div className="text-center py-12 px-4 opacity-70">
-                            <ArrowRight className="w-12 h-12 mx-auto mb-4 opacity-50 text-brand-200" />
+                        <div className="text-center py-12 px-4">
+                            <ArrowRight className="w-12 h-12 mx-auto mb-4 opacity-50 text-cq-text-muted" />
                             <p className="text-lg">
                                 Enter exactly{" "}
-                                <span className="font-bold text-white">3</span>{" "}
+                                <span className="font-bold text-cq-navy">3</span>{" "}
                                 known physical parameters to calculate the
                                 remaining values.
                             </p>
-                            <p className="text-sm mt-2 font-medium opacity-80">
+                            <p className="text-sm mt-2 font-medium">
                                 Powered by standard kinematic equations.
                             </p>
                         </div>

@@ -1,3 +1,4 @@
+import { CalculationMethod } from "@/components/tools/CalculationMethod";
 import { ToolBreadcrumbs } from "@/components/tools/ToolBreadcrumbs";
 import { TipCalculator } from "@/components/calculators/TipCalculator";
 import { TipCalculatorContent } from "@/components/calculators/TipCalculatorContent";
@@ -24,6 +25,7 @@ export default function TipCalculatorPage() {
             <main className="flex-1">
                 <ToolBreadcrumbs path="/tools/tip-calculator" title={toolItem?.title ?? "Calculator"} />
                 <TipCalculator />
+                <CalculationMethod path="/tools/tip-calculator" />
 
                 <RelatedTools currentPath="/tools/tip-calculator" />
 

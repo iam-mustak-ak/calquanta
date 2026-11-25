@@ -1,5 +1,6 @@
 "use client";
 
+import { ToolHeader } from "@/components/tools/ToolUi";
 import { InputField } from "@/components/calculators/FinanceCalculator";
 import { PrintButton } from "@/components/tools/PrintButton";
 import {
@@ -7,8 +8,7 @@ import {
     StudentLoanInput,
 } from "@workspace/financial-engines";
 import { format } from "date-fns";
-import { ArrowLeft, BookOpen, RotateCcw } from "@/components/content-icons";
-import Link from "next/link";
+import { BookOpen, RotateCcw } from "@/components/content-icons";
 import { useMemo, useState } from "react";
 import {
     Cell,
@@ -74,40 +74,23 @@ export function StudentLoanCalculator() {
         : [];
 
     return (
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-            <header className="mb-10 text-center md:text-left">
-                <Link
-                    href="/tools"
-                    className="inline-flex items-center text-sm text-slate-500 hover:text-brand mb-4"
-                >
-                    <ArrowLeft className="w-4 h-4 mr-1" /> Back to Tools
-                </Link>
-                <div className="flex items-center justify-center md:justify-start gap-3 mb-3">
-                    <div className="p-3 bg-brand/10 rounded-xl">
-                        <BookOpen className="w-8 h-8 text-brand" />
-                    </div>
-                    <h1 className="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white">
-                        Student Loan Calculator with Extra Payments
-                    </h1>
-                </div>
-                <p className="text-slate-600 dark:text-slate-400 max-w-2xl">
-                    Calculate your monthly student loan payments and see how
-                    much interest you will pay over the life of the loan. Add
-                    extra payments to see how much faster you can be debt-free.
-                </p>
-            </header>
+        <div className="cq-tool">
+            <ToolHeader
+                title="Student Loan Calculator with Extra Payments"
+                intro="Calculate your monthly student loan payments and see how much interest you will pay over the life of the loan. Add extra payments to see how much faster you can be debt-free."
+            />
 
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
                 {/* Input Section */}
-                <div className="lg:col-span-1 bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-brand/10 p-6 h-fit">
+                <div className="cq-tool-panel lg:col-span-1 h-fit">
                     <div className="flex justify-between items-center mb-6">
-                        <h2 className="text-lg font-bold text-slate-900 dark:text-white">
+                        <h2 className="text-lg font-bold text-cq-text">
                             Loan Details
                         </h2>
                         <div className="flex gap-4 print:hidden">
                             <button
                                 onClick={handleClear}
-                                className="text-xs text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 underline flex items-center gap-1"
+                                className="text-xs text-cq-text-muted hover:text-cq-text underline flex items-center gap-1"
                             >
                                 <RotateCcw className="w-3 h-3" /> Reset
                             </button>
@@ -134,7 +117,7 @@ export function StudentLoanCalculator() {
                             placeholder="e.g. 10"
                         />
 
-                        <div className="pt-4 border-t border-slate-100 dark:border-slate-800">
+                        <div className="pt-4 border-t border-slate-100">
                             <InputField
                                 label="Extra Monthly Payment ($)"
                                 value={extraPayment}
@@ -169,7 +152,7 @@ export function StudentLoanCalculator() {
                                 <SummaryCard
                                     label="Total Interest"
                                     value={formatMoney(result.totalInterest)}
-                                    color="text-red-500"
+                                    color="text-red-700"
                                 />
                                 <SummaryCard
                                     label="Payoff Date"
@@ -191,8 +174,8 @@ export function StudentLoanCalculator() {
 
                             {/* Charts & Breakdown */}
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                                <div className="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-brand/10 p-6 flex flex-col justify-center items-center">
-                                    <h3 className="text-sm font-bold text-slate-500 uppercase mb-4 w-full text-left">
+                                <div className="cq-tool-panel flex flex-col justify-center items-center">
+                                    <h3 className="text-sm font-bold text-cq-text-muted uppercase mb-4 w-full text-left">
                                         Principal vs Interest
                                     </h3>
                                     <div className="h-64 w-full">
@@ -253,18 +236,18 @@ export function StudentLoanCalculator() {
                                     </h3>
                                     <div className="space-y-4 text-sm">
                                         <div className="flex justify-between">
-                                            <span className="text-slate-600 dark:text-slate-400">
+                                            <span className="text-cq-text-muted">
                                                 Total Calculation Cost:
                                             </span>
-                                            <span className="font-bold text-slate-900 dark:text-white">
+                                            <span className="font-bold text-cq-text">
                                                 {formatMoney(result.totalPaid)}
                                             </span>
                                         </div>
                                         <div className="flex justify-between">
-                                            <span className="text-slate-600 dark:text-slate-400">
+                                            <span className="text-cq-text-muted">
                                                 Original Payoff:
                                             </span>
-                                            <span className="font-bold text-slate-900 dark:text-white">
+                                            <span className="font-bold text-cq-text">
                                                 {format(
                                                     result.originalPayoffDate,
                                                     "MMM yyyy",
@@ -302,7 +285,7 @@ export function StudentLoanCalculator() {
                             </div>
                         </>
                     ) : (
-                        <div className="h-full flex flex-col items-center justify-center text-slate-400 p-10 bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-dashed border-slate-200 dark:border-slate-700">
+                        <div className="h-full flex flex-col items-center justify-center text-cq-text-muted p-10 bg-slate-50 rounded-xl border border-dashed border-cq-border">
                             <BookOpen className="w-12 h-12 mb-4 opacity-20" />
                             <p>Enter loan details to see your payment plan.</p>
                         </div>
@@ -327,17 +310,17 @@ function SummaryCard({
     color?: string;
 }) {
     return (
-        <div className="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-brand/10 p-5">
-            <h3 className="text-xs font-bold text-slate-500 uppercase mb-2">
+        <div className="cq-tool-tile">
+            <h3 className="text-xs font-bold text-cq-text-muted uppercase mb-2">
                 {label}
             </h3>
             <div
-                className={`text-2xl font-extrabold ${color || (highlight ? "text-brand" : "text-slate-900 dark:text-white")}`}
+                className={`text-2xl font-extrabold ${color || (highlight ? "text-brand" : "text-cq-text")}`}
             >
                 {value}
             </div>
             {subtext && (
-                <div className="text-xs font-medium text-emerald-500 mt-1">
+                <div className="text-xs font-medium text-emerald-700 mt-1">
                     {subtext}
                 </div>
             )}

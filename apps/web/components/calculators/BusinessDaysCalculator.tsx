@@ -1,5 +1,6 @@
 "use client";
 
+import { ToolHeader } from "@/components/tools/ToolUi";
 import { useMemo, useState } from "react";
 import {
     addBusinessDays,
@@ -13,7 +14,7 @@ const DATE_FORMAT = new Intl.DateTimeFormat("en-US", {
     timeZone: "UTC",
 });
 
-const INPUT_CLASS = "block min-w-0 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-white";
+const INPUT_CLASS = "block min-w-0 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-cq-text";
 const LABEL_CLASS = "block space-y-2 text-sm font-semibold";
 const CHECKBOX_CLASS = "size-4 shrink-0 accent-brand";
 
@@ -50,14 +51,14 @@ export function BusinessDaysCalculator() {
     }
 
     return (
-        <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
-            <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">Business Days Calculator</h1>
-            <p className="mb-8 mt-3 text-slate-600 dark:text-slate-300">
-                Count working days between two dates or add business days to a date. Skip weekends and optionally exclude observed U.S. federal holidays.
-            </p>
+        <div className="cq-tool">
+            <ToolHeader
+                title="Business Days Calculator"
+                intro="Count working days between two dates or add business days to a date. Skip weekends and optionally exclude observed U.S. federal holidays."
+            />
 
             <div className="grid gap-6 lg:grid-cols-2 lg:items-start">
-                <div className="space-y-6 rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-950 sm:p-7">
+                <div className="cq-tool-panel space-y-6">
                     <fieldset>
                         <legend className="mb-2 text-sm font-semibold">Calculation</legend>
                         <div className="flex flex-wrap gap-x-5 gap-y-3">
@@ -102,7 +103,7 @@ export function BusinessDaysCalculator() {
                             </label>
                         </div>
                     ) : (
-                        <p className="text-sm text-slate-600 dark:text-slate-300">
+                        <p className="text-sm text-cq-text-muted">
                             Counting starts the day after the start date. Adding zero returns the start date.
                         </p>
                     )}
@@ -117,13 +118,13 @@ export function BusinessDaysCalculator() {
                     <div role="status" aria-atomic="true">
                         <h2 className="text-lg font-bold">{mode === "count" ? "Business days" : "Resulting date"}</h2>
                         {result ? (
-                            <p className="mt-2 text-3xl font-extrabold text-slate-900 dark:text-white">
+                            <p className="mt-2 text-3xl font-extrabold text-cq-text">
                                 {"businessDays" in result
                                     ? result.businessDays.toLocaleString("en-US")
                                     : DATE_FORMAT.format(new Date(`${result.date}T00:00:00Z`))}
                             </p>
                         ) : (
-                            <p className="mt-2 text-sm text-slate-700 dark:text-slate-300">{message}</p>
+                            <p className="mt-2 text-sm text-cq-text">{message}</p>
                         )}
                     </div>
                     {excludeUsHolidays && result && (

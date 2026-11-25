@@ -1,9 +1,9 @@
 "use client";
 
+import { ToolHeader } from "@/components/tools/ToolUi";
 import JsBarcode from "jsbarcode";
 import { jsPDF } from "jspdf";
 import {
-    ArrowLeft,
     Barcode,
     Check,
     Copy,
@@ -16,7 +16,6 @@ import {
     Sparkles,
     Trash2,
 } from "@/components/content-icons";
-import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 // Form Interfaces
@@ -36,6 +35,12 @@ interface ProductConfig {
     stock: string;
     description: string;
     customFields: Record<string, string>;
+}
+
+/** GS1 ITF-14 check digit over the first 13 digits (weights 3, 1, 3, …), matching JsBarcode. */
+function itf14CheckDigit(value: string) {
+    const sum = [...value.slice(0, 13)].reduce((acc, digit, i) => acc + Number(digit) * (i % 2 === 0 ? 3 : 1), 0);
+    return (10 - (sum % 10)) % 10;
 }
 
 interface BarcodeConfig {
@@ -218,13 +223,17 @@ export function BarcodeGenerator() {
                 }
                 break;
             case "ITF14":
-                if (
-                    !/^\d+$/.test(barcodeValue) ||
-                    barcodeValue.length % 2 !== 0
-                ) {
+                // Same rule as JsBarcode: 13 digits (check digit added) or 14 with a valid check digit.
+                if (!/^\d{13,14}$/.test(barcodeValue)) {
                     return {
                         isValid: false,
-                        error: "ITF-14 must be numeric with an even number of digits",
+                        error: "ITF-14 must be 13 digits (the check digit is added) or 14 digits including a valid check digit",
+                    };
+                }
+                if (barcodeValue.length === 14 && Number(barcodeValue[13]) !== itf14CheckDigit(barcodeValue)) {
+                    return {
+                        isValid: false,
+                        error: `ITF-14 check digit should be ${itf14CheckDigit(barcodeValue)} for these first 13 digits`,
                     };
                 }
                 break;
@@ -781,75 +790,50 @@ export function BarcodeGenerator() {
     }, [inventory, searchTerm]);
 
     return (
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 print:px-0 print:py-0">
+        <div className="cq-tool print:px-0 print:py-0">
             {/* Header section (hidden on print) */}
-            <header className="mb-8 text-center md:text-left print:hidden">
-                <Link
-                    href="/tools"
-                    className="inline-flex items-center text-sm text-slate-500 hover:text-[#4f46e5] dark:hover:text-indigo-400 mb-4 transition-colors"
-                >
-                    <ArrowLeft className="w-4 h-4 mr-1" /> Back to Tools
-                </Link>
-                <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-                    <div>
-                        <h1 className="text-3xl md:text-4xl font-extrabold text-[#0d141b] dark:text-white mb-2 tracking-tight flex items-center gap-3 justify-center md:justify-start">
-                            <Barcode className="w-8 h-8 text-[#4f46e5]" />
-                            Free Code 128 Barcode &amp; Label Generator
-                        </h1>
-                        <p className="text-slate-500 dark:text-slate-400 max-w-2xl font-medium">
-                            Create customizable barcodes for your inventory,
-                            products, and retail labels. Persist custom fields
-                            and inventory items in local storage.
-                        </p>
-                    </div>
-
-                    {/* Mode Selector */}
-                    <div className="flex flex-col items-center md:items-end gap-1.5">
-                        <div className="flex bg-slate-100 dark:bg-slate-800 p-1.5 rounded-xl border border-slate-200 dark:border-slate-700">
-                            <button
-                                onClick={() => {
-                                    setMode("simple");
-                                    setError(null);
-                                }}
-                                className={`px-4 py-2 text-xs font-bold rounded-lg transition-all ${
-                                    mode === "simple"
-                                        ? "bg-white dark:bg-slate-700 text-[#4f46e5] dark:text-white shadow-sm"
-                                        : "text-slate-500 hover:text-slate-800 dark:hover:text-slate-350"
-                                }`}
-                            >
-                                Simple Value Mode
-                            </button>
-                            <button
-                                onClick={() => {
-                                    setMode("product");
-                                    setError(null);
-                                }}
-                                className={`px-4 py-2 text-xs font-bold rounded-lg transition-all ${
-                                    mode === "product"
-                                        ? "bg-white dark:bg-slate-700 text-[#4f46e5] dark:text-white shadow-sm"
-                                        : "text-slate-500 hover:text-slate-800 dark:hover:text-slate-350"
-                                }`}
-                            >
-                                Product Tag Mode
-                            </button>
+            <div className="print:hidden">
+                <ToolHeader
+                    title="Free Code 128 Barcode & Label Generator"
+                    intro="Create customizable barcodes for your inventory, products, and retail labels. Persist custom fields and inventory items in local storage."
+                    actions={
+                        <div className="flex flex-col items-start gap-1.5 md:items-end">
+                            <div role="group" aria-label="Label mode" className="flex rounded-cq-md bg-cq-bg-subtle p-1">
+                                {(["simple", "product"] as const).map((m) => (
+                                    <button
+                                        key={m}
+                                        type="button"
+                                        aria-pressed={mode === m}
+                                        onClick={() => {
+                                            setMode(m);
+                                            setError(null);
+                                        }}
+                                        className={`min-h-9 rounded-cq-sm px-3 text-cq-small font-semibold transition-colors ${
+                                            mode === m ? "bg-cq-bg text-cq-navy shadow-cq-xs" : "text-cq-text-muted hover:text-cq-text"
+                                        }`}
+                                    >
+                                        {m === "simple" ? "Simple Value Mode" : "Product Tag Mode"}
+                                    </button>
+                                ))}
+                            </div>
+                            <span className="text-cq-caption text-cq-text-muted md:text-right">
+                                {mode === "simple"
+                                    ? "Generates a clean label with only the barcode and a custom title"
+                                    : "Generates a retail/inventory tag with pricing, brand, and custom fields"}
+                            </span>
                         </div>
-                        <span className="text-[10px] text-slate-400 dark:text-slate-500 font-semibold italic text-center md:text-right">
-                            {mode === "simple"
-                                ? "Generates a clean label with only the barcode and a custom title"
-                                : "Generates a retail/inventory tag with pricing, brand, and custom fields"}
-                        </span>
-                    </div>
-                </div>
-            </header>
+                    }
+                />
+            </div>
 
             {/* TAB Navigation (hidden on print) */}
-            <div className="flex border-b border-slate-200 dark:border-slate-800 mb-8 print:hidden">
+            <div className="flex overflow-x-auto border-b border-slate-200 mb-8 print:hidden">
                 <button
                     onClick={() => setActiveTab("generator")}
                     className={`pb-4 px-4 font-bold text-sm border-b-2 transition-all flex items-center gap-2 ${
                         activeTab === "generator"
-                            ? "border-[#4f46e5] text-[#4f46e5] dark:text-indigo-400"
-                            : "border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-300"
+                            ? "border-cq-blue text-cq-blue"
+                            : "border-transparent text-cq-text-muted hover:text-cq-text"
                     }`}
                 >
                     <Sliders className="w-4 h-4" /> Generator
@@ -858,13 +842,13 @@ export function BarcodeGenerator() {
                     onClick={() => setActiveTab("inventory")}
                     className={`pb-4 px-4 font-bold text-sm border-b-2 transition-all flex items-center gap-2 relative ${
                         activeTab === "inventory"
-                            ? "border-[#4f46e5] text-[#4f46e5] dark:text-indigo-400"
-                            : "border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-300"
+                            ? "border-cq-blue text-cq-blue"
+                            : "border-transparent text-cq-text-muted hover:text-cq-text"
                     }`}
                 >
                     <Save className="w-4 h-4" /> My Inventory
                     {inventory.length > 0 && (
-                        <span className="bg-[#4f46e5] text-white text-[10px] px-1.5 py-0.5 rounded-full ml-1">
+                        <span className="bg-cq-blue text-white text-[10px] px-1.5 py-0.5 rounded-full ml-1">
                             {inventory.length}
                         </span>
                     )}
@@ -873,8 +857,8 @@ export function BarcodeGenerator() {
                     onClick={() => setActiveTab("custom_fields")}
                     className={`pb-4 px-4 font-bold text-sm border-b-2 transition-all flex items-center gap-2 ${
                         activeTab === "custom_fields"
-                            ? "border-[#4f46e5] text-[#4f46e5] dark:text-indigo-400"
-                            : "border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-300"
+                            ? "border-cq-blue text-cq-blue"
+                            : "border-transparent text-cq-text-muted hover:text-cq-text"
                     }`}
                 >
                     <Plus className="w-4 h-4" /> Custom Fields
@@ -889,18 +873,19 @@ export function BarcodeGenerator() {
                     {activeTab === "generator" && (
                         <div className="space-y-6">
                             {/* Panel 1: Barcode Core Symbology & Values */}
-                            <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800 space-y-5">
-                                <h2 className="text-lg font-bold text-slate-900 dark:text-white border-b border-slate-100 dark:border-slate-800 pb-3 flex items-center gap-2">
-                                    <Barcode className="w-5 h-5 text-[#4f46e5]" />
+                            <div className="cq-tool-panel space-y-5">
+                                <h2 className="text-lg font-bold text-cq-text border-b border-slate-100 pb-3 flex items-center gap-2">
+                                    <Barcode className="w-5 h-5 text-cq-blue" />
                                     Barcode Details
                                 </h2>
 
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                     <div className="space-y-2">
-                                        <label className="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest">
+                                        <label htmlFor="barcode-generator-barcode-symbology" className="text-[10px] font-black text-cq-text-muted uppercase tracking-widest">
                                             Barcode Symbology
                                         </label>
                                         <select
+ id="barcode-generator-barcode-symbology"
                                             value={barcodeConfig.format}
                                             onChange={(e) =>
                                                 setBarcodeConfig((prev) => ({
@@ -909,7 +894,7 @@ export function BarcodeGenerator() {
                                                         .value as BarcodeConfig["format"],
                                                 }))
                                             }
-                                            className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800 border-none rounded-xl text-slate-900 dark:text-white outline-none font-bold focus:ring-2 focus:ring-brand cursor-pointer"
+                                            className="cq-tool-input cursor-pointer"
                                         >
                                             <option value="CODE128">
                                                 CODE128 (Alphanumeric)
@@ -927,7 +912,7 @@ export function BarcodeGenerator() {
                                                 CODE39 (Uppercase + Sym)
                                             </option>
                                             <option value="ITF14">
-                                                ITF-14 (Even Numeric)
+                                                ITF-14 (13–14 digits)
                                             </option>
                                             <option value="pharmacode">
                                                 Pharmacode (Numeric)
@@ -941,10 +926,11 @@ export function BarcodeGenerator() {
                                     {mode === "simple" ? (
                                         <>
                                             <div className="space-y-2">
-                                                <label className="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest">
+                                                <label htmlFor="barcode-generator-barcode-value" className="text-[10px] font-black text-cq-text-muted uppercase tracking-widest">
                                                     Barcode Value
                                                 </label>
                                                 <input
+ id="barcode-generator-barcode-value"
                                                     type="text"
                                                     value={simpleText}
                                                     onChange={(e) =>
@@ -953,14 +939,15 @@ export function BarcodeGenerator() {
                                                         )
                                                     }
                                                     placeholder="Enter barcode string..."
-                                                    className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800 border-none rounded-xl text-slate-900 dark:text-white outline-none font-bold focus:ring-2 focus:ring-brand"
+                                                    className="cq-tool-input"
                                                 />
                                             </div>
                                             <div className="space-y-2 md:col-span-2">
-                                                <label className="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest">
+                                                <label htmlFor="barcode-generator-label-title-header-printed-on-la" className="text-[10px] font-black text-cq-text-muted uppercase tracking-widest">
                                                     Label Title / Header (Printed on Label)
                                                 </label>
                                                 <input
+ id="barcode-generator-label-title-header-printed-on-la"
                                                     type="text"
                                                     value={simpleLabelTitle}
                                                     onChange={(e) =>
@@ -969,11 +956,11 @@ export function BarcodeGenerator() {
                                                         )
                                                     }
                                                     placeholder="e.g. Asset Tag, Price Tag, Custom Label (leave blank to hide)..."
-                                                    className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800 border-none rounded-xl text-slate-900 dark:text-white outline-none font-bold focus:ring-2 focus:ring-brand"
+                                                    className="cq-tool-input"
                                                 />
                                             </div>
                                             <div className="flex flex-col sm:flex-row gap-4 md:col-span-2 pt-1">
-                                                <label className="flex items-center gap-2 text-xs font-bold text-slate-700 dark:text-slate-355 cursor-pointer select-none">
+                                                <label className="flex items-center gap-2 text-xs font-bold text-cq-text cursor-pointer select-none">
                                                     <input
                                                         type="checkbox"
                                                         checked={simpleShowHeader}
@@ -982,11 +969,11 @@ export function BarcodeGenerator() {
                                                                 e.target.checked,
                                                             )
                                                         }
-                                                        className="w-4 h-4 rounded text-[#4f46e5] accent-[#4f46e5] cursor-pointer"
+                                                        className="w-4 h-4 rounded text-cq-blue accent-cq-blue cursor-pointer"
                                                     />
                                                     Show Title on Label
                                                 </label>
-                                                <label className="flex items-center gap-2 text-xs font-bold text-slate-700 dark:text-slate-355 cursor-pointer select-none">
+                                                <label className="flex items-center gap-2 text-xs font-bold text-cq-text cursor-pointer select-none">
                                                     <input
                                                         type="checkbox"
                                                         checked={simpleShowFooter}
@@ -995,7 +982,7 @@ export function BarcodeGenerator() {
                                                                 e.target.checked,
                                                             )
                                                         }
-                                                        className="w-4 h-4 rounded text-[#4f46e5] accent-[#4f46e5] cursor-pointer"
+                                                        className="w-4 h-4 rounded text-cq-blue accent-cq-blue cursor-pointer"
                                                     />
                                                     Show Value Text below Barcode
                                                 </label>
@@ -1003,10 +990,11 @@ export function BarcodeGenerator() {
                                         </>
                                     ) : (
                                         <div className="space-y-2">
-                                            <label className="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest">
+                                            <label htmlFor="barcode-generator-sku-barcode-value" className="text-[10px] font-black text-cq-text-muted uppercase tracking-widest">
                                                 SKU / Barcode Value
                                             </label>
                                             <input
+ id="barcode-generator-sku-barcode-value"
                                                 type="text"
                                                 value={product.sku}
                                                 onChange={(e) =>
@@ -1016,14 +1004,14 @@ export function BarcodeGenerator() {
                                                     }))
                                                 }
                                                 placeholder="Enter product SKU..."
-                                                className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800 border-none rounded-xl text-slate-900 dark:text-white outline-none font-bold focus:ring-2 focus:ring-brand"
+                                                className="cq-tool-input"
                                             />
                                         </div>
                                     )}
                                 </div>
 
                                 {error && (
-                                    <div className="bg-red-50 dark:bg-red-950/20 border border-red-200 dark:border-red-900 p-3.5 rounded-xl text-xs text-red-600 dark:text-red-400 font-bold flex items-center gap-2">
+                                    <div className="bg-red-50 border border-red-200 p-3.5 rounded-xl text-xs text-red-600 font-bold flex items-center gap-2">
                                         <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse inline-block shrink-0" />
                                         {error}
                                     </div>
@@ -1032,18 +1020,19 @@ export function BarcodeGenerator() {
 
                             {/* Panel 2: Product Fields (Only shown in Product Mode) */}
                             {mode === "product" && (
-                                <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800 space-y-5">
-                                    <h2 className="text-lg font-bold text-slate-900 dark:text-white border-b border-slate-100 dark:border-slate-800 pb-3 flex items-center gap-2">
-                                        <Sparkles className="w-5 h-5 text-[#4f46e5]" />
+                                <div className="cq-tool-panel space-y-5">
+                                    <h2 className="text-lg font-bold text-cq-text border-b border-slate-100 pb-3 flex items-center gap-2">
+                                        <Sparkles className="w-5 h-5 text-cq-blue" />
                                         Product Information
                                     </h2>
 
                                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                         <div className="space-y-2">
-                                            <label className="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest">
+                                            <label htmlFor="barcode-generator-product-name" className="text-[10px] font-black text-cq-text-muted uppercase tracking-widest">
                                                 Product Name
                                             </label>
                                             <input
+ id="barcode-generator-product-name"
                                                 type="text"
                                                 value={product.name}
                                                 onChange={(e) =>
@@ -1052,16 +1041,17 @@ export function BarcodeGenerator() {
                                                         name: e.target.value,
                                                     }))
                                                 }
-                                                className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800 border-none rounded-xl text-slate-900 dark:text-white outline-none font-bold focus:ring-2 focus:ring-brand"
+                                                className="cq-tool-input"
                                             />
                                         </div>
 
                                         <div className="grid grid-cols-3 gap-2">
                                             <div className="col-span-1 space-y-2">
-                                                <label className="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest">
+                                                <label htmlFor="barcode-generator-cur" className="text-[10px] font-black text-cq-text-muted uppercase tracking-widest">
                                                     Cur
                                                 </label>
                                                 <input
+ id="barcode-generator-cur"
                                                     type="text"
                                                     value={product.currency}
                                                     onChange={(e) =>
@@ -1071,14 +1061,15 @@ export function BarcodeGenerator() {
                                                                 e.target.value,
                                                         }))
                                                     }
-                                                    className="w-full px-3 py-3 bg-slate-50 dark:bg-slate-800 border-none rounded-xl text-slate-900 dark:text-white outline-none font-bold text-center focus:ring-2 focus:ring-brand"
+                                                    className="cq-tool-input text-center"
                                                 />
                                             </div>
                                             <div className="col-span-2 space-y-2">
-                                                <label className="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest">
+                                                <label htmlFor="barcode-generator-price" className="text-[10px] font-black text-cq-text-muted uppercase tracking-widest">
                                                     Price
                                                 </label>
                                                 <input
+ id="barcode-generator-price"
                                                     type="text"
                                                     value={product.price}
                                                     onChange={(e) =>
@@ -1088,16 +1079,17 @@ export function BarcodeGenerator() {
                                                                 .value,
                                                         }))
                                                     }
-                                                    className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800 border-none rounded-xl text-slate-900 dark:text-white outline-none font-bold focus:ring-2 focus:ring-brand"
+                                                    className="cq-tool-input"
                                                 />
                                             </div>
                                         </div>
 
                                         <div className="space-y-2">
-                                            <label className="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest">
+                                            <label htmlFor="barcode-generator-brand" className="text-[10px] font-black text-cq-text-muted uppercase tracking-widest">
                                                 Brand
                                             </label>
                                             <input
+ id="barcode-generator-brand"
                                                 type="text"
                                                 value={product.brand}
                                                 onChange={(e) =>
@@ -1106,15 +1098,16 @@ export function BarcodeGenerator() {
                                                         brand: e.target.value,
                                                     }))
                                                 }
-                                                className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800 border-none rounded-xl text-slate-900 dark:text-white outline-none font-bold focus:ring-2 focus:ring-brand"
+                                                className="cq-tool-input"
                                             />
                                         </div>
 
                                         <div className="space-y-2">
-                                            <label className="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest">
+                                            <label htmlFor="barcode-generator-category" className="text-[10px] font-black text-cq-text-muted uppercase tracking-widest">
                                                 Category
                                             </label>
                                             <input
+ id="barcode-generator-category"
                                                 type="text"
                                                 value={product.category}
                                                 onChange={(e) =>
@@ -1124,15 +1117,16 @@ export function BarcodeGenerator() {
                                                             e.target.value,
                                                     }))
                                                 }
-                                                className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800 border-none rounded-xl text-slate-900 dark:text-white outline-none font-bold focus:ring-2 focus:ring-brand"
+                                                className="cq-tool-input"
                                             />
                                         </div>
 
                                         <div className="space-y-2">
-                                            <label className="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest">
+                                            <label htmlFor="barcode-generator-stock-quantity" className="text-[10px] font-black text-cq-text-muted uppercase tracking-widest">
                                                 Stock Quantity
                                             </label>
                                             <input
+ id="barcode-generator-stock-quantity"
                                                 type="text"
                                                 value={product.stock}
                                                 onChange={(e) =>
@@ -1141,15 +1135,16 @@ export function BarcodeGenerator() {
                                                         stock: e.target.value,
                                                     }))
                                                 }
-                                                className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800 border-none rounded-xl text-slate-900 dark:text-white outline-none font-bold focus:ring-2 focus:ring-brand"
+                                                className="cq-tool-input"
                                             />
                                         </div>
 
                                         <div className="space-y-2">
-                                            <label className="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest">
+                                            <label htmlFor="barcode-generator-short-description" className="text-[10px] font-black text-cq-text-muted uppercase tracking-widest">
                                                 Short Description
                                             </label>
                                             <input
+ id="barcode-generator-short-description"
                                                 type="text"
                                                 value={product.description}
                                                 onChange={(e) =>
@@ -1159,22 +1154,22 @@ export function BarcodeGenerator() {
                                                             e.target.value,
                                                     }))
                                                 }
-                                                className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800 border-none rounded-xl text-slate-900 dark:text-white outline-none font-bold focus:ring-2 focus:ring-brand"
+                                                className="cq-tool-input"
                                             />
                                         </div>
                                     </div>
 
                                     {/* Custom Fields Sub-form */}
-                                    <div className="pt-4 border-t border-slate-100 dark:border-slate-800 space-y-4">
+                                    <div className="pt-4 border-t border-slate-100 space-y-4">
                                         <div className="flex justify-between items-center">
-                                            <h3 className="text-xs font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest">
+                                            <h3 className="text-xs font-black text-cq-text-muted uppercase tracking-widest">
                                                 Custom Fields
                                             </h3>
                                             {!isAddingFieldInline && (
                                                 <button
                                                     type="button"
                                                     onClick={() => setIsAddingFieldInline(true)}
-                                                    className="text-xs font-bold text-[#4f46e5] hover:text-[#4338ca] dark:text-indigo-400 dark:hover:text-indigo-300 flex items-center gap-1 hover:underline cursor-pointer"
+                                                    className="text-xs font-bold text-cq-blue hover:text-cq-blue-hover flex items-center gap-1 hover:underline cursor-pointer"
                                                 >
                                                     <Plus className="w-3.5 h-3.5" /> Add Field
                                                 </button>
@@ -1182,8 +1177,8 @@ export function BarcodeGenerator() {
                                         </div>
 
                                         {isAddingFieldInline && (
-                                            <div className="bg-slate-50 dark:bg-slate-850 p-4 rounded-xl border border-slate-200/50 dark:border-slate-700/50 space-y-3">
-                                                <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">
+                                            <div className="bg-slate-50 p-4 rounded-xl border border-slate-200/50 space-y-3">
+                                                <p className="text-[10px] font-black text-cq-text-muted uppercase tracking-widest">
                                                     New Custom Field Definition
                                                 </p>
                                                 <div className="flex flex-col sm:flex-row gap-2">
@@ -1192,12 +1187,12 @@ export function BarcodeGenerator() {
                                                         value={inlineLabel}
                                                         onChange={(e) => setInlineLabel(e.target.value)}
                                                         placeholder="Label (e.g. Weight)"
-                                                        className="flex-1 px-3 py-2 bg-white dark:bg-slate-800 border-none rounded-lg text-xs text-slate-900 dark:text-white outline-none font-bold focus:ring-1 focus:ring-brand"
+                                                        className="flex-1 px-3 py-2 bg-white border-none rounded-lg text-xs text-cq-text outline-none font-bold focus:ring-1 focus:ring-brand"
                                                     />
                                                     <select
                                                         value={inlineType}
                                                         onChange={(e) => setInlineType(e.target.value as CustomFieldDef["type"])}
-                                                        className="px-3 py-2 bg-white dark:bg-slate-800 border-none rounded-lg text-xs text-slate-900 dark:text-white outline-none font-bold focus:ring-1 focus:ring-brand"
+                                                        className="px-3 py-2 bg-white border-none rounded-lg text-xs text-cq-text outline-none font-bold focus:ring-1 focus:ring-brand"
                                                     >
                                                         <option value="text">Text</option>
                                                         <option value="number">Number</option>
@@ -1212,7 +1207,7 @@ export function BarcodeGenerator() {
                                                                 setInlineLabel("");
                                                                 setIsAddingFieldInline(false);
                                                             }}
-                                                            className="bg-[#4f46e5] text-white text-[11px] font-bold px-3 py-2 rounded-lg hover:bg-[#4338ca]"
+                                                            className="bg-cq-blue text-white text-[11px] font-bold px-3 py-2 rounded-lg hover:bg-cq-blue-hover"
                                                         >
                                                             Add
                                                         </button>
@@ -1222,7 +1217,7 @@ export function BarcodeGenerator() {
                                                                 setInlineLabel("");
                                                                 setIsAddingFieldInline(false);
                                                             }}
-                                                            className="bg-slate-200 dark:bg-slate-700 text-slate-750 dark:text-slate-300 text-[11px] font-bold px-3 py-2 rounded-lg hover:bg-slate-300 dark:hover:bg-slate-600"
+                                                            className="bg-slate-200 text-slate-750 text-[11px] font-bold px-3 py-2 rounded-lg hover:bg-slate-300"
                                                         >
                                                             Cancel
                                                         </button>
@@ -1235,7 +1230,7 @@ export function BarcodeGenerator() {
                                                 {customFields.map((field) => (
                                                     <div key={field.id} className="space-y-2">
                                                         <div className="flex justify-between items-center">
-                                                            <label className="text-[10px] font-bold text-slate-600 dark:text-slate-400">
+                                                            <label className="text-[10px] font-bold text-cq-text-muted">
                                                                 {field.label}
                                                             </label>
                                                             <button
@@ -1245,7 +1240,7 @@ export function BarcodeGenerator() {
                                                                         deleteCustomFieldDef(field.id);
                                                                     }
                                                                 }}
-                                                                className="text-slate-400 hover:text-red-500 p-0.5 rounded transition-all cursor-pointer"
+                                                                className="text-cq-text-muted hover:text-red-700 p-0.5 rounded transition-all cursor-pointer"
                                                                 title="Delete field"
                                                             >
                                                                 <Trash2 className="w-3.5 h-3.5" />
@@ -1266,13 +1261,13 @@ export function BarcodeGenerator() {
                                                                     };
                                                                 })
                                                             }
-                                                            className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border-none rounded-xl text-slate-900 dark:text-white outline-none font-medium focus:ring-2 focus:ring-brand"
+                                                            className="cq-tool-input"
                                                         />
                                                     </div>
                                                 ))}
                                             </div>
                                         ) : (
-                                            <p className="text-xs text-slate-400 italic">
+                                            <p className="text-xs text-cq-text-muted italic">
                                                 No custom fields added yet. Click &quot;Add Field&quot; to create one.
                                             </p>
                                         )}
@@ -1281,20 +1276,20 @@ export function BarcodeGenerator() {
                             )}
 
                             {/* Panel 3: Stylings Customization */}
-                            <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800 space-y-5">
-                                <h2 className="text-lg font-bold text-slate-900 dark:text-white border-b border-slate-100 dark:border-slate-800 pb-3 flex items-center gap-2">
-                                    <Sliders className="w-5 h-5 text-[#4f46e5]" />
+                            <div className="cq-tool-panel space-y-5">
+                                <h2 className="text-lg font-bold text-cq-text border-b border-slate-100 pb-3 flex items-center gap-2">
+                                    <Sliders className="w-5 h-5 text-cq-blue" />
                                     Design & Styling
                                 </h2>
 
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                     <div className="space-y-2">
-                                        <label className="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest block">
+                                        <label className="text-[10px] font-black text-cq-text-muted uppercase tracking-widest block">
                                             Barcode Color (
                                             {barcodeConfig.lineColor})
                                         </label>
                                         <div className="flex gap-2 items-center">
-                                            <input
+                                            <input aria-label="Barcode color"
                                                 type="color"
                                                 value={barcodeConfig.lineColor}
                                                 onChange={(e) =>
@@ -1306,7 +1301,7 @@ export function BarcodeGenerator() {
                                                 }
                                                 className="w-10 h-10 border-0 rounded-xl cursor-pointer p-0 bg-transparent"
                                             />
-                                            <input
+                                            <input aria-label="Barcode color hex code"
                                                 type="text"
                                                 value={barcodeConfig.lineColor}
                                                 onChange={(e) =>
@@ -1316,18 +1311,18 @@ export function BarcodeGenerator() {
                                                             e.target.value,
                                                     }))
                                                 }
-                                                className="flex-1 px-4 py-2 bg-slate-50 dark:bg-slate-800 border-none rounded-xl text-xs text-slate-900 dark:text-white font-bold"
+                                                className="flex-1 px-4 py-2 bg-slate-50 border-none rounded-xl text-xs text-cq-text font-bold"
                                             />
                                         </div>
                                     </div>
 
                                     <div className="space-y-2">
-                                        <label className="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest block">
+                                        <label className="text-[10px] font-black text-cq-text-muted uppercase tracking-widest block">
                                             Background Color (
                                             {barcodeConfig.background})
                                         </label>
                                         <div className="flex gap-2 items-center">
-                                            <input
+                                            <input aria-label="Background color"
                                                 type="color"
                                                 value={barcodeConfig.background}
                                                 onChange={(e) =>
@@ -1339,7 +1334,7 @@ export function BarcodeGenerator() {
                                                 }
                                                 className="w-10 h-10 border-0 rounded-xl cursor-pointer p-0 bg-transparent"
                                             />
-                                            <input
+                                            <input aria-label="Background color hex code"
                                                 type="text"
                                                 value={barcodeConfig.background}
                                                 onChange={(e) =>
@@ -1349,19 +1344,19 @@ export function BarcodeGenerator() {
                                                             e.target.value,
                                                     }))
                                                 }
-                                                className="flex-1 px-4 py-2 bg-slate-50 dark:bg-slate-800 border-none rounded-xl text-xs text-slate-900 dark:text-white font-bold"
+                                                className="flex-1 px-4 py-2 bg-slate-50 border-none rounded-xl text-xs text-cq-text font-bold"
                                             />
                                         </div>
                                     </div>
 
                                     <div className="space-y-2">
-                                        <label className="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest flex justify-between">
+                                        <label className="text-[10px] font-black text-cq-text-muted uppercase tracking-widest flex justify-between">
                                             <span>
                                                 Bar Width Multiplier (
                                                 {barcodeConfig.width}px)
                                             </span>
                                         </label>
-                                        <input
+                                        <input aria-label="Bar width multiplier"
                                             type="range"
                                             min="1"
                                             max="4"
@@ -1376,18 +1371,18 @@ export function BarcodeGenerator() {
                                                     ),
                                                 }))
                                             }
-                                            className="w-full accent-[#4f46e5] cursor-pointer"
+                                            className="w-full accent-cq-blue cursor-pointer"
                                         />
                                     </div>
 
                                     <div className="space-y-2">
-                                        <label className="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest flex justify-between">
+                                        <label className="text-[10px] font-black text-cq-text-muted uppercase tracking-widest flex justify-between">
                                             <span>
                                                 Barcode Height (
                                                 {barcodeConfig.height}px)
                                             </span>
                                         </label>
-                                        <input
+                                        <input aria-label="Barcode height"
                                             type="range"
                                             min="30"
                                             max="150"
@@ -1402,17 +1397,17 @@ export function BarcodeGenerator() {
                                                     ),
                                                 }))
                                             }
-                                            className="w-full accent-[#4f46e5] cursor-pointer"
+                                            className="w-full accent-cq-blue cursor-pointer"
                                         />
                                     </div>
                                 </div>
 
-                                <div className="pt-4 border-t border-slate-100 dark:border-slate-800 space-y-4">
+                                <div className="pt-4 border-t border-slate-100 space-y-4">
                                     <div className="flex items-center justify-between">
-                                        <span className="text-xs font-bold text-slate-700 dark:text-slate-300">
+                                        <span className="text-xs font-bold text-cq-text">
                                             Display Encoded Text below Barcode
                                         </span>
-                                        <input
+                                        <input aria-label="Show value text below barcode"
                                             type="checkbox"
                                             checked={barcodeConfig.displayValue}
                                             onChange={(e) =>
@@ -1422,17 +1417,18 @@ export function BarcodeGenerator() {
                                                         e.target.checked,
                                                 }))
                                             }
-                                            className="w-4 h-4 rounded text-[#4f46e5] accent-[#4f46e5] cursor-pointer"
+                                            className="w-4 h-4 rounded text-cq-blue accent-cq-blue cursor-pointer"
                                         />
                                     </div>
 
                                     {barcodeConfig.displayValue && (
                                         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                                             <div className="space-y-2">
-                                                <label className="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest">
+                                                <label htmlFor="barcode-generator-font-family" className="text-[10px] font-black text-cq-text-muted uppercase tracking-widest">
                                                     Font Family
                                                 </label>
                                                 <select
+ id="barcode-generator-font-family"
                                                     value={barcodeConfig.font}
                                                     onChange={(e) =>
                                                         setBarcodeConfig(
@@ -1443,7 +1439,7 @@ export function BarcodeGenerator() {
                                                             }),
                                                         )
                                                     }
-                                                    className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800 border-none rounded-xl text-xs text-slate-900 dark:text-white font-bold outline-none"
+                                                    className="cq-tool-input text-xs"
                                                 >
                                                     <option value="monospace">
                                                         Monospace
@@ -1458,11 +1454,11 @@ export function BarcodeGenerator() {
                                             </div>
 
                                             <div className="space-y-2">
-                                                <label className="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest">
+                                                <label className="text-[10px] font-black text-cq-text-muted uppercase tracking-widest">
                                                     Font Size (
                                                     {barcodeConfig.fontSize}px)
                                                 </label>
-                                                <input
+                                                <input aria-label="Font size"
                                                     type="range"
                                                     min="10"
                                                     max="26"
@@ -1482,15 +1478,16 @@ export function BarcodeGenerator() {
                                                             }),
                                                         )
                                                     }
-                                                    className="w-full accent-[#4f46e5]"
+                                                    className="w-full accent-cq-blue"
                                                 />
                                             </div>
 
                                             <div className="space-y-2">
-                                                <label className="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest">
+                                                <label htmlFor="barcode-generator-text-margin" className="text-[10px] font-black text-cq-text-muted uppercase tracking-widest">
                                                     Text Margin
                                                 </label>
                                                 <input
+ id="barcode-generator-text-margin"
                                                     type="range"
                                                     min="0"
                                                     max="20"
@@ -1510,7 +1507,7 @@ export function BarcodeGenerator() {
                                                             }),
                                                         )
                                                     }
-                                                    className="w-full accent-[#4f46e5]"
+                                                    className="w-full accent-cq-blue"
                                                 />
                                             </div>
                                         </div>
@@ -1522,15 +1519,15 @@ export function BarcodeGenerator() {
 
                     {/* TAB: MY INVENTORY */}
                     {activeTab === "inventory" && (
-                        <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800 space-y-6">
+                        <div className="cq-tool-panel space-y-6">
                             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-                                <h2 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                                    <Save className="w-5 h-5 text-[#4f46e5]" />
+                                <h2 className="text-lg font-bold text-cq-text flex items-center gap-2">
+                                    <Save className="w-5 h-5 text-cq-blue" />
                                     Saved Products Inventory
                                 </h2>
 
                                 <div className="relative flex-1 max-w-sm">
-                                    <Search className="absolute left-3.5 top-3 w-4 h-4 text-slate-400" />
+                                    <Search className="absolute left-3.5 top-3 w-4 h-4 text-cq-text-muted" />
                                     <input
                                         type="text"
                                         value={searchTerm}
@@ -1538,18 +1535,18 @@ export function BarcodeGenerator() {
                                             setSearchTerm(e.target.value)
                                         }
                                         placeholder="Search by SKU, name, brand..."
-                                        className="w-full pl-10 pr-4 py-2 bg-slate-50 dark:bg-slate-800 border-none rounded-xl text-sm text-slate-900 dark:text-white outline-none"
+                                        className="cq-tool-input pl-10 pr-4"
                                     />
                                 </div>
                             </div>
 
                             {filteredInventory.length === 0 ? (
-                                <div className="text-center py-16 border-2 border-dashed border-slate-100 dark:border-slate-850 rounded-2xl">
-                                    <Barcode className="w-12 h-12 text-slate-300 dark:text-slate-700 mx-auto mb-4" />
-                                    <h3 className="font-bold text-slate-650 dark:text-slate-400 mb-1">
+                                <div className="text-center py-16 border-2 border-dashed border-slate-100 rounded-cq-lg">
+                                    <Barcode className="w-12 h-12 text-slate-300 mx-auto mb-4" />
+                                    <h3 className="font-bold text-slate-650 mb-1">
                                         No inventory records found
                                     </h3>
-                                    <p className="text-xs text-slate-400 max-w-xs mx-auto">
+                                    <p className="text-xs text-cq-text-muted max-w-xs mx-auto">
                                         {searchTerm
                                             ? "Try broadening your search term."
                                             : "Generate a barcode and click 'Save to Inventory' to display it here."}
@@ -1559,7 +1556,7 @@ export function BarcodeGenerator() {
                                 <div className="overflow-x-auto">
                                     <table className="w-full text-left text-sm border-collapse">
                                         <thead>
-                                            <tr className="border-b border-slate-100 dark:border-slate-800 text-slate-450 dark:text-slate-500 uppercase tracking-widest text-[10px] font-black">
+                                            <tr className="border-b border-slate-100 text-slate-450 uppercase tracking-widest text-[10px] font-black">
                                                 <th className="py-3 px-4">
                                                     Item Details
                                                 </th>
@@ -1577,17 +1574,17 @@ export function BarcodeGenerator() {
                                                 </th>
                                             </tr>
                                         </thead>
-                                        <tbody className="divide-y divide-slate-50 dark:divide-slate-850">
+                                        <tbody className="divide-y divide-slate-50">
                                             {filteredInventory.map((item) => (
                                                 <tr
                                                     key={item.id}
-                                                    className="hover:bg-slate-50/50 dark:hover:bg-slate-850/20 transition-all"
+                                                    className="hover:bg-slate-50/50 transition-all"
                                                 >
                                                     <td className="py-3 px-4">
-                                                        <div className="font-bold text-slate-900 dark:text-white">
+                                                        <div className="font-bold text-cq-text">
                                                             {item.product.name}
                                                         </div>
-                                                        <div className="text-xs text-slate-400">
+                                                        <div className="text-xs text-cq-text-muted">
                                                             {item.product
                                                                 .brand ||
                                                                 "Simple Mode"}{" "}
@@ -1595,16 +1592,16 @@ export function BarcodeGenerator() {
                                                         </div>
                                                     </td>
                                                     <td className="py-3 px-4">
-                                                        <span className="font-mono bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs px-2 py-1 rounded">
+                                                        <span className="font-mono bg-slate-100 text-cq-text-muted text-xs px-2 py-1 rounded">
                                                             {item.product.sku}
                                                         </span>
                                                     </td>
-                                                    <td className="py-3 px-4 text-xs font-bold text-slate-500">
+                                                    <td className="py-3 px-4 text-xs font-bold text-cq-text-muted">
                                                         {item.product
                                                             .category ||
                                                             "General"}
                                                     </td>
-                                                    <td className="py-3 px-4 font-black text-slate-700 dark:text-slate-300">
+                                                    <td className="py-3 px-4 font-black text-cq-text">
                                                         {item.product.price
                                                             ? `${item.product.currency}${item.product.price}`
                                                             : "—"}
@@ -1616,7 +1613,7 @@ export function BarcodeGenerator() {
                                                                     item,
                                                                 )
                                                             }
-                                                            className="text-xs font-bold text-[#4f46e5] dark:text-indigo-400 hover:bg-brand/5 px-2.5 py-1.5 rounded-lg"
+                                                            className="text-xs font-bold text-cq-blue hover:bg-brand/5 px-2.5 py-1.5 rounded-lg"
                                                         >
                                                             Load
                                                         </button>
@@ -1626,7 +1623,7 @@ export function BarcodeGenerator() {
                                                                     item.id,
                                                                 )
                                                             }
-                                                            className="text-xs font-bold text-red-500 hover:bg-red-50 dark:hover:bg-red-950/20 p-1.5 rounded-lg inline-flex items-center"
+                                                            className="text-xs font-bold text-red-700 hover:bg-red-50 p-1.5 rounded-lg inline-flex items-center"
                                                         >
                                                             <Trash2 className="w-3.5 h-3.5" />
                                                         </button>
@@ -1642,12 +1639,12 @@ export function BarcodeGenerator() {
 
                     {/* TAB: CUSTOM FIELDS REGISTRY */}
                     {activeTab === "custom_fields" && (
-                        <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800 space-y-6">
-                            <h2 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                                <Plus className="w-5 h-5 text-[#4f46e5]" />
+                        <div className="cq-tool-panel space-y-6">
+                            <h2 className="text-lg font-bold text-cq-text flex items-center gap-2">
+                                <Plus className="w-5 h-5 text-cq-blue" />
                                 Manage Custom Product Fields
                             </h2>
-                            <p className="text-xs text-slate-400 leading-normal">
+                            <p className="text-xs text-cq-text-muted leading-normal">
                                 Create custom fields suited for your specific
                                 industry. E.g., &quot;Expiry Date&quot;,
                                 &quot;Supplier ID&quot;, &quot;Weight
@@ -1656,8 +1653,8 @@ export function BarcodeGenerator() {
                                 persist across sessions until you delete them.
                             </p>
 
-                            <div className="bg-slate-50 dark:bg-slate-850 p-4.5 rounded-xl border border-slate-200/50 dark:border-slate-700/50 space-y-4">
-                                <h3 className="text-[10px] font-black text-slate-400 uppercase tracking-widest">
+                            <div className="bg-slate-50 p-4.5 rounded-xl border border-slate-200/50 space-y-4">
+                                <h3 className="text-[10px] font-black text-cq-text-muted uppercase tracking-widest">
                                     Add New Custom Field
                                 </h3>
                                 <form
@@ -1684,11 +1681,11 @@ export function BarcodeGenerator() {
                                         name="fieldLabel"
                                         required
                                         placeholder="e.g. Warehouse Aisle"
-                                        className="flex-1 px-4 py-2.5 bg-white dark:bg-slate-800 border-none rounded-xl text-sm text-slate-900 dark:text-white outline-none font-bold focus:ring-2 focus:ring-brand"
+                                        className="flex-1 px-4 py-2.5 bg-white border-none rounded-xl text-sm text-cq-text outline-none font-bold focus:ring-2 focus:ring-brand"
                                     />
                                     <select
                                         name="fieldType"
-                                        className="px-4 py-2.5 bg-white dark:bg-slate-800 border-none rounded-xl text-sm text-slate-900 dark:text-white outline-none font-bold focus:ring-2 focus:ring-brand"
+                                        className="px-4 py-2.5 bg-white border-none rounded-xl text-sm text-cq-text outline-none font-bold focus:ring-2 focus:ring-brand"
                                     >
                                         <option value="text">Text Field</option>
                                         <option value="number">
@@ -1698,7 +1695,7 @@ export function BarcodeGenerator() {
                                     </select>
                                     <button
                                         type="submit"
-                                        className="bg-[#4f46e5] hover:bg-[#4338ca] text-white text-xs font-bold px-5 py-2.5 rounded-xl transition-all shadow-sm flex items-center justify-center gap-1"
+                                        className="bg-cq-blue hover:bg-cq-blue-hover text-white text-xs font-bold px-5 py-2.5 rounded-xl transition-all shadow-sm flex items-center justify-center gap-1"
                                     >
                                         <Plus className="w-4 h-4" /> Add Field
                                     </button>
@@ -1706,11 +1703,11 @@ export function BarcodeGenerator() {
                             </div>
 
                             <div className="space-y-3">
-                                <h3 className="text-[10px] font-black text-slate-400 uppercase tracking-widest border-b border-slate-100 dark:border-slate-800 pb-2">
+                                <h3 className="text-[10px] font-black text-cq-text-muted uppercase tracking-widest border-b border-slate-100 pb-2">
                                     Active Custom Fields
                                 </h3>
                                 {customFields.length === 0 ? (
-                                    <div className="text-center text-xs text-slate-400 py-6">
+                                    <div className="text-center text-xs text-cq-text-muted py-6">
                                         No custom fields defined yet.
                                     </div>
                                 ) : (
@@ -1718,13 +1715,13 @@ export function BarcodeGenerator() {
                                         {customFields.map((field) => (
                                             <div
                                                 key={field.id}
-                                                className="bg-white dark:bg-slate-950 p-4 rounded-xl border border-slate-100 dark:border-slate-850 flex items-center justify-between shadow-sm"
+                                                className="cq-tool-tile flex items-center justify-between"
                                             >
                                                 <div>
-                                                    <p className="font-bold text-slate-900 dark:text-white text-sm">
+                                                    <p className="font-bold text-cq-text text-sm">
                                                         {field.label}
                                                     </p>
-                                                    <span className="text-[10px] bg-slate-100 dark:bg-slate-800 text-slate-500 font-mono px-1.5 py-0.5 rounded capitalize">
+                                                    <span className="text-[10px] bg-slate-100 text-cq-text-muted font-mono px-1.5 py-0.5 rounded capitalize">
                                                         {field.type}
                                                     </span>
                                                 </div>
@@ -1734,7 +1731,7 @@ export function BarcodeGenerator() {
                                                             field.id,
                                                         )
                                                     }
-                                                    className="p-2 text-slate-400 hover:text-red-500 rounded-lg transition-colors hover:bg-red-50 dark:hover:bg-red-950/20"
+                                                    className="p-2 text-cq-text-muted hover:text-red-700 rounded-lg transition-colors hover:bg-red-50"
                                                 >
                                                     <Trash2 className="w-4 h-4" />
                                                 </button>
@@ -1750,23 +1747,23 @@ export function BarcodeGenerator() {
                 {/* RIGHT SIDE PANEL: LIVE LABEL PREVIEW & DOWNLOADS */}
                 <div className="lg:col-span-5 space-y-6 print:col-span-12">
                     {/* Live Label Container */}
-                    <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800 space-y-5 print:shadow-none print:border-none print:p-0">
-                        <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3 print:hidden">
-                            <h2 className="text-md font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
-                                <Printer className="w-5 h-5 text-[#4f46e5]" />
+                    <div className="cq-tool-panel space-y-5 print:shadow-none print:border-none print:p-0">
+                        <div className="flex items-center justify-between border-b border-slate-100 pb-3 print:hidden">
+                            <h2 className="text-md font-bold text-cq-text flex items-center gap-1.5">
+                                <Printer className="w-5 h-5 text-cq-blue" />
                                 Label Preview
                             </h2>
 
                             {/* Label Layout Toggles */}
                             {mode === "product" && (
                                 <div className="relative group">
-                                    <button className="text-xs font-bold text-[#4f46e5] dark:text-indigo-400 hover:underline inline-flex items-center gap-1">
+                                    <button className="text-xs font-bold text-cq-blue hover:underline inline-flex items-center gap-1">
                                         Configure Layout
                                     </button>
 
                                     {/* Tooltip config panel */}
-                                    <div className="absolute right-0 top-6 hidden group-hover:block bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-700 shadow-xl z-20 w-52 space-y-2">
-                                        <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest border-b pb-1.5 mb-2">
+                                    <div className="cq-tool-tile absolute right-0 top-6 hidden group-hover:block z-20 w-52 space-y-2">
+                                        <p className="text-[10px] font-black text-cq-text-muted uppercase tracking-widest border-b pb-1.5 mb-2">
                                             Visible Fields
                                         </p>
                                         {Object.keys(visibleFields).map(
@@ -1776,7 +1773,7 @@ export function BarcodeGenerator() {
                                                 return (
                                                     <label
                                                         key={field}
-                                                        className="flex items-center gap-2 text-xs font-medium text-slate-700 dark:text-slate-300 cursor-pointer hover:text-slate-950"
+                                                        className="flex items-center gap-2 text-xs font-medium text-cq-text cursor-pointer hover:text-slate-950"
                                                     >
                                                         <input
                                                             type="checkbox"
@@ -1796,7 +1793,7 @@ export function BarcodeGenerator() {
                                                                     }),
                                                                 )
                                                             }
-                                                            className="w-3.5 h-3.5 text-[#4f46e5]"
+                                                            className="w-3.5 h-3.5 text-cq-blue"
                                                         />
                                                         <span className="capitalize">
                                                             {field.replace(
@@ -1821,11 +1818,11 @@ export function BarcodeGenerator() {
                                 style={{
                                     backgroundColor: barcodeConfig.background,
                                 }}
-                                className="w-full max-w-95 p-5 border-2 border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm space-y-5 print:border-none print:shadow-none print:p-4 print:max-w-none print:w-[80mm] print:h-[50mm] print:m-0 print:rounded-none"
+                                className="w-full max-w-95 p-5 border-2 border-slate-200 rounded-cq-lg shadow-sm space-y-5 print:border-none print:shadow-none print:p-4 print:max-w-none print:w-[80mm] print:h-[50mm] print:m-0 print:rounded-none"
                             >
                                 {/* Brand & Category Header */}
                                 {mode === "product" && (
-                                    <div className="flex justify-between items-start text-slate-400 dark:text-slate-500 print:text-slate-600">
+                                    <div className="flex justify-between items-start text-cq-text-muted print:text-cq-text-muted">
                                         {visibleFields.brand &&
                                             product.brand && (
                                                 <span className="text-[10px] font-black uppercase tracking-widest print:text-[8px]">
@@ -1845,27 +1842,27 @@ export function BarcodeGenerator() {
                                 {mode === "product" &&
                                     visibleFields.name &&
                                     product.name && (
-                                        <h3 className="font-extrabold text-slate-900 dark:text-white text-md line-clamp-2 leading-tight print:text-slate-900 print:text-[10px] print:font-black">
+                                        <h3 className="font-extrabold text-cq-text text-md line-clamp-2 leading-tight print:text-cq-text print:text-[10px] print:font-black">
                                             {product.name}
                                         </h3>
                                     )}
 
                                 {/* Simple Mode Title */}
                                 {mode === "simple" && simpleShowHeader && simpleLabelTitle.trim() && (
-                                    <h3 className="font-extrabold text-slate-900 dark:text-white text-sm border-b border-slate-100 dark:border-slate-800/80 pb-2 print:text-slate-900 print:text-[10px] truncate">
+                                    <h3 className="font-extrabold text-cq-text text-sm border-b border-slate-100 pb-2 print:text-cq-text print:text-[10px] truncate">
                                         {simpleLabelTitle}
                                     </h3>
                                 )}
 
                                 {/* Barcode SVG Rendering Area */}
-                                <div className="flex flex-col items-center justify-center py-2 bg-white rounded-lg p-3 border border-slate-50 dark:border-slate-950 print:bg-white print:border-none print:p-0 print:py-1">
+                                <div className="cq-tool-tile flex flex-col items-center justify-center py-2 print:bg-white print:border-none print:p-0 print:py-1">
                                     <svg
                                         ref={barcodeRef}
                                         className={`max-w-full h-auto ${!isValid ? "hidden" : ""}`}
                                     />
                                     {!isValid && (
-                                        <div className="text-center py-6 text-red-500 font-bold text-xs flex flex-col items-center gap-2">
-                                            <Barcode className="w-8 h-8 text-red-300 dark:text-red-950" />
+                                        <div className="text-center py-6 text-red-700 font-bold text-xs flex flex-col items-center gap-2">
+                                            <Barcode className="w-8 h-8 text-red-300" />
                                             <span>Invalid Input Format</span>
                                         </div>
                                     )}
@@ -1873,7 +1870,7 @@ export function BarcodeGenerator() {
 
                                 {/* Product Footer */}
                                 {mode === "product" ? (
-                                    <div className="flex justify-between items-end border-t border-slate-100 dark:border-slate-800/80 pt-4 print:border-slate-400 print:pt-1">
+                                    <div className="flex justify-between items-end border-t border-slate-100 pt-4 print:border-slate-400 print:pt-1">
                                         <div className="space-y-1 text-left print:space-y-0.5">
                                             <p
                                                 onClick={() =>
@@ -1882,12 +1879,12 @@ export function BarcodeGenerator() {
                                                         "sku",
                                                     )
                                                 }
-                                                className="text-[9px] font-mono text-slate-400 dark:text-slate-500 print:text-[7px] cursor-pointer hover:text-indigo-650 dark:hover:text-indigo-400 flex items-center gap-1 transition-colors print:hidden"
+                                                className="text-[9px] font-mono text-cq-text-muted print:text-[7px] cursor-pointer hover:text-cq-blue-hover flex items-center gap-1 transition-colors print:hidden"
                                                 title="Click to copy SKU"
                                             >
                                                 SKU: {product.sku || "—"}
                                                 {copiedLabel === "sku" ? (
-                                                    <Check className="w-2.5 h-2.5 text-green-500" />
+                                                    <Check className="w-2.5 h-2.5 text-green-700" />
                                                 ) : (
                                                     <Copy className="w-2.5 h-2.5 opacity-50" />
                                                 )}
@@ -1908,7 +1905,7 @@ export function BarcodeGenerator() {
                                                     return (
                                                         <p
                                                             key={id}
-                                                            className="text-[9px] text-slate-650 dark:text-slate-450 print:text-[6.5px] print:font-bold"
+                                                            className="text-[9px] text-slate-650 print:text-[6.5px] print:font-bold"
                                                         >
                                                             {def.label}:{" "}
                                                             <span className="font-semibold">
@@ -1929,7 +1926,7 @@ export function BarcodeGenerator() {
                                                                 {product.stock}
                                                             </span>
                                                         )}
-                                                    <span className="text-xl font-black text-[#4f46e5] dark:text-indigo-400 print:text-slate-900 print:text-xs">
+                                                    <span className="text-xl font-black text-cq-blue print:text-cq-text print:text-xs">
                                                         {product.currency}
                                                         {product.price}
                                                     </span>
@@ -1938,7 +1935,7 @@ export function BarcodeGenerator() {
                                     </div>
                                 ) : simpleShowFooter ? (
                                     <>
-                                        <div className="text-center pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-center gap-1.5 print:hidden">
+                                        <div className="text-center pt-2 border-t border-slate-100 flex items-center justify-center gap-1.5 print:hidden">
                                             <span
                                                 onClick={() =>
                                                     copyToClipboard(
@@ -1946,19 +1943,19 @@ export function BarcodeGenerator() {
                                                         "value",
                                                     )
                                                 }
-                                                className="text-xs font-mono text-[#4f46e5] dark:text-indigo-400 cursor-pointer hover:underline inline-flex items-center gap-1"
+                                                className="text-xs font-mono text-cq-blue cursor-pointer hover:underline inline-flex items-center gap-1"
                                                 title="Click to copy value"
                                             >
                                                 {barcodeValue}
                                                 {copiedLabel === "value" ? (
-                                                    <Check className="w-3.5 h-3.5 text-green-500" />
+                                                    <Check className="w-3.5 h-3.5 text-green-700" />
                                                 ) : (
                                                     <Copy className="w-3.5 h-3.5 opacity-50" />
                                                 )}
                                             </span>
                                         </div>
                                         <div className="hidden print:block text-center pt-2 border-t border-slate-100">
-                                            <span className="text-[8px] font-mono text-slate-900">
+                                            <span className="text-[8px] font-mono text-cq-text">
                                                 {barcodeValue}
                                             </span>
                                         </div>
@@ -1973,7 +1970,7 @@ export function BarcodeGenerator() {
                                 <button
                                     onClick={exportLabelPng}
                                     disabled={!isValid}
-                                    className="flex items-center justify-center gap-1.5 py-3 px-4 text-xs font-bold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 rounded-xl transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                                    className="flex items-center justify-center gap-1.5 py-3 px-4 text-xs font-bold bg-slate-100 hover:bg-slate-200 text-cq-text rounded-xl transition-all disabled:opacity-50 disabled:cursor-not-allowed"
                                 >
                                     <Download className="w-3.5 h-3.5" /> PNG
                                     Image
@@ -1981,7 +1978,7 @@ export function BarcodeGenerator() {
                                 <button
                                     onClick={exportLabelSvg}
                                     disabled={!isValid}
-                                    className="flex items-center justify-center gap-1.5 py-3 px-4 text-xs font-bold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 rounded-xl transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                                    className="flex items-center justify-center gap-1.5 py-3 px-4 text-xs font-bold bg-slate-100 hover:bg-slate-200 text-cq-text rounded-xl transition-all disabled:opacity-50 disabled:cursor-not-allowed"
                                 >
                                     <Download className="w-3.5 h-3.5" /> SVG
                                     Vector
@@ -1991,7 +1988,7 @@ export function BarcodeGenerator() {
                             <button
                                 onClick={exportLabelPdf}
                                 disabled={!isValid}
-                                className="w-full flex items-center justify-center gap-2 py-3 px-4 text-xs font-bold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 rounded-xl transition-all disabled:opacity-50"
+                                className="w-full flex items-center justify-center gap-2 py-3 px-4 text-xs font-bold bg-slate-100 hover:bg-slate-200 text-cq-text rounded-xl transition-all disabled:opacity-50"
                             >
                                 <Download className="w-4 h-4" /> Export Label
                                 PDF (80x50mm)
@@ -2000,7 +1997,7 @@ export function BarcodeGenerator() {
                             <button
                                 onClick={printLabel}
                                 disabled={!isValid}
-                                className="w-full flex items-center justify-center gap-2 py-3.5 px-4 text-sm font-bold bg-[#4f46e5] hover:bg-[#4338ca] text-white rounded-xl transition-all shadow-md shadow-brand/10 disabled:opacity-50"
+                                className="w-full flex items-center justify-center gap-2 py-3.5 px-4 text-sm font-bold bg-cq-blue hover:bg-cq-blue-hover text-white rounded-xl transition-all shadow-md shadow-brand/10 disabled:opacity-50"
                             >
                                 <Printer className="w-4 h-4" /> Print Current
                                 Label

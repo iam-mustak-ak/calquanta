@@ -1,3 +1,4 @@
+import { CalculationMethod } from "@/components/tools/CalculationMethod";
 import { ToolBreadcrumbs } from "@/components/tools/ToolBreadcrumbs";
 import { BmiCalculator } from "@/components/calculators/BmiCalculator";
 import { BmiCalculatorContent } from "@/components/calculators/BmiCalculatorContent";
@@ -19,6 +20,7 @@ export default function Page() {
             <main className="flex-1">
                 <ToolBreadcrumbs path="/tools/bmi-calculator" title={toolItem?.title ?? "Calculator"} />
                 <BmiCalculator />
+                <CalculationMethod path="/tools/bmi-calculator" />
                 
                 <RelatedTools currentPath="/tools/bmi-calculator" />
                 <BmiCalculatorContent />

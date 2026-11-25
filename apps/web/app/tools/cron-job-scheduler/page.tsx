@@ -1,3 +1,4 @@
+import { CalculationMethod } from "@/components/tools/CalculationMethod";
 import { ToolBreadcrumbs } from "@/components/tools/ToolBreadcrumbs";
 import { CronJobScheduler } from "@/components/calculators/CronJobScheduler";
 import { CronJobSchedulerContent } from "@/components/calculators/CronJobSchedulerContent";
@@ -24,6 +25,7 @@ export default function CronJobSchedulerPage() {
             <main className="flex-1">
                 <ToolBreadcrumbs path="/tools/cron-job-scheduler" title={toolItem?.title ?? "Calculator"} />
                 <CronJobScheduler />
+                <CalculationMethod path="/tools/cron-job-scheduler" />
 
                 <RelatedTools currentPath="/tools/cron-job-scheduler" />
 

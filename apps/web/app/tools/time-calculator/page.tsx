@@ -1,3 +1,4 @@
+import { CalculationMethod } from "@/components/tools/CalculationMethod";
 import { ToolBreadcrumbs } from "@/components/tools/ToolBreadcrumbs";
 import { TimeCalculator } from "@/components/calculators/TimeCalculator";
 import { TimeCalculatorContent } from "@/components/calculators/TimeCalculatorContent";
@@ -24,6 +25,7 @@ export default function TimeCalculatorPage() {
             <main>
                 <ToolBreadcrumbs path="/tools/time-calculator" title={toolItem?.title ?? "Calculator"} />
                 <TimeCalculator />
+                <CalculationMethod path="/tools/time-calculator" />
                 <div className="print:hidden">
                     <RelatedTools currentPath="/tools/time-calculator" />
                 </div>

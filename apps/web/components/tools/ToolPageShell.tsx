@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Footer } from "@/components/landing/Footer";
 import { Header } from "@/components/landing/Header";
+import { CalculationMethod } from "@/components/tools/CalculationMethod";
 import { RelatedTools } from "@/components/tools/RelatedTools";
 import { ToolBreadcrumbs } from "@/components/tools/ToolBreadcrumbs";
 import { generateToolPageJsonLd, getBaseSeoTags } from "@/data/seo";
@@ -42,16 +43,17 @@ export function ToolPageShell({
             <main className="flex-1">
                 <ToolBreadcrumbs path={path} title={title} />
                 {tool}
+                <CalculationMethod path={path} />
                 <section className="cq-content">
                     {children}
                     {faqs.length > 0 && (
                         <div className="space-y-4">
                             <h2 className="cq-heading">{faqHeading ?? `${title} FAQ`}</h2>
-                            <div className="space-y-3">
+                            <div className="border-t border-cq-border">
                                 {faqs.map((faq) => (
-                                    <details key={faq.question} className="rounded-xl border border-slate-200 p-4 dark:border-slate-800">
-                                        <summary className="cursor-pointer font-semibold text-slate-900 dark:text-white">{faq.question}</summary>
-                                        <p className="mt-2">{faq.answer}</p>
+                                    <details key={faq.question} className="content-faq-item border-b border-cq-border">
+                                        <summary className="cq-focus cursor-pointer rounded-cq-sm py-4 font-semibold text-cq-text">{faq.question}</summary>
+                                        <p className="pb-5 text-cq-text-muted">{faq.answer}</p>
                                     </details>
                                 ))}
                             </div>
@@ -79,7 +81,7 @@ export function SimpleTable({ headers, rows }: { headers: string[]; rows: (strin
         <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
                 <thead>
-                    <tr className="border-b border-slate-200 dark:border-slate-800">
+                    <tr className="border-b border-cq-border-strong">
                         {headers.map((header) => (
                             <th key={header} scope="col" className="py-2 pr-4 font-semibold">{header}</th>
                         ))}
@@ -87,7 +89,7 @@ export function SimpleTable({ headers, rows }: { headers: string[]; rows: (strin
                 </thead>
                 <tbody>
                     {rows.map((row) => (
-                        <tr key={String(row[0])} className="border-b border-slate-100 dark:border-slate-900">
+                        <tr key={String(row[0])} className="border-b border-cq-border">
                             {row.map((cell, index) => (
                                 <td key={index} className="py-2 pr-4">{cell}</td>
                             ))}

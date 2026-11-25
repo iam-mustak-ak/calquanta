@@ -1,3 +1,4 @@
+import { CalculationMethod } from "@/components/tools/CalculationMethod";
 import { ToolBreadcrumbs } from "@/components/tools/ToolBreadcrumbs";
 import { RothIraCalculator } from "@/components/calculators/RothIraCalculator";
 import { RothIraCalculatorContent } from "@/components/calculators/RothIraCalculatorContent";
@@ -19,6 +20,7 @@ export default function RothIraCalculatorPage() {
             <main className="flex-1">
                 <ToolBreadcrumbs path="/tools/roth-ira-calculator" title={toolItem?.title ?? "Calculator"} />
                 <RothIraCalculator />
+                <CalculationMethod path="/tools/roth-ira-calculator" />
 
                 <RelatedTools currentPath="/tools/roth-ira-calculator" />
 

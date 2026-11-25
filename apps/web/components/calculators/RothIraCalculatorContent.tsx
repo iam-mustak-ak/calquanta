@@ -4,12 +4,12 @@ export function RothIraCalculatorContent() {
     return (
         <div className="cq-content">
             <section className="space-y-6">
-                <h2 className="text-3xl font-black text-slate-900 dark:text-white tracking-tight">
+                <h2 className="cq-heading mb-4">
                     What is a Roth IRA?
                 </h2>
-                <div className="prose dark:prose-invert max-w-none">
+                <div className="cq-prose">
                     <p className="text-lg leading-relaxed">
-                        A **Roth IRA** is a tax-advantaged individual retirement
+                        A <strong>Roth IRA</strong> is a tax-advantaged individual retirement
                         account that allows you to contribute after-tax dollars.
                         The primary benefit is that your money grows tax-free,
                         and you can withdraw it tax-free after age 59½, provided
@@ -24,27 +24,27 @@ export function RothIraCalculatorContent() {
                 </div>
             </section>
 
-            <div className="grid md:grid-cols-2 gap-8 py-8">
-                <div className="bg-slate-50 dark:bg-slate-900 p-8 rounded-4xl border border-slate-100 dark:border-slate-800">
-                    <div className="bg-brand/10 w-12 h-12 rounded-2xl flex items-center justify-center mb-6 text-brand">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 py-8">
+                <div className="cq-callout">
+                    <div className="cq-callout-accent w-12 h-12 flex items-center justify-center mb-6 text-brand">
                         <History className="w-6 h-6" />
                     </div>
-                    <h3 className="text-xl font-bold mb-3">
+                    <h3 className="cq-subheading mb-3">
                         Early Withdrawals
                     </h3>
-                    <p className="text-sm text-slate-500 leading-relaxed">
+                    <p className="text-sm text-cq-text-muted leading-relaxed">
                         Unlike a 401(k) or Traditional IRA, you can withdraw
-                        your **contributions** (but not earnings) from a Roth
+                        your <strong>contributions</strong> (but not earnings) from a Roth
                         IRA at any time, for any reason, without taxes or
                         penalties.
                     </p>
                 </div>
-                <div className="bg-slate-50 dark:bg-slate-900 p-8 rounded-4xl border border-slate-100 dark:border-slate-800">
-                    <div className="bg-brand/10 w-12 h-12 rounded-2xl flex items-center justify-center mb-6 text-brand">
+                <div className="cq-callout">
+                    <div className="cq-callout-accent w-12 h-12 flex items-center justify-center mb-6 text-brand">
                         <Landmark className="w-6 h-6" />
                     </div>
-                    <h3 className="text-xl font-bold mb-3">No RMDs</h3>
-                    <p className="text-sm text-slate-500 leading-relaxed">
+                    <h3 className="cq-subheading mb-3">No RMDs</h3>
+                    <p className="text-sm text-cq-text-muted leading-relaxed">
                         Roth IRAs do not have Required Minimum Distributions
                         (RMDs) during the owner&apos;s lifetime. You can leave
                         the money to grow as long as you want.
@@ -53,11 +53,11 @@ export function RothIraCalculatorContent() {
             </div>
 
             <section className="space-y-6">
-                <h2 className="text-2xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                <h2 className="cq-heading mb-4 flex items-center gap-3">
                     <Info className="w-6 h-6 text-brand" />
                     Rules and Limits (2026)
                 </h2>
-                <div className="prose dark:prose-invert max-w-none">
+                <div className="cq-prose">
                     <ul className="list-disc pl-6 space-y-3">
                         <li>
                             <strong>Contribution Limit:</strong> For 2026, you
@@ -84,55 +84,55 @@ export function RothIraCalculatorContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="text-2xl font-black text-slate-900 dark:text-white">
+                <h2 className="cq-heading mb-4">
                     Roth vs. Traditional IRA
                 </h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div className="p-8 bg-blue-500/5 border border-blue-500/10 rounded-3xl">
+                    <div className="p-8 bg-blue-500/5 border border-blue-500/10 rounded-cq-lg">
                         <h4 className="font-black text-blue-600 uppercase tracking-widest text-sm mb-4">
                             Roth IRA
                         </h4>
                         <ul className="space-y-2 text-sm">
                             <li className="flex gap-2">
                                 ✅{" "}
-                                <span className="text-slate-500">
+                                <span className="text-cq-text-muted">
                                     Tax-free growth & withdrawals
                                 </span>
                             </li>
                             <li className="flex gap-2">
                                 ✅{" "}
-                                <span className="text-slate-500">
+                                <span className="text-cq-text-muted">
                                     No RMDs (keep money in longer)
                                 </span>
                             </li>
                             <li className="flex gap-2">
                                 ❌{" "}
-                                <span className="text-slate-500">
+                                <span className="text-cq-text-muted">
                                     No tax deduction today
                                 </span>
                             </li>
                         </ul>
                     </div>
-                    <div className="p-8 bg-slate-500/5 border border-slate-500/10 rounded-3xl">
-                        <h4 className="font-black text-slate-500 uppercase tracking-widest text-sm mb-4">
+                    <div className="p-8 bg-slate-500/5 border border-slate-500/10 rounded-cq-lg">
+                        <h4 className="font-black text-cq-text-muted uppercase tracking-widest text-sm mb-4">
                             Traditional IRA
                         </h4>
                         <ul className="space-y-2 text-sm">
                             <li className="flex gap-2">
                                 ✅{" "}
-                                <span className="text-slate-500">
+                                <span className="text-cq-text-muted">
                                     Immediate tax deduction
                                 </span>
                             </li>
                             <li className="flex gap-2">
                                 ✅{" "}
-                                <span className="text-slate-500">
+                                <span className="text-cq-text-muted">
                                     Lower your taxable income today
                                 </span>
                             </li>
                             <li className="flex gap-2">
                                 ❌{" "}
-                                <span className="text-slate-500">
+                                <span className="text-cq-text-muted">
                                     Withdrawals taxed as income
                                 </span>
                             </li>
@@ -142,7 +142,7 @@ export function RothIraCalculatorContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="text-2xl font-black text-slate-900 dark:text-white">
+                <h2 className="cq-heading mb-4">
                     Frequently Asked Questions
                 </h2>
                 <div className="content-faq w-full">
@@ -150,7 +150,7 @@ export function RothIraCalculatorContent() {
                         <summary className="content-faq-question text-left py-4 hover:no-underline font-bold">
                             Can I have both a Roth IRA and a 401(k)?
                         </summary>
-                        <div className="content-faq-answer text-slate-500 leading-relaxed">
+                        <div className="content-faq-answer text-cq-text-muted leading-relaxed">
                             Yes! You can contribute to both an
                             employer-sponsored 401(k) and an individual Roth
                             IRA. However, your total IRA contributions
@@ -162,7 +162,7 @@ export function RothIraCalculatorContent() {
                         <summary className="content-faq-question text-left py-4 hover:no-underline font-bold">
                             Is there an age limit to contribute?
                         </summary>
-                        <div className="content-faq-answer text-slate-500 leading-relaxed">
+                        <div className="content-faq-answer text-cq-text-muted leading-relaxed">
                             No. As long as you (or your spouse if filing
                             jointly) have earned income, you can contribute to a
                             Roth IRA regardless of your age.
@@ -172,7 +172,7 @@ export function RothIraCalculatorContent() {
                         <summary className="content-faq-question text-left py-4 hover:no-underline font-bold">
                             What counts as &quot;Earned Income&quot;?
                         </summary>
-                        <div className="content-faq-answer text-slate-500 leading-relaxed">
+                        <div className="content-faq-answer text-cq-text-muted leading-relaxed">
                             Earned income includes wages, salaries, tips,
                             professional fees, and bonuses. It does not include
                             interest, dividends, Social Security benefits, or
@@ -182,22 +182,21 @@ export function RothIraCalculatorContent() {
                 </div>
             </section>
 
-            <section className="bg-slate-900 rounded-4xl p-10 md:p-16 text-center text-white relative overflow-hidden group">
-                <div className="absolute top-0 left-0 w-full h-full bg-brand/5 group-hover:bg-brand/10 transition-colors duration-700"></div>
-                <h2 className="text-3xl md:text-4xl font-black mb-6 relative z-10">
+            <section className="cq-callout-accent p-8 text-center sm:p-12">
+                <h2 className="cq-heading mb-4">
                     Secure Your Retirement
                 </h2>
-                <p className="text-lg text-slate-400 max-w-2xl mx-auto mb-10 relative z-10 leading-relaxed">
+                <p className="text-lg text-cq-text-muted max-w-2xl mx-auto mb-10 leading-relaxed">
                     The best time to start was yesterday. The second best time
                     is now. Use our calculator to plan for a tax-free future and
                     watch your wealth compound.
                 </p>
-                <div className="flex flex-col sm:flex-row items-center justify-center gap-4 relative z-10">
-                    <span className="flex items-center gap-2 px-6 py-3 bg-white/5 rounded-2xl font-bold text-sm border border-white/10 italic">
+                <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <span className="flex items-center gap-2 px-6 py-3 bg-cq-bg rounded-cq-lg font-bold text-sm border border-cq-blue/15 italic">
                         <ShieldCheck className="w-4 h-4 text-brand" />
                         Tax-Free Growth
                     </span>
-                    <span className="flex items-center gap-2 px-6 py-3 bg-white/5 rounded-2xl font-bold text-sm border border-white/10 italic">
+                    <span className="flex items-center gap-2 px-6 py-3 bg-cq-bg rounded-cq-lg font-bold text-sm border border-cq-blue/15 italic">
                         <Lightbulb className="w-4 h-4 text-brand" />
                         Smart Planning
                     </span>

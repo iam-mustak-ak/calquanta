@@ -1,5 +1,6 @@
 "use client";
 
+import { ToolHeader } from "@/components/tools/ToolUi";
 import {
     calculateSubnet,
     isValidIp,
@@ -7,7 +8,6 @@ import {
     SubnetInfo,
 } from "@workspace/computing-engines";
 import {
-    ArrowLeft,
     Calculator,
     Copy,
     Globe,
@@ -15,7 +15,6 @@ import {
     Network,
     RefreshCw,
 } from "@/components/content-icons";
-import Link from "next/link";
 import { useState } from "react";
 
 export function IpSubnetCalculator() {
@@ -62,37 +61,22 @@ export function IpSubnetCalculator() {
             : Array.from({ length: 129 }, (_, i) => 128 - i);
 
     return (
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-            <header className="mb-10 text-center md:text-left">
-                <Link
-                    href="/tools"
-                    className="inline-flex items-center text-sm text-slate-500 hover:text-brand mb-4 print:hidden"
-                >
-                    <ArrowLeft className="w-4 h-4 mr-1" /> Back to Tools
-                </Link>
-                <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-                    <div>
-                        <h1 className="text-3xl md:text-4xl font-extrabold text-[#0d141b] dark:text-white mb-3">
-                            IP Subnet Calculator: IPv4, IPv6 and CIDR
-                        </h1>
-                        <p className="text-[#4c739a] dark:text-slate-400 max-w-2xl">
-                            Calculate network details, IP ranges, and usable
-                            hosts from an IPv4 or IPv6 address and CIDR mask.
-                        </p>
-                    </div>
-                </div>
-            </header>
+        <div className="cq-tool">
+            <ToolHeader
+                title="IP Subnet Calculator: IPv4, IPv6 and CIDR"
+                intro="Calculate network details, IP ranges, and usable hosts from an IPv4 or IPv6 address and CIDR mask."
+            />
 
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
                 {/* Inputs */}
                 <div className="lg:col-span-1 space-y-8">
-                    <div className="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-brand/10 p-6 md:p-8">
+                    <div className="cq-tool-panel">
                         <div className="flex items-center justify-between mb-6">
-                            <h2 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                            <h2 className="text-xl font-bold text-cq-text flex items-center gap-2">
                                 <Calculator className="w-5 h-5 text-brand" />{" "}
                                 Input
                             </h2>
-                            <div className="flex bg-slate-100 dark:bg-slate-800 p-1 rounded-lg">
+                            <div className="flex bg-slate-100 p-1 rounded-lg">
                                 <button
                                     onClick={() => {
                                         setIpVersion(4);
@@ -103,8 +87,8 @@ export function IpSubnetCalculator() {
                                     }}
                                     className={`px-3 py-1 text-sm font-bold rounded-md transition-all ${
                                         ipVersion === 4
-                                            ? "bg-white dark:bg-slate-700 text-brand shadow-sm"
-                                            : "text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
+                                            ? "bg-white text-brand shadow-sm"
+                                            : "text-cq-text-muted hover:text-cq-text"
                                     }`}
                                 >
                                     IPv4
@@ -119,8 +103,8 @@ export function IpSubnetCalculator() {
                                     }}
                                     className={`px-3 py-1 text-sm font-bold rounded-md transition-all ${
                                         ipVersion === 6
-                                            ? "bg-white dark:bg-slate-700 text-brand shadow-sm"
-                                            : "text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
+                                            ? "bg-white text-brand shadow-sm"
+                                            : "text-cq-text-muted hover:text-cq-text"
                                     }`}
                                 >
                                     IPv6
@@ -130,17 +114,17 @@ export function IpSubnetCalculator() {
 
                         <div className="space-y-6">
                             <div className="space-y-3">
-                                <label className="flex items-center gap-2 text-sm font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
+                                <label className="flex items-center gap-2 text-sm font-bold text-cq-text uppercase tracking-wider">
                                     <Globe className="w-4 h-4 text-brand" />{" "}
                                     {ipVersion === 4 ? "IPv4" : "IPv6"} Address
                                 </label>
-                                <input
+                                <input aria-label={ipVersion === 4 ? "IPv4 address" : "IPv6 address"}
                                     type="text"
                                     value={ipAddress}
                                     onChange={(e) =>
                                         setIpAddress(e.target.value)
                                     }
-                                    className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800 border-none rounded-lg focus:ring-2 focus:ring-brand text-slate-900 dark:text-white outline-none font-bold font-mono"
+                                    className="cq-tool-input font-mono"
                                     placeholder={
                                         ipVersion === 4
                                             ? "192.168.1.1"
@@ -150,16 +134,17 @@ export function IpSubnetCalculator() {
                             </div>
 
                             <div className="space-y-3">
-                                <label className="flex items-center gap-2 text-sm font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
+                                <label htmlFor="ip-subnet-cidr-prefix-length" className="flex items-center gap-2 text-sm font-bold text-cq-text uppercase tracking-wider">
                                     <Network className="w-4 h-4 text-brand" />{" "}
                                     CIDR (Prefix Length)
                                 </label>
                                 <select
+ id="ip-subnet-cidr-prefix-length"
                                     value={cidr}
                                     onChange={(e) =>
                                         setCidr(parseInt(e.target.value, 10))
                                     }
-                                    className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800 border-none rounded-lg focus:ring-2 focus:ring-brand text-slate-900 dark:text-white outline-none font-bold font-mono"
+                                    className="cq-tool-input font-mono"
                                 >
                                     {cidrOptions.map((val) => (
                                         <option key={val} value={val}>
@@ -177,25 +162,25 @@ export function IpSubnetCalculator() {
                             </button>
 
                             {error && (
-                                <div className="p-4 bg-red-50 dark:bg-red-900/10 border border-red-100 dark:border-red-900/30 rounded-lg text-red-600 dark:text-red-400 text-sm font-bold animate-in fade-in slide-in-from-top-2">
+                                <div className="p-4 bg-red-50 border border-red-100 rounded-lg text-red-600 text-sm font-bold animate-in fade-in slide-in-from-top-2">
                                     {error}
                                 </div>
                             )}
                         </div>
                     </div>
 
-                    <div className="bg-blue-50 dark:bg-blue-900/10 p-6 rounded-xl border border-blue-100 dark:border-blue-900/30">
-                        <h3 className="flex items-center gap-2 font-bold text-blue-700 dark:text-blue-300 mb-2">
+                    <div className="bg-blue-50 p-6 rounded-xl border border-blue-100">
+                        <h3 className="flex items-center gap-2 font-bold text-blue-700 mb-2">
                             <Info className="w-4 h-4" /> Quick Tip
                         </h3>
                         {ipVersion === 4 ? (
-                            <p className="text-sm text-blue-600 dark:text-blue-400">
+                            <p className="text-sm text-blue-600">
                                 The most common subnet masks are /24 for home
                                 networks (255.255.255.0) and /32 for single
                                 hosts.
                             </p>
                         ) : (
-                            <p className="text-sm text-blue-600 dark:text-blue-400">
+                            <p className="text-sm text-blue-600">
                                 IPv6 standard subnet size is /64. Point-to-point
                                 links often use /126 or /127.
                             </p>
@@ -207,9 +192,9 @@ export function IpSubnetCalculator() {
                 <div className="lg:col-span-2">
                     {subnetInfo ? (
                         <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
-                            <div className="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-brand/10 overflow-hidden">
-                                <div className="p-6 md:p-8 border-b border-slate-100 dark:border-slate-800">
-                                    <h2 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                            <div className="cq-tool-panel overflow-hidden">
+                                <div className="p-6 md:p-8 border-b border-slate-100">
+                                    <h2 className="text-xl font-bold text-cq-text flex items-center gap-2">
                                         <Network className="w-5 h-5 text-brand" />
                                         Network Details
                                         <span
@@ -218,8 +203,8 @@ export function IpSubnetCalculator() {
                                                     "Public" ||
                                                 subnetInfo.ipType ===
                                                     "Global Unicast"
-                                                    ? "bg-green-50 text-green-600 border-green-200 dark:bg-green-900/20 dark:text-green-400 dark:border-green-800"
-                                                    : "bg-amber-50 text-amber-600 border-amber-200 dark:bg-amber-900/20 dark:text-amber-400 dark:border-amber-800"
+                                                    ? "bg-green-50 text-green-600 border-green-200"
+                                                    : "bg-amber-50 text-amber-600 border-amber-200"
                                             }`}
                                         >
                                             {subnetInfo.ipType} IP
@@ -227,7 +212,7 @@ export function IpSubnetCalculator() {
                                     </h2>
                                 </div>
 
-                                <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x border-slate-100 dark:border-slate-800">
+                                <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x border-slate-100">
                                     <div className="p-6 space-y-6">
                                         <ResultItem
                                             label="Network Address (Prefix)"
@@ -257,7 +242,7 @@ export function IpSubnetCalculator() {
                                             />
                                         )}
 
-                                        <div className="grid grid-cols-2 gap-4">
+                                        <div className="grid grid-cols-[repeat(auto-fit,minmax(11rem,1fr))] gap-4">
                                             {subnetInfo.subnetMask && (
                                                 <ResultItem
                                                     label="Subnet Mask"
@@ -282,7 +267,7 @@ export function IpSubnetCalculator() {
                                             value={`${subnetInfo.firstHost} - ${subnetInfo.lastHost}`}
                                             highlight
                                         />
-                                        <div className="grid grid-cols-2 gap-4">
+                                        <div className="grid grid-cols-[repeat(auto-fit,minmax(11rem,1fr))] gap-4">
                                             <ResultItem
                                                 label="Total Hosts"
                                                 value={subnetInfo.totalHosts}
@@ -301,26 +286,26 @@ export function IpSubnetCalculator() {
                                         )}
                                     </div>
                                 </div>
-                                <div className="p-6 border-t border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50">
+                                <div className="p-6 border-t border-slate-100 bg-slate-50">
                                     <div className="space-y-2">
-                                        <label className="text-xs font-bold text-slate-400 uppercase tracking-widest">
+                                        <label className="text-xs font-bold text-cq-text-muted uppercase tracking-widest">
                                             Binary Representation
                                         </label>
                                         <div className="font-mono text-xs md:text-sm break-all space-y-2 max-h-40 overflow-y-auto">
                                             <div className="flex flex-col gap-1">
-                                                <span className="text-slate-500 font-bold">
+                                                <span className="text-cq-text-muted font-bold">
                                                     IP Addr:
                                                 </span>
-                                                <span className="text-slate-700 dark:text-slate-300">
+                                                <span className="text-cq-text">
                                                     {subnetInfo.binaryIp}
                                                 </span>
                                             </div>
                                             {subnetInfo.binarySubnetMask && (
                                                 <div className="flex flex-col gap-1">
-                                                    <span className="text-slate-500 font-bold">
+                                                    <span className="text-cq-text-muted font-bold">
                                                         Subnet:
                                                     </span>
-                                                    <span className="text-slate-700 dark:text-slate-300">
+                                                    <span className="text-cq-text">
                                                         {
                                                             subnetInfo.binarySubnetMask
                                                         }
@@ -333,9 +318,9 @@ export function IpSubnetCalculator() {
                             </div>
                         </div>
                     ) : (
-                        <div className="h-full flex flex-col items-center justify-center text-center p-12 bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-brand/10 border-dashed text-slate-400 min-h-[400px]">
-                            <Network className="w-16 h-16 mb-4 text-slate-200 dark:text-slate-800" />
-                            <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2">
+                        <div className="cq-tool-panel h-full flex flex-col items-center justify-center text-center border-dashed text-cq-text-muted min-h-[400px]">
+                            <Network className="w-16 h-16 mb-4 text-slate-200" />
+                            <h3 className="text-lg font-bold text-cq-text mb-2">
                                 Ready to Calculate
                             </h3>
                             <p className="max-w-sm">
@@ -364,16 +349,16 @@ function ResultItem({
     onCopy?: () => void;
 }) {
     return (
-        <div className="relative group">
-            <label className="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">
+        <div className="relative group min-w-0">
+            <p className="block text-xs font-bold text-cq-text-muted uppercase tracking-widest mb-1">
                 {label}
-            </label>
-            <div className="flex items-center gap-2">
+            </p>
+            <div className="flex min-w-0 items-center gap-2">
                 <div
-                    className={`font-mono font-bold text-lg ${
+                    className={`min-w-0 [overflow-wrap:anywhere] font-mono font-bold text-lg ${
                         highlight
                             ? "text-brand"
-                            : "text-slate-900 dark:text-white"
+                            : "text-cq-text"
                     }`}
                 >
                     {value}
@@ -381,13 +366,13 @@ function ResultItem({
                 {onCopy && (
                     <button
                         onClick={onCopy}
-                        className="opacity-0 group-hover:opacity-100 transition-opacity p-1 hover:bg-slate-100 dark:hover:bg-slate-800 rounded flex items-center text-xs ml-2 text-brand"
+                        className="opacity-0 group-hover:opacity-100 transition-opacity p-1 hover:bg-slate-100 rounded flex items-center text-xs ml-2 text-brand"
                         title="Copy to clipboard"
                     >
                         {copiedLabel === label ? (
                             <span className="font-bold">Copied!</span>
                         ) : (
-                            <Copy className="w-4 h-4 text-slate-400" />
+                            <Copy className="w-4 h-4 text-cq-text-muted" />
                         )}
                     </button>
                 )}

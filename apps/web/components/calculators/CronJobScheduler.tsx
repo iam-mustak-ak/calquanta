@@ -1,8 +1,8 @@
 "use client";
 
+import { ToolHeader } from "@/components/tools/ToolUi";
 import {
     AlertCircle,
-    ArrowLeft,
     CalendarClock,
     CheckCircle2,
     ChevronDown,
@@ -16,7 +16,6 @@ import {
     Terminal,
     Zap,
 } from "@/components/content-icons";
-import Link from "next/link";
 import { useCallback, useMemo, useState } from "react";
 
 // ── Types ──────────────────────────────────────────────────────────────────
@@ -408,48 +407,26 @@ export function CronJobScheduler() {
     ];
 
     return (
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <div className="cq-tool">
             {/* Header */}
-            <header className="mb-10 text-center md:text-left">
-                <Link
-                    href="/tools"
-                    className="inline-flex items-center text-sm text-slate-500 hover:text-brand mb-4"
-                >
-                    <ArrowLeft className="w-4 h-4 mr-1" /> Back to Tools
-                </Link>
-                <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-                    <div>
-                        <h1 className="text-3xl md:text-5xl font-extrabold text-slate-900 dark:text-white mb-3">
-                            Cron Expression{" "}
-                            <span className="text-brand">Generator</span> &amp; Job Scheduler
-                        </h1>
-                        <p className="text-lg text-slate-600 dark:text-slate-400 max-w-2xl leading-relaxed">
-                            Build, validate, and understand cron expressions with a visual
-                            field builder, human-readable descriptions, and next-run previews.
-                        </p>
-                    </div>
-                    <button
-                        onClick={handleReset}
-                        className="inline-flex items-center gap-2 px-6 py-3 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-900 dark:text-white font-bold rounded-2xl transition-all active:scale-95 text-sm"
-                    >
-                        <RotateCcw className="w-4 h-4" />
-                        Reset
-                    </button>
-                </div>
-            </header>
+            <ToolHeader
+                title="Cron Expression Generator & Job Scheduler"
+                intro="Build, validate, and understand cron expressions with a visual field builder, human-readable descriptions, and next-run previews."
+                actions={<button type="button" onClick={handleReset} className="cq-tool-action"><RotateCcw className="w-4 h-4" /> Reset</button>}
+            />
 
-            <div className="grid lg:grid-cols-12 gap-8 items-start">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                 {/* ── Left Panel ── */}
                 <div className="lg:col-span-5 space-y-5">
                     {/* Tab switcher */}
-                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-4xl p-8 shadow-sm">
-                        <div className="flex bg-slate-100 dark:bg-slate-800 p-1.5 rounded-2xl mb-8">
+                    <div className="cq-tool-panel">
+                        <div className="flex bg-slate-100 p-1.5 rounded-cq-lg mb-8">
                             <button
                                 onClick={() => setActiveTab("builder")}
                                 className={`flex-1 py-3 px-4 rounded-xl font-bold text-sm transition-all flex items-center justify-center gap-2 ${
                                     activeTab === "builder"
-                                        ? "bg-white dark:bg-slate-700 text-brand shadow-sm"
-                                        : "text-slate-500 hover:text-slate-700 dark:hover:text-slate-300"
+                                        ? "bg-white text-brand shadow-sm"
+                                        : "text-cq-text-muted hover:text-cq-text"
                                 }`}
                             >
                                 <Sparkles className="w-4 h-4" />
@@ -459,8 +436,8 @@ export function CronJobScheduler() {
                                 onClick={() => setActiveTab("expression")}
                                 className={`flex-1 py-3 px-4 rounded-xl font-bold text-sm transition-all flex items-center justify-center gap-2 ${
                                     activeTab === "expression"
-                                        ? "bg-white dark:bg-slate-700 text-brand shadow-sm"
-                                        : "text-slate-500 hover:text-slate-700 dark:hover:text-slate-300"
+                                        ? "bg-white text-brand shadow-sm"
+                                        : "text-cq-text-muted hover:text-cq-text"
                                 }`}
                             >
                                 <Code2 className="w-4 h-4" />
@@ -472,7 +449,7 @@ export function CronJobScheduler() {
                             <div className="space-y-5 animate-in fade-in slide-in-from-left-4">
                                 {cronFields.map(({ key, field }) => (
                                     <div key={key} className="space-y-2">
-                                        <label className="block text-xs font-black text-slate-400 uppercase tracking-[0.18em]">
+                                        <label htmlFor={`cron-field-${key}`} className="block text-xs font-black text-cq-text-muted uppercase tracking-[0.18em]">
                                             {field.label}
                                             <span className="ml-2 text-slate-300 normal-case font-normal tracking-normal">
                                                 ({field.min}–{field.max})
@@ -484,9 +461,9 @@ export function CronJobScheduler() {
                                             value={field.value}
                                             onChange={(e) => setField(key, e.target.value)}
                                             placeholder={field.placeholder}
-                                            className="w-full bg-slate-50 dark:bg-slate-800 border-2 border-transparent focus:border-brand rounded-xl py-4 px-5 outline-none transition-all font-mono font-bold text-xl"
+                                            className="cq-tool-input border-2 font-mono"
                                         />
-                                        <p className="text-[10px] font-mono text-slate-400 pl-1">
+                                        <p className="text-[10px] font-mono text-cq-text-muted pl-1">
                                             {field.hint}
                                         </p>
                                     </div>
@@ -495,7 +472,7 @@ export function CronJobScheduler() {
                         ) : (
                             <div className="space-y-4 animate-in fade-in slide-in-from-right-4">
                                 <div className="space-y-2">
-                                    <label className="block text-xs font-black text-slate-400 uppercase tracking-[0.18em]">
+                                    <label className="block text-xs font-black text-cq-text-muted uppercase tracking-[0.18em]">
                                         Cron Expression
                                     </label>
                                     <input
@@ -507,14 +484,14 @@ export function CronJobScheduler() {
                                             setExprError(null);
                                         }}
                                         placeholder="* * * * *"
-                                        className="w-full bg-slate-50 dark:bg-slate-800 border-2 border-transparent focus:border-brand rounded-xl py-5 px-5 outline-none transition-all font-mono font-bold text-2xl tracking-widest"
+                                        className="cq-tool-input border-2 font-mono text-2xl tracking-widest"
                                     />
-                                    <p className="text-[11px] font-mono text-slate-400 pl-1">
+                                    <p className="text-[11px] font-mono text-cq-text-muted pl-1">
                                         minute&nbsp;&nbsp;hour&nbsp;&nbsp;dom&nbsp;&nbsp;month&nbsp;&nbsp;dow
                                     </p>
                                 </div>
                                 {exprError && (
-                                    <div className="flex items-start gap-2 p-4 bg-red-500/10 border border-red-500/20 rounded-xl text-sm text-red-500">
+                                    <div className="flex items-start gap-2 p-4 bg-red-500/10 border border-red-500/20 rounded-xl text-sm text-red-700">
                                         <AlertCircle className="w-4 h-4 mt-0.5 shrink-0" />
                                         {exprError}
                                     </div>
@@ -531,10 +508,10 @@ export function CronJobScheduler() {
                     </div>
 
                     {/* Presets dropdown */}
-                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl shadow-sm overflow-hidden">
+                    <div className="cq-tool-panel overflow-hidden">
                         <button
                             onClick={() => setShowPresets((v) => !v)}
-                            className="w-full flex items-center justify-between px-7 py-5 font-bold text-sm text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors"
+                            className="w-full flex items-center justify-between px-7 py-5 font-bold text-sm text-cq-text hover:bg-slate-50 transition-colors"
                             id="cron-presets-toggle"
                         >
                             <span className="flex items-center gap-2">
@@ -551,10 +528,10 @@ export function CronJobScheduler() {
                                     <button
                                         key={p.expr}
                                         onClick={() => applyPreset(p.expr)}
-                                        className="flex items-center gap-2 px-4 py-3 bg-slate-50 dark:bg-slate-800 hover:bg-brand/10 dark:hover:bg-brand/10 border border-slate-200 dark:border-slate-700 hover:border-brand/30 rounded-xl text-left transition-all group"
+                                        className="flex items-center gap-2 px-4 py-3 bg-slate-50 hover:bg-brand/10 border border-slate-200 hover:border-brand/30 rounded-xl text-left transition-all group"
                                     >
                                         <span className="text-lg shrink-0">{p.icon}</span>
-                                        <span className="text-xs font-bold text-slate-700 dark:text-slate-300 group-hover:text-brand transition-colors leading-tight">
+                                        <span className="text-xs font-bold text-cq-text group-hover:text-brand transition-colors leading-tight">
                                             {p.label}
                                         </span>
                                     </button>
@@ -564,17 +541,16 @@ export function CronJobScheduler() {
                     </div>
 
                     {/* Info card */}
-                    <div className="bg-slate-900 rounded-3xl p-7 text-white relative overflow-hidden group">
-                        <div className="absolute top-0 right-0 w-28 h-28 bg-brand/10 rounded-full translate-x-8 -translate-y-8 group-hover:scale-125 transition-transform duration-1000" />
+                    <div className="cq-tool-result rounded-cq-lg relative overflow-hidden group">
                         <div className="flex items-start gap-4 relative z-10">
-                            <div className="bg-white/10 p-3 rounded-2xl text-brand">
+                            <div className="bg-cq-bg p-3 rounded-cq-lg text-brand">
                                 <Info className="w-5 h-5" />
                             </div>
                             <div>
                                 <h4 className="font-bold text-sm mb-1 uppercase tracking-wider">
                                     Cron Syntax
                                 </h4>
-                                <p className="text-slate-400 text-xs leading-relaxed">
+                                <p className="text-cq-text-muted text-xs leading-relaxed">
                                     Use <code className="text-brand">*</code> for any value, <code className="text-brand">*/n</code> to repeat every n units,{" "}
                                     <code className="text-brand">a-b</code> for ranges, and <code className="text-brand">a,b</code> for lists.
                                     Day of week: 0 and 7 both represent Sunday.
@@ -587,9 +563,9 @@ export function CronJobScheduler() {
                 {/* ── Right Panel ── */}
                 <div className="lg:col-span-7 space-y-6">
                     {/* Expression badge + copy */}
-                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-4xl p-8 shadow-sm">
+                    <div className="cq-tool-panel">
                         <div className="flex items-start justify-between gap-4 mb-6">
-                            <p className="text-xs font-black text-slate-400 uppercase tracking-widest">
+                            <p className="text-xs font-black text-cq-text-muted uppercase tracking-widest">
                                 Generated Expression
                             </p>
                             <button
@@ -597,8 +573,8 @@ export function CronJobScheduler() {
                                 id="cron-copy-button"
                                 className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all ${
                                     copied
-                                        ? "bg-green-500/10 text-green-500 border border-green-500/20"
-                                        : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-brand/10 hover:text-brand"
+                                        ? "bg-green-500/10 text-green-700 border border-green-500/20"
+                                        : "bg-slate-100 text-cq-text-muted hover:bg-brand/10 hover:text-brand"
                                 }`}
                             >
                                 {copied ? (
@@ -613,28 +589,28 @@ export function CronJobScheduler() {
                             </button>
                         </div>
 
-                        <div className="bg-slate-950 rounded-2xl px-6 py-5 mb-5 font-mono overflow-x-auto border border-slate-800">
+                        <div className="bg-slate-950 rounded-cq-lg px-6 py-5 mb-5 font-mono overflow-x-auto border border-slate-800">
                             <div className="flex items-center gap-2 mb-3">
                                 <div className="w-2 h-2 rounded-full bg-red-500" />
                                 <div className="w-2 h-2 rounded-full bg-yellow-500" />
                                 <div className="w-2 h-2 rounded-full bg-green-500" />
-                                <span className="text-slate-600 text-xs ml-2">crontab</span>
+                                <span className="text-slate-400 text-xs ml-2">crontab</span>
                             </div>
-                            <div className="flex items-center gap-3 text-brand text-2xl font-black tracking-widest">
-                                <Terminal className="w-5 h-5 text-slate-600 shrink-0" />
+                            <div className="flex items-center gap-3 text-sky-300 text-2xl font-black tracking-widest">
+                                <Terminal className="w-5 h-5 text-slate-400 shrink-0" />
                                 <span>{expression}</span>
                             </div>
                         </div>
 
                         {/* Validation banner */}
                         {!validation.valid ? (
-                            <div className="flex items-start gap-3 p-4 bg-red-500/10 border border-red-500/20 rounded-2xl">
-                                <AlertCircle className="w-5 h-5 text-red-500 shrink-0 mt-0.5" />
+                            <div className="flex items-start gap-3 p-4 bg-red-500/10 border border-red-500/20 rounded-cq-lg">
+                                <AlertCircle className="w-5 h-5 text-red-700 shrink-0 mt-0.5" />
                                 <div>
-                                    <p className="text-sm font-bold text-red-500 mb-1">
+                                    <p className="text-sm font-bold text-red-700 mb-1">
                                         Invalid Expression
                                     </p>
-                                    <ul className="text-xs text-red-400 space-y-0.5">
+                                    <ul className="text-xs text-red-700 space-y-0.5">
                                         {validation.errors.map((e, i) => (
                                             <li key={i}>• {e}</li>
                                         ))}
@@ -642,13 +618,13 @@ export function CronJobScheduler() {
                                 </div>
                             </div>
                         ) : (
-                            <div className="flex items-start gap-3 p-4 bg-green-500/10 border border-green-500/20 rounded-2xl">
-                                <CheckCircle2 className="w-5 h-5 text-green-500 shrink-0 mt-0.5" />
+                            <div className="flex items-start gap-3 p-4 bg-green-500/10 border border-green-500/20 rounded-cq-lg">
+                                <CheckCircle2 className="w-5 h-5 text-green-700 shrink-0 mt-0.5" />
                                 <div>
-                                    <p className="text-xs font-black text-green-500 uppercase tracking-wider mb-1">
+                                    <p className="text-xs font-black text-green-700 uppercase tracking-wider mb-1">
                                         Human Readable
                                     </p>
-                                    <p className="text-sm font-bold text-slate-700 dark:text-slate-300">
+                                    <p className="text-sm font-bold text-cq-text">
                                         {description}
                                     </p>
                                 </div>
@@ -657,8 +633,8 @@ export function CronJobScheduler() {
                     </div>
 
                     {/* Field breakdown */}
-                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-4xl p-8 shadow-sm">
-                        <h3 className="text-sm font-black text-slate-900 dark:text-white flex items-center gap-2 mb-6 uppercase tracking-wider">
+                    <div className="cq-tool-panel">
+                        <h3 className="text-sm font-black text-cq-text flex items-center gap-2 mb-6 uppercase tracking-wider">
                             <Clock className="w-4 h-4 text-brand" />
                             Field Breakdown
                         </h3>
@@ -667,12 +643,12 @@ export function CronJobScheduler() {
                                 { label: "MIN", value: fields.minute, color: "bg-violet-500/10 text-violet-500" },
                                 { label: "HR", value: fields.hour, color: "bg-blue-500/10 text-blue-500" },
                                 { label: "DOM", value: fields.dayOfMonth, color: "bg-cyan-500/10 text-cyan-500" },
-                                { label: "MON", value: fields.month, color: "bg-emerald-500/10 text-emerald-500" },
-                                { label: "DOW", value: fields.dayOfWeek, color: "bg-orange-500/10 text-orange-500" },
+                                { label: "MON", value: fields.month, color: "bg-emerald-500/10 text-emerald-700" },
+                                { label: "DOW", value: fields.dayOfWeek, color: "bg-orange-500/10 text-orange-700" },
                             ].map((seg) => (
                                 <div
                                     key={seg.label}
-                                    className={`rounded-2xl p-4 text-center ${seg.color.split(" ")[0]} border border-current/10`}
+                                    className={`rounded-cq-lg p-4 text-center ${seg.color.split(" ")[0]} border border-current/10`}
                                 >
                                     <p className={`text-[10px] font-black uppercase tracking-widest mb-2 ${seg.color.split(" ")[1]}`}>
                                         {seg.label}
@@ -686,13 +662,13 @@ export function CronJobScheduler() {
                     </div>
 
                     {/* Next runs */}
-                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-4xl p-8 shadow-sm">
-                        <h3 className="text-sm font-black text-slate-900 dark:text-white flex items-center gap-2 mb-6 uppercase tracking-wider">
+                    <div className="cq-tool-panel">
+                        <h3 className="text-sm font-black text-cq-text flex items-center gap-2 mb-6 uppercase tracking-wider">
                             <History className="w-4 h-4 text-brand" />
                             Next 5 Scheduled Runs
                         </h3>
                         {nextRuns.length === 0 ? (
-                            <div className="text-center py-8 text-slate-400 text-sm italic">
+                            <div className="text-center py-8 text-cq-text-muted text-sm italic">
                                 Fix the expression errors to preview next runs.
                             </div>
                         ) : (
@@ -700,12 +676,12 @@ export function CronJobScheduler() {
                                 {nextRuns.map((d, i) => (
                                     <div
                                         key={i}
-                                        className="flex items-center gap-4 px-5 py-4 bg-slate-50 dark:bg-slate-800/50 rounded-2xl group hover:bg-brand/5 transition-colors"
+                                        className="flex items-center gap-4 px-5 py-4 bg-slate-50 rounded-cq-lg group hover:bg-brand/5 transition-colors"
                                     >
                                         <div className="w-7 h-7 rounded-xl bg-brand/10 flex items-center justify-center text-brand font-black text-xs shrink-0">
                                             {i + 1}
                                         </div>
-                                        <span className="text-sm font-mono font-bold text-slate-700 dark:text-slate-300 group-hover:text-brand transition-colors">
+                                        <span className="text-sm font-mono font-bold text-cq-text group-hover:text-brand transition-colors">
                                             {formatDate(d)}
                                         </span>
                                     </div>
@@ -715,8 +691,8 @@ export function CronJobScheduler() {
                     </div>
 
                     {/* Usage Examples */}
-                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-4xl p-8 shadow-sm">
-                        <h3 className="text-sm font-black text-slate-900 dark:text-white flex items-center gap-2 mb-6 uppercase tracking-wider">
+                    <div className="cq-tool-panel">
+                        <h3 className="text-sm font-black text-cq-text flex items-center gap-2 mb-6 uppercase tracking-wider">
                             <Terminal className="w-4 h-4 text-brand" />
                             Usage Examples
                         </h3>
@@ -735,9 +711,9 @@ export function CronJobScheduler() {
                                     code: `on:\n  schedule:\n    - cron: '${expression}'`,
                                 },
                             ].map((ex) => (
-                                <div key={ex.platform} className="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700">
-                                    <div className="bg-slate-100 dark:bg-slate-800 px-5 py-2.5">
-                                        <span className="text-xs font-black text-slate-500 uppercase tracking-wider">
+                                <div key={ex.platform} className="rounded-cq-lg overflow-hidden border border-slate-200">
+                                    <div className="bg-slate-100 px-5 py-2.5">
+                                        <span className="text-xs font-black text-cq-text-muted uppercase tracking-wider">
                                             {ex.platform}
                                         </span>
                                     </div>

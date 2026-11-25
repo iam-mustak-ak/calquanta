@@ -1,13 +1,12 @@
 "use client";
 
+import { ToolHeader } from "@/components/tools/ToolUi";
 import {
-    ArrowLeft,
     BookOpen,
     PlusCircle,
     RefreshCw,
     Trash2,
 } from "@/components/content-icons";
-import Link from "next/link";
 import { useMemo, useState } from "react";
 
 type GradeScale = "4.0" | "4.33" | "percentage";
@@ -75,12 +74,13 @@ const newCourse = (name = "", grade = "A", credits = "3"): Course => ({
     credits,
 });
 
+/** Score and badge colours per tier (same thresholds as before), with readable contrast on the result card. */
 function getGpaColor(gpa: number, max: number) {
     const ratio = gpa / max;
-    if (ratio >= 0.9) return "text-green-500";
-    if (ratio >= 0.75) return "text-brand";
-    if (ratio >= 0.6) return "text-yellow-500";
-    return "text-red-500";
+    if (ratio >= 0.9) return { text: "text-green-700", badge: "bg-green-100 text-green-800" };
+    if (ratio >= 0.75) return { text: "text-cq-navy", badge: "border border-cq-blue/25 bg-cq-bg text-cq-navy" };
+    if (ratio >= 0.6) return { text: "text-amber-700", badge: "bg-amber-100 text-amber-800" };
+    return { text: "text-red-700", badge: "bg-red-100 text-red-800" };
 }
 
 function getGpaLabel(gpa: number, max: number) {
@@ -152,42 +152,22 @@ export function GpaCalculator() {
     const gpaLabel = getGpaLabel(result.gpa, maxGpa);
 
     return (
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-            <header className="mb-10 text-center md:text-left">
-                <Link
-                    href="/tools"
-                    className="inline-flex items-center text-sm text-slate-500 hover:text-brand mb-4 print:hidden"
-                >
-                    <ArrowLeft className="w-4 h-4 mr-1" /> Back to Tools
-                </Link>
-                <div className="flex flex-col md:flex-row items-start justify-between gap-4">
-                    <div>
-                        <h1 className="text-3xl md:text-4xl font-extrabold text-[#0d141b] dark:text-white mb-3">
-                            Credit-Weighted GPA Calculator
-                        </h1>
-                        <p className="text-[#4c739a] dark:text-slate-400 max-w-2xl">
-                            Calculate your weighted GPA from multiple courses
-                            with support for 4.0, 4.33, and percentage scales.
-                        </p>
-                    </div>
-                    <button
-                        onClick={handleReset}
-                        className="inline-flex items-center gap-2 px-4 py-2 text-sm font-bold text-slate-500 hover:text-brand border border-slate-200 dark:border-slate-700 rounded-lg hover:border-brand transition-all print:hidden"
-                    >
-                        <RefreshCw className="w-4 h-4" /> Reset
-                    </button>
-                </div>
-            </header>
+        <div className="cq-tool">
+            <ToolHeader
+                title="Credit-Weighted GPA Calculator"
+                intro="Calculate your weighted GPA from multiple courses with support for 4.0, 4.33, and percentage scales."
+                actions={<button type="button" onClick={handleReset} className="cq-tool-action"><RefreshCw className="w-4 h-4" /> Reset</button>}
+            />
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                 {/* Courses Panel */}
                 <div className="lg:col-span-7 space-y-5">
                     {/* Scale Toggle */}
-                    <div className="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-brand/10 p-4">
-                        <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-3">
+                    <div className="cq-tool-tile">
+                        <p className="text-xs font-bold text-cq-text-muted uppercase tracking-widest mb-3">
                             Grade Scale
                         </p>
-                        <div className="flex bg-slate-100 dark:bg-slate-800 p-1 rounded-lg">
+                        <div className="flex bg-slate-100 p-1 rounded-lg">
                             {(
                                 ["4.0", "4.33", "percentage"] as GradeScale[]
                             ).map((s) => (
@@ -196,8 +176,8 @@ export function GpaCalculator() {
                                     onClick={() => setScale(s)}
                                     className={`flex-1 py-2 text-sm font-bold rounded-md transition-all ${
                                         scale === s
-                                            ? "bg-white dark:bg-slate-700 text-brand shadow-sm"
-                                            : "text-slate-500 hover:text-slate-700 dark:text-slate-400"
+                                            ? "bg-white text-brand shadow-sm"
+                                            : "text-cq-text-muted hover:text-cq-text"
                                     }`}
                                 >
                                     {s === "percentage"
@@ -209,27 +189,27 @@ export function GpaCalculator() {
                     </div>
 
                     {/* Course List */}
-                    <div className="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-brand/10 overflow-hidden">
-                        <div className="grid grid-cols-12 gap-2 px-5 py-3 bg-slate-50 dark:bg-slate-800 border-b border-slate-100 dark:border-slate-700">
-                            <div className="col-span-5 text-xs font-bold text-slate-400 uppercase tracking-wider">
+                    <div className="cq-tool-panel overflow-hidden">
+                        <div className="grid grid-cols-12 gap-2 px-5 py-3 bg-slate-50 border-b border-slate-100">
+                            <div className="col-span-5 text-xs font-bold text-cq-text-muted uppercase tracking-wider">
                                 Course Name
                             </div>
-                            <div className="col-span-3 text-xs font-bold text-slate-400 uppercase tracking-wider">
+                            <div className="col-span-3 text-xs font-bold text-cq-text-muted uppercase tracking-wider">
                                 Grade
                             </div>
-                            <div className="col-span-3 text-xs font-bold text-slate-400 uppercase tracking-wider">
+                            <div className="col-span-3 text-xs font-bold text-cq-text-muted uppercase tracking-wider">
                                 Credits
                             </div>
                             <div className="col-span-1"></div>
                         </div>
-                        <div className="divide-y divide-slate-50 dark:divide-slate-800">
+                        <div className="divide-y divide-slate-50">
                             {courses.map((course) => (
                                 <div
                                     key={course.id}
-                                    className="grid grid-cols-12 gap-2 px-5 py-3 items-center hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors"
+                                    className="grid grid-cols-12 gap-2 px-5 py-3 items-center hover:bg-slate-50/50 transition-colors"
                                 >
                                     <div className="col-span-5">
-                                        <input
+                                        <input aria-label="Course name"
                                             type="text"
                                             value={course.name}
                                             onChange={(e) =>
@@ -239,13 +219,13 @@ export function GpaCalculator() {
                                                     e.target.value,
                                                 )
                                             }
-                                            className="w-full bg-transparent text-sm font-medium text-slate-700 dark:text-slate-200 outline-none focus:ring-2 focus:ring-brand rounded px-2 py-1"
+                                            className="w-full bg-transparent text-sm font-medium text-cq-text outline-none focus:ring-2 focus:ring-brand rounded px-2 py-1"
                                             placeholder="Course name..."
                                         />
                                     </div>
                                     <div className="col-span-3">
                                         {scale === "percentage" ? (
-                                            <input
+                                            <input aria-label="Grade (percent)"
                                                 type="number"
                                                 value={course.grade}
                                                 onChange={(e) =>
@@ -255,13 +235,13 @@ export function GpaCalculator() {
                                                         e.target.value,
                                                     )
                                                 }
-                                                className="w-full bg-slate-50 dark:bg-slate-800 text-sm font-bold text-slate-900 dark:text-white rounded-lg px-2 py-1.5 outline-none focus:ring-2 focus:ring-brand"
+                                                className="cq-tool-input"
                                                 min="0"
                                                 max="100"
                                                 placeholder="85"
                                             />
                                         ) : (
-                                            <select
+                                            <select aria-label="Grade"
                                                 value={course.grade}
                                                 onChange={(e) =>
                                                     updateCourse(
@@ -270,7 +250,7 @@ export function GpaCalculator() {
                                                         e.target.value,
                                                     )
                                                 }
-                                                className="w-full bg-slate-50 dark:bg-slate-800 text-sm font-bold text-slate-900 dark:text-white rounded-lg px-2 py-1.5 outline-none focus:ring-2 focus:ring-brand cursor-pointer"
+                                                className="cq-tool-input cursor-pointer"
                                             >
                                                 {LETTER_GRADES.map((g) => (
                                                     <option key={g} value={g}>
@@ -281,7 +261,7 @@ export function GpaCalculator() {
                                         )}
                                     </div>
                                     <div className="col-span-3">
-                                        <input
+                                        <input aria-label="Credit hours"
                                             type="number"
                                             value={course.credits}
                                             onChange={(e) =>
@@ -291,7 +271,7 @@ export function GpaCalculator() {
                                                     e.target.value,
                                                 )
                                             }
-                                            className="w-full bg-slate-50 dark:bg-slate-800 text-sm font-bold text-slate-900 dark:text-white rounded-lg px-2 py-1.5 outline-none focus:ring-2 focus:ring-brand"
+                                            className="cq-tool-input"
                                             min="0"
                                             placeholder="3"
                                         />
@@ -301,7 +281,7 @@ export function GpaCalculator() {
                                             onClick={() =>
                                                 removeCourse(course.id)
                                             }
-                                            className="text-slate-300 hover:text-red-500 dark:text-slate-600 dark:hover:text-red-400 transition-colors"
+                                            className="text-slate-300 hover:text-red-700 transition-colors"
                                         >
                                             <Trash2 className="w-4 h-4" />
                                         </button>
@@ -309,7 +289,7 @@ export function GpaCalculator() {
                                 </div>
                             ))}
                         </div>
-                        <div className="px-5 py-4 border-t border-slate-100 dark:border-slate-700">
+                        <div className="px-5 py-4 border-t border-slate-100">
                             <button
                                 onClick={addCourse}
                                 className="inline-flex items-center gap-2 text-sm font-bold text-brand hover:opacity-80 transition-opacity"
@@ -323,18 +303,18 @@ export function GpaCalculator() {
                 {/* Results Panel */}
                 <div className="lg:col-span-5 space-y-5">
                     {/* GPA Score */}
-                    <div className="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-brand/10 p-8 text-center">
-                        <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-4">
+                    <div className="cq-tool-result text-center">
+                        <p className="text-xs font-bold text-cq-text-muted uppercase tracking-widest mb-4">
                             Your Cumulative GPA
                         </p>
-                        <p className={`text-7xl font-black mb-2 ${gpaColor}`}>
+                        <p className={`text-7xl font-black mb-2 ${gpaColor.text}`}>
                             {gpaDisplay}
                         </p>
-                        <p className="text-slate-400 text-sm mb-4">
+                        <p className="text-cq-text-muted text-sm mb-4">
                             out of {maxGpa.toFixed(2)}
                         </p>
                         <span
-                            className={`inline-block px-4  py-1.5 rounded-full text-sm font-bold uppercase tracking-wide ${gpaColor.replace("text-", "bg-").replace("500", "100")} ${gpaColor} dark:bg-opacity-20`}
+                            className={`inline-block px-4 py-1.5 rounded-full text-sm font-bold uppercase tracking-wide ${gpaColor.badge}`}
                         >
                             {gpaLabel}
                         </span>
@@ -342,27 +322,27 @@ export function GpaCalculator() {
 
                     {/* Stats */}
                     <div className="grid grid-cols-2 gap-4">
-                        <div className="bg-white dark:bg-slate-900 rounded-xl border border-brand/10 p-5 shadow-sm">
-                            <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">
+                        <div className="cq-tool-tile">
+                            <p className="text-xs font-bold text-cq-text-muted uppercase tracking-widest mb-2">
                                 Total Credits
                             </p>
-                            <p className="text-3xl font-black text-slate-900 dark:text-white">
+                            <p className="text-3xl font-black text-cq-text">
                                 {result.totalCredits}
                             </p>
                         </div>
-                        <div className="bg-white dark:bg-slate-900 rounded-xl border border-brand/10 p-5 shadow-sm">
-                            <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">
+                        <div className="cq-tool-tile">
+                            <p className="text-xs font-bold text-cq-text-muted uppercase tracking-widest mb-2">
                                 Courses
                             </p>
-                            <p className="text-3xl font-black text-slate-900 dark:text-white">
+                            <p className="text-3xl font-black text-cq-text">
                                 {courses.length}
                             </p>
                         </div>
                     </div>
 
                     {/* Honor Roll Reference */}
-                    <div className="bg-white dark:bg-slate-900 rounded-xl border border-brand/10 p-6 shadow-sm">
-                        <h3 className="text-sm font-bold text-slate-500 uppercase tracking-widest mb-4 flex items-center gap-2">
+                    <div className="cq-tool-panel">
+                        <h3 className="text-sm font-bold text-cq-text-muted uppercase tracking-widest mb-4 flex items-center gap-2">
                             <BookOpen className="w-4 h-4" /> Latin Honors
                             Reference
                         </h3>
@@ -378,12 +358,12 @@ export function GpaCalculator() {
                             ].map((h) => (
                                 <div
                                     key={h.label}
-                                    className="flex justify-between items-center py-2 border-b border-slate-50 dark:border-slate-800 last:border-0"
+                                    className="flex justify-between items-center py-2 border-b border-slate-50 last:border-0"
                                 >
-                                    <span className="font-bold text-slate-700 dark:text-slate-200">
+                                    <span className="font-bold text-cq-text">
                                         {h.label}
                                     </span>
-                                    <span className="text-slate-400 font-mono">
+                                    <span className="text-cq-text-muted font-mono">
                                         {h.range}
                                     </span>
                                 </div>

@@ -3,25 +3,25 @@ export function IdealWeightCalculatorContent() {
         <div className="cq-content">
             {/* Section 1: Intro */}
             <section className="space-y-6">
-                <h2 className="text-3xl font-bold text-slate-900 dark:text-white">
+                <h2 className="cq-heading mb-4">
                     What is Ideal Body Weight (IBW)?
                 </h2>
-                <div className="prose dark:prose-invert max-w-none">
+                <div className="cq-prose">
                     <p>
                         Ideal Body Weight (IBW) is a weight target that is statistically associated with optimal health, life expectancy, and physical performance. Originally developed by the medical and insurance industries in the mid-20th century, these calculations are widely used by healthcare providers to compute medication dosages (such as anesthesia and chemotherapy) and mechanical ventilator settings.
                     </p>
                     <p>
-                        Because people have unique frame sizes, muscle mass, and fat distribution, there is no single &quot;perfect&quot; weight. Therefore, our tool offers a comprehensive overview by calculating values from four different scientific formulas alongside the World Health Organization&apos;s **Healthy BMI Range** to provide a realistic weight window for your height.
+                        Because people have unique frame sizes, muscle mass, and fat distribution, there is no single &quot;perfect&quot; weight. Therefore, our tool offers a comprehensive overview by calculating values from four different scientific formulas alongside the World Health Organization&apos;s <strong>Healthy BMI Range</strong> to provide a realistic weight window for your height.
                     </p>
                 </div>
             </section>
 
             {/* Section 2: How to Use */}
             <section className="space-y-6">
-                <h2 className="cq-heading">
+                <h2 className="cq-heading mb-4">
                     How to Use the Ideal Weight Calculator
                 </h2>
-                <div className="prose dark:prose-invert max-w-none">
+                <div className="cq-prose">
                     <p>
                         Getting your weight recommendations is quick and easy. Follow these steps to get the most accurate results:
                     </p>
@@ -47,17 +47,17 @@ export function IdealWeightCalculatorContent() {
 
             {/* Section 3: The Formulas */}
             <section className="space-y-6">
-                <h2 className="cq-heading">
+                <h2 className="cq-heading mb-4">
                     The Four Core Formulas Explained
                 </h2>
-                <div className="prose dark:prose-invert max-w-none">
+                <div className="cq-prose">
                     <p>
                         All major ideal weight formulas use 5 feet (60 inches or 152.4 cm) as a baseline height and apply additions/subtractions for every inch above or below that threshold. Here is how they calculate weights (where H is height in inches):
                     </p>
                     
                     <div className="space-y-6 mt-4">
-                        <div className="bg-slate-50 dark:bg-slate-800/40 p-4 rounded-lg border border-slate-100 dark:border-slate-800">
-                            <h4 className="font-bold text-slate-900 dark:text-white mb-2">1. Devine Formula (1974)</h4>
+                        <div className="cq-callout rounded-lg">
+                            <h4 className="font-bold text-cq-text mb-2">1. Devine Formula (1974)</h4>
                             <p className="text-sm">Originally introduced by Dr. Barry J. Devine for clinical clearance of drug dosages:</p>
                             <ul className="list-disc pl-6 text-sm mt-2">
                                 <li><strong>Male:</strong> 50.0 kg + 2.3 kg per inch over 60 inches</li>
@@ -65,8 +65,8 @@ export function IdealWeightCalculatorContent() {
                             </ul>
                         </div>
 
-                        <div className="bg-slate-50 dark:bg-slate-800/40 p-4 rounded-lg border border-slate-100 dark:border-slate-800">
-                            <h4 className="font-bold text-slate-900 dark:text-white mb-2">2. Robinson Formula (1983)</h4>
+                        <div className="cq-callout rounded-lg">
+                            <h4 className="font-bold text-cq-text mb-2">2. Robinson Formula (1983)</h4>
                             <p className="text-sm">Developed by Dr. J. D. Robinson as an empirical modification of the Devine formula to improve accuracy:</p>
                             <ul className="list-disc pl-6 text-sm mt-2">
                                 <li><strong>Male:</strong> 52.0 kg + 1.9 kg per inch over 60 inches</li>
@@ -74,8 +74,8 @@ export function IdealWeightCalculatorContent() {
                             </ul>
                         </div>
 
-                        <div className="bg-slate-50 dark:bg-slate-800/40 p-4 rounded-lg border border-slate-100 dark:border-slate-800">
-                            <h4 className="font-bold text-slate-900 dark:text-white mb-2">3. Miller Formula (1983)</h4>
+                        <div className="cq-callout rounded-lg">
+                            <h4 className="font-bold text-cq-text mb-2">3. Miller Formula (1983)</h4>
                             <p className="text-sm">Introduced by Dr. D. R. Miller as another empirical modification to adjust weight estimations:</p>
                             <ul className="list-disc pl-6 text-sm mt-2">
                                 <li><strong>Male:</strong> 56.2 kg + 1.41 kg per inch over 60 inches</li>
@@ -83,8 +83,8 @@ export function IdealWeightCalculatorContent() {
                             </ul>
                         </div>
 
-                        <div className="bg-slate-50 dark:bg-slate-800/40 p-4 rounded-lg border border-slate-100 dark:border-slate-800">
-                            <h4 className="font-bold text-slate-900 dark:text-white mb-2">4. Hamwi Formula (1964)</h4>
+                        <div className="cq-callout rounded-lg">
+                            <h4 className="font-bold text-cq-text mb-2">4. Hamwi Formula (1964)</h4>
                             <p className="text-sm">Introduced by Dr. J. R. Hamwi, this is the oldest and simplest equation, often used in casual health consultations:</p>
                             <ul className="list-disc pl-6 text-sm mt-2">
                                 <li><strong>Male:</strong> 48.0 kg + 2.7 kg per inch over 60 inches</li>
@@ -97,15 +97,15 @@ export function IdealWeightCalculatorContent() {
 
             {/* Section 4: Frame Sizes */}
             <section className="space-y-6">
-                <h2 className="cq-heading">
+                <h2 className="cq-heading mb-4">
                     The Importance of Body Frame Size
                 </h2>
-                <div className="prose dark:prose-invert max-w-none">
+                <div className="cq-prose">
                     <p>
                         A primary limitation of standard ideal body weight formulas is their neglect of individual bone structures and skeletal mass. A tall person with a small skeletal structure (narrow bones) will naturally have a lower ideal weight than someone of the same height with a larger skeletal frame (broad shoulders and thick bones).
                     </p>
                     <p>
-                        To adjust for this, researchers use the **height-to-wrist ratio** (calculated as height in cm / wrist circumference in cm). Our advanced mode maps your wrist measurements to:
+                        To adjust for this, researchers use the <strong>height-to-wrist ratio</strong> (calculated as height in cm / wrist circumference in cm). Our advanced mode maps your wrist measurements to:
                     </p>
                     <ul className="list-disc pl-6 space-y-2">
                         <li><strong>Small Frame (Ratio &gt; 10.4 for men, &gt; 11.0 for women):</strong> Subtracts 10% from the formula results.</li>
@@ -118,10 +118,10 @@ export function IdealWeightCalculatorContent() {
 
             {/* Section 5: Limitations */}
             <section className="space-y-6">
-                <h2 className="cq-heading">
+                <h2 className="cq-heading mb-4">
                     Limitations of Ideal Weight Formulas
                 </h2>
-                <div className="prose dark:prose-invert max-w-none">
+                <div className="cq-prose">
                     <p>
                         While these calculations are helpful benchmarks, they are not perfect diagnostic tools. Consider the following caveats:
                     </p>
@@ -130,7 +130,7 @@ export function IdealWeightCalculatorContent() {
                             <strong>Does not measure body fat:</strong> Ideal weight formulas only account for height and skeletal size. A highly muscular athlete might weigh significantly more than their &quot;ideal&quot; weight but have exceptionally low body fat and excellent cardiovascular health.
                         </li>
                         <li>
-                            <strong>Not fully validated for heights under 5 feet:</strong> These formulas apply linear decreases for short heights, which can sometimes produce unrealistically low results. The **Healthy BMI Range** is a safer guideline for shorter individuals.
+                            <strong>Not fully validated for heights under 5 feet:</strong> These formulas apply linear decreases for short heights, which can sometimes produce unrealistically low results. The <strong>Healthy BMI Range</strong> is a safer guideline for shorter individuals.
                         </li>
                         <li>
                             <strong>Clinical vs. Lifestyle Target:</strong> These equations were primarily engineered for medical dosages. For daily fitness and health, waist-to-height ratio, physical energy levels, blood pressure, and cholesterol panels are far superior indicators of general health.
@@ -141,7 +141,7 @@ export function IdealWeightCalculatorContent() {
 
             {/* Section 6: FAQ */}
             <section className="space-y-6">
-                <h2 className="cq-heading">
+                <h2 className="cq-heading mb-4">
                     Frequently Asked Questions
                 </h2>
                 <div className="content-faq w-full">

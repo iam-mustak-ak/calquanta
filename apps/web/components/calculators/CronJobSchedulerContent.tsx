@@ -4,10 +4,10 @@ export function CronJobSchedulerContent() {
     return (
         <div className="cq-content">
             <section className="space-y-6">
-                <h2 className="text-3xl font-black text-slate-900 dark:text-white tracking-tight">
+                <h2 className="cq-heading mb-4">
                     What is a Cron Job?
                 </h2>
-                <div className="prose dark:prose-invert max-w-none">
+                <div className="cq-prose">
                     <p className="text-lg leading-relaxed">
                         A <strong>cron job</strong> is a time-based task scheduler in Unix-like
                         operating systems. The name &quot;cron&quot; comes from the Greek word
@@ -24,7 +24,7 @@ export function CronJobSchedulerContent() {
                 </div>
             </section>
 
-            <div className="grid md:grid-cols-2 gap-8 py-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 py-8">
                 {[
                     {
                         icon: <Clock className="w-6 h-6" />,
@@ -49,40 +49,40 @@ export function CronJobSchedulerContent() {
                 ].map((card) => (
                     <div
                         key={card.title}
-                        className="bg-slate-50 dark:bg-slate-900 p-8 rounded-4xl border border-slate-100 dark:border-slate-800"
+                        className="cq-callout"
                     >
-                        <div className="bg-brand/10 w-12 h-12 rounded-2xl flex items-center justify-center mb-6 text-brand">
+                        <div className="cq-callout-accent w-12 h-12 flex items-center justify-center mb-6 text-brand">
                             {card.icon}
                         </div>
-                        <h3 className="text-xl font-bold mb-3">{card.title}</h3>
-                        <p className="text-sm text-slate-500 leading-relaxed">{card.body}</p>
+                        <h3 className="cq-subheading mb-3">{card.title}</h3>
+                        <p className="text-sm text-cq-text-muted leading-relaxed">{card.body}</p>
                     </div>
                 ))}
             </div>
 
             <section className="space-y-6">
-                <h2 className="text-2xl font-black text-slate-900 dark:text-white">
+                <h2 className="cq-heading mb-4">
                     Understanding the 5 Cron Fields
                 </h2>
                 <div className="overflow-x-auto">
                     <table className="w-full text-sm border-collapse">
                         <thead>
-                            <tr className="bg-slate-100 dark:bg-slate-800">
-                                <th className="text-left px-5 py-3 font-black text-slate-900 dark:text-white rounded-tl-xl">
+                            <tr className="bg-cq-bg-subtle">
+                                <th className="text-left px-5 py-3 font-black text-cq-text rounded-tl-xl">
                                     Position
                                 </th>
-                                <th className="text-left px-5 py-3 font-black text-slate-900 dark:text-white">
+                                <th className="text-left px-5 py-3 font-black text-cq-text">
                                     Field
                                 </th>
-                                <th className="text-left px-5 py-3 font-black text-slate-900 dark:text-white">
+                                <th className="text-left px-5 py-3 font-black text-cq-text">
                                     Allowed Values
                                 </th>
-                                <th className="text-left px-5 py-3 font-black text-slate-900 dark:text-white rounded-tr-xl">
+                                <th className="text-left px-5 py-3 font-black text-cq-text rounded-tr-xl">
                                     Special Chars
                                 </th>
                             </tr>
                         </thead>
-                        <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
+                        <tbody className="divide-y divide-slate-200">
                             {[
                                 ["1st", "Minute", "0–59", "* , - /"],
                                 ["2nd", "Hour", "0–23", "* , - /"],
@@ -94,20 +94,20 @@ export function CronJobSchedulerContent() {
                                     key={pos}
                                     className={
                                         i % 2 === 0
-                                            ? "bg-white dark:bg-slate-900/50"
-                                            : "bg-slate-50/50 dark:bg-slate-800/30"
+                                            ? "bg-white"
+                                            : "bg-cq-bg-subtle/50"
                                     }
                                 >
                                     <td className="px-5 py-3 font-mono font-bold text-brand">
                                         {pos}
                                     </td>
-                                    <td className="px-5 py-3 font-bold text-slate-800 dark:text-slate-200">
+                                    <td className="px-5 py-3 font-bold text-cq-text">
                                         {field}
                                     </td>
-                                    <td className="px-5 py-3 font-mono text-slate-500">
+                                    <td className="px-5 py-3 font-mono text-cq-text-muted">
                                         {vals}
                                     </td>
-                                    <td className="px-5 py-3 font-mono text-slate-500">
+                                    <td className="px-5 py-3 font-mono text-cq-text-muted">
                                         {chars}
                                     </td>
                                 </tr>
@@ -118,7 +118,7 @@ export function CronJobSchedulerContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="text-2xl font-black text-slate-900 dark:text-white">
+                <h2 className="cq-heading mb-4">
                     Special Character Reference
                 </h2>
                 <div className="grid sm:grid-cols-2 gap-4">
@@ -150,19 +150,19 @@ export function CronJobSchedulerContent() {
                     ].map((item) => (
                         <div
                             key={item.char}
-                            className="flex items-start gap-4 p-6 bg-slate-50 dark:bg-slate-900 rounded-3xl border border-slate-100 dark:border-slate-800"
+                            className="cq-callout flex items-start gap-4"
                         >
-                            <div className="shrink-0 w-12 h-12 bg-brand/10 rounded-2xl flex items-center justify-center font-mono font-black text-brand text-lg">
+                            <div className="cq-callout-accent shrink-0 w-12 h-12 flex items-center justify-center font-mono font-black text-brand text-lg">
                                 {item.char}
                             </div>
                             <div>
-                                <p className="font-bold text-slate-800 dark:text-slate-200 text-sm">
+                                <p className="font-bold text-cq-text text-sm">
                                     {item.name}
                                 </p>
                                 <p className="text-xs text-brand font-mono mb-1">
                                     {item.example}
                                 </p>
-                                <p className="text-xs text-slate-500 leading-relaxed">
+                                <p className="text-xs text-cq-text-muted leading-relaxed">
                                     {item.desc}
                                 </p>
                             </div>
@@ -172,7 +172,7 @@ export function CronJobSchedulerContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="text-2xl font-black text-slate-900 dark:text-white">
+                <h2 className="cq-heading mb-4">
                     Frequently Asked Questions
                 </h2>
                 <div className="content-faq w-full">
@@ -206,7 +206,7 @@ export function CronJobSchedulerContent() {
                             <summary className="content-faq-question text-left py-4 hover:no-underline font-bold">
                                 {item.q}
                             </summary>
-                            <div className="content-faq-answer text-slate-500 leading-relaxed">
+                            <div className="content-faq-answer text-cq-text-muted leading-relaxed">
                                 {item.a}
                             </div>
                         </details>
@@ -214,21 +214,20 @@ export function CronJobSchedulerContent() {
                 </div>
             </section>
 
-            <section className="bg-slate-900 rounded-4xl p-10 md:p-16 text-center text-white relative overflow-hidden group">
-                <div className="absolute top-0 left-0 w-full h-full bg-brand/5 group-hover:bg-brand/10 transition-colors duration-700" />
-                <h2 className="text-3xl md:text-4xl font-black mb-6 relative z-10">
+            <section className="cq-callout-accent p-8 text-center sm:p-12">
+                <h2 className="cq-heading mb-4">
                     Automate Smarter with CalQuanta
                 </h2>
-                <p className="text-lg text-slate-400 max-w-2xl mx-auto mb-10 relative z-10 leading-relaxed">
+                <p className="text-lg text-cq-text-muted max-w-2xl mx-auto mb-10 leading-relaxed">
                     From financial planning to developer tooling, CalQuanta provides the
                     calculators and tools you need to make data-driven decisions every day.
                 </p>
-                <div className="flex flex-col sm:flex-row items-center justify-center gap-4 relative z-10">
-                    <span className="flex items-center gap-2 px-6 py-3 bg-white/5 rounded-2xl font-bold text-sm border border-white/10 italic">
+                <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <span className="flex items-center gap-2 px-6 py-3 bg-cq-bg rounded-cq-lg font-bold text-sm border border-cq-blue/15 italic">
                         <Clock className="w-4 h-4 text-brand" />
                         Precise Scheduling
                     </span>
-                    <span className="flex items-center gap-2 px-6 py-3 bg-white/5 rounded-2xl font-bold text-sm border border-white/10 italic">
+                    <span className="flex items-center gap-2 px-6 py-3 bg-cq-bg rounded-cq-lg font-bold text-sm border border-cq-blue/15 italic">
                         <Shield className="w-4 h-4 text-brand" />
                         Zero Dependencies
                     </span>

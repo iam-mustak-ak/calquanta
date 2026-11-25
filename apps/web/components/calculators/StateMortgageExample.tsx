@@ -23,7 +23,7 @@ export function StateMortgageExample({ state }: { state: StateData }) {
   const higherRate = calculateMortgage({ ...input, interestRate: 7.5 });
   return (
     <section className="max-w-4xl mx-auto px-6 py-10 space-y-6">
-      <h2 className="text-2xl font-bold">
+      <h2 className="cq-heading mb-4">
         Worked mortgage example for {state.name}
       </h2>
       <p>
@@ -80,7 +80,7 @@ export function StateMortgageExample({ state }: { state: StateData }) {
           </tbody>
         </table>
       </div>
-      <h3 className="text-xl font-semibold">What changes this estimate?</h3>
+      <h3 className="cq-subheading mb-3">What changes this estimate?</h3>
       <p>
         At 7.5% instead of 6.5%, this loan&apos;s principal-and-interest payment
         rises by{" "}
@@ -93,7 +93,7 @@ export function StateMortgageExample({ state }: { state: StateData }) {
         defaults with the assessed tax bill for your property and an insurance
         quote for its location.
       </p>
-      <h3 className="text-xl font-semibold">Before buying in {state.name}</h3>
+      <h3 className="cq-subheading mb-3">Before buying in {state.name}</h3>
       <p>
         Ask the county or municipal assessor how a purchase changes the assessed
         value and whether exemptions apply. Compare Loan Estimates from lenders

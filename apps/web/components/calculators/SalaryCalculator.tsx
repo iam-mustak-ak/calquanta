@@ -1,5 +1,6 @@
 "use client";
 
+import { ToolHeader } from "@/components/tools/ToolUi";
 import { InputField } from "@/components/calculators/FinanceCalculator";
 import { PrintButton } from "@/components/tools/PrintButton";
 import {
@@ -8,8 +9,7 @@ import {
     SalaryFrequency,
     SalaryInput,
 } from "@workspace/financial-engines";
-import { ArrowLeft, Banknote, RotateCcw } from "@/components/content-icons";
-import Link from "next/link";
+import { Banknote, RotateCcw } from "@/components/content-icons";
 import { useId, useMemo, useState } from "react";
 import {
     Cell,
@@ -116,40 +116,23 @@ export function SalaryCalculator() {
         : [];
 
     return (
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-            <header className="mb-10 text-center md:text-left">
-                <Link
-                    href="/tools"
-                    className="inline-flex items-center text-sm text-slate-500 hover:text-brand mb-4"
-                >
-                    <ArrowLeft className="w-4 h-4 mr-1" /> Back to Tools
-                </Link>
-                <div className="flex items-center justify-center md:justify-start gap-3 mb-3">
-                    <div className="p-3 bg-brand/10 rounded-xl">
-                        <Banknote className="w-8 h-8 text-brand" />
-                    </div>
-                    <h1 className="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white">
-                        US Take-Home Pay Calculator
-                    </h1>
-                </div>
-                <p className="text-slate-600 dark:text-slate-400 max-w-2xl">
-                    Calculate your take-home pay based on your annual salary,
-                    filing status, and location. See exactly where your money
-                    goes.
-                </p>
-            </header>
+        <div className="cq-tool">
+            <ToolHeader
+                title="US Take-Home Pay Calculator"
+                intro="Calculate your take-home pay based on your annual salary, filing status, and location. See exactly where your money goes."
+            />
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
                 {/* Input Section */}
-                <div className="lg:col-span-4 bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-brand/10 p-6 h-fit">
+                <div className="cq-tool-panel lg:col-span-4 h-fit">
                     <div className="flex justify-between items-center mb-6">
-                        <h2 className="text-lg font-bold text-slate-900 dark:text-white">
+                        <h2 className="text-lg font-bold text-cq-text">
                             Your Salary
                         </h2>
                         <div className="flex gap-4 print:hidden">
                             <button
                                 onClick={handleClear}
-                                className="text-xs text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 underline flex items-center gap-1"
+                                className="text-xs text-cq-text-muted hover:text-cq-text underline flex items-center gap-1"
                             >
                                 <RotateCcw className="w-3 h-3" /> Reset
                             </button>
@@ -160,13 +143,13 @@ export function SalaryCalculator() {
                         <div className="space-y-4">
                             <label
                                 htmlFor={amountId}
-                                className="text-xs font-bold text-slate-500 uppercase block"
+                                className="text-xs font-bold text-cq-text-muted uppercase block"
                             >
                                 Salary Amount
                             </label>
                             <div className="flex gap-2">
                                 <div className="relative flex-1">
-                                    <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">
+                                    <span className="absolute left-3 top-1/2 -translate-y-1/2 text-cq-text-muted">
                                         $
                                     </span>
                                     <input
@@ -176,7 +159,7 @@ export function SalaryCalculator() {
                                         onChange={(e) =>
                                             setAmount(e.target.value)
                                         }
-                                        className="w-full pl-7 pr-3 py-2 bg-bg-light dark:bg-slate-800 border-none rounded focus:ring-2 focus:ring-brand text-slate-900 dark:text-white outline-none"
+                                        className="cq-tool-input pl-7 pr-3"
                                         placeholder="0.00"
                                     />
                                 </div>
@@ -196,7 +179,7 @@ export function SalaryCalculator() {
                                                     .value as SalaryFrequency,
                                             )
                                         }
-                                        className="w-full px-3 py-2 bg-bg-light dark:bg-slate-800 border-none rounded focus:ring-2 focus:ring-brand text-slate-900 dark:text-white outline-none"
+                                        className="cq-tool-input"
                                     >
                                         <option value="year">Year</option>
                                         <option value="month">Month</option>
@@ -241,10 +224,10 @@ export function SalaryCalculator() {
                             />
                         </div>
 
-                        <div className="space-y-2 pt-4 border-t border-slate-100 dark:border-slate-800">
+                        <div className="space-y-2 pt-4 border-t border-slate-100">
                             <label
                                 htmlFor={filingStatusId}
-                                className="text-xs font-bold text-slate-500 uppercase"
+                                className="text-xs font-bold text-cq-text-muted uppercase"
                             >
                                 Filing Status
                             </label>
@@ -259,7 +242,7 @@ export function SalaryCalculator() {
                                             | "head_of_household",
                                     )
                                 }
-                                className="w-full px-3 py-2 bg-bg-light dark:bg-slate-800 border-none rounded focus:ring-2 focus:ring-brand text-slate-900 dark:text-white outline-none"
+                                className="cq-tool-input"
                             >
                                 <option value="single">Single</option>
                                 <option value="married_filing_jointly">
@@ -279,7 +262,7 @@ export function SalaryCalculator() {
                             hint="Estimated average rate"
                         />
 
-                        <div className="pt-4 border-t border-slate-100 dark:border-slate-800 space-y-5">
+                        <div className="pt-4 border-t border-slate-100 space-y-5">
                             <InputField
                                 label="Pre-Tax Deductions (Annual $)"
                                 value={preTaxDeductions}
@@ -305,7 +288,7 @@ export function SalaryCalculator() {
                                 <SummaryCard
                                     label="Annual Net Pay"
                                     value={formatMoney(result.netPay.annual)}
-                                    color="text-emerald-500"
+                                    color="text-emerald-700"
                                     highlight
                                 />
                                 <SummaryCard
@@ -316,15 +299,15 @@ export function SalaryCalculator() {
                             </div>
 
                             {/* Detailed Breakdown Table */}
-                            <div className="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-brand/10 overflow-hidden">
-                                <div className="p-6 border-b border-slate-100 dark:border-slate-800">
-                                    <h3 className="font-bold text-slate-900 dark:text-white">
+                            <div className="cq-tool-panel overflow-hidden">
+                                <div className="p-6 border-b border-slate-100">
+                                    <h3 className="font-bold text-cq-text">
                                         Paycheck Breakdown
                                     </h3>
                                 </div>
                                 <div className="overflow-x-auto">
                                     <table className="w-full text-left text-sm">
-                                        <thead className="bg-slate-50 dark:bg-slate-800/50 text-slate-500 uppercase text-[10px] font-bold">
+                                        <thead className="bg-slate-50 text-cq-text-muted uppercase text-[10px] font-bold">
                                             <tr>
                                                 <th className="px-6 py-3">
                                                     Frequency
@@ -332,7 +315,7 @@ export function SalaryCalculator() {
                                                 <th className="px-6 py-3 text-right">
                                                     Gross Pay
                                                 </th>
-                                                <th className="px-6 py-3 text-right text-red-500">
+                                                <th className="px-6 py-3 text-right text-red-700">
                                                     Taxes
                                                 </th>
                                                 <th className="px-6 py-3 text-right text-emerald-600">
@@ -340,7 +323,7 @@ export function SalaryCalculator() {
                                                 </th>
                                             </tr>
                                         </thead>
-                                        <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                                        <tbody className="divide-y divide-slate-100">
                                             <TableRow
                                                 label="Annually"
                                                 gross={result.grossPay.annual}
@@ -382,8 +365,8 @@ export function SalaryCalculator() {
 
                             {/* Chart & Tax Details */}
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                                <div className="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-brand/10 p-6 flex flex-col justify-center items-center">
-                                    <h3 className="text-sm font-bold text-slate-500 uppercase mb-4 w-full text-left">
+                                <div className="cq-tool-panel flex flex-col justify-center items-center">
+                                    <h3 className="text-sm font-bold text-cq-text-muted uppercase mb-4 w-full text-left">
                                         Where Your Money Goes
                                     </h3>
                                     <div className="h-64 w-full">
@@ -444,40 +427,40 @@ export function SalaryCalculator() {
                                     </h3>
                                     <div className="space-y-4 text-sm">
                                         <div className="flex justify-between">
-                                            <span className="text-slate-600 dark:text-slate-400">
+                                            <span className="text-cq-text-muted">
                                                 Federal Tax:
                                             </span>
-                                            <span className="font-bold text-slate-900 dark:text-white">
+                                            <span className="font-bold text-cq-text">
                                                 {formatMoney(
                                                     result.federalTax.annual,
                                                 )}
                                             </span>
                                         </div>
                                         <div className="flex justify-between">
-                                            <span className="text-slate-600 dark:text-slate-400">
+                                            <span className="text-cq-text-muted">
                                                 FICA (SS + Medicare):
                                             </span>
-                                            <span className="font-bold text-slate-900 dark:text-white">
+                                            <span className="font-bold text-cq-text">
                                                 {formatMoney(
                                                     result.ficaTax.annual,
                                                 )}
                                             </span>
                                         </div>
                                         <div className="flex justify-between">
-                                            <span className="text-slate-600 dark:text-slate-400">
+                                            <span className="text-cq-text-muted">
                                                 State Tax:
                                             </span>
-                                            <span className="font-bold text-slate-900 dark:text-white">
+                                            <span className="font-bold text-cq-text">
                                                 {formatMoney(
                                                     result.stateTax.annual,
                                                 )}
                                             </span>
                                         </div>
                                         <div className="border-t border-brand/10 pt-2 flex justify-between font-bold">
-                                            <span className="text-slate-900 dark:text-white">
+                                            <span className="text-cq-text">
                                                 Total Tax:
                                             </span>
-                                            <span className="text-red-500">
+                                            <span className="text-red-700">
                                                 {formatMoney(
                                                     result.totalTax.annual,
                                                 )}
@@ -492,7 +475,7 @@ export function SalaryCalculator() {
                             </div>
                         </>
                     ) : (
-                        <div className="h-full flex flex-col items-center justify-center text-slate-400 p-10 bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-dashed border-slate-200 dark:border-slate-700">
+                        <div className="h-full flex flex-col items-center justify-center text-cq-text-muted p-10 bg-slate-50 rounded-xl border border-dashed border-cq-border">
                             <Banknote className="w-12 h-12 mb-4 opacity-20" />
                             <p>Enter salary details to see your paycheck.</p>
                         </div>
@@ -517,17 +500,17 @@ function SummaryCard({
     color?: string;
 }) {
     return (
-        <div className="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-brand/10 p-5">
-            <h3 className="text-xs font-bold text-slate-500 uppercase mb-2">
+        <div className={highlight ? "cq-tool-result" : "cq-tool-tile"}>
+            <h3 className="text-xs font-bold text-cq-text-muted uppercase mb-2">
                 {label}
             </h3>
             <div
-                className={`text-3xl font-extrabold ${color || (highlight ? "text-brand" : "text-slate-900 dark:text-white")}`}
+                className={`text-3xl font-extrabold ${color || (highlight ? "text-brand" : "text-cq-text")}`}
             >
                 {value}
             </div>
             {subtext && (
-                <div className="text-xs font-medium text-slate-500 mt-1">
+                <div className="text-xs font-medium text-cq-text-muted mt-1">
                     {subtext}
                 </div>
             )}
@@ -553,14 +536,14 @@ function TableRow({
         }).format(val);
 
     return (
-        <tr className="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
-            <td className="px-6 py-3 text-slate-900 dark:text-white font-medium">
+        <tr className="hover:bg-slate-50 transition-colors">
+            <td className="px-6 py-3 text-cq-text font-medium">
                 {label}
             </td>
-            <td className="px-6 py-3 text-right text-slate-600 dark:text-slate-400">
+            <td className="px-6 py-3 text-right text-cq-text-muted">
                 {format(gross)}
             </td>
-            <td className="px-6 py-3 text-right text-red-500 font-medium">
+            <td className="px-6 py-3 text-right text-red-700 font-medium">
                 {format(tax)}
             </td>
             <td className="px-6 py-3 text-right text-emerald-600 font-bold">

@@ -1,3 +1,4 @@
+import { CalculationMethod } from "@/components/tools/CalculationMethod";
 import { ToolBreadcrumbs } from "@/components/tools/ToolBreadcrumbs";
 import { EstateTaxCalculator } from "@/components/calculators/EstateTaxCalculator";
 import { EstateTaxCalculatorContent } from "@/components/calculators/EstateTaxCalculatorContent";
@@ -26,6 +27,7 @@ export default function EstateTaxCalculatorPage() {
             <main className="flex-1">
                 <ToolBreadcrumbs path="/tools/estate-tax-calculator" title={toolItem?.title ?? "Calculator"} />
                 <EstateTaxCalculator />
+                <CalculationMethod path="/tools/estate-tax-calculator" />
 
                 <div className="print:hidden">
                     <RelatedTools currentPath="/tools/estate-tax-calculator" />

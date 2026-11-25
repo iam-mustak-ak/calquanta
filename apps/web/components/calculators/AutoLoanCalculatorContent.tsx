@@ -2,16 +2,16 @@ export function AutoLoanCalculatorContent() {
     return (
         <div className="cq-content">
             <section className="space-y-6">
-                <h2 className="text-3xl font-bold text-slate-900 dark:text-white">
+                <h2 className="cq-heading mb-4">
                     Smart Auto Loan Planning
                 </h2>
-                <div className="prose dark:prose-invert max-w-none">
+                <div className="cq-prose">
                     <p>
                         Buying a new or used car is one of the most significant
                         purchases you will make. While the sticker price is
                         important, the financing terms&mdash;interest rate, loan
                         term, and down payment&mdash;dictate your actual monthly
-                        obligation. Our **Auto Loan Estimator** gives you clear
+                        obligation. Our <strong>Auto Loan Estimator</strong> gives you clear
                         insight into what you can afford before you step onto
                         the dealership lot.
                     </p>
@@ -27,10 +27,10 @@ export function AutoLoanCalculatorContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="cq-heading">
+                <h2 className="cq-heading mb-4">
                     Hidden Costs to Consider
                 </h2>
-                <div className="prose dark:prose-invert max-w-none">
+                <div className="cq-prose">
                     <p>
                         The price on the window sticker is never the final
                         price. To get an accurate monthly payment estimate, you
@@ -69,12 +69,12 @@ export function AutoLoanCalculatorContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="cq-heading">
+                <h2 className="cq-heading mb-4">
                     Loan Term Strategies
                 </h2>
-                <div className="grid md:grid-cols-2 gap-8 prose dark:prose-invert max-w-none">
+                <div className="cq-prose grid grid-cols-1 md:grid-cols-2 gap-8">
                     <div>
-                        <h3 className="text-xl font-semibold mb-3">
+                        <h3 className="cq-subheading mb-3">
                             Standard Terms (36-60 Months)
                         </h3>
                         <p>
@@ -87,7 +87,7 @@ export function AutoLoanCalculatorContent() {
                         </p>
                     </div>
                     <div>
-                        <h3 className="text-xl font-semibold mb-3">
+                        <h3 className="cq-subheading mb-3">
                             Long Terms (72-84+ Months)
                         </h3>
                         <p>
@@ -104,7 +104,7 @@ export function AutoLoanCalculatorContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="cq-heading">
+                <h2 className="cq-heading mb-4">
                     Frequently Asked Questions
                 </h2>
                 <div className="content-faq w-full">

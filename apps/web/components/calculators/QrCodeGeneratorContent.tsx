@@ -2,10 +2,10 @@ export function QrCodeGeneratorContent() {
     return (
         <div className="cq-content">
             <section className="space-y-6">
-                <h2 className="text-3xl font-bold text-slate-900 dark:text-white">
+                <h2 className="cq-heading mb-4">
                     Modern QR Code Generator — High-Quality & Customizable
                 </h2>
-                <div className="prose dark:prose-invert max-w-none">
+                <div className="cq-prose">
                     <p>
                         A QR code (Quick Response code) is a two-dimensional barcode readable by smartphones, tablets,
                         and dedicated scanners. Our QR Code Generator lets you create gorgeous, modern, and stylized
@@ -20,44 +20,44 @@ export function QrCodeGeneratorContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="cq-heading">
+                <h2 className="cq-heading mb-4">
                     Design & Customization Options
                 </h2>
-                <div className="prose dark:prose-invert max-w-none">
+                <div className="cq-prose">
                     <p>
                         Creating a branded, beautiful QR code helps increase user trust and scan rates. Studies show
                         that custom QR codes with recognizable logos and brand colors can boost engagement compared to default codes.
                     </p>
-                    <div className="grid md:grid-cols-3 gap-6 mt-6">
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
                         {[
                             {
                                 title: "Module Styles",
                                 focus: "Body Layout",
-                                color: "border-indigo-200 bg-indigo-50 dark:bg-indigo-900/10 dark:border-indigo-800",
-                                labelColor: "text-indigo-600 dark:text-indigo-400",
+                                color: "border-indigo-200 bg-indigo-50",
+                                labelColor: "text-indigo-600",
                                 desc: "Choose between Classic Square, Smooth Rounded blocks, or circular Dots for an organic or technological feel.",
                             },
                             {
                                 title: "Eye Shapes",
                                 focus: "Corner Finders",
-                                color: "border-brand/20 bg-brand/5 dark:bg-brand/10",
+                                color: "border-brand/20 bg-brand/5",
                                 labelColor: "text-brand",
                                 desc: "Style the three corner detection markers. Match your theme with square, rounded square, or circular rings.",
                             },
                             {
                                 title: "Branded Logos",
                                 focus: "Center Branding",
-                                color: "border-green-200 bg-green-50 dark:bg-green-900/10 dark:border-green-800",
-                                labelColor: "text-green-600 dark:text-green-400",
+                                color: "border-green-200 bg-green-50",
+                                labelColor: "text-green-700",
                                 desc: "Embed your company or project logo. A solid background shield is drawn behind it to preserve scan readability.",
                             },
                         ].map((s) => (
                             <div key={s.title} className={`p-5 rounded-xl border ${s.color}`}>
                                 <p className={`font-black text-lg mb-1 ${s.labelColor}`}>{s.title}</p>
-                                <span className="text-xs font-bold text-slate-400 uppercase tracking-widest block mb-3">
+                                <span className="text-xs font-bold text-cq-text-muted uppercase tracking-widest block mb-3">
                                     {s.focus}
                                 </span>
-                                <p className="text-sm text-slate-600 dark:text-slate-400 leading-normal">{s.desc}</p>
+                                <p className="text-sm text-cq-text-muted leading-normal">{s.desc}</p>
                             </div>
                         ))}
                     </div>
@@ -65,10 +65,10 @@ export function QrCodeGeneratorContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="cq-heading">
+                <h2 className="cq-heading mb-4">
                     Understanding Error Correction Levels
                 </h2>
-                <div className="prose dark:prose-invert max-w-none">
+                <div className="cq-prose">
                     <p>
                         QR codes include built-in Reed-Solomon error correction. This mathematical safety net allows the
                         scanner to fully reconstruct the data even if part of the QR code is dirty, torn, or covered by a logo.
@@ -86,7 +86,7 @@ export function QrCodeGeneratorContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="cq-heading">
+                <h2 className="cq-heading mb-4">
                     Frequently Asked Questions
                 </h2>
                 <div className="content-faq w-full">

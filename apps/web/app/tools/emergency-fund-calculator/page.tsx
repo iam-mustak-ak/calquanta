@@ -1,3 +1,4 @@
+import { CalculationMethod } from "@/components/tools/CalculationMethod";
 import { ToolBreadcrumbs } from "@/components/tools/ToolBreadcrumbs";
 import { EmergencyFundCalculator } from "@/components/calculators/EmergencyFundCalculator";
 import { EmergencyFundCalculatorContent } from "@/components/calculators/EmergencyFundCalculatorContent";
@@ -26,6 +27,7 @@ export default function EmergencyFundCalculatorPage() {
             <main className="flex-1">
                 <ToolBreadcrumbs path="/tools/emergency-fund-calculator" title={toolItem?.title ?? "Calculator"} />
                 <EmergencyFundCalculator />
+                <CalculationMethod path="/tools/emergency-fund-calculator" />
                 <div className="print:hidden">
                     <RelatedTools currentPath="/tools/emergency-fund-calculator" />
                 </div>

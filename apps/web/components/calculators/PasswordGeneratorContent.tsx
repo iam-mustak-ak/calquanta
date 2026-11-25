@@ -2,10 +2,10 @@ export function PasswordGeneratorContent() {
     return (
         <div className="cq-content">
             <section className="space-y-6">
-                <h2 className="text-3xl font-bold text-slate-900 dark:text-white">
+                <h2 className="cq-heading mb-4">
                     Secure Password Generator — Cryptographically Random
                 </h2>
-                <div className="prose dark:prose-invert max-w-none">
+                <div className="cq-prose">
                     <p>
                         A strong, unique password is the first line of defense for every account you own.
                         Our password generator creates cryptographically secure random passwords using the
@@ -23,45 +23,45 @@ export function PasswordGeneratorContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="cq-heading">
+                <h2 className="cq-heading mb-4">
                     What Makes a Password Strong?
                 </h2>
-                <div className="prose dark:prose-invert max-w-none">
+                <div className="cq-prose">
                     <p>
                         Password strength is primarily determined by two factors: length and character
                         variety. A longer password with a greater variety of characters creates an
                         astronomically larger search space for attackers using brute-force methods.
                     </p>
-                    <div className="grid md:grid-cols-3 gap-6 mt-6">
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
                         {[
                             {
                                 level: "Weak",
                                 example: "fluffy123",
-                                color: "border-red-200 bg-red-50 dark:bg-red-900/10 dark:border-red-800",
-                                labelColor: "text-red-600",
+                                color: "border-red-200 bg-red-50",
+                                labelColor: "text-red-700",
                                 desc: "Short, dictionary words, no symbols. Crackable in seconds.",
                             },
                             {
                                 level: "Strong",
                                 example: "G7#mK2pQ",
-                                color: "border-brand/20 bg-brand/5 dark:bg-brand/10",
+                                color: "border-brand/20 bg-brand/5",
                                 labelColor: "text-brand",
                                 desc: "12+ chars with mixed case, numbers, symbols. Hours to crack.",
                             },
                             {
                                 level: "Very Strong",
                                 example: "Xp!9mK#4Wq@3rZv",
-                                color: "border-green-200 bg-green-50 dark:bg-green-900/10 dark:border-green-800",
-                                labelColor: "text-green-600",
+                                color: "border-green-200 bg-green-50",
+                                labelColor: "text-green-700",
                                 desc: "16+ chars with full character set. Effectively uncrackable.",
                             },
                         ].map((s) => (
                             <div key={s.level} className={`p-5 rounded-xl border ${s.color}`}>
                                 <p className={`font-black text-lg mb-2 ${s.labelColor}`}>{s.level}</p>
-                                <code className="text-xs font-mono text-slate-600 dark:text-slate-300 block mb-3 break-all">
+                                <code className="text-xs font-mono text-cq-text-muted block mb-3 break-all">
                                     {s.example}
                                 </code>
-                                <p className="text-sm text-slate-500">{s.desc}</p>
+                                <p className="text-sm text-cq-text-muted">{s.desc}</p>
                             </div>
                         ))}
                     </div>
@@ -69,10 +69,10 @@ export function PasswordGeneratorContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="cq-heading">
+                <h2 className="cq-heading mb-4">
                     Password Security Best Practices
                 </h2>
-                <div className="prose dark:prose-invert max-w-none">
+                <div className="cq-prose">
                     <ul className="list-disc pl-6 space-y-3">
                         <li>
                             <strong>Use a unique password for every account.</strong> If one site suffers a
@@ -103,7 +103,7 @@ export function PasswordGeneratorContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="cq-heading">
+                <h2 className="cq-heading mb-4">
                     Frequently Asked Questions
                 </h2>
                 <div className="content-faq w-full">

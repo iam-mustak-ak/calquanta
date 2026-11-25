@@ -1,8 +1,8 @@
 "use client";
 
+import { ToolHeader } from "@/components/tools/ToolUi";
 import { BMIResult, calculateBMI } from "@workspace/health-fitness-engines";
-import { ArrowLeft, RefreshCw, Ruler, Weight } from "@/components/content-icons";
-import Link from "next/link";
+import { RefreshCw, Ruler, Weight } from "@/components/content-icons";
 import { useState } from "react";
 
 export function BmiCalculator() {
@@ -79,9 +79,9 @@ export function BmiCalculator() {
 
     const getCategoryColor = (category: string) => {
         if (category === "Underweight") return "text-blue-500 bg-blue-100";
-        if (category === "Normal weight") return "text-green-500 bg-green-100";
-        if (category === "Overweight") return "text-yellow-500 bg-yellow-100";
-        return "text-red-500 bg-red-100";
+        if (category === "Normal weight") return "text-green-700 bg-green-100";
+        if (category === "Overweight") return "text-amber-700 bg-yellow-100";
+        return "text-red-700 bg-red-100";
     };
 
     // Calculate position for gauge (0 to 100%)
@@ -91,38 +91,22 @@ export function BmiCalculator() {
     const pxPos = Math.min(Math.max(((bmiVal - 15) / (40 - 15)) * 100, 0), 100);
 
     return (
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-            <header className="mb-10 text-center md:text-left">
-                <Link
-                    href="/tools"
-                    className="inline-flex items-center text-sm text-slate-500 hover:text-brand mb-4 print:hidden"
-                >
-                    <ArrowLeft className="w-4 h-4 mr-1" /> Back to Tools
-                </Link>
-                <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-                    <div>
-                        <h1 className="text-3xl md:text-4xl font-extrabold text-[#0d141b] dark:text-white mb-3">
-                            Adult BMI Calculator
-                        </h1>
-                        <p className="text-[#4c739a] dark:text-slate-400 max-w-2xl">
-                            Calculate your Body Mass Index (BMI) to check if you
-                            are in a healthy weight range tailored to your
-                            height.
-                        </p>
-                    </div>
-                </div>
-            </header>
+        <div className="cq-tool">
+            <ToolHeader
+                title="Adult BMI Calculator"
+                intro="Calculate your Body Mass Index (BMI) to check if you are in a healthy weight range tailored to your height."
+            />
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                <div className="lg:col-span-5 bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-brand/10 p-6 md:p-8">
+                <div className="cq-tool-panel lg:col-span-5">
                     {/* Unit Toggle */}
-                    <div className="flex bg-slate-100 dark:bg-slate-800 p-1 rounded-lg mb-8">
+                    <div className="flex bg-slate-100 p-1 rounded-lg mb-8">
                         <button
                             onClick={() => toggleUnit("imperial")}
                             className={`flex-1 py-2 text-sm font-bold rounded-md transition-all ${
                                 unit === "imperial"
-                                    ? "bg-white dark:bg-slate-700 text-brand shadow-sm"
-                                    : "text-slate-500 hover:text-slate-700 dark:text-slate-400"
+                                    ? "bg-white text-brand shadow-sm"
+                                    : "text-cq-text-muted hover:text-cq-text"
                             }`}
                         >
                             Imperial (US)
@@ -131,8 +115,8 @@ export function BmiCalculator() {
                             onClick={() => toggleUnit("metric")}
                             className={`flex-1 py-2 text-sm font-bold rounded-md transition-all ${
                                 unit === "metric"
-                                    ? "bg-white dark:bg-slate-700 text-brand shadow-sm"
-                                    : "text-slate-500 hover:text-slate-700 dark:text-slate-400"
+                                    ? "bg-white text-brand shadow-sm"
+                                    : "text-cq-text-muted hover:text-cq-text"
                             }`}
                         >
                             Metric
@@ -143,36 +127,37 @@ export function BmiCalculator() {
                         {/* Height Input */}
                         {unit === "imperial" ? (
                             <div className="space-y-3">
-                                <label className="flex items-center gap-2 text-sm font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
+                                <label htmlFor="bmi-height" className="flex items-center gap-2 text-sm font-bold text-cq-text uppercase tracking-wider">
                                     <Ruler className="w-4 h-4 text-brand" />{" "}
                                     Height
                                 </label>
                                 <div className="grid grid-cols-2 gap-4">
                                     <div className="relative">
                                         <input
+ id="bmi-height"
                                             type="number"
                                             value={heightFt}
                                             onChange={(e) =>
                                                 setHeightFt(e.target.value)
                                             }
-                                            className="w-full pl-3 pr-8 py-3 bg-slate-50 dark:bg-slate-800 border-none rounded-lg focus:ring-2 focus:ring-brand text-slate-900 dark:text-white outline-none text-lg font-bold"
+                                            className="cq-tool-input pl-3 pr-8"
                                             placeholder="5"
                                         />
-                                        <span className="absolute right-3 top-3.5 text-slate-400 font-bold text-sm">
+                                        <span className="absolute right-3 top-3.5 text-cq-text-muted font-bold text-sm">
                                             ft
                                         </span>
                                     </div>
                                     <div className="relative">
-                                        <input
+                                        <input aria-label="Height (inches)"
                                             type="number"
                                             value={heightIn}
                                             onChange={(e) =>
                                                 setHeightIn(e.target.value)
                                             }
-                                            className="w-full pl-3 pr-8 py-3 bg-slate-50 dark:bg-slate-800 border-none rounded-lg focus:ring-2 focus:ring-brand text-slate-900 dark:text-white outline-none text-lg font-bold"
+                                            className="cq-tool-input pl-3 pr-8"
                                             placeholder="10"
                                         />
-                                        <span className="absolute right-3 top-3.5 text-slate-400 font-bold text-sm">
+                                        <span className="absolute right-3 top-3.5 text-cq-text-muted font-bold text-sm">
                                             in
                                         </span>
                                     </div>
@@ -180,21 +165,22 @@ export function BmiCalculator() {
                             </div>
                         ) : (
                             <div className="space-y-3">
-                                <label className="flex items-center gap-2 text-sm font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
+                                <label htmlFor="bmi-height-2" className="flex items-center gap-2 text-sm font-bold text-cq-text uppercase tracking-wider">
                                     <Ruler className="w-4 h-4 text-brand" />{" "}
                                     Height
                                 </label>
                                 <div className="relative">
                                     <input
+ id="bmi-height-2"
                                         type="number"
                                         value={heightCm}
                                         onChange={(e) =>
                                             setHeightCm(e.target.value)
                                         }
-                                        className="w-full pl-3 pr-10 py-3 bg-slate-50 dark:bg-slate-800 border-none rounded-lg focus:ring-2 focus:ring-brand text-slate-900 dark:text-white outline-none text-lg font-bold"
+                                        className="cq-tool-input pl-3 pr-10"
                                         placeholder="178"
                                     />
-                                    <span className="absolute right-3 top-3.5 text-slate-400 font-bold text-sm">
+                                    <span className="absolute right-3 top-3.5 text-cq-text-muted font-bold text-sm">
                                         cm
                                     </span>
                                 </div>
@@ -203,11 +189,12 @@ export function BmiCalculator() {
 
                         {/* Weight Input */}
                         <div className="space-y-3">
-                            <label className="flex items-center gap-2 text-sm font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
+                            <label htmlFor="bmi-weight" className="flex items-center gap-2 text-sm font-bold text-cq-text uppercase tracking-wider">
                                 <Weight className="w-4 h-4 text-brand" /> Weight
                             </label>
                             <div className="relative">
                                 <input
+ id="bmi-weight"
                                     type="number"
                                     value={
                                         unit === "imperial"
@@ -219,12 +206,12 @@ export function BmiCalculator() {
                                             ? setWeightLbs(e.target.value)
                                             : setWeightKg(e.target.value)
                                     }
-                                    className="w-full pl-3 pr-12 py-3 bg-slate-50 dark:bg-slate-800 border-none rounded-lg focus:ring-2 focus:ring-brand text-slate-900 dark:text-white outline-none text-lg font-bold"
+                                    className="cq-tool-input pl-3 pr-12"
                                     placeholder={
                                         unit === "imperial" ? "160" : "70"
                                     }
                                 />
-                                <span className="absolute right-3 top-3.5 text-slate-400 font-bold text-sm">
+                                <span className="absolute right-3 top-3.5 text-cq-text-muted font-bold text-sm">
                                     {unit === "imperial" ? "lbs" : "kg"}
                                 </span>
                             </div>
@@ -241,13 +228,13 @@ export function BmiCalculator() {
 
                 <div className="lg:col-span-7 space-y-8">
                     {result && (
-                        <div className="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-brand/10 p-6 md:p-8">
+                        <div className="cq-tool-result">
                             <div className="text-center mb-8">
-                                <p className="text-sm font-bold text-slate-400 uppercase tracking-widest mb-4">
+                                <p className="text-sm font-bold text-cq-text-muted uppercase tracking-widest mb-4">
                                     Your BMI Score
                                 </p>
                                 <div className="inline-flex flex-col items-center">
-                                    <span className="text-7xl font-black text-[#0d141b] dark:text-white mb-2">
+                                    <span className="text-7xl font-black text-cq-text mb-2">
                                         {result.bmi}
                                     </span>
                                     <span
@@ -261,7 +248,7 @@ export function BmiCalculator() {
                             {/* Gauge Visualization */}
                             <div className="mb-10 relative px-2">
                                 {/* Bar */}
-                                <div className="h-6 w-full bg-slate-100 dark:bg-slate-800 rounded-full relative overflow-hidden flex">
+                                <div className="h-6 w-full bg-slate-100 rounded-full relative overflow-hidden flex">
                                     {/* Underweight < 18.5 (Assuming range 15 to 40 for viz, width ~14%) */}
                                     <div className="w-[14%] bg-blue-400 h-full"></div>
                                     {/* Normal 18.5 - 25 (Diff 6.5, ~26%) */}
@@ -273,7 +260,7 @@ export function BmiCalculator() {
                                 </div>
 
                                 {/* Labels below */}
-                                <div className="relative h-6 mt-2 text-xs font-bold text-slate-400">
+                                <div className="relative h-6 mt-2 text-xs font-bold text-cq-text-muted">
                                     <span className="absolute left-0">15</span>
                                     <span className="absolute left-[14%] -translate-x-1/2">
                                         18.5
@@ -291,7 +278,7 @@ export function BmiCalculator() {
 
                                 {/* Indicator */}
                                 <div
-                                    className="absolute top-0 w-1.5 h-8 bg-[#0d141b] dark:bg-white rounded-full transition-all duration-500 ease-out border-2 border-white dark:border-slate-900 shadow-xl z-10"
+                                    className="absolute top-0 w-1.5 h-8 bg-[#0d141b] rounded-full transition-all duration-500 ease-out border-2 border-white shadow-xl z-10"
                                     style={{
                                         left: `${pxPos}%`,
                                         transform:
@@ -300,11 +287,11 @@ export function BmiCalculator() {
                                 ></div>
                             </div>
 
-                            <div className="bg-slate-50 dark:bg-slate-800/50 rounded-xl p-6 border border-slate-100 dark:border-slate-700">
-                                <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-3">
+                            <div className="bg-slate-50 rounded-xl p-6 border border-slate-100">
+                                <h3 className="text-lg font-bold text-cq-text mb-3">
                                     What this means
                                 </h3>
-                                <p className="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-6">
+                                <p className="text-cq-text-muted text-sm leading-relaxed mb-6">
                                     A BMI of <strong>{result.bmi}</strong> falls
                                     into the{" "}
                                     <strong>
@@ -318,18 +305,18 @@ export function BmiCalculator() {
                                           : " Being overweight increases the risk of health issues. Small lifestyle changes like balanced eating and activity can help."}
                                 </p>
 
-                                <div className="flex items-center gap-4 p-4 bg-white dark:bg-slate-800 rounded-lg border border-brand/10 shadow-sm">
+                                <div className="cq-tool-tile flex items-center gap-4">
                                     <div className="w-10 h-10 rounded-full bg-brand/10 flex items-center justify-center text-brand shrink-0">
                                         <Weight className="w-5 h-5" />
                                     </div>
                                     <div>
-                                        <p className="text-xs text-slate-500 font-bold uppercase tracking-wider mb-0.5">
+                                        <p className="text-xs text-cq-text-muted font-bold uppercase tracking-wider mb-0.5">
                                             Healthy Weight Range
                                         </p>
-                                        <p className="font-black text-xl text-slate-900 dark:text-white">
+                                        <p className="font-black text-xl text-cq-text">
                                             {result.healthyWeightRange[0]} -{" "}
                                             {result.healthyWeightRange[1]}{" "}
-                                            <span className="text-sm text-slate-400 font-medium">
+                                            <span className="text-sm text-cq-text-muted font-medium">
                                                 {unit === "imperial"
                                                     ? "lbs"
                                                     : "kg"}

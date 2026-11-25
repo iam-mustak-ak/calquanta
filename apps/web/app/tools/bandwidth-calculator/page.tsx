@@ -1,3 +1,4 @@
+import { CalculationMethod } from "@/components/tools/CalculationMethod";
 import { ToolBreadcrumbs } from "@/components/tools/ToolBreadcrumbs";
 import { BandwidthCalculator } from "@/components/calculators/BandwidthCalculator";
 import { BandwidthCalculatorContent } from "@/components/calculators/BandwidthCalculatorContent";
@@ -19,6 +20,7 @@ export default function Page() {
             <main className="flex-1">
                 <ToolBreadcrumbs path="/tools/bandwidth-calculator" title={toolItem?.title ?? "Calculator"} />
                 <BandwidthCalculator />
+                <CalculationMethod path="/tools/bandwidth-calculator" />
                 
                 <RelatedTools currentPath="/tools/bandwidth-calculator" />
                 <BandwidthCalculatorContent />

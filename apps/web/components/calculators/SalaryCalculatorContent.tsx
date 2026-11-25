@@ -2,16 +2,16 @@ export function SalaryCalculatorContent() {
     return (
         <div className="cq-content">
             <section className="space-y-6">
-                <h2 className="text-3xl font-bold text-slate-900 dark:text-white">
+                <h2 className="cq-heading mb-4">
                     Comprehensive Salary Paycheck Calculator
                 </h2>
-                <div className="prose dark:prose-invert max-w-none">
+                <div className="cq-prose">
                     <p>
                         Understanding your true take-home pay is crucial for
                         financial planning. While your annual salary is a
                         significant number, it doesn&apos;t reflect the actual
-                        amount that lands in your bank account each payday. Our
-                        **Salary Calculator** is designed to provide you with a
+                        amount that lands in your bank account each payday. Our{" "}
+                        <strong>Salary Calculator</strong> is designed to provide you with a
                         precise estimate of your net pay after federal taxes,
                         state taxes, and FICA deductions. Whether you represent
                         your income as an hourly wage, a monthly salary, or an
@@ -20,8 +20,8 @@ export function SalaryCalculatorContent() {
                     </p>
                     <p>
                         By entering your gross income, filing status, and
-                        location-based tax rates, you can gain clarity on your
-                        **effective tax rate** and **marginal tax brackets**.
+                        location-based tax rates, you can gain clarity on your{" "}
+                        <strong>effective tax rate</strong> and <strong>marginal tax brackets</strong>.
                         This knowledge empowers you to budget better, plan for
                         savings goals, and understand the impact of pre-tax
                         contributions like 401(k)s on your final paycheck.
@@ -30,10 +30,10 @@ export function SalaryCalculatorContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="cq-heading">
+                <h2 className="cq-heading mb-4">
                     How This Salary Calculator Works
                 </h2>
-                <div className="prose dark:prose-invert max-w-none">
+                <div className="cq-prose">
                     <p>
                         Our tool uses the latest tax bracket information to
                         compute your paycheck estimates. Here is a step-by-step
@@ -51,7 +51,7 @@ export function SalaryCalculatorContent() {
                             <strong>Pre-Tax Deductions:</strong> We subtract any
                             pre-tax contributions you enter, such as traditional
                             401(k) or 403(b) contributions and health insurance
-                            premiums. These reduce your **taxable income**,
+                            premiums. These reduce your <strong>taxable income</strong>,
                             lowering your federal and state tax liability.
                         </li>
                         <li>
@@ -89,10 +89,10 @@ export function SalaryCalculatorContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="cq-heading">
+                <h2 className="cq-heading mb-4">
                     Why You Need a Paycheck Calculator
                 </h2>
-                <div className="prose dark:prose-invert max-w-none">
+                <div className="cq-prose">
                     <p>
                         Many professionals are surprised when their first
                         paycheck arrives and it is smaller than expected. This
@@ -135,12 +135,12 @@ export function SalaryCalculatorContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="cq-heading">
+                <h2 className="cq-heading mb-4">
                     Understanding Tax Withholdings
                 </h2>
-                <div className="grid md:grid-cols-2 gap-8 prose dark:prose-invert max-w-none">
+                <div className="cq-prose grid grid-cols-1 md:grid-cols-2 gap-8">
                     <div>
-                        <h3 className="text-xl font-semibold mb-3">
+                        <h3 className="cq-subheading mb-3">
                             Federal Income Tax
                         </h3>
                         <p>
@@ -151,21 +151,21 @@ export function SalaryCalculatorContent() {
                             at 12%, and so on. Your{" "}
                             <strong>marginal tax rate</strong> is the rate
                             applied to the very last dollar you earned, while
-                            your
+                            your{" "}
                             <strong>effective tax rate</strong> is the average
                             percentage you pay on your total income.
                         </p>
                     </div>
                     <div>
-                        <h3 className="text-xl font-semibold mb-3">
+                        <h3 className="cq-subheading mb-3">
                             FICA Taxes
                         </h3>
                         <p>
                             Federal Insurance Contributions Act (FICA) taxes
-                            fund Social Security and Medicare.
+                            fund Social Security and Medicare.{" "}
                             <strong>Social Security</strong> takes 6.2% of your
                             earnings up to a specific wage base limit ($184,500
-                            in 2026).
+                            in 2026).{" "}
                             <strong>Medicare</strong> takes 1.45% of all
                             earnings, with no limit. High earners (single filers
                             over $200k) pay an additional 0.9% Medicare tax.
@@ -175,7 +175,7 @@ export function SalaryCalculatorContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="cq-heading">
+                <h2 className="cq-heading mb-4">
                     Frequently Asked Questions
                 </h2>
                 <div className="content-faq w-full">
@@ -200,7 +200,7 @@ export function SalaryCalculatorContent() {
                         </summary>
                         <div className="content-faq-answer">
                             <strong>Gross Pay</strong> is the total amount of
-                            money you earn before any deductions are taken out.
+                            money you earn before any deductions are taken out.{" "}
                             <strong>Net Pay</strong> (or take-home pay) is the
                             specific dollar amount that is deposited into your
                             bank account after federal taxes, state taxes,

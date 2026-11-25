@@ -1,5 +1,6 @@
 "use client";
 
+import { ToolHeader } from "@/components/tools/ToolUi";
 import { PrintButton } from "@/components/tools/PrintButton";
 import { exportToCSV, exportToPDF } from "@/lib/exports";
 import {
@@ -8,8 +9,7 @@ import {
     SimpleLoanPayment,
 } from "@workspace/financial-engines";
 import { format } from "date-fns";
-import { ArrowLeft, ChevronRight, Download, FileText, X } from "@/components/content-icons";
-import Link from "next/link";
+import { ChevronRight, Download, FileText, X } from "@/components/content-icons";
 import { useId, useMemo, useState } from "react";
 import {
     Area,
@@ -120,33 +120,21 @@ export function AmortizationCalculator() {
     };
 
     return (
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-            <header className="mb-10 text-center md:text-left">
-                <Link
-                    href="/tools"
-                    className="inline-flex items-center text-sm text-slate-500 hover:text-brand mb-4 print:hidden"
-                >
-                    <ArrowLeft className="w-4 h-4 mr-1" /> Back to Tools
-                </Link>
-                <h1 className="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white mb-3">
-                    Loan Amortization Schedule Calculator
-                </h1>
-                <p className="text-slate-600 dark:text-slate-400 max-w-2xl">
-                    Visualize your loan repayment timeline. See exactly how much
-                    of your payment goes toward principal versus interest each
-                    month.
-                </p>
-            </header>
+        <div className="cq-tool">
+            <ToolHeader
+                title="Loan Amortization Schedule Calculator"
+                intro="Visualize your loan repayment timeline. See exactly how much of your payment goes toward principal versus interest each month."
+            />
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                 {/* Left Panel: Inputs */}
-                <div className="lg:col-span-4 bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-brand/10 p-6 md:p-8">
+                <div className="cq-tool-panel lg:col-span-4">
                     <div className="space-y-6">
                         {/* Loan Amount */}
                         <div className="space-y-3">
                             <label
                                 htmlFor={loanAmountId}
-                                className="text-sm font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider"
+                                className="text-sm font-bold text-cq-text uppercase tracking-wider"
                             >
                                 Loan Amount
                             </label>
@@ -161,7 +149,7 @@ export function AmortizationCalculator() {
                                     onChange={(e) =>
                                         setLoanAmount(Number(e.target.value))
                                     }
-                                    className="w-full pl-6 pr-3 py-2 text-right text-xl font-extrabold text-brand bg-transparent border border-transparent hover:border-slate-200 dark:hover:border-slate-700 focus:border-brand rounded transition-colors outline-none"
+                                    className="w-full pl-6 pr-3 py-2 text-right text-xl font-extrabold text-brand bg-transparent border border-transparent hover:border-slate-200 focus:border-brand rounded transition-colors outline-none"
                                 />
                             </div>
                             <input
@@ -174,7 +162,7 @@ export function AmortizationCalculator() {
                                 onChange={(e) =>
                                     setLoanAmount(Number(e.target.value))
                                 }
-                                className="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer accent-brand"
+                                className="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-brand"
                             />
                         </div>
 
@@ -182,7 +170,7 @@ export function AmortizationCalculator() {
                         <div className="space-y-2">
                             <label
                                 htmlFor={interestRateId}
-                                className="text-xs font-bold text-slate-500 uppercase"
+                                className="text-xs font-bold text-cq-text-muted uppercase"
                             >
                                 Interest Rate (%)
                             </label>
@@ -195,9 +183,9 @@ export function AmortizationCalculator() {
                                     onChange={(e) =>
                                         setInterestRate(Number(e.target.value))
                                     }
-                                    className="w-full pr-8 pl-3 py-2 bg-bg-light dark:bg-slate-800 border-none rounded focus:ring-2 focus:ring-brand text-slate-900 dark:text-white outline-none"
+                                    className="cq-tool-input pr-8 pl-3"
                                 />
-                                <span className="absolute right-3 top-2.5 text-slate-400 font-bold">
+                                <span className="absolute right-3 top-2.5 text-cq-text-muted font-bold">
                                     %
                                 </span>
                             </div>
@@ -207,7 +195,7 @@ export function AmortizationCalculator() {
                         <div className="space-y-2">
                             <label
                                 htmlFor={loanTermId}
-                                className="text-xs font-bold text-slate-500 uppercase"
+                                className="text-xs font-bold text-cq-text-muted uppercase"
                             >
                                 Loan Term (Years)
                             </label>
@@ -219,7 +207,7 @@ export function AmortizationCalculator() {
                                     onChange={(e) =>
                                         setLoanTermYears(Number(e.target.value))
                                     }
-                                    className="w-full px-3 py-2 bg-bg-light dark:bg-slate-800 border-none rounded focus:ring-2 focus:ring-brand text-slate-900 dark:text-white outline-none"
+                                    className="cq-tool-input"
                                 />
                             </div>
                         </div>
@@ -228,7 +216,7 @@ export function AmortizationCalculator() {
                         <div className="space-y-2">
                             <label
                                 htmlFor={startDateId}
-                                className="text-xs font-bold text-slate-500 uppercase"
+                                className="text-xs font-bold text-cq-text-muted uppercase"
                             >
                                 Start Date
                             </label>
@@ -241,7 +229,7 @@ export function AmortizationCalculator() {
                                         setStartDate(e.target.valueAsDate);
                                     }
                                 }}
-                                className="w-full px-3 py-2 bg-bg-light dark:bg-slate-800 border-none rounded focus:ring-2 focus:ring-brand text-slate-900 dark:text-white outline-none"
+                                className="cq-tool-input"
                             />
                         </div>
 
@@ -253,16 +241,16 @@ export function AmortizationCalculator() {
                                     setLoanTermYears(0);
                                     setStartDate(new Date());
                                 }}
-                                className="text-xs text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 underline"
+                                className="text-xs text-cq-text-muted hover:text-cq-text underline"
                             >
                                 Clear Inputs
                             </button>
                         </div>
 
                         {/* Summary Card */}
-                        <div className="bg-brand/5 dark:bg-brand/10 rounded-lg p-5 border border-brand/10 space-y-4">
+                        <div className="bg-brand/5 rounded-lg p-5 border border-brand/10 space-y-4">
                             <div className="flex justify-between items-center">
-                                <span className="text-sm font-medium text-slate-600 dark:text-slate-400">
+                                <span className="text-sm font-medium text-cq-text-muted">
                                     Monthly Payment
                                 </span>
                                 <span className="text-xl font-extrabold text-brand">
@@ -270,18 +258,18 @@ export function AmortizationCalculator() {
                                 </span>
                             </div>
                             <div className="flex justify-between items-center">
-                                <span className="text-sm font-medium text-slate-600 dark:text-slate-400">
+                                <span className="text-sm font-medium text-cq-text-muted">
                                     Total Interest
                                 </span>
-                                <span className="text-lg font-bold text-slate-900 dark:text-white">
+                                <span className="text-lg font-bold text-cq-text">
                                     {formatCurrency(result.totalInterest)}
                                 </span>
                             </div>
                             <div className="flex justify-between items-center">
-                                <span className="text-sm font-medium text-slate-600 dark:text-slate-400">
+                                <span className="text-sm font-medium text-cq-text-muted">
                                     Payoff Date
                                 </span>
-                                <span className="text-lg font-bold text-slate-900 dark:text-white">
+                                <span className="text-lg font-bold text-cq-text">
                                     {format(result.payoffDate, "MMM yyyy")}
                                 </span>
                             </div>
@@ -292,8 +280,8 @@ export function AmortizationCalculator() {
                 {/* Right Panel: Visualization & Results */}
                 <div className="lg:col-span-8 space-y-8">
                     {/* Chart */}
-                    <div className="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-brand/10 p-6">
-                        <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-6">
+                    <div className="cq-tool-panel">
+                        <h3 className="text-lg font-bold text-cq-text mb-6">
                             Loan Balance Over Time
                         </h3>
                         <div className="h-[300px] w-full">
@@ -375,9 +363,9 @@ export function AmortizationCalculator() {
                     </div>
 
                     {/* Table Preview */}
-                    <div className="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-brand/10 overflow-hidden">
-                        <div className="p-6 flex justify-between items-center border-b border-slate-100 dark:border-slate-800">
-                            <h3 className="font-bold text-slate-900 dark:text-white">
+                    <div className="cq-tool-panel overflow-hidden">
+                        <div className="p-6 flex justify-between items-center border-b border-slate-100">
+                            <h3 className="font-bold text-cq-text">
                                 Schedule (First 12 Payments)
                             </h3>
                             <button
@@ -390,7 +378,7 @@ export function AmortizationCalculator() {
                         </div>
                         <div className="overflow-x-auto">
                             <table className="w-full text-left text-sm">
-                                <thead className="bg-slate-50 dark:bg-slate-800/50 text-slate-500 uppercase text-[10px] font-bold">
+                                <thead className="bg-slate-50 text-cq-text-muted uppercase text-[10px] font-bold">
                                     <tr>
                                         <th className="px-6 py-3">No.</th>
                                         <th className="px-6 py-3">Date</th>
@@ -405,31 +393,31 @@ export function AmortizationCalculator() {
                                         </th>
                                     </tr>
                                 </thead>
-                                <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                                <tbody className="divide-y divide-slate-100">
                                     {result.amortizationSchedule
                                         .slice(0, 12)
                                         .map((payment) => (
                                             <tr key={payment.paymentNumber}>
-                                                <td className="px-6 py-3 text-slate-600 dark:text-slate-400 font-medium">
+                                                <td className="px-6 py-3 text-cq-text-muted font-medium">
                                                     {payment.paymentNumber}
                                                 </td>
-                                                <td className="px-6 py-3 text-slate-600 dark:text-slate-400">
+                                                <td className="px-6 py-3 text-cq-text-muted">
                                                     {format(
                                                         payment.paymentDate,
                                                         "MMM yyyy",
                                                     )}
                                                 </td>
-                                                <td className="px-6 py-3 text-right text-slate-600 dark:text-slate-400">
+                                                <td className="px-6 py-3 text-right text-cq-text-muted">
                                                     {formatCurrency(
                                                         payment.principalPayload,
                                                     )}
                                                 </td>
-                                                <td className="px-6 py-3 text-right text-slate-600 dark:text-slate-400">
+                                                <td className="px-6 py-3 text-right text-cq-text-muted">
                                                     {formatCurrency(
                                                         payment.interestPayload,
                                                     )}
                                                 </td>
-                                                <td className="px-6 py-3 text-right text-slate-900 dark:text-white font-bold">
+                                                <td className="px-6 py-3 text-right text-cq-text font-bold">
                                                     {formatCurrency(
                                                         payment.remainingBalance,
                                                     )}
@@ -445,14 +433,14 @@ export function AmortizationCalculator() {
                     <div className="flex flex-col sm:flex-row gap-4 print:hidden">
                         <button
                             onClick={handleDownloadPDF}
-                            className="flex-1 flex items-center justify-center gap-2 bg-brand text-white py-3 px-4 rounded-lg font-bold hover:bg-brand/90 transition-all shadow-lg shadow-brand/20 cursor-pointer"
+                            className="cq-tool-action-primary flex-1"
                         >
                             <Download className="w-5 h-5" />
                             Download PDF
                         </button>
                         <button
                             onClick={handleExportCSV}
-                            className="flex-1 flex items-center justify-center gap-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 py-3 px-4 rounded-lg font-bold hover:bg-slate-50 dark:hover:bg-slate-800 transition-all cursor-pointer"
+                            className="cq-tool-action flex-1 justify-center"
                         >
                             <FileText className="w-5 h-5" />
                             Export CSV
@@ -465,66 +453,66 @@ export function AmortizationCalculator() {
             {/* Full Table Modal */}
             {isFullTableOpen && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4 print:hidden">
-                    <div className="bg-white dark:bg-slate-900 w-full max-w-4xl max-h-[90vh] rounded-2xl shadow-2xl flex flex-col">
-                        <div className="p-6 border-b border-slate-100 dark:border-slate-800 flex justify-between items-center">
-                            <h2 className="text-xl font-bold text-slate-900 dark:text-white">
+                    <div className="bg-white w-full max-w-4xl max-h-[90vh] rounded-cq-lg shadow-2xl flex flex-col">
+                        <div className="p-6 border-b border-slate-100 flex justify-between items-center">
+                            <h2 className="text-xl font-bold text-cq-text">
                                 Full Amortization Schedule
                             </h2>
                             <button
                                 onClick={() => setIsFullTableOpen(false)}
-                                className="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors cursor-pointer"
+                                className="p-2 hover:bg-slate-100 rounded-lg transition-colors cursor-pointer"
                             >
-                                <X className="w-6 h-6 text-slate-500" />
+                                <X className="w-6 h-6 text-cq-text-muted" />
                             </button>
                         </div>
                         <div className="flex-1 overflow-auto p-6">
                             <table className="w-full text-left text-sm">
-                                <thead className="bg-slate-50 dark:bg-slate-800/50 text-slate-500 uppercase text-[10px] font-bold sticky top-0 z-10">
+                                <thead className="bg-slate-50 text-cq-text-muted uppercase text-[10px] font-bold sticky top-0 z-10">
                                     <tr>
-                                        <th className="px-6 py-3 bg-slate-50 dark:bg-slate-800">
+                                        <th className="px-6 py-3 bg-slate-50">
                                             No.
                                         </th>
-                                        <th className="px-6 py-3 bg-slate-50 dark:bg-slate-800">
+                                        <th className="px-6 py-3 bg-slate-50">
                                             Date
                                         </th>
-                                        <th className="px-6 py-3 text-right bg-slate-50 dark:bg-slate-800">
+                                        <th className="px-6 py-3 text-right bg-slate-50">
                                             Principal
                                         </th>
-                                        <th className="px-6 py-3 text-right bg-slate-50 dark:bg-slate-800">
+                                        <th className="px-6 py-3 text-right bg-slate-50">
                                             Interest
                                         </th>
-                                        <th className="px-6 py-3 text-right bg-slate-50 dark:bg-slate-800">
+                                        <th className="px-6 py-3 text-right bg-slate-50">
                                             Balance
                                         </th>
                                     </tr>
                                 </thead>
-                                <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                                <tbody className="divide-y divide-slate-100">
                                     {result.amortizationSchedule.map(
                                         (payment) => (
                                             <tr
                                                 key={payment.paymentNumber}
-                                                className="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors"
+                                                className="hover:bg-slate-50 transition-colors"
                                             >
-                                                <td className="px-6 py-3 text-slate-600 dark:text-slate-400 font-medium">
+                                                <td className="px-6 py-3 text-cq-text-muted font-medium">
                                                     {payment.paymentNumber}
                                                 </td>
-                                                <td className="px-6 py-3 text-slate-600 dark:text-slate-400">
+                                                <td className="px-6 py-3 text-cq-text-muted">
                                                     {format(
                                                         payment.paymentDate,
                                                         "MMM yyyy",
                                                     )}
                                                 </td>
-                                                <td className="px-6 py-3 text-right text-slate-600 dark:text-slate-400">
+                                                <td className="px-6 py-3 text-right text-cq-text-muted">
                                                     {formatCurrency(
                                                         payment.principalPayload,
                                                     )}
                                                 </td>
-                                                <td className="px-6 py-3 text-right text-slate-600 dark:text-slate-400">
+                                                <td className="px-6 py-3 text-right text-cq-text-muted">
                                                     {formatCurrency(
                                                         payment.interestPayload,
                                                     )}
                                                 </td>
-                                                <td className="px-6 py-3 text-right text-slate-900 dark:text-white font-bold">
+                                                <td className="px-6 py-3 text-right text-cq-text font-bold">
                                                     {formatCurrency(
                                                         payment.remainingBalance,
                                                     )}

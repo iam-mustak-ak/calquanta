@@ -8,10 +8,10 @@ export function MortgageInfo() {
     return (
         <section className="max-w-4xl mx-auto px-6 py-16">
             <div className="mb-16">
-                <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-6">
+                <h2 className="cq-heading mb-4">
                     About This Tool
                 </h2>
-                <div className="prose dark:prose-invert max-w-none text-slate-600 dark:text-slate-400">
+                <div className="cq-prose text-cq-text-muted">
                     <p className="leading-relaxed">
                         The CalQuanta Mortgage Calculator is a powerful
                         financial planning tool designed to help prospective
@@ -32,7 +32,7 @@ export function MortgageInfo() {
             </div>
 
             <div>
-                <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-8">
+                <h2 className="cq-heading mb-4">
                     Frequently Asked Questions
                 </h2>
                 <div className="space-y-4">
@@ -53,20 +53,20 @@ function FAQItem({ question, answer }: { question: string; answer: string }) {
     const [isOpen, setIsOpen] = useState(false);
 
     return (
-        <div className="border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden bg-white dark:bg-slate-900/50">
+        <div className="cq-tool-tile overflow-hidden">
             <button
                 onClick={() => setIsOpen(!isOpen)}
-                className="w-full flex items-center justify-between p-5 text-left font-bold text-slate-900 dark:text-white hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors"
+                className="w-full flex items-center justify-between p-5 text-left font-bold text-cq-text hover:bg-cq-bg-subtle transition-colors"
             >
                 <span>{question}</span>
                 {isOpen ? (
-                    <ChevronUp className="w-5 h-5 text-slate-400" />
+                    <ChevronUp className="w-5 h-5 text-cq-text-muted" />
                 ) : (
-                    <ChevronDown className="w-5 h-5 text-slate-400" />
+                    <ChevronDown className="w-5 h-5 text-cq-text-muted" />
                 )}
             </button>
             {isOpen && (
-                <div className="px-5 pb-5 pt-0 text-slate-600 dark:text-slate-400 text-sm leading-relaxed border-t border-slate-100 dark:border-slate-800/50 bg-slate-50/50 dark:bg-slate-800/20">
+                <div className="px-5 pb-5 pt-0 text-cq-text-muted text-sm leading-relaxed border-t border-cq-border bg-cq-bg-subtle/50">
                     <div className="pt-4">{answer}</div>
                 </div>
             )}

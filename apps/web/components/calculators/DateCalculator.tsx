@@ -1,14 +1,12 @@
 "use client";
 
+import { ToolHeader } from "@/components/tools/ToolUi";
 import {
-    ArrowLeft,
     Calendar,
-    CalendarPlus,
     RotateCcw,
 } from "@/components/content-icons";
 import { DateShiftInput, shiftDate } from "@workspace/date-time-engines";
 import { format } from "date-fns";
-import Link from "next/link";
 import { useMemo, useState } from "react";
 
 const QUICK_DAY_OFFSETS = [30, 60, 90];
@@ -68,38 +66,22 @@ export function DateCalculator() {
     };
 
     return (
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-            <header className="mb-10 text-center md:text-left">
-                <Link
-                    href="/tools"
-                    className="inline-flex items-center text-sm text-slate-500 hover:text-brand mb-4 print:hidden"
-                >
-                    <ArrowLeft className="w-4 h-4 mr-1" /> Back to Tools
-                </Link>
-                <div className="flex items-center justify-center md:justify-start gap-3 mb-3">
-                    <div className="p-3 bg-brand/10 rounded-xl">
-                        <CalendarPlus className="w-8 h-8 text-brand" />
-                    </div>
-                    <h1 className="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white mb-3 tracking-tight">
-                        Date Calculator: Add or Subtract Days
-                    </h1>
-                </div>
-                <p className="text-[#4c739a] dark:text-slate-400 max-w-2xl font-medium">
-                    Add or subtract calendar days, weeks, months, or years from
-                    any specific date to find a future or past date precisely.
-                </p>
-            </header>
+        <div className="cq-tool">
+            <ToolHeader
+                title="Date Calculator: Add or Subtract Days"
+                intro="Add or subtract calendar days, weeks, months, or years from any specific date to find a future or past date precisely."
+            />
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
                 {/* Inputs */}
-                <div className="bg-white dark:bg-[#0b131e] rounded-2xl shadow-xl shadow-slate-200/50 dark:shadow-none border border-slate-100 dark:border-slate-800/60 p-6 md:p-8">
+                <div className="cq-tool-panel">
                     <div className="flex justify-between items-center mb-6">
-                        <h2 className="text-xl font-bold text-slate-900 dark:text-white">
+                        <h2 className="text-xl font-bold text-cq-text">
                             Time Operations
                         </h2>
                         <button
                             onClick={handleClear}
-                            className="text-sm text-slate-500 hover:text-brand flex items-center gap-1 transition-colors"
+                            className="text-sm text-cq-text-muted hover:text-brand flex items-center gap-1 transition-colors"
                         >
                             <RotateCcw className="w-4 h-4" /> Reset
                         </button>
@@ -107,20 +89,21 @@ export function DateCalculator() {
 
                     <div className="space-y-6">
                         <div>
-                            <label className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5 border-l-2 border-brand pl-2">
+                            <label htmlFor="date-base-date" className="block text-sm font-semibold text-cq-text mb-1.5 border-l-2 border-brand pl-2">
                                 Base Date
                             </label>
                             <input
+ id="date-base-date"
                                 type="date"
                                 value={baseDate}
                                 onChange={(e) => setBaseDate(e.target.value)}
-                                className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-brand focus:border-brand transition-shadow text-slate-900 dark:text-white"
+                                className="cq-tool-input"
                             />
                         </div>
 
-                        <div className="bg-slate-50 dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-700 space-y-5">
+                        <div className="bg-slate-50 p-5 rounded-xl border border-slate-200 space-y-5">
                             <div className="flex gap-6">
-                                <label className="flex items-center gap-3 font-semibold text-slate-700 dark:text-slate-300">
+                                <label className="flex items-center gap-3 font-semibold text-cq-text">
                                     <input
                                         type="radio"
                                         value="add"
@@ -130,7 +113,7 @@ export function DateCalculator() {
                                     />
                                     Add Time
                                 </label>
-                                <label className="flex items-center gap-3 font-semibold text-slate-700 dark:text-slate-300">
+                                <label className="flex items-center gap-3 font-semibold text-cq-text">
                                     <input
                                         type="radio"
                                         value="subtract"
@@ -160,7 +143,7 @@ export function DateCalculator() {
                                             Number(shiftDays) === days
                                         }
                                         onClick={() => applyDayOffset(days)}
-                                        className="rounded-lg border border-slate-200 px-3 py-2 text-sm font-semibold text-slate-700 hover:border-brand dark:border-slate-700 dark:text-slate-200 aria-pressed:border-brand aria-pressed:bg-brand/10"
+                                        className="rounded-lg border border-slate-200 px-3 py-2 text-sm font-semibold text-cq-text hover:border-brand aria-pressed:border-brand aria-pressed:bg-brand/10"
                                     >
                                         {days} days
                                     </button>
@@ -169,59 +152,63 @@ export function DateCalculator() {
 
                             <div className="grid grid-cols-2 gap-4">
                                 <div>
-                                    <label className="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-1 pl-1">
+                                    <label htmlFor="date-years" className="block text-xs font-bold text-cq-text-muted uppercase tracking-widest mb-1 pl-1">
                                         Years
                                     </label>
                                     <input
+ id="date-years"
                                         type="number"
                                         min="0"
                                         value={shiftYears}
                                         onChange={(e) =>
                                             setShiftYears(e.target.value)
                                         }
-                                        className="w-full px-4 py-3 bg-white dark:bg-[#0b131e] border border-slate-200 dark:border-slate-800 rounded-xl focus:ring-2 focus:ring-brand transition-shadow"
+                                        className="cq-tool-panel w-full px-4 py-3 focus:ring-2 focus:ring-brand transition-shadow"
                                     />
                                 </div>
                                 <div>
-                                    <label className="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-1 pl-1">
+                                    <label htmlFor="date-months" className="block text-xs font-bold text-cq-text-muted uppercase tracking-widest mb-1 pl-1">
                                         Months
                                     </label>
                                     <input
+ id="date-months"
                                         type="number"
                                         min="0"
                                         value={shiftMonths}
                                         onChange={(e) =>
                                             setShiftMonths(e.target.value)
                                         }
-                                        className="w-full px-4 py-3 bg-white dark:bg-[#0b131e] border border-slate-200 dark:border-slate-800 rounded-xl focus:ring-2 focus:ring-brand transition-shadow"
+                                        className="cq-tool-panel w-full px-4 py-3 focus:ring-2 focus:ring-brand transition-shadow"
                                     />
                                 </div>
                                 <div>
-                                    <label className="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-1 pl-1">
+                                    <label htmlFor="date-weeks" className="block text-xs font-bold text-cq-text-muted uppercase tracking-widest mb-1 pl-1">
                                         Weeks
                                     </label>
                                     <input
+ id="date-weeks"
                                         type="number"
                                         min="0"
                                         value={shiftWeeks}
                                         onChange={(e) =>
                                             setShiftWeeks(e.target.value)
                                         }
-                                        className="w-full px-4 py-3 bg-white dark:bg-[#0b131e] border border-slate-200 dark:border-slate-800 rounded-xl focus:ring-2 focus:ring-brand transition-shadow"
+                                        className="cq-tool-panel w-full px-4 py-3 focus:ring-2 focus:ring-brand transition-shadow"
                                     />
                                 </div>
                                 <div>
-                                    <label className="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-1 pl-1">
+                                    <label htmlFor="date-days" className="block text-xs font-bold text-cq-text-muted uppercase tracking-widest mb-1 pl-1">
                                         Days
                                     </label>
                                     <input
+ id="date-days"
                                         type="number"
                                         min="0"
                                         value={shiftDays}
                                         onChange={(e) =>
                                             setShiftDays(e.target.value)
                                         }
-                                        className="w-full px-4 py-3 bg-white dark:bg-[#0b131e] border border-slate-200 dark:border-slate-800 rounded-xl focus:ring-2 focus:ring-brand transition-shadow"
+                                        className="cq-tool-panel w-full px-4 py-3 focus:ring-2 focus:ring-brand transition-shadow"
                                     />
                                 </div>
                             </div>
@@ -230,16 +217,15 @@ export function DateCalculator() {
                 </div>
 
                 {/* Outputs */}
-                <div className="bg-brand text-white rounded-2xl shadow-xl p-8 flex flex-col justify-center min-h-100 relative overflow-hidden">
-                    <div className="absolute inset-0 bg-linear-to-br from-white/10 to-transparent pointer-events-none"></div>
+                <div className="cq-tool-result flex flex-col justify-center min-h-100 relative overflow-hidden">
                     <div className="relative z-10 space-y-8">
                         <div>
-                            <h2 className="text-xl font-bold text-brand-100 border-b border-brand-400/30 pb-4 mb-4">
+                            <h2 className="text-xl font-bold text-cq-text-muted border-b border-cq-blue/15 pb-4 mb-4">
                                 Resulting Date
                             </h2>
                             {resultDate ? (
                                 <div className="space-y-2">
-                                    <p className="text-sm font-bold tracking-widest uppercase text-brand-200">
+                                    <p className="text-sm font-bold tracking-widest uppercase text-cq-text-muted">
                                         {format(resultDate, "EEEE")}
                                     </p>
                                     <p className="text-4xl md:text-5xl font-black tracking-tight leading-none text-balance">
@@ -247,22 +233,22 @@ export function DateCalculator() {
                                     </p>
                                 </div>
                             ) : (
-                                <p className="text-brand-200 italic font-medium">
+                                <p className="text-cq-text-muted italic font-medium">
                                     Please enter a valid base date.
                                 </p>
                             )}
                         </div>
 
                         {resultDate && (
-                            <div className="bg-black/10 rounded-xl p-4 border border-white/10 flex items-start gap-4 shadow-inner">
-                                <div className="p-2 bg-black/10 rounded-lg shrink-0">
-                                    <Calendar className="w-5 h-5 text-brand-100" />
+                            <div className="bg-cq-bg rounded-xl p-4 border border-cq-blue/15 flex items-start gap-4">
+                                <div className="p-2 bg-cq-bg rounded-lg shrink-0">
+                                    <Calendar className="w-5 h-5 text-cq-text-muted" />
                                 </div>
                                 <div>
-                                    <h4 className="text-brand-100 font-bold text-sm mb-1 uppercase tracking-wider">
+                                    <h4 className="text-cq-text-muted font-bold text-sm mb-1 uppercase tracking-wider">
                                         Operation Context
                                     </h4>
-                                    <p className="text-sm text-brand-50 opacity-90 font-medium">
+                                    <p className="text-sm text-cq-text-muted font-medium">
                                         Starting from{" "}
                                         {format(
                                             parseLocalDate(baseDate),

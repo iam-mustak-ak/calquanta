@@ -1,12 +1,12 @@
 "use client";
 
+import { Ban } from "@/components/content-icons";
 import { PrintButton } from "@/components/tools/PrintButton";
+import { ToolHeader } from "@/components/tools/ToolUi";
 import {
     calculateStockProfit,
     StockProfitInput,
 } from "@workspace/financial-engines";
-import { ArrowLeft, Ban, TrendingDown, TrendingUp } from "@/components/content-icons";
-import Link from "next/link";
 import { useId, useMemo, useState } from "react";
 import {
     Bar,
@@ -80,42 +80,22 @@ export function StockProfitCalculator() {
     };
 
     return (
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-            <header className="mb-10 text-center md:text-left">
-                <Link
-                    href="/tools"
-                    className="inline-flex items-center text-sm text-slate-500 hover:text-brand mb-4 print:hidden"
-                >
-                    <ArrowLeft className="w-4 h-4 mr-1" /> Back to Tools
-                </Link>
-                <div className="flex items-center justify-center md:justify-start gap-3 mb-3">
-                    <div className="p-3 bg-brand/10 rounded-xl">
-                        {result.isProfit ? (
-                            <TrendingUp className="w-8 h-8 text-emerald-500" />
-                        ) : (
-                            <TrendingDown className="w-8 h-8 text-red-500" />
-                        )}
-                    </div>
-                    <h1 className="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white">
-                        Stock Profit Calculator After Commissions
-                    </h1>
-                </div>
-                <p className="text-slate-600 dark:text-slate-400 max-w-2xl">
-                    Calculate your potential profit or loss from buying and
-                    selling stocks, including commissions.
-                </p>
-            </header>
+        <div className="cq-tool">
+            <ToolHeader
+                title="Stock Profit Calculator After Commissions"
+                intro="Calculate your potential profit or loss from buying and selling stocks, including commissions."
+            />
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                 {/* Left Panel: Inputs */}
                 <div className="lg:col-span-5 space-y-6">
-                    <div className="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-brand/10 p-6 md:p-8 space-y-6">
+                    <div className="cq-tool-panel space-y-6">
                         <div className="space-y-4">
                             <div className="grid grid-cols-2 gap-4">
                                 <div className="space-y-2">
                                     <label
                                         htmlFor={buyPriceId}
-                                        className="text-xs font-bold text-slate-500 uppercase"
+                                        className="text-xs font-bold text-cq-text-muted uppercase"
                                     >
                                         Buy Price ($)
                                     </label>
@@ -128,13 +108,13 @@ export function StockProfitCalculator() {
                                                 numberInput(e.target.value),
                                             )
                                         }
-                                        className="w-full px-3 py-2 bg-bg-light dark:bg-slate-800 border-none rounded focus:ring-2 focus:ring-brand text-slate-900 dark:text-white outline-none font-bold text-lg"
+                                        className="cq-tool-input"
                                     />
                                 </div>
                                 <div className="space-y-2">
                                     <label
                                         htmlFor={sellPriceId}
-                                        className="text-xs font-bold text-slate-500 uppercase"
+                                        className="text-xs font-bold text-cq-text-muted uppercase"
                                     >
                                         Sell Price ($)
                                     </label>
@@ -147,7 +127,7 @@ export function StockProfitCalculator() {
                                                 numberInput(e.target.value),
                                             )
                                         }
-                                        className="w-full px-3 py-2 bg-bg-light dark:bg-slate-800 border-none rounded focus:ring-2 focus:ring-brand text-slate-900 dark:text-white outline-none font-bold text-lg"
+                                        className="cq-tool-input"
                                     />
                                 </div>
                             </div>
@@ -155,7 +135,7 @@ export function StockProfitCalculator() {
                             <div className="space-y-2">
                                 <label
                                     htmlFor={sharesId}
-                                    className="text-xs font-bold text-slate-500 uppercase"
+                                    className="text-xs font-bold text-cq-text-muted uppercase"
                                 >
                                     Number of Shares
                                 </label>
@@ -166,24 +146,24 @@ export function StockProfitCalculator() {
                                     onChange={(e) =>
                                         setShares(numberInput(e.target.value))
                                     }
-                                    className="w-full px-3 py-2 bg-bg-light dark:bg-slate-800 border-none rounded focus:ring-2 focus:ring-brand text-slate-900 dark:text-white outline-none"
+                                    className="cq-tool-input"
                                 />
                             </div>
 
-                            <div className="pt-4 border-t border-slate-100 dark:border-slate-800">
-                                <h4 className="text-sm font-bold text-slate-900 dark:text-white mb-3">
+                            <div className="pt-4 border-t border-slate-100">
+                                <h4 className="text-sm font-bold text-cq-text mb-3">
                                     Commissions (Optional)
                                 </h4>
                                 <div className="grid grid-cols-2 gap-4">
                                     <div className="space-y-2">
                                         <label
                                             htmlFor={buyCommId}
-                                            className="text-[10px] font-bold text-slate-500 uppercase"
+                                            className="text-[10px] font-bold text-cq-text-muted uppercase"
                                         >
                                             Buy Commission
                                         </label>
                                         <div className="relative">
-                                            <span className="absolute left-3 top-2 text-slate-400 font-bold text-xs">
+                                            <span className="absolute left-3 top-2 text-cq-text-muted font-bold text-xs">
                                                 $
                                             </span>
                                             <input
@@ -197,19 +177,19 @@ export function StockProfitCalculator() {
                                                         ),
                                                     )
                                                 }
-                                                className="w-full pl-6 pr-3 py-2 bg-bg-light dark:bg-slate-800 border-none rounded focus:ring-2 focus:ring-brand text-slate-900 dark:text-white outline-none text-sm"
+                                                className="cq-tool-input pl-6 pr-3"
                                             />
                                         </div>
                                     </div>
                                     <div className="space-y-2">
                                         <label
                                             htmlFor={sellCommId}
-                                            className="text-[10px] font-bold text-slate-500 uppercase"
+                                            className="text-[10px] font-bold text-cq-text-muted uppercase"
                                         >
                                             Sell Commission
                                         </label>
                                         <div className="relative">
-                                            <span className="absolute left-3 top-2 text-slate-400 font-bold text-xs">
+                                            <span className="absolute left-3 top-2 text-cq-text-muted font-bold text-xs">
                                                 $
                                             </span>
                                             <input
@@ -223,7 +203,7 @@ export function StockProfitCalculator() {
                                                         ),
                                                     )
                                                 }
-                                                className="w-full pl-6 pr-3 py-2 bg-bg-light dark:bg-slate-800 border-none rounded focus:ring-2 focus:ring-brand text-slate-900 dark:text-white outline-none text-sm"
+                                                className="cq-tool-input pl-6 pr-3"
                                             />
                                         </div>
                                     </div>
@@ -233,7 +213,7 @@ export function StockProfitCalculator() {
                             <div className="pt-2 flex justify-end">
                                 <button
                                     onClick={handleClear}
-                                    className="text-xs text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 underline flex items-center gap-1"
+                                    className="text-xs text-cq-text-muted hover:text-cq-text underline flex items-center gap-1"
                                 >
                                     <Ban className="w-3 h-3" /> Clear Inputs
                                 </button>
@@ -245,7 +225,7 @@ export function StockProfitCalculator() {
                     <div
                         className={`rounded-xl p-6 border ${bgProfitColor} ${borderProfitColor}`}
                     >
-                        <h3 className="text-slate-600 font-medium mb-1 text-sm uppercase tracking-wider">
+                        <h3 className="text-cq-text-muted font-medium mb-1 text-sm uppercase tracking-wider">
                             Net Profit / Loss
                         </h3>
                         <div
@@ -265,35 +245,35 @@ export function StockProfitCalculator() {
                 <div className="lg:col-span-7 space-y-8">
                     {/* Breakdown Grid */}
                     <div className="grid grid-cols-2 gap-4">
-                        <div className="bg-white dark:bg-slate-900 p-5 rounded-xl border border-brand/10 shadow-sm">
-                            <span className="text-xs text-slate-500 uppercase font-bold block mb-1">
+                        <div className="cq-tool-tile">
+                            <span className="text-xs text-cq-text-muted uppercase font-bold block mb-1">
                                 Total Cost
                             </span>
-                            <span className="text-xl font-bold text-slate-900 dark:text-white block">
+                            <span className="text-xl font-bold text-cq-text block">
                                 {formatCurrency(result.totalBuyCost)}
                             </span>
                         </div>
-                        <div className="bg-white dark:bg-slate-900 p-5 rounded-xl border border-brand/10 shadow-sm">
-                            <span className="text-xs text-slate-500 uppercase font-bold block mb-1">
+                        <div className="cq-tool-tile">
+                            <span className="text-xs text-cq-text-muted uppercase font-bold block mb-1">
                                 Total Proceeds
                             </span>
-                            <span className="text-xl font-bold text-slate-900 dark:text-white block">
+                            <span className="text-xl font-bold text-cq-text block">
                                 {formatCurrency(result.totalSellValue)}
                             </span>
                         </div>
-                        <div className="bg-white dark:bg-slate-900 p-5 rounded-xl border border-brand/10 shadow-sm">
-                            <span className="text-xs text-slate-500 uppercase font-bold block mb-1">
+                        <div className="cq-tool-tile">
+                            <span className="text-xs text-cq-text-muted uppercase font-bold block mb-1">
                                 Break-Even Price
                             </span>
-                            <span className="text-xl font-bold text-slate-900 dark:text-white block">
+                            <span className="text-xl font-bold text-cq-text block">
                                 {formatCurrency(result.breakEvenPrice)}
                             </span>
-                            <span className="text-[10px] text-slate-400">
+                            <span className="text-[10px] text-cq-text-muted">
                                 Price needed to cover costs
                             </span>
                         </div>
-                        <div className="bg-white dark:bg-slate-900 p-5 rounded-xl border border-brand/10 shadow-sm">
-                            <span className="text-xs text-slate-500 uppercase font-bold block mb-1">
+                        <div className="cq-tool-tile">
+                            <span className="text-xs text-cq-text-muted uppercase font-bold block mb-1">
                                 Return on Investment
                             </span>
                             <span
@@ -305,8 +285,8 @@ export function StockProfitCalculator() {
                     </div>
 
                     {/* Chart */}
-                    <div className="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-brand/10 p-6 h-[320px]">
-                        <h3 className="text-sm font-bold text-slate-900 dark:text-white mb-6 uppercase tracking-wider">
+                    <div className="cq-tool-panel h-80">
+                        <h3 className="text-sm font-bold text-cq-text mb-6 uppercase tracking-wider">
                             Visual Breakdown
                         </h3>
                         <ResponsiveContainer>

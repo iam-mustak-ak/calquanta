@@ -1,17 +1,15 @@
 "use client";
 
+import { ToolHeader } from "@/components/tools/ToolUi";
 import { jsPDF } from "jspdf";
 import {
-    ArrowLeft,
     Check,
     Copy,
     Download,
-    QrCode,
     Sparkles,
     Upload,
     X,
 } from "@/components/content-icons";
-import Link from "next/link";
 import QRCode from "qrcode";
 import { useCallback, useEffect, useRef, useState } from "react";
 
@@ -185,7 +183,9 @@ export function QrCodeGenerator() {
             case "wifi": {
                 const { ssid, pass, encryption, hidden } = wifi;
                 if (!ssid) return "WIFI:S:SSID;T:WPA;P:PASSWORD;;";
-                return `WIFI:S:${ssid};T:${encryption};P:${pass};H:${hidden ? "true" : "false"};;`;
+                // Wi-Fi QR format: backslash-escape \ ; , : " in the network name and password.
+                const esc = (value: string) => value.replace(/([\\;,:"])/g, "\\$1");
+                return `WIFI:S:${esc(ssid)};T:${encryption};P:${esc(pass)};H:${hidden ? "true" : "false"};;`;
             }
             case "email": {
                 const { address, subject, body } = email;
@@ -820,46 +820,29 @@ export function QrCodeGenerator() {
     };
 
     return (
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <div className="cq-tool">
             {/* Header section */}
-            <header className="mb-10 text-center md:text-left">
-                <Link
-                    href="/tools"
-                    className="inline-flex items-center text-sm text-slate-500 hover:text-brand mb-4 print:hidden"
-                >
-                    <ArrowLeft className="w-4 h-4 mr-1" /> Back to Tools
-                </Link>
-                <div className="flex flex-col md:flex-row items-start justify-between gap-4">
-                    <div>
-                        <h1 className="text-3xl md:text-4xl font-extrabold text-[#0d141b] dark:text-white mb-3 flex items-center justify-center md:justify-start gap-2">
-                            <QrCode className="w-9 h-9 text-brand" /> Free QR Code
-                            Generator with Logo
-                        </h1>
-                        <p className="text-[#4c739a] dark:text-slate-400 max-w-2xl">
-                            Create fully customized, modern vector-ready QR
-                            codes. Customize colors, gradients, module shapes,
-                            eye corners, and embed your brand logo.
-                        </p>
-                    </div>
-                </div>
-            </header>
+            <ToolHeader
+                title="Free QR Code Generator with Logo"
+                intro="Create fully customized, modern vector-ready QR codes. Customize colors, gradients, module shapes, eye corners, and embed your brand logo."
+            />
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                 {/* Left Panel: Settings */}
                 <div className="lg:col-span-7 space-y-6">
                     {/* Panel 1: Content Input */}
-                    <div className="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-brand/10 p-6 md:p-8">
-                        <div className="flex items-center gap-2 mb-6 border-b border-slate-100 dark:border-slate-800 pb-3">
+                    <div className="cq-tool-panel">
+                        <div className="flex items-center gap-2 mb-6 border-b border-slate-100 pb-3">
                             <span className="text-brand font-black text-lg">
                                 01
                             </span>
-                            <h2 className="text-lg font-extrabold text-[#0d141b] dark:text-white uppercase tracking-wider">
+                            <h2 className="text-lg font-extrabold text-cq-text uppercase tracking-wider">
                                 QR Code Content
                             </h2>
                         </div>
 
                         {/* Content Type Picker tabs */}
-                        <div className="grid grid-cols-5 gap-1 mb-6 bg-slate-50 dark:bg-slate-800/50 p-1.5 rounded-lg border border-slate-100 dark:border-slate-800/80">
+                        <div className="grid grid-cols-5 gap-1 mb-6 bg-slate-50 p-1.5 rounded-lg border border-slate-100">
                             {(
                                 ["url", "text", "wifi", "email", "sms"] as const
                             ).map((type) => (
@@ -869,7 +852,7 @@ export function QrCodeGenerator() {
                                     className={`py-2 px-1 text-xs font-bold rounded-md transition-all uppercase tracking-wider cursor-pointer ${
                                         contentType === type
                                             ? "bg-brand text-white shadow-sm"
-                                            : "text-slate-600 dark:text-slate-400 hover:text-brand"
+                                            : "text-cq-text-muted hover:text-brand"
                                     }`}
                                 >
                                     {type}
@@ -883,7 +866,7 @@ export function QrCodeGenerator() {
                                 <div>
                                     <label
                                         htmlFor="qr-url"
-                                        className="block text-xs font-black text-slate-500 uppercase tracking-wider mb-2"
+                                        className="block text-xs font-black text-cq-text-muted uppercase tracking-wider mb-2"
                                     >
                                         Website URL
                                     </label>
@@ -893,7 +876,7 @@ export function QrCodeGenerator() {
                                         value={url}
                                         onChange={(e) => setUrl(e.target.value)}
                                         placeholder="https://example.com"
-                                        className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-xl focus:border-brand focus:ring-1 focus:ring-brand outline-none text-slate-800 dark:text-white transition-all text-sm font-semibold"
+                                        className="cq-tool-input font-semibold"
                                     />
                                 </div>
                             )}
@@ -902,7 +885,7 @@ export function QrCodeGenerator() {
                                 <div>
                                     <label
                                         htmlFor="qr-text"
-                                        className="block text-xs font-black text-slate-500 uppercase tracking-wider mb-2"
+                                        className="block text-xs font-black text-cq-text-muted uppercase tracking-wider mb-2"
                                     >
                                         Text Content
                                     </label>
@@ -914,7 +897,7 @@ export function QrCodeGenerator() {
                                             setText(e.target.value)
                                         }
                                         placeholder="Enter plain text or message here..."
-                                        className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-xl focus:border-brand focus:ring-1 focus:ring-brand outline-none text-slate-800 dark:text-white transition-all text-sm font-semibold"
+                                        className="cq-tool-input font-semibold"
                                     />
                                 </div>
                             )}
@@ -924,7 +907,7 @@ export function QrCodeGenerator() {
                                     <div className="md:col-span-2">
                                         <label
                                             htmlFor="wifi-ssid"
-                                            className="block text-xs font-black text-slate-500 uppercase tracking-wider mb-2"
+                                            className="block text-xs font-black text-cq-text-muted uppercase tracking-wider mb-2"
                                         >
                                             Network Name (SSID)
                                         </label>
@@ -939,13 +922,13 @@ export function QrCodeGenerator() {
                                                 })
                                             }
                                             placeholder="My Home Wi-Fi"
-                                            className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-xl focus:border-brand focus:ring-1 focus:ring-brand outline-none text-slate-800 dark:text-white transition-all text-sm font-semibold"
+                                            className="cq-tool-input font-semibold"
                                         />
                                     </div>
                                     <div>
                                         <label
                                             htmlFor="wifi-pass"
-                                            className="block text-xs font-black text-slate-500 uppercase tracking-wider mb-2"
+                                            className="block text-xs font-black text-cq-text-muted uppercase tracking-wider mb-2"
                                         >
                                             Password
                                         </label>
@@ -967,13 +950,13 @@ export function QrCodeGenerator() {
                                                     ? "No Password Required"
                                                     : "••••••••"
                                             }
-                                            className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-xl focus:border-brand focus:ring-1 focus:ring-brand outline-none text-slate-800 dark:text-white transition-all text-sm font-semibold disabled:opacity-50"
+                                            className="cq-tool-input font-semibold disabled:opacity-50"
                                         />
                                     </div>
                                     <div>
                                         <label
                                             htmlFor="wifi-encryption"
-                                            className="block text-xs font-black text-slate-500 uppercase tracking-wider mb-2"
+                                            className="block text-xs font-black text-cq-text-muted uppercase tracking-wider mb-2"
                                         >
                                             Security Type
                                         </label>
@@ -987,7 +970,7 @@ export function QrCodeGenerator() {
                                                         .value as WifiConfig["encryption"],
                                                 })
                                             }
-                                            className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-xl focus:border-brand focus:ring-1 focus:ring-brand outline-none text-slate-800 dark:text-white transition-all text-sm font-bold"
+                                            className="cq-tool-input"
                                         >
                                             <option value="WPA">
                                                 WPA / WPA2
@@ -1013,7 +996,7 @@ export function QrCodeGenerator() {
                                         />
                                         <label
                                             htmlFor="wifi-hidden"
-                                            className="text-sm font-bold text-slate-700 dark:text-slate-300 cursor-pointer"
+                                            className="text-sm font-bold text-cq-text cursor-pointer"
                                         >
                                             Hidden Network
                                         </label>
@@ -1026,7 +1009,7 @@ export function QrCodeGenerator() {
                                     <div>
                                         <label
                                             htmlFor="email-addr"
-                                            className="block text-xs font-black text-slate-500 uppercase tracking-wider mb-2"
+                                            className="block text-xs font-black text-cq-text-muted uppercase tracking-wider mb-2"
                                         >
                                             Email Address
                                         </label>
@@ -1041,13 +1024,13 @@ export function QrCodeGenerator() {
                                                 })
                                             }
                                             placeholder="hello@example.com"
-                                            className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-xl focus:border-brand focus:ring-1 focus:ring-brand outline-none text-slate-800 dark:text-white transition-all text-sm font-semibold"
+                                            className="cq-tool-input font-semibold"
                                         />
                                     </div>
                                     <div>
                                         <label
                                             htmlFor="email-subject"
-                                            className="block text-xs font-black text-slate-500 uppercase tracking-wider mb-2"
+                                            className="block text-xs font-black text-cq-text-muted uppercase tracking-wider mb-2"
                                         >
                                             Subject (Optional)
                                         </label>
@@ -1062,13 +1045,13 @@ export function QrCodeGenerator() {
                                                 })
                                             }
                                             placeholder="Inquiry"
-                                            className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-xl focus:border-brand focus:ring-1 focus:ring-brand outline-none text-slate-800 dark:text-white transition-all text-sm font-semibold"
+                                            className="cq-tool-input font-semibold"
                                         />
                                     </div>
                                     <div>
                                         <label
                                             htmlFor="email-body"
-                                            className="block text-xs font-black text-slate-500 uppercase tracking-wider mb-2"
+                                            className="block text-xs font-black text-cq-text-muted uppercase tracking-wider mb-2"
                                         >
                                             Message Body (Optional)
                                         </label>
@@ -1083,7 +1066,7 @@ export function QrCodeGenerator() {
                                                 })
                                             }
                                             placeholder="Write your email body..."
-                                            className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-xl focus:border-brand focus:ring-1 focus:ring-brand outline-none text-slate-800 dark:text-white transition-all text-sm font-semibold"
+                                            className="cq-tool-input font-semibold"
                                         />
                                     </div>
                                 </div>
@@ -1094,7 +1077,7 @@ export function QrCodeGenerator() {
                                     <div>
                                         <label
                                             htmlFor="sms-phone"
-                                            className="block text-xs font-black text-slate-500 uppercase tracking-wider mb-2"
+                                            className="block text-xs font-black text-cq-text-muted uppercase tracking-wider mb-2"
                                         >
                                             Phone Number
                                         </label>
@@ -1109,13 +1092,13 @@ export function QrCodeGenerator() {
                                                 })
                                             }
                                             placeholder="+1 (555) 000-0000"
-                                            className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-xl focus:border-brand focus:ring-1 focus:ring-brand outline-none text-slate-800 dark:text-white transition-all text-sm font-semibold"
+                                            className="cq-tool-input font-semibold"
                                         />
                                     </div>
                                     <div>
                                         <label
                                             htmlFor="sms-msg"
-                                            className="block text-xs font-black text-slate-500 uppercase tracking-wider mb-2"
+                                            className="block text-xs font-black text-cq-text-muted uppercase tracking-wider mb-2"
                                         >
                                             SMS Message
                                         </label>
@@ -1130,7 +1113,7 @@ export function QrCodeGenerator() {
                                                 })
                                             }
                                             placeholder="Enter text message..."
-                                            className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-xl focus:border-brand focus:ring-1 focus:ring-brand outline-none text-slate-800 dark:text-white transition-all text-sm font-semibold"
+                                            className="cq-tool-input font-semibold"
                                         />
                                     </div>
                                 </div>
@@ -1139,13 +1122,13 @@ export function QrCodeGenerator() {
                     </div>
 
                     {/* Panel 2: Templates */}
-                    <div className="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-brand/10 p-6 md:p-8">
-                        <div className="flex items-center gap-2 mb-6 border-b border-slate-100 dark:border-slate-800 pb-3">
+                    <div className="cq-tool-panel">
+                        <div className="flex items-center gap-2 mb-6 border-b border-slate-100 pb-3">
                             <span className="text-brand font-black text-lg">
                                 02
                             </span>
-                            <h2 className="text-lg font-extrabold text-[#0d141b] dark:text-white uppercase tracking-wider flex items-center gap-2">
-                                <Sparkles className="w-5 h-5 text-amber-500" />{" "}
+                            <h2 className="text-lg font-extrabold text-cq-text uppercase tracking-wider flex items-center gap-2">
+                                <Sparkles className="w-5 h-5 text-amber-700" />{" "}
                                 Choose Design Template
                             </h2>
                         </div>
@@ -1155,13 +1138,13 @@ export function QrCodeGenerator() {
                                 <button
                                     key={idx}
                                     onClick={() => applyPreset(preset)}
-                                    className="p-5 border border-slate-100 dark:border-slate-800 hover:border-brand/30 rounded-xl bg-slate-50/50 dark:bg-slate-950/20 text-left hover:shadow-md transition-all cursor-pointer group flex flex-col justify-between"
+                                    className="p-5 border border-slate-100 hover:border-brand/30 rounded-xl bg-slate-50/50 text-left hover:shadow-md transition-all cursor-pointer group flex flex-col justify-between"
                                 >
                                     <div>
-                                        <h3 className="font-extrabold text-[#0d141b] dark:text-white mb-2 group-hover:text-brand transition-colors text-sm">
+                                        <h3 className="font-extrabold text-cq-text mb-2 group-hover:text-brand transition-colors text-sm">
                                             {preset.name}
                                         </h3>
-                                        <p className="text-xs text-[#4c739a] dark:text-slate-400 leading-normal">
+                                        <p className="text-xs text-cq-text-muted leading-normal">
                                             {preset.description}
                                         </p>
                                     </div>
@@ -1176,12 +1159,12 @@ export function QrCodeGenerator() {
                     </div>
 
                     {/* Panel 3: Customizable Styles */}
-                    <div className="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-brand/10 p-6 md:p-8 space-y-6">
-                        <div className="flex items-center gap-2 border-b border-slate-100 dark:border-slate-800 pb-3">
+                    <div className="cq-tool-panel space-y-6">
+                        <div className="flex items-center gap-2 border-b border-slate-100 pb-3">
                             <span className="text-brand font-black text-lg">
                                 03
                             </span>
-                            <h2 className="text-lg font-extrabold text-[#0d141b] dark:text-white uppercase tracking-wider">
+                            <h2 className="text-lg font-extrabold text-cq-text uppercase tracking-wider">
                                 Custom Styles
                             </h2>
                         </div>
@@ -1191,7 +1174,7 @@ export function QrCodeGenerator() {
                             <div>
                                 <label
                                     htmlFor="body-style"
-                                    className="block text-xs font-black text-slate-500 uppercase tracking-wider mb-2"
+                                    className="block text-xs font-black text-cq-text-muted uppercase tracking-wider mb-2"
                                 >
                                     Module Body Shape
                                 </label>
@@ -1205,7 +1188,7 @@ export function QrCodeGenerator() {
                                                 .value as QrConfig["bodyStyle"],
                                         })
                                     }
-                                    className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-xl focus:border-brand focus:ring-1 focus:ring-brand outline-none text-slate-800 dark:text-white transition-all text-sm font-bold"
+                                    className="cq-tool-input"
                                 >
                                     <option value="square">
                                         Square (Classic)
@@ -1220,7 +1203,7 @@ export function QrCodeGenerator() {
                             <div>
                                 <label
                                     htmlFor="eye-style"
-                                    className="block text-xs font-black text-slate-500 uppercase tracking-wider mb-2"
+                                    className="block text-xs font-black text-cq-text-muted uppercase tracking-wider mb-2"
                                 >
                                     Corner Finder Eye Shape
                                 </label>
@@ -1234,7 +1217,7 @@ export function QrCodeGenerator() {
                                                 .value as QrConfig["eyeStyle"],
                                         })
                                     }
-                                    className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-xl focus:border-brand focus:ring-1 focus:ring-brand outline-none text-slate-800 dark:text-white transition-all text-sm font-bold"
+                                    className="cq-tool-input"
                                 >
                                     <option value="square">Square</option>
                                     <option value="rounded">
@@ -1248,15 +1231,15 @@ export function QrCodeGenerator() {
                         </div>
 
                         {/* Colors Settings */}
-                        <div className="space-y-6 pt-4 border-t border-slate-100 dark:border-slate-800/60">
-                            <h3 className="font-extrabold text-sm text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-3">
+                        <div className="space-y-6 pt-4 border-t border-slate-100">
+                            <h3 className="font-extrabold text-sm text-cq-text uppercase tracking-wider mb-3">
                                 Color Customization
                             </h3>
 
                             {/* Background Colors */}
                             <div className="space-y-3">
                                 <div className="flex items-center justify-between">
-                                    <label className="text-xs font-bold text-slate-500 uppercase tracking-wider">
+                                    <label className="text-xs font-bold text-cq-text-muted uppercase tracking-wider">
                                         Background Color Type
                                     </label>
                                     <div className="flex gap-2">
@@ -1270,7 +1253,7 @@ export function QrCodeGenerator() {
                                             className={`px-3 py-1 text-xs font-extrabold rounded-md uppercase tracking-wider transition-all border ${
                                                 config.bgType === "solid"
                                                     ? "bg-brand text-white border-brand shadow-sm"
-                                                    : "bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-700 hover:text-brand"
+                                                    : "bg-slate-50 text-cq-text-muted border-slate-200 hover:text-brand"
                                             }`}
                                         >
                                             Solid
@@ -1285,7 +1268,7 @@ export function QrCodeGenerator() {
                                             className={`px-3 py-1 text-xs font-extrabold rounded-md uppercase tracking-wider transition-all border ${
                                                 config.bgType === "gradient"
                                                     ? "bg-brand text-white border-brand shadow-sm"
-                                                    : "bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-700 hover:text-brand"
+                                                    : "bg-slate-50 text-cq-text-muted border-slate-200 hover:text-brand"
                                             }`}
                                         >
                                             Gradient
@@ -1297,13 +1280,13 @@ export function QrCodeGenerator() {
                                     <div>
                                         <label
                                             htmlFor="bg-color-picker"
-                                            className="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1"
+                                            className="block text-[10px] font-bold text-cq-text-muted uppercase tracking-wider mb-1"
                                         >
                                             {config.bgType === "gradient"
                                                 ? "Gradient Color Start"
                                                 : "Solid Color"}
                                         </label>
-                                        <div className="flex items-center gap-2 bg-slate-50 dark:bg-slate-800/50 px-3 py-2 border border-slate-200 dark:border-slate-700 rounded-xl">
+                                        <div className="flex items-center gap-2 bg-slate-50 px-3 py-2 border border-slate-200 rounded-xl">
                                             <input
                                                 id="bg-color-picker"
                                                 type="color"
@@ -1326,7 +1309,7 @@ export function QrCodeGenerator() {
                                                         bgColor: e.target.value,
                                                     })
                                                 }
-                                                className="w-full bg-transparent outline-none border-0 text-xs font-bold text-slate-700 dark:text-slate-300"
+                                                className="w-full bg-transparent outline-none border-0 text-xs font-bold text-cq-text"
                                             />
                                         </div>
                                     </div>
@@ -1335,11 +1318,11 @@ export function QrCodeGenerator() {
                                         <div>
                                             <label
                                                 htmlFor="bg-color-2-picker"
-                                                className="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1"
+                                                className="block text-[10px] font-bold text-cq-text-muted uppercase tracking-wider mb-1"
                                             >
                                                 Gradient Color End
                                             </label>
-                                            <div className="flex items-center gap-2 bg-slate-50 dark:bg-slate-800/50 px-3 py-2 border border-slate-200 dark:border-slate-700 rounded-xl">
+                                            <div className="flex items-center gap-2 bg-slate-50 px-3 py-2 border border-slate-200 rounded-xl">
                                                 <input
                                                     id="bg-color-2-picker"
                                                     type="color"
@@ -1364,7 +1347,7 @@ export function QrCodeGenerator() {
                                                                 e.target.value,
                                                         })
                                                     }
-                                                    className="w-full bg-transparent outline-none border-0 text-xs font-bold text-slate-700 dark:text-slate-300"
+                                                    className="w-full bg-transparent outline-none border-0 text-xs font-bold text-cq-text"
                                                 />
                                             </div>
                                         </div>
@@ -1375,7 +1358,7 @@ export function QrCodeGenerator() {
                                     <div className="flex items-center justify-between">
                                         <label
                                             htmlFor="bg-gradient-direction"
-                                            className="text-xs font-bold text-slate-500 uppercase tracking-wider"
+                                            className="text-xs font-bold text-cq-text-muted uppercase tracking-wider"
                                         >
                                             Gradient Direction
                                         </label>
@@ -1389,7 +1372,7 @@ export function QrCodeGenerator() {
                                                         .value as QrConfig["bgGradientType"],
                                                 })
                                             }
-                                            className="px-3 py-1.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-xs font-bold text-slate-700 dark:text-slate-300"
+                                            className="px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs font-bold text-cq-text"
                                         >
                                             <option value="linear">
                                                 Linear (Diagonal)
@@ -1403,9 +1386,9 @@ export function QrCodeGenerator() {
                             </div>
 
                             {/* Foreground Colors */}
-                            <div className="space-y-3 pt-3 border-t border-slate-100 dark:border-slate-800/60">
+                            <div className="space-y-3 pt-3 border-t border-slate-100">
                                 <div className="flex items-center justify-between">
-                                    <label className="text-xs font-bold text-slate-500 uppercase tracking-wider">
+                                    <label className="text-xs font-bold text-cq-text-muted uppercase tracking-wider">
                                         Foreground Color Type
                                     </label>
                                     <div className="flex gap-2">
@@ -1419,7 +1402,7 @@ export function QrCodeGenerator() {
                                             className={`px-3 py-1 text-xs font-extrabold rounded-md uppercase tracking-wider transition-all border ${
                                                 config.fgType === "solid"
                                                     ? "bg-brand text-white border-brand shadow-sm"
-                                                    : "bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-700 hover:text-brand"
+                                                    : "bg-slate-50 text-cq-text-muted border-slate-200 hover:text-brand"
                                             }`}
                                         >
                                             Solid
@@ -1434,7 +1417,7 @@ export function QrCodeGenerator() {
                                             className={`px-3 py-1 text-xs font-extrabold rounded-md uppercase tracking-wider transition-all border ${
                                                 config.fgType === "gradient"
                                                     ? "bg-brand text-white border-brand shadow-sm"
-                                                    : "bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-700 hover:text-brand"
+                                                    : "bg-slate-50 text-cq-text-muted border-slate-200 hover:text-brand"
                                             }`}
                                         >
                                             Gradient
@@ -1446,13 +1429,13 @@ export function QrCodeGenerator() {
                                     <div>
                                         <label
                                             htmlFor="fg-color-picker"
-                                            className="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1"
+                                            className="block text-[10px] font-bold text-cq-text-muted uppercase tracking-wider mb-1"
                                         >
                                             {config.fgType === "gradient"
                                                 ? "Gradient Color Start"
                                                 : "Solid Color"}
                                         </label>
-                                        <div className="flex items-center gap-2 bg-slate-50 dark:bg-slate-800/50 px-3 py-2 border border-slate-200 dark:border-slate-700 rounded-xl">
+                                        <div className="flex items-center gap-2 bg-slate-50 px-3 py-2 border border-slate-200 rounded-xl">
                                             <input
                                                 id="fg-color-picker"
                                                 type="color"
@@ -1475,7 +1458,7 @@ export function QrCodeGenerator() {
                                                         fgColor: e.target.value,
                                                     })
                                                 }
-                                                className="w-full bg-transparent outline-none border-0 text-xs font-bold text-slate-700 dark:text-slate-300"
+                                                className="w-full bg-transparent outline-none border-0 text-xs font-bold text-cq-text"
                                             />
                                         </div>
                                     </div>
@@ -1484,11 +1467,11 @@ export function QrCodeGenerator() {
                                         <div>
                                             <label
                                                 htmlFor="fg-color-2-picker"
-                                                className="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1"
+                                                className="block text-[10px] font-bold text-cq-text-muted uppercase tracking-wider mb-1"
                                             >
                                                 Gradient Color End
                                             </label>
-                                            <div className="flex items-center gap-2 bg-slate-50 dark:bg-slate-800/50 px-3 py-2 border border-slate-200 dark:border-slate-700 rounded-xl">
+                                            <div className="flex items-center gap-2 bg-slate-50 px-3 py-2 border border-slate-200 rounded-xl">
                                                 <input
                                                     id="fg-color-2-picker"
                                                     type="color"
@@ -1513,7 +1496,7 @@ export function QrCodeGenerator() {
                                                                 e.target.value,
                                                         })
                                                     }
-                                                    className="w-full bg-transparent outline-none border-0 text-xs font-bold text-slate-700 dark:text-slate-300"
+                                                    className="w-full bg-transparent outline-none border-0 text-xs font-bold text-cq-text"
                                                 />
                                             </div>
                                         </div>
@@ -1524,7 +1507,7 @@ export function QrCodeGenerator() {
                                     <div className="flex items-center justify-between">
                                         <label
                                             htmlFor="fg-gradient-direction"
-                                            className="text-xs font-bold text-slate-500 uppercase tracking-wider"
+                                            className="text-xs font-bold text-cq-text-muted uppercase tracking-wider"
                                         >
                                             Gradient Direction
                                         </label>
@@ -1538,7 +1521,7 @@ export function QrCodeGenerator() {
                                                         .value as QrConfig["fgGradientType"],
                                                 })
                                             }
-                                            className="px-3 py-1.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-xs font-bold text-slate-700 dark:text-slate-300"
+                                            className="px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs font-bold text-cq-text"
                                         >
                                             <option value="linear">
                                                 Linear (Diagonal)
@@ -1552,7 +1535,7 @@ export function QrCodeGenerator() {
                             </div>
 
                             {/* Eye Corner custom colors */}
-                            <div className="space-y-4 pt-3 border-t border-slate-100 dark:border-slate-800/60">
+                            <div className="space-y-4 pt-3 border-t border-slate-100">
                                 <div className="flex items-center gap-2">
                                     <input
                                         id="custom-eye-colors"
@@ -1569,7 +1552,7 @@ export function QrCodeGenerator() {
                                     />
                                     <label
                                         htmlFor="custom-eye-colors"
-                                        className="text-xs font-bold text-slate-500 uppercase tracking-wider cursor-pointer"
+                                        className="text-xs font-bold text-cq-text-muted uppercase tracking-wider cursor-pointer"
                                     >
                                         Use Custom Colors for Eye Corners
                                     </label>
@@ -1580,11 +1563,11 @@ export function QrCodeGenerator() {
                                         <div>
                                             <label
                                                 htmlFor="eye-outer-color-picker"
-                                                className="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1"
+                                                className="block text-[10px] font-bold text-cq-text-muted uppercase tracking-wider mb-1"
                                             >
                                                 Eye Outer Frame
                                             </label>
-                                            <div className="flex items-center gap-2 bg-slate-50 dark:bg-slate-800/50 px-3 py-2 border border-slate-200 dark:border-slate-700 rounded-xl">
+                                            <div className="flex items-center gap-2 bg-slate-50 px-3 py-2 border border-slate-200 rounded-xl">
                                                 <input
                                                     id="eye-outer-color-picker"
                                                     type="color"
@@ -1609,7 +1592,7 @@ export function QrCodeGenerator() {
                                                                 e.target.value,
                                                         })
                                                     }
-                                                    className="w-full bg-transparent outline-none border-0 text-xs font-bold text-slate-700 dark:text-slate-300"
+                                                    className="w-full bg-transparent outline-none border-0 text-xs font-bold text-cq-text"
                                                 />
                                             </div>
                                         </div>
@@ -1617,11 +1600,11 @@ export function QrCodeGenerator() {
                                         <div>
                                             <label
                                                 htmlFor="eye-inner-color-picker"
-                                                className="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1"
+                                                className="block text-[10px] font-bold text-cq-text-muted uppercase tracking-wider mb-1"
                                             >
                                                 Eye Inner Dot
                                             </label>
-                                            <div className="flex items-center gap-2 bg-slate-50 dark:bg-slate-800/50 px-3 py-2 border border-slate-200 dark:border-slate-700 rounded-xl">
+                                            <div className="flex items-center gap-2 bg-slate-50 px-3 py-2 border border-slate-200 rounded-xl">
                                                 <input
                                                     id="eye-inner-color-picker"
                                                     type="color"
@@ -1646,7 +1629,7 @@ export function QrCodeGenerator() {
                                                                 e.target.value,
                                                         })
                                                     }
-                                                    className="w-full bg-transparent outline-none border-0 text-xs font-bold text-slate-700 dark:text-slate-300"
+                                                    className="w-full bg-transparent outline-none border-0 text-xs font-bold text-cq-text"
                                                 />
                                             </div>
                                         </div>
@@ -1656,8 +1639,8 @@ export function QrCodeGenerator() {
                         </div>
 
                         {/* Branding & Logo */}
-                        <div className="space-y-6 pt-6 border-t border-slate-100 dark:border-slate-800/60">
-                            <h3 className="font-extrabold text-sm text-slate-700 dark:text-slate-300 uppercase tracking-wider">
+                        <div className="space-y-6 pt-6 border-t border-slate-100">
+                            <h3 className="font-extrabold text-sm text-cq-text uppercase tracking-wider">
                                 Branding & Logo Overlay
                             </h3>
 
@@ -1672,10 +1655,10 @@ export function QrCodeGenerator() {
                                     />
                                     <label
                                         htmlFor="logo-upload"
-                                        className="flex items-center justify-center gap-2 px-4 py-3 bg-slate-50 dark:bg-slate-800 border-2 border-dashed border-slate-200 dark:border-slate-700 rounded-xl hover:border-brand dark:hover:border-brand/60 cursor-pointer transition-all w-full text-center"
+                                        className="flex items-center justify-center gap-2 px-4 py-3 bg-slate-50 border-2 border-dashed border-cq-border rounded-xl hover:border-brand cursor-pointer transition-all w-full text-center"
                                     >
-                                        <Upload className="w-5 h-5 text-slate-400" />
-                                        <span className="text-sm font-extrabold text-slate-700 dark:text-slate-300">
+                                        <Upload className="w-5 h-5 text-cq-text-muted" />
+                                        <span className="text-sm font-extrabold text-cq-text">
                                             {logoFile
                                                 ? logoFile.name
                                                 : "Upload Logo Image (PNG / JPG)"}
@@ -1686,7 +1669,7 @@ export function QrCodeGenerator() {
                                 {logoUrl && (
                                     <button
                                         onClick={clearLogo}
-                                        className="flex items-center gap-1 text-xs font-black text-red-500 hover:text-red-600 bg-red-50 dark:bg-red-950/20 px-3 py-2 rounded-lg transition-colors cursor-pointer"
+                                        className="flex items-center gap-1 text-xs font-black text-red-700 hover:text-red-600 bg-red-50 px-3 py-2 rounded-lg transition-colors cursor-pointer"
                                     >
                                         <X className="w-4 h-4" /> Remove Logo
                                     </button>
@@ -1697,7 +1680,7 @@ export function QrCodeGenerator() {
                                 <div className="space-y-4 pt-2">
                                     <div>
                                         <div className="flex items-center justify-between mb-2">
-                                            <label className="text-xs font-bold text-slate-500 uppercase tracking-wider">
+                                            <label className="text-xs font-bold text-cq-text-muted uppercase tracking-wider">
                                                 Logo Size Percentage
                                             </label>
                                             <span className="px-2.5 py-0.5 bg-brand/10 text-brand rounded-md font-extrabold text-xs">
@@ -1718,9 +1701,9 @@ export function QrCodeGenerator() {
                                                     ),
                                                 })
                                             }
-                                            className="w-full h-1.5 rounded-full appearance-none cursor-pointer accent-brand bg-slate-100 dark:bg-slate-800"
+                                            className="w-full h-1.5 rounded-full appearance-none cursor-pointer accent-brand bg-slate-100"
                                         />
-                                        <div className="flex justify-between text-[10px] text-slate-400 mt-1">
+                                        <div className="flex justify-between text-[10px] text-cq-text-muted mt-1">
                                             <span>10% (Small)</span>
                                             <span>30% (Large)</span>
                                         </div>
@@ -1729,7 +1712,7 @@ export function QrCodeGenerator() {
                                     <div>
                                         <label
                                             htmlFor="logo-bg-shape"
-                                            className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2"
+                                            className="block text-xs font-bold text-cq-text-muted uppercase tracking-wider mb-2"
                                         >
                                             Logo Background Shield Shape
                                         </label>
@@ -1744,7 +1727,7 @@ export function QrCodeGenerator() {
                                                         .value as QrConfig["logoBackgroundShape"],
                                                 })
                                             }
-                                            className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:border-brand focus:ring-1 focus:ring-brand outline-none text-slate-800 dark:text-white transition-all text-sm font-bold"
+                                            className="cq-tool-input"
                                         >
                                             <option value="circle">
                                                 Circular Shield
@@ -1766,21 +1749,21 @@ export function QrCodeGenerator() {
                 {/* Right Panel: Live Preview & Downloads */}
                 <div className="lg:col-span-5 lg:sticky lg:top-8 space-y-6">
                     {/* Live Preview Card */}
-                    <div className="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-brand/10 p-6 md:p-8 flex flex-col items-center">
-                        <p className="text-xs font-black text-slate-400 uppercase tracking-wider mb-6 text-center self-stretch">
+                    <div className="cq-tool-panel flex flex-col items-center">
+                        <p className="text-xs font-black text-cq-text-muted uppercase tracking-wider mb-6 text-center self-stretch">
                             Live Interactive Preview
                         </p>
 
-                        <div className="p-4 bg-slate-50 dark:bg-slate-950/40 rounded-2xl border border-slate-100 dark:border-slate-800/80 shadow-inner flex items-center justify-center max-w-full">
+                        <div className="p-4 bg-slate-50 rounded-cq-lg border border-slate-100 shadow-inner flex items-center justify-center max-w-full">
                             <canvas
                                 ref={canvasRef}
-                                className="w-[320px] h-80 max-w-full rounded-lg shadow-sm border border-slate-200/40 bg-white"
+                                className="cq-tool-panel w-[320px] h-80 max-w-full"
                                 style={{ imageRendering: "pixelated" }}
                             />
                         </div>
 
                         {/* Scan assistance indicator */}
-                        <div className="mt-4 flex items-center gap-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-800/40 px-3 py-1.5 rounded-full border border-slate-100 dark:border-slate-800/20">
+                        <div className="mt-4 flex items-center gap-1.5 text-xs font-semibold text-cq-text-muted bg-slate-50 px-3 py-1.5 rounded-full border border-slate-100">
                             <span className="w-2.5 h-2.5 bg-green-500 rounded-full animate-pulse" />
                             Active Live Scanner Preview
                         </div>
@@ -1795,13 +1778,13 @@ export function QrCodeGenerator() {
                             </button>
                             <button
                                 onClick={downloadSvg}
-                                className="py-3 px-2 bg-indigo-600 text-white font-extrabold rounded-xl hover:opacity-95 transition-all shadow-md shadow-indigo-600/10 flex flex-col items-center justify-center gap-1 text-[11px] uppercase tracking-wider cursor-pointer"
+                                className="py-3 px-2 bg-cq-blue text-cq-on-accent font-extrabold rounded-xl hover:opacity-95 transition-all flex flex-col items-center justify-center gap-1 text-[11px] uppercase tracking-wider cursor-pointer"
                             >
                                 <Download className="w-4 h-4" /> SVG Vector
                             </button>
                             <button
                                 onClick={downloadPdf}
-                                className="py-3 px-2 bg-slate-800 dark:bg-slate-700 text-white font-extrabold rounded-xl hover:opacity-95 transition-all shadow-md shadow-slate-800/10 flex flex-col items-center justify-center gap-1 text-[11px] uppercase tracking-wider cursor-pointer"
+                                className="py-3 px-2 bg-slate-800 text-white font-extrabold rounded-xl hover:opacity-95 transition-all shadow-md shadow-slate-800/10 flex flex-col items-center justify-center gap-1 text-[11px] uppercase tracking-wider cursor-pointer"
                             >
                                 <Download className="w-4 h-4" /> PDF Print
                             </button>
@@ -1809,9 +1792,9 @@ export function QrCodeGenerator() {
                     </div>
 
                     {/* QR Info and Details */}
-                    <div className="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-brand/10 p-6 space-y-4">
-                        <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
-                            <h3 className="font-extrabold text-xs text-slate-400 uppercase tracking-wider">
+                    <div className="cq-tool-panel space-y-4">
+                        <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+                            <h3 className="font-extrabold text-xs text-cq-text-muted uppercase tracking-wider">
                                 Code Specifications
                             </h3>
                             <button
@@ -1819,7 +1802,7 @@ export function QrCodeGenerator() {
                                 className="text-xs font-black text-brand hover:underline flex items-center gap-1 cursor-pointer"
                             >
                                 {copied ? (
-                                    <Check className="w-3.5 h-3.5 text-green-500" />
+                                    <Check className="w-3.5 h-3.5 text-green-700" />
                                 ) : (
                                     <Copy className="w-3.5 h-3.5" />
                                 )}
@@ -1829,7 +1812,7 @@ export function QrCodeGenerator() {
 
                         <div className="space-y-3.5">
                             <div className="flex justify-between text-xs">
-                                <span className="font-semibold text-slate-500">
+                                <span className="font-semibold text-cq-text-muted">
                                     Error Correction Level
                                 </span>
                                 <select
@@ -1842,7 +1825,7 @@ export function QrCodeGenerator() {
                                                 .value as QrConfig["errorCorrectionLevel"],
                                         })
                                     }
-                                    className="bg-transparent border-0 text-slate-800 dark:text-white font-bold text-right outline-none cursor-pointer"
+                                    className="bg-transparent border-0 text-cq-text font-bold text-right outline-none cursor-pointer"
                                 >
                                     <option value="L">L (7% Recovery)</option>
                                     <option value="M">M (15% Recovery)</option>
@@ -1853,25 +1836,25 @@ export function QrCodeGenerator() {
                                 </select>
                             </div>
                             <div className="flex justify-between text-xs">
-                                <span className="font-semibold text-slate-500">
+                                <span className="font-semibold text-cq-text-muted">
                                     Logo Embedded
                                 </span>
-                                <span className="font-bold text-slate-800 dark:text-white">
+                                <span className="font-bold text-cq-text">
                                     {logoFile ? "Yes" : "No"}
                                 </span>
                             </div>
                             <div className="flex justify-between text-xs">
-                                <span className="font-semibold text-slate-500">
+                                <span className="font-semibold text-cq-text-muted">
                                     Raw Content Length
                                 </span>
-                                <span className="font-bold text-slate-800 dark:text-white">
+                                <span className="font-bold text-cq-text">
                                     {getQrContent().length} characters
                                 </span>
                             </div>
                         </div>
 
                         {logoFile && config.errorCorrectionLevel !== "H" && (
-                            <div className="bg-amber-500/10 border border-amber-500/20 rounded-lg p-3 text-[11px] text-amber-600 dark:text-amber-400 font-semibold leading-normal">
+                            <div className="bg-amber-500/10 border border-amber-500/20 rounded-lg p-3 text-[11px] text-amber-600 font-semibold leading-normal">
                                 ⚠️ Note: Error correction level was adjusted.
                                 High Level (H - 30%) is strongly recommended
                                 when overlaying logos to maintain code

@@ -2,10 +2,10 @@ export function BandwidthCalculatorContent() {
     return (
         <div className="cq-content">
             <section className="space-y-6">
-                <h2 className="text-3xl font-bold text-slate-900 dark:text-white">
+                <h2 className="cq-heading mb-4">
                     Understanding Internet Speed & Bandwidth
                 </h2>
-                <div className="prose dark:prose-invert max-w-none">
+                <div className="cq-prose">
                     <p>
                         In the digital age, understanding bandwidth is crucial
                         for everything from streaming movies to working
@@ -17,7 +17,7 @@ export function BandwidthCalculatorContent() {
                         water (data) can flow through at once.
                     </p>
                     <p>
-                        Our **Bandwidth Calculator** helps you translate
+                        Our <strong>Bandwidth Calculator</strong> helps you translate
                         confusing technical terms into practical information.
                         Whether you&apos;re trying to figure out how long a 50GB
                         game will take to download or verifying if your internet
@@ -28,20 +28,20 @@ export function BandwidthCalculatorContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="cq-heading">
+                <h2 className="cq-heading mb-4">
                     Bits vs. Bytes: The Common Confusion
                 </h2>
-                <div className="prose dark:prose-invert max-w-none">
+                <div className="cq-prose">
                     <p>
                         One of the most common sources of confusion in computing
-                        is the difference between **bits** and **bytes**.
-                        Internet Service Providers (ISPs) advertise speeds in
-                        **Megabits per second (Mbps)** or **Gigabits per second
-                        (Gbps)**. However, file sizes on your computer are
-                        measured in **Megabytes (MB)** or **Gigabytes (GB)**.
+                        is the difference between <strong>bits</strong> and <strong>bytes</strong>.
+                        Internet Service Providers (ISPs) advertise speeds in{" "}
+                        <strong>Megabits per second (Mbps)</strong> or <strong>Gigabits per second
+                        (Gbps)</strong>. However, file sizes on your computer are
+                        measured in <strong>Megabytes (MB)</strong> or <strong>Gigabytes (GB)</strong>.
                     </p>
-                    <div className="bg-yellow-50 dark:bg-yellow-900/10 p-4 border-l-4 border-yellow-400 rounded-r-lg">
-                        <p className="font-bold text-yellow-800 dark:text-yellow-200">
+                    <div className="bg-yellow-50 p-4 border-l-4 border-yellow-400 rounded-r-lg">
+                        <p className="font-bold text-yellow-800">
                             The Golden Rule: There are 8 bits in 1 byte.
                         </p>
                     </div>
@@ -56,12 +56,12 @@ export function BandwidthCalculatorContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="cq-heading">
+                <h2 className="cq-heading mb-4">
                     Common Internet Speeds
                 </h2>
-                <div className="grid md:grid-cols-3 gap-6">
-                    <div className="bg-slate-50 dark:bg-slate-800 p-6 rounded-lg border border-slate-200 dark:border-slate-700">
-                        <h3 className="font-bold text-slate-900 dark:text-white mb-2">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div className="cq-callout rounded-lg">
+                        <h3 className="cq-subheading mb-3">
                             Basic (10-25 Mbps)
                         </h3>
                         <p className="text-sm">
@@ -69,8 +69,8 @@ export function BandwidthCalculatorContent() {
                             one device. Struggling with HD or multiple users.
                         </p>
                     </div>
-                    <div className="bg-slate-50 dark:bg-slate-800 p-6 rounded-lg border border-slate-200 dark:border-slate-700">
-                        <h3 className="font-bold text-brand mb-2">
+                    <div className="cq-callout rounded-lg">
+                        <h3 className="cq-subheading mb-3 text-brand">
                             Average (50-100 Mbps)
                         </h3>
                         <p className="text-sm">
@@ -78,8 +78,8 @@ export function BandwidthCalculatorContent() {
                             on multiple devices and moderate downloading.
                         </p>
                     </div>
-                    <div className="bg-slate-50 dark:bg-slate-800 p-6 rounded-lg border border-slate-200 dark:border-slate-700">
-                        <h3 className="font-bold text-purple-600 dark:text-purple-400 mb-2">
+                    <div className="cq-callout rounded-lg">
+                        <h3 className="cq-subheading mb-3 text-purple-600">
                             Fast (500 Mbps - 1 Gbps)
                         </h3>
                         <p className="text-sm">
@@ -92,7 +92,7 @@ export function BandwidthCalculatorContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="cq-heading">
+                <h2 className="cq-heading mb-4">
                     Frequently Asked Questions
                 </h2>
                 <div className="content-faq w-full">
@@ -125,8 +125,8 @@ export function BandwidthCalculatorContent() {
                             Is Mbps the same as MBps?
                         </summary>
                         <div className="content-faq-answer">
-                            No! The capitalization matters. **Mbps** stands for
-                            Megabits per second (internet speed), while **MBps**
+                            No! The capitalization matters. <strong>Mbps</strong> stands for
+                            Megabits per second (internet speed), while <strong>MBps</strong>{" "}
                             stands for Megabytes per second (file transfer
                             rate). There are 8 bits in a byte, so 8 Mbps = 1
                             MBps.

@@ -1,3 +1,4 @@
+import { CalculationMethod } from "@/components/tools/CalculationMethod";
 import { ToolBreadcrumbs } from "@/components/tools/ToolBreadcrumbs";
 import { SpeedCalculator } from "@/components/calculators/SpeedCalculator";
 import { SpeedCalculatorContent } from "@/components/calculators/SpeedCalculatorContent";
@@ -19,6 +20,7 @@ export default function SpeedCalculatorPage() {
             <main className="flex-1">
                 <ToolBreadcrumbs path="/tools/speed-calculator" title={toolItem?.title ?? "Calculator"} />
                 <SpeedCalculator />
+                <CalculationMethod path="/tools/speed-calculator" />
                 
                 <RelatedTools currentPath="/tools/speed-calculator" />
                 <SpeedCalculatorContent />

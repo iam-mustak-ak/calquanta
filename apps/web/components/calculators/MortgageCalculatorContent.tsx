@@ -17,10 +17,10 @@ export function MortgageCalculatorContent({ stateName }: { stateName?: string } 
     return (
         <div className="cq-content">
             <section className="space-y-6">
-                <h2 className="text-3xl font-bold text-slate-900 dark:text-white">
+                <h2 className="cq-heading mb-4">
                     {stateName ? `${stateName} Mortgage Payment Estimator` : "Comprehensive Mortgage Payment Estimator"}
                 </h2>
-                <div className="prose dark:prose-invert max-w-none">
+                <div className="cq-prose">
                     <p>
                         Searching for your dream home is exciting, but
                         understanding the financial commitment is essential. A
@@ -44,50 +44,50 @@ export function MortgageCalculatorContent({ stateName }: { stateName?: string } 
             </section>
 
             {activeState && (
-                <section className="bg-brand/5 dark:bg-brand/10 border border-brand/20 p-6 rounded-2xl space-y-4">
-                    <h3 className="text-xl font-bold text-slate-900 dark:text-white">
+                <section className="cq-callout-accent space-y-4">
+                    <h3 className="cq-subheading mb-3">
                         {stateName} Mortgage Planning Assumptions
                     </h3>
-                    <p className="text-slate-600 dark:text-slate-400 text-sm">
+                    <p className="text-cq-text-muted text-sm">
                         These illustrative defaults are pre-configured for your calculation in {stateName}:
                     </p>
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-2">
-                        <div className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm text-center">
-                            <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-1">
+                        <div className="cq-tool-tile text-center">
+                            <span className="text-xs font-semibold text-cq-text-muted uppercase tracking-wider block mb-1">
                                 Example Home Price
                             </span>
-                            <span className="text-2xl font-black text-slate-900 dark:text-white">
+                            <span className="text-2xl font-black text-cq-text">
                                 {formatCurrency(activeState.avgHomePrice)}
                             </span>
                         </div>
-                        <div className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm text-center">
-                            <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-1">
+                        <div className="cq-tool-tile text-center">
+                            <span className="text-xs font-semibold text-cq-text-muted uppercase tracking-wider block mb-1">
                                 Property Tax Rate
                             </span>
                             <span className="text-2xl font-black text-brand">
                                 {activeState.taxRate}%
                             </span>
                         </div>
-                        <div className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm text-center">
-                            <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-1">
+                        <div className="cq-tool-tile text-center">
+                            <span className="text-xs font-semibold text-cq-text-muted uppercase tracking-wider block mb-1">
                                 Annual Insurance Assumption
                             </span>
-                            <span className="text-2xl font-black text-slate-900 dark:text-white">
+                            <span className="text-2xl font-black text-cq-text">
                                 {formatCurrency(activeState.avgInsurance)}
                             </span>
                         </div>
                     </div>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 pt-2 leading-relaxed">
+                    <p className="text-xs text-cq-text-muted pt-2 leading-relaxed">
                         These defaults are illustrative inputs, not verified current statewide averages. Replace them with a property-specific tax bill and insurance quote. Your actual tax liability will depend on your specific county and municipal tax rates. Home insurance premiums can vary based on coverage levels and regional risk factors.
                     </p>
                 </section>
             )}
 
             <section className="space-y-6">
-                <h2 className="cq-heading">
+                <h2 className="cq-heading mb-4">
                     How This {stateName ? `${stateName} ` : ""}Mortgage Calculator Works
                 </h2>
-                <div className="prose dark:prose-invert max-w-none">
+                <div className="cq-prose">
                     <p>
                         To provide an accurate estimate, our calculator breaks
                         down your mortgage payment into its four key components,
@@ -128,10 +128,10 @@ export function MortgageCalculatorContent({ stateName }: { stateName?: string } 
             </section>
 
             <section className="space-y-6">
-                <h2 className="cq-heading">
+                <h2 className="cq-heading mb-4">
                     Why Use a {stateName ? `${stateName} ` : ""}Mortgage Calculator?
                 </h2>
-                <div className="prose dark:prose-invert max-w-none">
+                <div className="cq-prose">
                     <p>
                         Using a mortgage calculator before you start house
                         hunting can save you time, money, and stress. Here are
@@ -171,12 +171,12 @@ export function MortgageCalculatorContent({ stateName }: { stateName?: string } 
             </section>
 
             <section className="space-y-6">
-                <h2 className="cq-heading">
+                <h2 className="cq-heading mb-4">
                     Understanding Mortgage Terms
                 </h2>
-                <div className="grid md:grid-cols-2 gap-8 prose dark:prose-invert max-w-none">
+                <div className="cq-prose grid grid-cols-1 md:grid-cols-2 gap-8">
                     <div>
-                        <h3 className="text-xl font-semibold mb-3">
+                        <h3 className="cq-subheading mb-3">
                             Amortization
                         </h3>
                         <p>
@@ -184,13 +184,13 @@ export function MortgageCalculatorContent({ stateName }: { stateName?: string } 
                             over time through regular payments. A portion of
                             each payment goes toward interest and a portion
                             toward principal. An{" "}
-                            <strong>amortization schedule</strong>
+                            <strong>amortization schedule</strong>{" "}
                             shows this breakdown for every payment over the loan
                             term.
                         </p>
                     </div>
                     <div>
-                        <h3 className="text-xl font-semibold mb-3">Equity</h3>
+                        <h3 className="cq-subheading mb-3">Equity</h3>
                         <p>
                             Equity is the difference between your home&apos;s
                             market value and the outstanding balance of your
@@ -200,7 +200,7 @@ export function MortgageCalculatorContent({ stateName }: { stateName?: string } 
                         </p>
                     </div>
                     <div>
-                        <h3 className="text-xl font-semibold mb-3">
+                        <h3 className="cq-subheading mb-3">
                             PMI (Private Mortgage Insurance)
                         </h3>
                         <p>
@@ -211,7 +211,7 @@ export function MortgageCalculatorContent({ stateName }: { stateName?: string } 
                         </p>
                     </div>
                     <div>
-                        <h3 className="text-xl font-semibold mb-3">
+                        <h3 className="cq-subheading mb-3">
                             Escrow Account
                         </h3>
                         <p>
@@ -225,7 +225,7 @@ export function MortgageCalculatorContent({ stateName }: { stateName?: string } 
             </section>
 
             <section className="space-y-6">
-                <h2 className="cq-heading">
+                <h2 className="cq-heading mb-4">
                     Frequently Asked Questions
                 </h2>
                 <div className="content-faq w-full">
@@ -294,11 +294,11 @@ export function MortgageCalculatorContent({ stateName }: { stateName?: string } 
                 </div>
             </section>
 
-            <section className="space-y-6 pt-8 border-t border-slate-200 dark:border-slate-800">
-                <h2 className="cq-heading">
+            <section className="space-y-6 pt-8 border-t border-cq-border">
+                <h2 className="cq-heading mb-4">
                     Compare State Mortgage Calculators
                 </h2>
-                <p className="text-slate-600 dark:text-slate-400 text-sm">
+                <p className="text-cq-text-muted text-sm">
                     Select a state below to view mortgage calculators customized with localized home prices, average insurance premiums, and exact tax rates:
                 </p>
                 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 pt-2">
@@ -311,7 +311,7 @@ export function MortgageCalculatorContent({ stateName }: { stateName?: string } 
                                 className={`px-3 py-2.5 rounded-xl border text-sm font-bold transition-all text-center duration-200
                                     ${isCurrent
                                         ? "bg-brand/10 border-brand text-brand shadow-sm"
-                                        : "bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:border-brand/40 hover:text-brand hover:shadow-md hover:-translate-y-0.5"
+                                        : "bg-white border-cq-border hover:border-brand/40 hover:text-brand hover:shadow-md hover:-translate-y-0.5"
                                     }`}
                             >
                                 {state.name}

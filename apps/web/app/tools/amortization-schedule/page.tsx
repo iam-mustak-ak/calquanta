@@ -1,3 +1,4 @@
+import { CalculationMethod } from "@/components/tools/CalculationMethod";
 import { ToolBreadcrumbs } from "@/components/tools/ToolBreadcrumbs";
 import { AmortizationCalculator } from "@/components/calculators/AmortizationCalculator";
 import { AmortizationScheduleContent } from "@/components/calculators/AmortizationScheduleContent";
@@ -26,6 +27,7 @@ export default function Page() {
             <main className="flex-1">
                 <ToolBreadcrumbs path="/tools/amortization-schedule" title={toolItem?.title ?? "Calculator"} />
                 <AmortizationCalculator />
+                <CalculationMethod path="/tools/amortization-schedule" />
 
                 <div className="print:hidden">
                     <RelatedTools currentPath="/tools/amortization-schedule" />

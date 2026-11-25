@@ -2,13 +2,13 @@ export function AgeCalculatorContent() {
     return (
         <div className="cq-content">
             <section className="space-y-6">
-                <h2 className="text-3xl font-black text-slate-900 dark:text-white tracking-tight">
+                <h2 className="cq-heading mb-4">
                     Precision Age Calculator: Your Life in Perspective
                 </h2>
-                <div className="prose dark:prose-invert max-w-none font-medium leading-relaxed">
+                <div className="cq-prose font-medium leading-relaxed">
                     <p>
                         Ever wondered exactly how many months, weeks, or even
-                        minutes you&apos;ve been alive? Our **Age Calculator**
+                        minutes you&apos;ve been alive? Our <strong>Age Calculator</strong>{" "}
                         is designed to provide you with a high-precision
                         breakdown of your lifespan. While calculating age seems
                         simple, differences in leap years and varying month
@@ -19,31 +19,31 @@ export function AgeCalculatorContent() {
                     <p>
                         Beyond just years, we provide a complete holistic view
                         of your time. From tracking your next milestone with a
-                        dedicated **Birthday Countdown** to discovering your
-                        **Zodiac Profile**, CalQuanta offers more than just a
+                        dedicated <strong>Birthday Countdown</strong> to discovering your{" "}
+                        <strong>Zodiac Profile</strong>, CalQuanta offers more than just a
                         number—we provide context to your journey through time.
                     </p>
                 </div>
             </section>
 
             <section className="space-y-6">
-                <h2 className="text-2xl font-black text-slate-900 dark:text-white tracking-tight">
+                <h2 className="cq-heading mb-4">
                     Why Use a Specialized Age Tool?
                 </h2>
-                <div className="grid md:grid-cols-2 gap-6 mt-6">
-                    <div className="bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-800 p-6 rounded-2xl">
-                        <h3 className="text-lg font-black text-slate-900 dark:text-white mb-3 flex items-center gap-2">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+                    <div className="cq-callout">
+                        <h3 className="cq-subheading mb-3 flex items-center gap-2">
                             Insurance & Legal
                         </h3>
                         <p className="text-sm leading-relaxed">
                             Many insurance premiums and legal documents require
                             your &quot;age as of&quot; a specific date. Our tool
-                            allows you to set a **Target Date** to determine
+                            allows you to set a <strong>Target Date</strong> to determine
                             your precise age at any point in the past or future.
                         </p>
                     </div>
-                    <div className="bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-800 p-6 rounded-2xl">
-                        <h3 className="text-lg font-black text-slate-900 dark:text-white mb-3 flex items-center gap-2">
+                    <div className="cq-callout">
+                        <h3 className="cq-subheading mb-3 flex items-center gap-2">
                             Health & Fitness
                         </h3>
                         <p className="text-sm leading-relaxed">
@@ -57,7 +57,7 @@ export function AgeCalculatorContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="text-2xl font-black text-slate-900 dark:text-white tracking-tight">
+                <h2 className="cq-heading mb-4">
                     Frequently Asked Questions
                 </h2>
                 <div className="content-faq w-full">
@@ -65,7 +65,7 @@ export function AgeCalculatorContent() {
                         <summary className="content-faq-question font-bold text-left">
                             How does the calculator handle leap years?
                         </summary>
-                        <div className="content-faq-answer text-slate-600 dark:text-slate-400 font-medium">
+                        <div className="content-faq-answer text-cq-text-muted font-medium">
                             The calculator automatically identifies leap years
                             (years with 366 days) in your lifespan. It adds a
                             day for every February 29th that occurs between your
@@ -77,7 +77,7 @@ export function AgeCalculatorContent() {
                         <summary className="content-faq-question font-bold text-left">
                             Is it possible to calculate age in the future?
                         </summary>
-                        <div className="content-faq-answer text-slate-600 dark:text-slate-400 font-medium">
+                        <div className="content-faq-answer text-cq-text-muted font-medium">
                             Yes! By changing the &quot;Calculate at Date&quot;
                             field to a future date, you can see how old you will
                             be when you retire, when a child graduates, or for
@@ -88,7 +88,7 @@ export function AgeCalculatorContent() {
                         <summary className="content-faq-question font-bold text-left">
                             Which Zodiac system does this use?
                         </summary>
-                        <div className="content-faq-answer text-slate-600 dark:text-slate-400 font-medium">
+                        <div className="content-faq-answer text-cq-text-muted font-medium">
                             We use the standard Tropical Zodiac system common in
                             Western astrology. This assigns signs based on the
                             sun&apos;s position relative to Earth&apos;s seasons
@@ -99,7 +99,7 @@ export function AgeCalculatorContent() {
                         <summary className="content-faq-question font-bold text-left">
                             Why do different sites show different total months?
                         </summary>
-                        <div className="content-faq-answer text-slate-600 dark:text-slate-400 font-medium">
+                        <div className="content-faq-answer text-cq-text-muted font-medium">
                             Precision matters. Some tools simplify months as
                             30-day blocks. CalQuanta use calendar-aware logic,
                             meaning a month is only counted when the actual

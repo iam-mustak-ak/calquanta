@@ -1,5 +1,6 @@
 "use client";
 
+import { ToolHeader } from "@/components/tools/ToolUi";
 import { useEffect, useRef, useState } from "react";
 import type { ConfigOptions, Results } from "@cloudflare/speedtest";
 
@@ -53,7 +54,7 @@ const RATING_CLASS: Record<string, string> = {
     poor: "text-orange-600",
     average: "text-amber-600",
     good: "text-green-600",
-    great: "text-green-700 dark:text-green-500",
+    great: "text-green-700",
 };
 
 function formatMbps(bps: number | undefined) {
@@ -145,22 +146,22 @@ export function InternetSpeedTest() {
     ];
 
     return (
-        <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
-            <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">Internet Speed Test</h1>
-            <p className="mb-8 mt-3 max-w-3xl text-slate-600 dark:text-slate-300">
-                Check your download speed, upload speed, ping and jitter in about 30 seconds. No app, no sign-up. Close other downloads and streams first for the most accurate result.
-            </p>
+        <div className="cq-tool">
+            <ToolHeader
+                title="Internet Speed Test"
+                intro="Check your download speed, upload speed, ping and jitter in about 30 seconds. No app, no sign-up. Close other downloads and streams first for the most accurate result."
+            />
 
-            <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-950 sm:p-7">
+            <div className="cq-tool-panel">
                 <div className="grid gap-4 sm:grid-cols-2" role="status" aria-live="polite" aria-atomic="true">
                     {gauges.map((gauge) => (
                         <div
                             key={gauge.label}
                             className={`rounded-2xl border p-6 text-center transition-colors ${gauge.active ? "border-brand bg-brand/10" : "border-brand/30 bg-brand/5"}`}
                         >
-                            <p className="text-sm font-semibold uppercase tracking-wide text-slate-600 dark:text-slate-400">{gauge.label}</p>
-                            <p className="mt-2 text-5xl font-extrabold tabular-nums text-slate-900 dark:text-white sm:text-6xl">{gauge.value}</p>
-                            <p className="mt-1 text-sm font-semibold text-slate-500">{gauge.unit}</p>
+                            <p className="text-sm font-semibold uppercase tracking-wide text-cq-text-muted">{gauge.label}</p>
+                            <p className="mt-2 text-5xl font-extrabold tabular-nums text-cq-text sm:text-6xl">{gauge.value}</p>
+                            <p className="mt-1 text-sm font-semibold text-cq-text-muted">{gauge.unit}</p>
                         </div>
                     ))}
                     <p className="sr-only">{PHASE_LABEL[phase]}</p>
@@ -168,7 +169,7 @@ export function InternetSpeedTest() {
 
                 <div className="mt-6 flex flex-col items-center gap-3">
                     {running ? (
-                        <button type="button" onClick={stop} className="rounded-full border border-slate-300 px-8 py-3 font-bold text-slate-700 hover:border-brand hover:text-brand dark:border-slate-700 dark:text-slate-200">
+                        <button type="button" onClick={stop} className="rounded-full border border-slate-300 px-8 py-3 font-bold text-cq-text hover:border-brand hover:text-brand">
                             Stop test
                         </button>
                     ) : (
@@ -176,7 +177,7 @@ export function InternetSpeedTest() {
                             {phase === "idle" ? "Start speed test" : "Test again"}
                         </button>
                     )}
-                    <p className="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400" aria-hidden="true">
+                    <p className="flex items-center gap-2 text-sm text-cq-text-muted" aria-hidden="true">
                         {running && <span className="size-2 animate-pulse rounded-full bg-brand" />}
                         {PHASE_LABEL[phase]}
                     </p>
@@ -187,14 +188,14 @@ export function InternetSpeedTest() {
                     )}
                 </div>
 
-                <div className="mt-6 grid gap-6 border-t border-slate-200 pt-6 dark:border-slate-800 md:grid-cols-2">
+                <div className="mt-6 grid gap-6 border-t border-slate-200 pt-6 md:grid-cols-2">
                     <section>
                         <h2 className="text-base font-bold">Latency</h2>
                         <dl className="mt-3 space-y-2 text-sm">
                             {details.map((item) => (
                                 <div key={item.label} className="flex justify-between gap-4">
-                                    <dt className="text-slate-600 dark:text-slate-400">{item.label}</dt>
-                                    <dd className="font-semibold tabular-nums text-slate-900 dark:text-white">{item.value}</dd>
+                                    <dt className="text-cq-text-muted">{item.label}</dt>
+                                    <dd className="font-semibold tabular-nums text-cq-text">{item.value}</dd>
                                 </div>
                             ))}
                         </dl>
@@ -207,14 +208,14 @@ export function InternetSpeedTest() {
                                     const rating = data.scores?.[key]?.classificationName ?? "—";
                                     return (
                                         <div key={key} className="flex justify-between gap-4">
-                                            <dt className="text-slate-600 dark:text-slate-400">{label}</dt>
+                                            <dt className="text-cq-text-muted">{label}</dt>
                                             <dd className={`font-semibold capitalize ${RATING_CLASS[rating] ?? ""}`}>{rating}</dd>
                                         </div>
                                     );
                                 })}
                             </dl>
                         ) : (
-                            <p className="mt-3 text-sm text-slate-600 dark:text-slate-400">
+                            <p className="mt-3 text-sm text-cq-text-muted">
                                 Ratings for streaming, gaming and video calls appear when the test finishes.
                             </p>
                         )}
@@ -222,7 +223,7 @@ export function InternetSpeedTest() {
                 </div>
             </div>
 
-            <p className="mt-4 text-xs text-slate-500">
+            <p className="mt-4 text-xs text-cq-text-muted">
                 Measured against the nearest Cloudflare server using Cloudflare&apos;s open-source speed test engine. CalQuanta does not store your results. A test uses about 20 MB of data on a slow connection and up to about 800 MB on a gigabit connection.
             </p>
         </div>

@@ -2,10 +2,10 @@ export function BarcodeGeneratorContent() {
     return (
         <div className="cq-content">
             <section className="space-y-6">
-                <h2 className="text-3xl font-bold text-slate-900 dark:text-white">
+                <h2 className="cq-heading mb-4">
                     Professional Barcode Generator — Free & Customizable
                 </h2>
-                <div className="prose dark:prose-invert max-w-none">
+                <div className="cq-prose">
                     <p>
                         Barcodes are crucial for modern product tracking, retail point-of-sale systems, and warehouse inventory management. Our Barcode Generator is a robust, all-in-one label designer that runs entirely in your web browser. You can generate barcodes for standard retail products, custom assets, or serial shipping codes.
                     </p>
@@ -16,50 +16,50 @@ export function BarcodeGeneratorContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="cq-heading">
+                <h2 className="cq-heading mb-4">
                     Supported Barcode Formats (Symbologies)
                 </h2>
-                <div className="prose dark:prose-invert max-w-none">
+                <div className="cq-prose">
                     <p>
                         Different industries and use cases require specific barcode formats. Here is an overview of the standards supported by our generator:
                     </p>
-                    <div className="grid md:grid-cols-2 gap-6 mt-6">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
                         {[
                             {
                                 title: "CODE128 (Default)",
                                 label: "General Purpose",
-                                color: "border-indigo-200 bg-indigo-50 dark:bg-indigo-900/10 dark:border-indigo-800",
-                                labelColor: "text-indigo-600 dark:text-indigo-400",
+                                color: "border-indigo-200 bg-indigo-50",
+                                labelColor: "text-indigo-600",
                                 desc: "Highly dense, alphanumeric barcode symbology. Ideal for shipping labels, asset tracking, inventory, and logistics.",
                             },
                             {
                                 title: "EAN-13 & EAN-8",
                                 label: "International Retail",
-                                color: "border-green-200 bg-green-50 dark:bg-green-900/10 dark:border-green-800",
-                                labelColor: "text-green-600 dark:text-green-400",
+                                color: "border-green-200 bg-green-50",
+                                labelColor: "text-green-700",
                                 desc: "Used globally (especially outside North America) for marking consumer products at retail points-of-sale. Requires numeric digits.",
                             },
                             {
                                 title: "UPC-A & UPC-E",
                                 label: "North American Retail",
-                                color: "border-brand/20 bg-brand/5 dark:bg-brand/10",
+                                color: "border-brand/20 bg-brand/5",
                                 labelColor: "text-brand",
                                 desc: "The standard barcode format for retail items in North America. UPC-A encodes 12 digits; UPC-E is a compact 6-digit version.",
                             },
                             {
                                 title: "CODE39 & ITF-14",
                                 label: "Industrial & Logistics",
-                                color: "border-amber-200 bg-amber-50 dark:bg-amber-900/10 dark:border-amber-800",
-                                labelColor: "text-amber-600 dark:text-amber-400",
+                                color: "border-amber-200 bg-amber-50",
+                                labelColor: "text-amber-700",
                                 desc: "CODE39 supports numbers, letters, and symbols. ITF-14 is a numeric-only format widely used on outer packaging and corrugated cartons.",
                             },
                         ].map((s) => (
                             <div key={s.title} className={`p-5 rounded-xl border ${s.color}`}>
                                 <p className={`font-black text-lg mb-1 ${s.labelColor}`}>{s.title}</p>
-                                <span className="text-xs font-bold text-slate-400 uppercase tracking-widest block mb-3">
+                                <span className="text-xs font-bold text-cq-text-muted uppercase tracking-widest block mb-3">
                                     {s.label}
                                 </span>
-                                <p className="text-sm text-slate-600 dark:text-slate-400 leading-normal">{s.desc}</p>
+                                <p className="text-sm text-cq-text-muted leading-normal">{s.desc}</p>
                             </div>
                         ))}
                     </div>
@@ -67,10 +67,10 @@ export function BarcodeGeneratorContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="cq-heading">
+                <h2 className="cq-heading mb-4">
                     Designing & Printing Barcode Labels
                 </h2>
-                <div className="prose dark:prose-invert max-w-none">
+                <div className="cq-prose">
                     <p>
                         To ensure your printed barcodes can be easily scanned by mobile devices and hardware laser scanners, keep these best practices in mind:
                     </p>
@@ -84,7 +84,7 @@ export function BarcodeGeneratorContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="cq-heading">
+                <h2 className="cq-heading mb-4">
                     Frequently Asked Questions
                 </h2>
                 <div className="content-faq w-full">

@@ -1,3 +1,4 @@
+import { CalculationMethod } from "@/components/tools/CalculationMethod";
 import { ToolBreadcrumbs } from "@/components/tools/ToolBreadcrumbs";
 import { Retirement401kCalculator } from "@/components/calculators/Retirement401kCalculator";
 import { Retirement401kCalculatorContent } from "@/components/calculators/Retirement401kCalculatorContent";
@@ -26,6 +27,7 @@ export default function Page() {
             <main className="flex-1">
                 <ToolBreadcrumbs path="/tools/401k-retirement-calculator" title={toolItem?.title ?? "Calculator"} />
                 <Retirement401kCalculator />
+                <CalculationMethod path="/tools/401k-retirement-calculator" />
 
                 <div className="print:hidden">
                     <RelatedTools currentPath="/tools/401k-retirement-calculator" />

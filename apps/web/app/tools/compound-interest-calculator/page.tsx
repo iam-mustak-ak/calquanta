@@ -1,3 +1,4 @@
+import { CalculationMethod } from "@/components/tools/CalculationMethod";
 import { ToolBreadcrumbs } from "@/components/tools/ToolBreadcrumbs";
 import { CompoundInterestCalculator } from "@/components/calculators/CompoundInterestCalculator";
 import { CompoundInterestCalculatorContent } from "@/components/calculators/CompoundInterestCalculatorContent";
@@ -26,6 +27,7 @@ export default function Page() {
             <main className="flex-1">
                 <ToolBreadcrumbs path="/tools/compound-interest-calculator" title={toolItem?.title ?? "Calculator"} />
                 <CompoundInterestCalculator />
+                <CalculationMethod path="/tools/compound-interest-calculator" />
 
                 <div className="print:hidden">
                     <RelatedTools currentPath="/tools/compound-interest-calculator" />

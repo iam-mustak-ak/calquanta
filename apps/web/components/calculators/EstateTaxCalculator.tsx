@@ -1,13 +1,13 @@
 "use client";
 
+import { ToolHeader } from "@/components/tools/ToolUi";
 import { PrintButton } from "@/components/tools/PrintButton";
 import {
     calculateEstateTax,
     EstateTaxInput,
     EstateTaxResult,
 } from "@workspace/financial-engines";
-import { ArrowLeft, Ban, Scale, ShieldCheck } from "@/components/content-icons";
-import Link from "next/link";
+import { Ban, ShieldCheck } from "@/components/content-icons";
 import { useId, useMemo, useState } from "react";
 import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from "recharts";
 
@@ -33,12 +33,12 @@ function EstateInput({
         <div className="space-y-2">
             <label
                 htmlFor={id}
-                className="text-xs font-bold text-slate-500 uppercase"
+                className="text-xs font-bold text-cq-text-muted uppercase"
             >
                 {label}
             </label>
             <div className="relative">
-                <span className="absolute left-3 top-2.5 text-slate-400 font-bold text-sm">
+                <span className="absolute left-3 top-2.5 text-cq-text-muted font-bold text-sm">
                     $
                 </span>
                 <input
@@ -46,7 +46,7 @@ function EstateInput({
                     type="number"
                     value={value}
                     onChange={(e) => onChange(parseFloat(e.target.value) || 0)}
-                    className="w-full pl-7 pr-3 py-2 bg-bg-light dark:bg-slate-800 border-none rounded focus:ring-2 focus:ring-brand text-slate-900 dark:text-white outline-none font-bold"
+                    className="cq-tool-input pl-7 pr-3"
                 />
             </div>
         </div>
@@ -145,35 +145,19 @@ export function EstateTaxCalculator() {
     };
 
     return (
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-            <header className="mb-10 text-center md:text-left">
-                <Link
-                    href="/tools"
-                    className="inline-flex items-center text-sm text-slate-500 hover:text-brand mb-4 print:hidden"
-                >
-                    <ArrowLeft className="w-4 h-4 mr-1" /> Back to Tools
-                </Link>
-                <div className="flex items-center justify-center md:justify-start gap-3 mb-3">
-                    <div className="p-3 bg-brand/10 rounded-xl">
-                        <Scale className="w-8 h-8 text-brand" />
-                    </div>
-                    <h1 className="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white">
-                        Federal Estate Tax Calculator
-                    </h1>
-                </div>
-                <p className="text-slate-600 dark:text-slate-400 max-w-2xl">
-                    Estimate your potential Federal Estate Tax liability and
-                    determine how much inheritance your heirs will receive.
-                </p>
-            </header>
+        <div className="cq-tool">
+            <ToolHeader
+                title="Federal Estate Tax Calculator"
+                intro="Estimate your potential Federal Estate Tax liability and determine how much inheritance your heirs will receive."
+            />
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                 {/* Left Panel: Inputs */}
                 <div className="lg:col-span-5 space-y-6">
-                    <div className="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-brand/10 p-6 md:p-8 space-y-6">
+                    <div className="cq-tool-panel space-y-6">
                         {/* Assets Section */}
                         <div className="space-y-4">
-                            <h2 className="text-sm font-bold text-slate-900 dark:text-white border-b border-slate-100 dark:border-slate-800 pb-2 uppercase tracking-wide">
+                            <h2 className="text-sm font-bold text-cq-text border-b border-slate-100 pb-2 uppercase tracking-wide">
                                 Assets
                             </h2>
                             <div className="grid grid-cols-1 gap-4">
@@ -217,7 +201,7 @@ export function EstateTaxCalculator() {
 
                         {/* Liabilities Section */}
                         <div className="space-y-4 pt-6">
-                            <h2 className="text-sm font-bold text-slate-900 dark:text-white border-b border-slate-100 dark:border-slate-800 pb-2 uppercase tracking-wide">
+                            <h2 className="text-sm font-bold text-cq-text border-b border-slate-100 pb-2 uppercase tracking-wide">
                                 Liability, Costs, and Deductibles
                             </h2>
                             <div className="grid grid-cols-1 gap-4">
@@ -251,7 +235,7 @@ export function EstateTaxCalculator() {
 
                         {/* Lifetime Gifted Amount */}
                         <div className="space-y-4 pt-6">
-                            <h2 className="text-sm font-bold text-slate-900 dark:text-white border-b border-slate-100 dark:border-slate-800 pb-2 uppercase tracking-wide">
+                            <h2 className="text-sm font-bold text-cq-text border-b border-slate-100 pb-2 uppercase tracking-wide">
                                 Lifetime Gifted Amount
                             </h2>
                             <div className="grid grid-cols-1 gap-4">
@@ -263,7 +247,7 @@ export function EstateTaxCalculator() {
                                 <div className="space-y-2">
                                     <label
                                         htmlFor={yearId}
-                                        className="text-xs font-bold text-slate-500 uppercase"
+                                        className="text-xs font-bold text-cq-text-muted uppercase"
                                     >
                                         Tax Year
                                     </label>
@@ -276,7 +260,7 @@ export function EstateTaxCalculator() {
                                                     .value as EstateTaxInput["year"],
                                             )
                                         }
-                                        className="w-full px-3 py-2 bg-bg-light dark:bg-slate-800 border-none rounded focus:ring-2 focus:ring-brand text-slate-900 dark:text-white outline-none text-sm"
+                                        className="cq-tool-input"
                                     >
                                         <option value="2023">2023</option>
                                         <option value="2024">2024</option>
@@ -290,7 +274,7 @@ export function EstateTaxCalculator() {
                         <div className="pt-4 flex justify-end">
                             <button
                                 onClick={handleClear}
-                                className="text-xs text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 underline flex items-center gap-1"
+                                className="text-xs text-cq-text-muted hover:text-cq-text underline flex items-center gap-1"
                             >
                                 <Ban className="w-3 h-3" /> Clear Inputs
                             </button>
@@ -302,17 +286,17 @@ export function EstateTaxCalculator() {
                 <div className="lg:col-span-7 space-y-8">
                     {/* Summary Card */}
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <div className="bg-brand text-white rounded-xl p-6 shadow-lg shadow-brand/20 relative overflow-hidden">
+                        <div className="cq-tool-result relative overflow-hidden">
                             <div className="relative z-10">
-                                <div className="text-brand-100 text-sm font-medium mb-1">
+                                <div className="text-cq-text-muted text-sm font-medium mb-1">
                                     Heirs Inheritance (After Tax)
                                 </div>
                                 <div className="text-4xl font-extrabold mb-4">
                                     {formatCurrency(result.inheritanceAmount)}
                                 </div>
-                                <div className="grid grid-cols-2 gap-4 pt-4 border-t border-brand-400/30">
+                                <div className="grid grid-cols-2 gap-4 pt-4 border-t border-cq-blue/15">
                                     <div>
-                                        <div className="text-xs text-brand-100 opacity-80 uppercase">
+                                        <div className="text-xs text-cq-text-muted uppercase">
                                             Taxable Estate
                                         </div>
                                         <div className="text-lg font-bold">
@@ -322,7 +306,7 @@ export function EstateTaxCalculator() {
                                         </div>
                                     </div>
                                     <div>
-                                        <div className="text-xs text-brand-100 opacity-80 uppercase">
+                                        <div className="text-xs text-cq-text-muted uppercase">
                                             Federal Tax
                                         </div>
                                         <div className="text-lg font-bold">
@@ -334,32 +318,32 @@ export function EstateTaxCalculator() {
                         </div>
 
                         {/* Tax Efficiency */}
-                        <div className="bg-white dark:bg-slate-900 rounded-xl p-6 border border-brand/10 shadow-sm flex flex-col justify-center">
-                            <h3 className="text-slate-600 font-bold text-sm uppercase mb-4 flex items-center gap-2">
-                                <ShieldCheck className="w-4 h-4 text-emerald-500" />
+                        <div className="cq-tool-panel flex flex-col justify-center">
+                            <h3 className="text-cq-text-muted font-bold text-sm uppercase mb-4 flex items-center gap-2">
+                                <ShieldCheck className="w-4 h-4 text-emerald-700" />
                                 Tax Efficiency
                             </h3>
                             <div className="space-y-4">
                                 <div className="flex justify-between items-center text-sm">
-                                    <span className="text-slate-500">
+                                    <span className="text-cq-text-muted">
                                         Effective Tax Rate
                                     </span>
-                                    <span className="font-bold text-slate-900 dark:text-white">
+                                    <span className="font-bold text-cq-text">
                                         {result.effectiveTaxRate.toFixed(2)}%
                                     </span>
                                 </div>
                                 <div className="flex justify-between items-center text-sm">
-                                    <span className="text-slate-500">
+                                    <span className="text-cq-text-muted">
                                         Federal Exemption ({year})
                                     </span>
-                                    <span className="font-bold text-slate-900 dark:text-white">
+                                    <span className="font-bold text-cq-text">
                                         {formatCurrency(
                                             result.federalExemption,
                                         )}
                                     </span>
                                 </div>
                                 <div className="flex justify-between items-center text-sm">
-                                    <span className="text-slate-500">
+                                    <span className="text-cq-text-muted">
                                         Remaining Exemption
                                     </span>
                                     <span className="font-bold text-emerald-600">
@@ -373,8 +357,8 @@ export function EstateTaxCalculator() {
                     </div>
 
                     {/* Chart */}
-                    <div className="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-brand/10 p-6 flex flex-col items-center">
-                        <h3 className="text-sm font-bold text-slate-900 dark:text-white mb-6 uppercase tracking-wider w-full text-left">
+                    <div className="cq-tool-panel flex flex-col items-center">
+                        <h3 className="text-sm font-bold text-cq-text mb-6 uppercase tracking-wider w-full text-left">
                             Asset Distribution
                         </h3>
                         <div className="w-full h-[300px] max-w-[400px]">
@@ -415,10 +399,10 @@ export function EstateTaxCalculator() {
                             </ResponsiveContainer>
                         </div>
                         <div className="mt-[-150px] mb-[60px] text-center pointer-events-none">
-                            <div className="text-2xl font-extrabold text-slate-900 dark:text-white">
+                            <div className="text-2xl font-extrabold text-cq-text">
                                 {formatCurrency(result.inheritanceAmount)}
                             </div>
-                            <div className="text-[10px] text-slate-500 uppercase font-bold">
+                            <div className="text-[10px] text-cq-text-muted uppercase font-bold">
                                 To Heirs
                             </div>
                         </div>
@@ -426,7 +410,7 @@ export function EstateTaxCalculator() {
                             {chartData.map((item, i) => (
                                 <div
                                     key={i}
-                                    className="flex items-center gap-2 text-xs font-bold text-slate-500 uppercase"
+                                    className="flex items-center gap-2 text-xs font-bold text-cq-text-muted uppercase"
                                 >
                                     <div
                                         className="w-3 h-3 rounded-full"

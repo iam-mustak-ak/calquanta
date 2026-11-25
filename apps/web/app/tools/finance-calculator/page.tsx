@@ -1,3 +1,4 @@
+import { CalculationMethod } from "@/components/tools/CalculationMethod";
 import { ToolBreadcrumbs } from "@/components/tools/ToolBreadcrumbs";
 import { FinanceCalculator } from "@/components/calculators/FinanceCalculator";
 import { FinanceCalculatorContent } from "@/components/calculators/FinanceCalculatorContent";
@@ -26,6 +27,7 @@ export default function FinanceCalculatorPage() {
             <main className="flex-1 text-slate-900 dark:text-white">
                 <ToolBreadcrumbs path="/tools/finance-calculator" title={toolItem?.title ?? "Calculator"} />
                 <FinanceCalculator />
+                <CalculationMethod path="/tools/finance-calculator" />
 
                 <div className="print:hidden">
                     <RelatedTools currentPath="/tools/finance-calculator" />

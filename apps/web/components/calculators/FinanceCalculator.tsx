@@ -1,5 +1,6 @@
 "use client";
 
+import { ToolHeader } from "@/components/tools/ToolUi";
 import {
     calculateFV,
     calculateIY,
@@ -8,8 +9,7 @@ import {
     calculatePV,
     PaymentMode,
 } from "@workspace/financial-engines";
-import { ArrowLeft, Calculator, RotateCcw } from "@/components/content-icons";
-import Link from "next/link";
+import { RotateCcw } from "@/components/content-icons";
 import { useId, useMemo, useState } from "react";
 
 type SolveTarget = "FV" | "PV" | "PMT" | "N" | "IY";
@@ -150,32 +150,15 @@ export function FinanceCalculator() {
     ];
 
     return (
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-            <header className="mb-10 text-center md:text-left">
-                <Link
-                    href="/tools"
-                    className="inline-flex items-center text-sm text-slate-500 hover:text-brand mb-4"
-                >
-                    <ArrowLeft className="w-4 h-4 mr-1" /> Back to Tools
-                </Link>
-                <div className="flex items-center justify-center md:justify-start gap-3 mb-3">
-                    <div className="p-3 bg-brand/10 rounded-xl">
-                        <Calculator className="w-8 h-8 text-brand" />
-                    </div>
-                    <h1 className="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white">
-                        Time Value of Money Calculator
-                    </h1>
-                </div>
-                <p className="text-slate-600 dark:text-slate-400 max-w-2xl">
-                    Standard Time Value of Money (TVM) calculator. Calculate FV,
-                    PV, PMT, N, or I/Y. Note: Maintain sign consistency (Cash
-                    Out = Negative, Cash In = Positive) for accurate results.
-                </p>
-            </header>
+        <div className="cq-tool">
+            <ToolHeader
+                title="Time Value of Money Calculator"
+                intro="Standard Time Value of Money (TVM) calculator. Calculate FV, PV, PMT, N, or I/Y. Note: Maintain sign consistency (Cash Out = Negative, Cash In = Positive) for accurate results."
+            />
 
-            <div className="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-brand/10 overflow-hidden">
+            <div className="cq-tool-panel overflow-hidden">
                 {/* Tabs */}
-                <div className="flex border-b border-slate-200 dark:border-slate-800 overflow-x-auto">
+                <div className="flex border-b border-slate-200 overflow-x-auto">
                     {tabs.map((tab) => (
                         <button
                             key={tab.id}
@@ -183,7 +166,7 @@ export function FinanceCalculator() {
                             className={`px-6 py-4 text-sm font-bold uppercase tracking-wide whitespace-nowrap transition-colors ${
                                 activeTab === tab.id
                                     ? "bg-brand/5 text-brand border-b-2 border-brand"
-                                    : "text-slate-500 hover:text-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 dark:hover:text-slate-200"
+                                    : "text-cq-text-muted hover:text-cq-text hover:bg-slate-50"
                             }`}
                         >
                             {tab.label}
@@ -237,16 +220,16 @@ export function FinanceCalculator() {
 
                             <div className="pt-4 flex justify-between items-center">
                                 <div className="flex items-center gap-2">
-                                    <label className="text-xs font-bold text-slate-500 uppercase">
+                                    <label className="text-xs font-bold text-cq-text-muted uppercase">
                                         Mode:
                                     </label>
-                                    <div className="flex bg-slate-100 dark:bg-slate-800 rounded-lg p-1">
+                                    <div className="flex bg-slate-100 rounded-lg p-1">
                                         <button
                                             onClick={() => setMode("END")}
                                             className={`px-3 py-1 text-xs font-bold rounded ${
                                                 mode === "END"
-                                                    ? "bg-white dark:bg-slate-600 shadow-sm text-slate-900 dark:text-white"
-                                                    : "text-slate-500"
+                                                    ? "bg-white shadow-sm text-cq-text"
+                                                    : "text-cq-text-muted"
                                             }`}
                                         >
                                             End
@@ -255,8 +238,8 @@ export function FinanceCalculator() {
                                             onClick={() => setMode("BEGIN")}
                                             className={`px-3 py-1 text-xs font-bold rounded ${
                                                 mode === "BEGIN"
-                                                    ? "bg-white dark:bg-slate-600 shadow-sm text-slate-900 dark:text-white"
-                                                    : "text-slate-500"
+                                                    ? "bg-white shadow-sm text-cq-text"
+                                                    : "text-cq-text-muted"
                                             }`}
                                         >
                                             Begin
@@ -265,7 +248,7 @@ export function FinanceCalculator() {
                                 </div>
                                 <button
                                     onClick={handleClear}
-                                    className="text-xs text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 underline flex items-center gap-1"
+                                    className="text-xs text-cq-text-muted hover:text-cq-text underline flex items-center gap-1"
                                 >
                                     <RotateCcw className="w-3 h-3" /> Clear
                                     Inputs
@@ -274,18 +257,18 @@ export function FinanceCalculator() {
                         </div>
 
                         {/* Result */}
-                        <div className="flex flex-col justify-center items-center bg-slate-50 dark:bg-slate-800/50 rounded-xl p-6 border border-slate-100 dark:border-slate-800">
-                            <h2 className="text-sm font-bold text-slate-500 uppercase mb-4">
+                        <div className="cq-tool-result flex flex-col justify-center items-center">
+                            <h2 className="text-sm font-bold text-cq-text-muted uppercase mb-4">
                                 Result:{" "}
                                 {tabs.find((t) => t.id === activeTab)?.label}
                             </h2>
                             {error ? (
-                                <div className="text-red-500 text-center text-sm font-medium">
+                                <div className="text-red-700 text-center text-sm font-medium">
                                     {error}
                                 </div>
                             ) : result !== null ? (
                                 <div className="text-center animate-in fade-in zoom-in duration-300">
-                                    <span className="text-4xl md:text-5xl font-extrabold bg-clip-text text-transparent bg-linear-to-r from-brand to-brand-600">
+                                    <span className="text-4xl md:text-5xl font-extrabold text-cq-navy">
                                         {activeTab === "IY" || activeTab === "N"
                                             ? result.toLocaleString("en-US", {
                                                   maximumFractionDigits: 4,
@@ -297,13 +280,13 @@ export function FinanceCalculator() {
                                         {activeTab === "IY" && "%"}
                                     </span>
                                     {activeTab === "N" && (
-                                        <span className="text-sm font-bold text-slate-400 ml-1">
+                                        <span className="text-sm font-bold text-cq-text-muted ml-1">
                                             Periods
                                         </span>
                                     )}
                                 </div>
                             ) : (
-                                <div className="text-slate-400 text-sm italic">
+                                <div className="text-cq-text-muted text-sm italic">
                                     Enter values to calculate...
                                 </div>
                             )}
@@ -333,7 +316,7 @@ export function InputField({
         <div className="space-y-1">
             <label
                 htmlFor={id}
-                className="text-xs font-bold text-slate-500 uppercase"
+                className="text-xs font-bold text-cq-text-muted uppercase"
             >
                 {label}
             </label>
@@ -343,9 +326,9 @@ export function InputField({
                 value={value}
                 onChange={(e) => onChange(e.target.value)}
                 placeholder={placeholder}
-                className="w-full px-3 py-2 bg-bg-light dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded focus:ring-2 focus:ring-brand focus:border-transparent text-slate-900 dark:text-white outline-none font-bold"
+                className="cq-tool-input"
             />
-            {hint && <div className="text-[10px] text-slate-400">{hint}</div>}
+            {hint && <div className="text-[10px] text-cq-text-muted">{hint}</div>}
         </div>
     );
 }

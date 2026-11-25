@@ -4,21 +4,21 @@ export function BodyFatCalculatorContent() {
     return (
         <div className="cq-content">
             <section className="space-y-6">
-                <h2 className="text-3xl font-black text-slate-900 dark:text-white tracking-tight">
+                <h2 className="cq-heading mb-4">
                     Understanding Body Fat Percentage
                 </h2>
-                <div className="prose dark:prose-invert max-w-none">
+                <div className="cq-prose">
                     <p className="text-lg leading-relaxed">
                         While Body Mass Index (BMI) is a useful metric for
                         general populations, it doesn&apos;t distinguish between
-                        muscle and fat. The **Body Fat Calculator** uses
+                        muscle and fat. The <strong>Body Fat Calculator</strong> uses
                         specific body measurements to estimate your actual body
                         composition. This is a critical metric for athletes,
                         bodybuilders, and anyone focused on functional fitness
                         rather than just weight loss.
                     </p>
                     <p>
-                        Our calculator utilizes the **U.S. Navy Method**, which
+                        Our calculator utilizes the <strong>U.S. Navy Method</strong>, which
                         has been scientifically validated to provide a reliable
                         estimate of body fat using only a tape measure, making
                         it one of the most accessible and effective methods for
@@ -27,41 +27,41 @@ export function BodyFatCalculatorContent() {
                 </div>
             </section>
 
-            <div className="grid md:grid-cols-2 gap-8 py-8">
-                <div className="bg-slate-50 dark:bg-slate-900 p-8 rounded-4xl border border-slate-100 dark:border-slate-800">
-                    <div className="bg-brand/10 w-12 h-12 rounded-2xl flex items-center justify-center mb-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 py-8">
+                <div className="cq-callout">
+                    <div className="cq-callout-accent w-12 h-12 flex items-center justify-center mb-6">
                         <Ruler className="text-brand w-6 h-6" />
                     </div>
-                    <h3 className="text-xl font-bold mb-3">
+                    <h3 className="cq-subheading mb-3">
                         Measurement Precision
                     </h3>
-                    <p className="text-sm text-slate-500 leading-relaxed">
+                    <p className="text-sm text-cq-text-muted leading-relaxed">
                         The accuracy depends heavily on how you measure. For
                         men, the waist at the naval and neck are key. For women,
                         the calculator adds the hip measurement to account for
                         biological differences in fat distribution.
                     </p>
                 </div>
-                <div className="bg-slate-50 dark:bg-slate-900 p-8 rounded-4xl border border-slate-100 dark:border-slate-800">
-                    <div className="bg-brand/10 w-12 h-12 rounded-2xl flex items-center justify-center mb-6">
+                <div className="cq-callout">
+                    <div className="cq-callout-accent w-12 h-12 flex items-center justify-center mb-6">
                         <TrendingDown className="text-brand w-6 h-6" />
                     </div>
-                    <h3 className="text-xl font-bold mb-3">
+                    <h3 className="cq-subheading mb-3">
                         Lean Mass Tracking
                     </h3>
-                    <p className="text-sm text-slate-500 leading-relaxed">
-                        By knowing your body fat, you can calculate your **Lean
-                        Body Mass (LBM)**. This allows you to ensure that the
+                    <p className="text-sm text-cq-text-muted leading-relaxed">
+                        By knowing your body fat, you can calculate your <strong>Lean
+                        Body Mass (LBM)</strong>. This allows you to ensure that the
                         weight you lose is fat, not hard-earned muscle.
                     </p>
                 </div>
             </div>
 
             <section className="space-y-6">
-                <h2 className="text-2xl font-black text-slate-900 dark:text-white">
+                <h2 className="cq-heading mb-4">
                     Why Track Body Fat?
                 </h2>
-                <div className="prose dark:prose-invert max-w-none">
+                <div className="cq-prose">
                     <ul className="list-disc pl-6 space-y-3">
                         <li>
                             <strong>Body Composition vs. Weight:</strong> Muscle
@@ -92,7 +92,7 @@ export function BodyFatCalculatorContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="text-2xl font-black text-slate-900 dark:text-white">
+                <h2 className="cq-heading mb-4">
                     Frequently Asked Questions
                 </h2>
                 <div className="content-faq w-full">
@@ -100,7 +100,7 @@ export function BodyFatCalculatorContent() {
                         <summary className="content-faq-question text-left py-4 hover:no-underline font-bold">
                             How accurate is the U.S. Navy Method?
                         </summary>
-                        <div className="content-faq-answer text-slate-500 leading-relaxed">
+                        <div className="content-faq-answer text-cq-text-muted leading-relaxed">
                             For most people, the Navy method is accurate within
                             3-4% of a DEXA scan (the gold standard). It is
                             significantly more reliable than BMI for people with
@@ -111,7 +111,7 @@ export function BodyFatCalculatorContent() {
                         <summary className="content-faq-question text-left py-4 hover:no-underline font-bold">
                             What is a &quot;healthy&quot; body fat percentage?
                         </summary>
-                        <div className="content-faq-answer text-slate-500 leading-relaxed">
+                        <div className="content-faq-answer text-cq-text-muted leading-relaxed">
                             Healthy ranges vary by age and gender. Generally,
                             for men, 14-24% is considered average/healthy, while
                             for women, 21-31% is considered healthy. Athletes
@@ -122,7 +122,7 @@ export function BodyFatCalculatorContent() {
                         <summary className="content-faq-question text-left py-4 hover:no-underline font-bold">
                             Can I lower my body fat without losing weight?
                         </summary>
-                        <div className="content-faq-answer text-slate-500 leading-relaxed">
+                        <div className="content-faq-answer text-cq-text-muted leading-relaxed">
                             Yes, this is called &quot;Body Recomposition.&quot;
                             By focusing on resistance training and high protein
                             intake while eating at maintenance calories, you can
@@ -133,7 +133,7 @@ export function BodyFatCalculatorContent() {
                         <summary className="content-faq-question text-left py-4 hover:no-underline font-bold">
                             How often should I measure?
                         </summary>
-                        <div className="content-faq-answer text-slate-500 leading-relaxed">
+                        <div className="content-faq-answer text-cq-text-muted leading-relaxed">
                             Because body fat changes slowly, measuring once
                             every 2-4 weeks is sufficient to see real trends.
                             Avoid measuring daily as water retention can
@@ -143,22 +143,21 @@ export function BodyFatCalculatorContent() {
                 </div>
             </section>
 
-            <section className="bg-slate-900 rounded-4xl p-10 md:p-16 text-center text-white relative overflow-hidden group">
-                <div className="absolute top-0 left-0 w-full h-full bg-brand/5 group-hover:bg-brand/10 transition-colors duration-700"></div>
-                <h2 className="text-3xl md:text-4xl font-black mb-6 relative z-10">
+            <section className="cq-callout-accent p-8 text-center sm:p-12">
+                <h2 className="cq-heading mb-4">
                     Transform Your Physique
                 </h2>
-                <p className="text-lg text-slate-400 max-w-2xl mx-auto mb-10 relative z-10 leading-relaxed">
+                <p className="text-lg text-cq-text-muted max-w-2xl mx-auto mb-10 leading-relaxed">
                     Use the metrics above to dial in your nutrition and
                     training. Remember, consistency is the ultimate variable in
                     changing your body composition.
                 </p>
-                <div className="flex flex-col sm:flex-row items-center justify-center gap-4 relative z-10">
-                    <span className="flex items-center gap-2 px-6 py-3 bg-white/5 rounded-2xl font-bold text-sm border border-white/10 italic">
+                <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <span className="flex items-center gap-2 px-6 py-3 bg-cq-bg rounded-cq-lg font-bold text-sm border border-cq-blue/15 italic">
                         <Users className="w-4 h-4 text-brand" />
                         Science-backed
                     </span>
-                    <span className="flex items-center gap-2 px-6 py-3 bg-white/5 rounded-2xl font-bold text-sm border border-white/10 italic">
+                    <span className="flex items-center gap-2 px-6 py-3 bg-cq-bg rounded-cq-lg font-bold text-sm border border-cq-blue/15 italic">
                         <ShieldCheck className="w-4 h-4 text-brand" />
                         Private & Secure
                     </span>

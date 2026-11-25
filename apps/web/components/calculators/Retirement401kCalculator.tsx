@@ -1,5 +1,6 @@
 "use client";
 
+import { ToolHeader } from "@/components/tools/ToolUi";
 import { PrintButton } from "@/components/tools/PrintButton";
 import { exportToCSV, exportToPDF } from "@/lib/exports";
 import {
@@ -7,8 +8,7 @@ import {
     Retirement401kInput,
     Yearly401kBreakdown,
 } from "@workspace/financial-engines";
-import { ArrowLeft, Download, FileText, PiggyBank } from "@/components/content-icons";
-import Link from "next/link";
+import { Download, FileText } from "@/components/content-icons";
 import { useId, useMemo, useState } from "react";
 import {
     Area,
@@ -151,34 +151,18 @@ export function Retirement401kCalculator() {
     };
 
     return (
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-            <header className="mb-10 text-center md:text-left">
-                <Link
-                    href="/tools"
-                    className="inline-flex items-center text-sm text-slate-500 hover:text-brand mb-4 print:hidden"
-                >
-                    <ArrowLeft className="w-4 h-4 mr-1" /> Back to Tools
-                </Link>
-                <div className="flex items-center justify-center md:justify-start gap-3 mb-3">
-                    <div className="p-3 bg-brand/10 rounded-xl">
-                        <PiggyBank className="w-8 h-8 text-brand" />
-                    </div>
-                    <h1 className="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white">
-                        401(k) Calculator with Employer Match
-                    </h1>
-                </div>
-                <p className="text-slate-600 dark:text-slate-400 max-w-2xl">
-                    Plan for your future based on income, contribution
-                    percentage, age, salary increase, and investment return.
-                </p>
-            </header>
+        <div className="cq-tool">
+            <ToolHeader
+                title="401(k) Calculator with Employer Match"
+                intro="Plan for your future based on income, contribution percentage, age, salary increase, and investment return."
+            />
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                 {/* Left Panel: Inputs */}
                 <div className="lg:col-span-4 space-y-6">
-                    <div className="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-brand/10 p-6 md:p-8 space-y-6">
+                    <div className="cq-tool-panel space-y-6">
                         {/* Basic Info Header */}
-                        <div className="bg-slate-100 dark:bg-slate-800 px-4 py-2 rounded-lg font-bold text-slate-900 dark:text-white text-sm uppercase">
+                        <div className="bg-slate-100 px-4 py-2 rounded-lg font-bold text-cq-text text-sm uppercase">
                             Basic Info
                         </div>
 
@@ -186,7 +170,7 @@ export function Retirement401kCalculator() {
                             <div className="space-y-2">
                                 <label
                                     htmlFor={currentAgeId}
-                                    className="text-xs font-bold text-slate-500 uppercase"
+                                    className="text-xs font-bold text-cq-text-muted uppercase"
                                 >
                                     Current Age
                                 </label>
@@ -197,18 +181,18 @@ export function Retirement401kCalculator() {
                                     onChange={(e) =>
                                         setCurrentAge(Number(e.target.value))
                                     }
-                                    className="w-full px-3 py-2 bg-bg-light dark:bg-slate-800 border-none rounded focus:ring-2 focus:ring-brand text-slate-900 dark:text-white outline-none font-bold"
+                                    className="cq-tool-input"
                                 />
                             </div>
                             <div className="space-y-2">
                                 <label
                                     htmlFor={salaryId}
-                                    className="text-xs font-bold text-slate-500 uppercase"
+                                    className="text-xs font-bold text-cq-text-muted uppercase"
                                 >
                                     Annual Salary
                                 </label>
                                 <div className="relative">
-                                    <span className="absolute left-3 top-2 text-slate-400 font-bold">
+                                    <span className="absolute left-3 top-2 text-cq-text-muted font-bold">
                                         $
                                     </span>
                                     <input
@@ -220,19 +204,19 @@ export function Retirement401kCalculator() {
                                                 Number(e.target.value),
                                             )
                                         }
-                                        className="w-full pl-6 pr-3 py-2 bg-bg-light dark:bg-slate-800 border-none rounded focus:ring-2 focus:ring-brand text-slate-900 dark:text-white outline-none"
+                                        className="cq-tool-input pl-6 pr-3"
                                     />
                                 </div>
                             </div>
                             <div className="space-y-2">
                                 <label
                                     htmlFor={balanceId}
-                                    className="text-xs font-bold text-slate-500 uppercase"
+                                    className="text-xs font-bold text-cq-text-muted uppercase"
                                 >
                                     Current 401(k) Balance
                                 </label>
                                 <div className="relative">
-                                    <span className="absolute left-3 top-2 text-slate-400 font-bold">
+                                    <span className="absolute left-3 top-2 text-cq-text-muted font-bold">
                                         $
                                     </span>
                                     <input
@@ -244,14 +228,14 @@ export function Retirement401kCalculator() {
                                                 Number(e.target.value),
                                             )
                                         }
-                                        className="w-full pl-6 pr-3 py-2 bg-bg-light dark:bg-slate-800 border-none rounded focus:ring-2 focus:ring-brand text-slate-900 dark:text-white outline-none"
+                                        className="cq-tool-input pl-6 pr-3"
                                     />
                                 </div>
                             </div>
                             <div className="space-y-2">
                                 <label
                                     htmlFor={contribId}
-                                    className="text-xs font-bold text-slate-500 uppercase"
+                                    className="text-xs font-bold text-cq-text-muted uppercase"
                                 >
                                     Contribution (% of Salary)
                                 </label>
@@ -265,9 +249,9 @@ export function Retirement401kCalculator() {
                                                 Number(e.target.value),
                                             )
                                         }
-                                        className="w-full pr-8 pl-3 py-2 bg-bg-light dark:bg-slate-800 border-none rounded focus:ring-2 focus:ring-brand text-slate-900 dark:text-white outline-none"
+                                        className="cq-tool-input pr-8 pl-3"
                                     />
-                                    <span className="absolute right-3 top-2 text-slate-400 font-bold text-xs">
+                                    <span className="absolute right-3 top-2 text-cq-text-muted font-bold text-xs">
                                         %
                                     </span>
                                 </div>
@@ -277,7 +261,7 @@ export function Retirement401kCalculator() {
                                 <div className="space-y-2">
                                     <label
                                         htmlFor={matchPercentId}
-                                        className="text-[10px] font-bold text-slate-500 uppercase"
+                                        className="text-[10px] font-bold text-cq-text-muted uppercase"
                                     >
                                         Employer Match
                                     </label>
@@ -291,20 +275,20 @@ export function Retirement401kCalculator() {
                                                     Number(e.target.value),
                                                 )
                                             }
-                                            className="w-full pr-8 pl-3 py-2 bg-bg-light dark:bg-slate-800 border-none rounded focus:ring-2 focus:ring-brand text-slate-900 dark:text-white outline-none"
+                                            className="cq-tool-input pr-8 pl-3"
                                         />
-                                        <span className="absolute right-3 top-2 text-slate-400 font-bold text-xs">
+                                        <span className="absolute right-3 top-2 text-cq-text-muted font-bold text-xs">
                                             %
                                         </span>
                                     </div>
-                                    <p className="text-[10px] text-slate-400">
+                                    <p className="text-[10px] text-cq-text-muted">
                                         of contrib
                                     </p>
                                 </div>
                                 <div className="space-y-2">
                                     <label
                                         htmlFor={matchLimitId}
-                                        className="text-[10px] font-bold text-slate-500 uppercase"
+                                        className="text-[10px] font-bold text-cq-text-muted uppercase"
                                     >
                                         Match Limit
                                     </label>
@@ -318,13 +302,13 @@ export function Retirement401kCalculator() {
                                                     Number(e.target.value),
                                                 )
                                             }
-                                            className="w-full pr-8 pl-3 py-2 bg-bg-light dark:bg-slate-800 border-none rounded focus:ring-2 focus:ring-brand text-slate-900 dark:text-white outline-none"
+                                            className="cq-tool-input pr-8 pl-3"
                                         />
-                                        <span className="absolute right-3 top-2 text-slate-400 font-bold text-xs">
+                                        <span className="absolute right-3 top-2 text-cq-text-muted font-bold text-xs">
                                             %
                                         </span>
                                     </div>
-                                    <p className="text-[10px] text-slate-400">
+                                    <p className="text-[10px] text-cq-text-muted">
                                         of salary
                                     </p>
                                 </div>
@@ -332,7 +316,7 @@ export function Retirement401kCalculator() {
                         </div>
 
                         {/* Projections Header */}
-                        <div className="bg-slate-100 dark:bg-slate-800 px-4 py-2 rounded-lg font-bold text-slate-900 dark:text-white text-sm uppercase mt-6">
+                        <div className="bg-slate-100 px-4 py-2 rounded-lg font-bold text-cq-text text-sm uppercase mt-6">
                             Projections
                         </div>
 
@@ -341,7 +325,7 @@ export function Retirement401kCalculator() {
                                 <div className="space-y-2">
                                     <label
                                         htmlFor={retireAgeId}
-                                        className="text-[10px] font-bold text-slate-500 uppercase"
+                                        className="text-[10px] font-bold text-cq-text-muted uppercase"
                                     >
                                         Retire Age
                                     </label>
@@ -354,13 +338,13 @@ export function Retirement401kCalculator() {
                                                 Number(e.target.value),
                                             )
                                         }
-                                        className="w-full px-3 py-2 bg-bg-light dark:bg-slate-800 border-none rounded focus:ring-2 focus:ring-brand text-slate-900 dark:text-white outline-none font-bold"
+                                        className="cq-tool-input"
                                     />
                                 </div>
                                 <div className="space-y-2">
                                     <label
                                         htmlFor={lifeExpId}
-                                        className="text-[10px] font-bold text-slate-500 uppercase"
+                                        className="text-[10px] font-bold text-cq-text-muted uppercase"
                                     >
                                         Life Expectancy
                                     </label>
@@ -373,7 +357,7 @@ export function Retirement401kCalculator() {
                                                 Number(e.target.value),
                                             )
                                         }
-                                        className="w-full px-3 py-2 bg-bg-light dark:bg-slate-800 border-none rounded focus:ring-2 focus:ring-brand text-slate-900 dark:text-white outline-none font-bold"
+                                        className="cq-tool-input"
                                     />
                                 </div>
                             </div>
@@ -382,7 +366,7 @@ export function Retirement401kCalculator() {
                                 <div className="flex items-center justify-between">
                                     <label
                                         htmlFor={salaryIncId}
-                                        className="text-[10px] font-bold text-slate-500 uppercase"
+                                        className="text-[10px] font-bold text-cq-text-muted uppercase"
                                     >
                                         Exp. Salary Increase
                                     </label>
@@ -396,9 +380,9 @@ export function Retirement401kCalculator() {
                                                     Number(e.target.value),
                                                 )
                                             }
-                                            className="w-full pr-8 pl-2 py-1 bg-bg-light dark:bg-slate-800 border-none rounded text-right focus:ring-2 focus:ring-brand text-slate-900 dark:text-white outline-none"
+                                            className="cq-tool-input pr-8 pl-2 text-right"
                                         />
-                                        <span className="absolute right-2 top-1 text-slate-400 font-bold text-xs">
+                                        <span className="absolute right-2 top-1 text-cq-text-muted font-bold text-xs">
                                             %
                                         </span>
                                     </div>
@@ -406,7 +390,7 @@ export function Retirement401kCalculator() {
                                 <div className="flex items-center justify-between">
                                     <label
                                         htmlFor={returnRateId}
-                                        className="text-[10px] font-bold text-slate-500 uppercase"
+                                        className="text-[10px] font-bold text-cq-text-muted uppercase"
                                     >
                                         Exp. Annual Return
                                     </label>
@@ -420,9 +404,9 @@ export function Retirement401kCalculator() {
                                                     Number(e.target.value),
                                                 )
                                             }
-                                            className="w-full pr-8 pl-2 py-1 bg-bg-light dark:bg-slate-800 border-none rounded text-right focus:ring-2 focus:ring-brand text-slate-900 dark:text-white outline-none"
+                                            className="cq-tool-input pr-8 pl-2 text-right"
                                         />
-                                        <span className="absolute right-2 top-1 text-slate-400 font-bold text-xs">
+                                        <span className="absolute right-2 top-1 text-cq-text-muted font-bold text-xs">
                                             %
                                         </span>
                                     </div>
@@ -430,7 +414,7 @@ export function Retirement401kCalculator() {
                                 <div className="flex items-center justify-between">
                                     <label
                                         htmlFor={inflationRateId}
-                                        className="text-[10px] font-bold text-slate-500 uppercase"
+                                        className="text-[10px] font-bold text-cq-text-muted uppercase"
                                     >
                                         Exp. Inflation Rate
                                     </label>
@@ -444,9 +428,9 @@ export function Retirement401kCalculator() {
                                                     Number(e.target.value),
                                                 )
                                             }
-                                            className="w-full pr-8 pl-2 py-1 bg-bg-light dark:bg-slate-800 border-none rounded text-right focus:ring-2 focus:ring-brand text-slate-900 dark:text-white outline-none"
+                                            className="cq-tool-input pr-8 pl-2 text-right"
                                         />
-                                        <span className="absolute right-2 top-1 text-slate-400 font-bold text-xs">
+                                        <span className="absolute right-2 top-1 text-cq-text-muted font-bold text-xs">
                                             %
                                         </span>
                                     </div>
@@ -456,7 +440,7 @@ export function Retirement401kCalculator() {
                             <div className="pt-4 flex justify-end">
                                 <button
                                     onClick={handleClear}
-                                    className="text-xs text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 underline"
+                                    className="text-xs text-cq-text-muted hover:text-cq-text underline"
                                 >
                                     Clear Inputs
                                 </button>
@@ -465,23 +449,23 @@ export function Retirement401kCalculator() {
                     </div>
 
                     {/* Result Card */}
-                    <div className="bg-brand text-white rounded-xl p-6 shadow-lg shadow-brand/20">
-                        <h3 className="text-brand-100 font-medium mb-1 text-sm uppercase tracking-wider">
+                    <div className="cq-tool-result">
+                        <h3 className="text-cq-text-muted font-medium mb-1 text-sm uppercase tracking-wider">
                             Projected Balance at Age {retirementAge}
                         </h3>
                         <div className="text-4xl font-extrabold mb-2">
                             {formatCurrency(result.finalBalance)}
                         </div>
-                        <div className="text-xs text-brand-100 mb-6">
+                        <div className="text-xs text-cq-text-muted mb-6">
                             Inflation Adjusted:{" "}
                             {formatCurrency(
                                 result.finalBalanceInflationAdjusted,
                             )}
                         </div>
 
-                        <div className="space-y-4 pt-4 border-t border-white/20">
+                        <div className="space-y-4 pt-4 border-t border-cq-blue/15">
                             <div className="flex justify-between items-center text-sm">
-                                <span className="text-brand-100 opacity-90">
+                                <span className="text-cq-text-muted">
                                     Est. Monthly Income (4% Rule)
                                 </span>
                                 <span className="font-bold text-lg">
@@ -491,10 +475,10 @@ export function Retirement401kCalculator() {
                                 </span>
                             </div>
                             <div className="flex justify-between items-center text-sm">
-                                <span className="text-brand-100 opacity-90">
+                                <span className="text-cq-text-muted">
                                     Adj. for Inflation
                                 </span>
-                                <span className="font-bold text-lg opacity-80">
+                                <span className="font-bold text-lg">
                                     {formatCurrency(
                                         result.monthlyRetirementIncomeInflationAdjusted,
                                     )}
@@ -506,8 +490,8 @@ export function Retirement401kCalculator() {
 
                 {/* Right Panel: Chart & Table */}
                 <div className="lg:col-span-8 space-y-8">
-                    <div className="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-brand/10 p-6 md:p-8 h-100">
-                        <h3 className="font-bold text-slate-900 dark:text-white mb-4">
+                    <div className="cq-tool-panel h-100">
+                        <h3 className="font-bold text-cq-text mb-4">
                             Balance Projections
                         </h3>
                         <ResponsiveContainer>
@@ -588,15 +572,15 @@ export function Retirement401kCalculator() {
                     </div>
 
                     {/* Simple Table */}
-                    <div className="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-brand/10 overflow-hidden">
-                        <div className="p-6 border-b border-slate-100 dark:border-slate-800">
-                            <h3 className="font-bold text-slate-900 dark:text-white">
+                    <div className="cq-tool-panel overflow-hidden">
+                        <div className="p-6 border-b border-slate-100">
+                            <h3 className="font-bold text-cq-text">
                                 Yearly Breakdown (Every 5 Years)
                             </h3>
                         </div>
                         <div className="overflow-x-auto">
                             <table className="w-full text-left text-sm">
-                                <thead className="bg-slate-50 dark:bg-slate-800/50 text-slate-500 uppercase text-[10px] font-bold">
+                                <thead className="bg-slate-50 text-cq-text-muted uppercase text-[10px] font-bold">
                                     <tr>
                                         <th className="px-6 py-3">Age</th>
                                         <th className="px-6 py-3 text-right">
@@ -610,7 +594,7 @@ export function Retirement401kCalculator() {
                                         </th>
                                     </tr>
                                 </thead>
-                                <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                                <tbody className="divide-y divide-slate-100">
                                     {result.yearlyBreakdown
                                         .filter(
                                             (r) =>
@@ -619,7 +603,7 @@ export function Retirement401kCalculator() {
                                         )
                                         .map((row) => (
                                             <tr key={row.age}>
-                                                <td className="px-6 py-3 text-slate-900 dark:text-white font-bold">
+                                                <td className="px-6 py-3 text-cq-text font-bold">
                                                     {row.age}
                                                 </td>
                                                 <td className="px-6 py-3 text-right text-brand font-bold">
@@ -627,10 +611,10 @@ export function Retirement401kCalculator() {
                                                         row.balance,
                                                     )}
                                                 </td>
-                                                <td className="px-6 py-3 text-right text-slate-600 dark:text-slate-400">
+                                                <td className="px-6 py-3 text-right text-cq-text-muted">
                                                     {formatCurrency(row.salary)}
                                                 </td>
-                                                <td className="px-6 py-3 text-right text-slate-600 dark:text-slate-400">
+                                                <td className="px-6 py-3 text-right text-cq-text-muted">
                                                     {formatCurrency(
                                                         row.totalContributions,
                                                     )}
@@ -646,14 +630,14 @@ export function Retirement401kCalculator() {
                     <div className="flex flex-col sm:flex-row gap-4 print:hidden">
                         <button
                             onClick={handleDownloadPDF}
-                            className="flex-1 flex items-center justify-center gap-2 bg-brand text-white py-3 px-4 rounded-lg font-bold hover:bg-brand/90 transition-all shadow-lg shadow-brand/20 cursor-pointer"
+                            className="cq-tool-action-primary flex-1"
                         >
                             <Download className="w-5 h-5" />
                             Download Plan
                         </button>
                         <button
                             onClick={handleExportCSV}
-                            className="flex-1 flex items-center justify-center gap-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 py-3 px-4 rounded-lg font-bold hover:bg-slate-50 dark:hover:bg-slate-800 transition-all cursor-pointer"
+                            className="cq-tool-action flex-1 justify-center"
                         >
                             <FileText className="w-5 h-5" />
                             Export CSV

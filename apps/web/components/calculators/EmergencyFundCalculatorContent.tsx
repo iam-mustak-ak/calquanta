@@ -2,22 +2,22 @@ export function EmergencyFundCalculatorContent() {
     return (
         <div className="cq-content">
             <section className="space-y-6">
-                <h2 className="text-3xl font-bold text-slate-900 dark:text-white">
+                <h2 className="cq-heading mb-4">
                     Build Your Financial Safety Net
                 </h2>
-                <div className="prose dark:prose-invert max-w-none">
+                <div className="cq-prose">
                     <p>
                         Life is unpredictable. A job loss, medical emergency, or
                         sudden car repair can derail your finances if you
-                        aren&apos;t prepared. An **Emergency Fund** is money set
+                        aren&apos;t prepared. An <strong>Emergency Fund</strong> is money set
                         aside specifically to cover these unexpected expenses,
                         preventing you from relying on high-interest credit
                         cards or loans. Our calculator helps you determine
                         exactly how much you need to save to feel secure.
                     </p>
                     <p>
-                        Most financial experts recommend saving **3 to 6
-                        months** worth of essential living expenses. Use this
+                        Most financial experts recommend saving <strong>3 to 6
+                        months</strong> worth of essential living expenses. Use this
                         tool to tally your monthly needs and set a realistic
                         savings goal.
                     </p>
@@ -25,12 +25,12 @@ export function EmergencyFundCalculatorContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="cq-heading">
+                <h2 className="cq-heading mb-4">
                     What Counts as an &quot;Essential Expense&quot;?
                 </h2>
-                <div className="grid md:grid-cols-2 gap-8 prose dark:prose-invert max-w-none">
+                <div className="cq-prose grid grid-cols-1 md:grid-cols-2 gap-8">
                     <div>
-                        <h3 className="text-xl font-semibold mb-3">
+                        <h3 className="cq-subheading mb-3">
                             Housing & Utilities
                         </h3>
                         <p>
@@ -40,7 +40,7 @@ export function EmergencyFundCalculatorContent() {
                         </p>
                     </div>
                     <div>
-                        <h3 className="text-xl font-semibold mb-3">
+                        <h3 className="cq-subheading mb-3">
                             Food & Groceries
                         </h3>
                         <p>
@@ -50,7 +50,7 @@ export function EmergencyFundCalculatorContent() {
                         </p>
                     </div>
                     <div>
-                        <h3 className="text-xl font-semibold mb-3">
+                        <h3 className="cq-subheading mb-3">
                             Transportation
                         </h3>
                         <p>
@@ -60,7 +60,7 @@ export function EmergencyFundCalculatorContent() {
                         </p>
                     </div>
                     <div>
-                        <h3 className="text-xl font-semibold mb-3">
+                        <h3 className="cq-subheading mb-3">
                             Debt Minimums
                         </h3>
                         <p>
@@ -73,15 +73,15 @@ export function EmergencyFundCalculatorContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="cq-heading">
+                <h2 className="cq-heading mb-4">
                     Where to Keep Your Emergency Fund
                 </h2>
-                <div className="prose dark:prose-invert max-w-none">
+                <div className="cq-prose">
                     <p>
-                        Your emergency fund should be **liquid** (easily
+                        Your emergency fund should be <strong>liquid</strong> (easily
                         accessible) but separate from your daily checking
-                        account so you aren&apos;t tempted to spend it. A
-                        **High-Yield Savings Account (HYSA)** is the ideal
+                        account so you aren&apos;t tempted to spend it. A{" "}
+                        <strong>High-Yield Savings Account (HYSA)</strong> is the ideal
                         place. It offers:
                     </p>
                     <ul className="list-disc pl-6 space-y-2">
@@ -108,7 +108,7 @@ export function EmergencyFundCalculatorContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="cq-heading">
+                <h2 className="cq-heading mb-4">
                     Frequently Asked Questions
                 </h2>
                 <div className="content-faq w-full">

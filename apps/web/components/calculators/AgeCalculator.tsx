@@ -1,12 +1,12 @@
 "use client";
 
+import { ToolHeader } from "@/components/tools/ToolUi";
 import {
     calculateAge,
     getZodiacSign,
     type AgeDetails,
 } from "@workspace/date-time-engines";
 import {
-    ArrowLeft,
     Cake,
     Calendar,
     CalendarClock,
@@ -14,7 +14,6 @@ import {
     Copy,
     Star,
 } from "@/components/content-icons";
-import Link from "next/link";
 import { useMemo, useState } from "react";
 
 export function AgeCalculator() {
@@ -68,38 +67,28 @@ export function AgeCalculator() {
     };
 
     return (
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-            <header className="mb-10 text-center md:text-left">
-                <Link
-                    href="/tools"
-                    className="inline-flex items-center text-sm text-slate-500 hover:text-brand mb-4 print:hidden"
-                >
-                    <ArrowLeft className="w-4 h-4 mr-1" /> Back to Tools
-                </Link>
-                <h1 className="text-3xl md:text-4xl font-extrabold text-[#0d141b] dark:text-white mb-3 tracking-tight">
-                    Age Calculator by Date of Birth
-                </h1>
-                <p className="text-[#4c739a] dark:text-slate-400 max-w-2xl font-medium">
-                    Determine your exact age down to the day, see your next
-                    birthday countdown, and discover your zodiac profile.
-                </p>
-            </header>
+        <div className="cq-tool">
+            <ToolHeader
+                title="Age Calculator by Date of Birth"
+                intro="Determine your exact age down to the day, see your next birthday countdown, and discover your zodiac profile."
+            />
 
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
                 {/* Inputs */}
                 <div className="lg:col-span-1 space-y-6">
-                    <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-brand/5 p-6">
-                        <h2 className="text-lg font-bold text-slate-900 dark:text-white mb-6 flex items-center gap-2">
+                    <div className="cq-tool-panel">
+                        <h2 className="text-lg font-bold text-cq-text mb-6 flex items-center gap-2">
                             <Calendar className="w-5 h-5 text-brand" />
                             Birth Details
                         </h2>
 
                         <div className="space-y-5">
                             <div className="space-y-2">
-                                <label className="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em]">
+                                <label htmlFor="age-date-of-birth" className="text-[10px] font-black text-cq-text-muted uppercase tracking-[0.2em]">
                                     Date of Birth
                                 </label>
                                 <input
+ id="age-date-of-birth"
                                     type="date"
                                     value={dates.birthDate}
                                     onChange={(e) =>
@@ -108,15 +97,16 @@ export function AgeCalculator() {
                                             birthDate: e.target.value,
                                         }))
                                     }
-                                    className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800 border-none rounded-xl focus:ring-2 focus:ring-brand text-slate-900 dark:text-white outline-none font-bold"
+                                    className="cq-tool-input"
                                 />
                             </div>
 
                             <div className="space-y-2">
-                                <label className="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em]">
+                                <label htmlFor="age-calculate-at-date" className="text-[10px] font-black text-cq-text-muted uppercase tracking-[0.2em]">
                                     Calculate at Date
                                 </label>
                                 <input
+ id="age-calculate-at-date"
                                     type="date"
                                     value={dates.targetDate}
                                     onChange={(e) =>
@@ -125,9 +115,9 @@ export function AgeCalculator() {
                                             targetDate: e.target.value,
                                         }))
                                     }
-                                    className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800 border-none rounded-xl focus:ring-2 focus:ring-brand text-slate-900 dark:text-white outline-none font-bold"
+                                    className="cq-tool-input"
                                 />
-                                <p className="text-[10px] text-slate-400 font-medium">
+                                <p className="text-[10px] text-cq-text-muted font-medium">
                                     Defaults to today
                                 </p>
                             </div>
@@ -136,16 +126,16 @@ export function AgeCalculator() {
 
                     {/* Quick Profile Card */}
                     {zodiac && (
-                        <div className="bg-brand/5 dark:bg-brand/10 rounded-2xl p-6 border border-brand/10">
+                        <div className="bg-brand/5 rounded-cq-lg p-6 border border-brand/10">
                             <div className="flex items-center gap-4">
-                                <div className="w-12 h-12 bg-white dark:bg-slate-800 rounded-xl flex items-center justify-center shadow-sm">
+                                <div className="w-12 h-12 bg-white rounded-xl flex items-center justify-center shadow-sm">
                                     <Star className="w-6 h-6 text-brand" />
                                 </div>
                                 <div>
                                     <h3 className="text-[10px] font-black text-brand uppercase tracking-widest">
                                         Zodiac Sign
                                     </h3>
-                                    <p className="text-xl font-black text-slate-900 dark:text-white">
+                                    <p className="text-xl font-black text-cq-text">
                                         {zodiac}
                                     </p>
                                 </div>
@@ -156,9 +146,9 @@ export function AgeCalculator() {
 
                 {/* Results */}
                 <div className="lg:col-span-2 space-y-6">
-                    <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-brand/5 p-6 md:p-8">
+                    <div className="cq-tool-panel">
                         <div className="flex items-center justify-between mb-8">
-                            <h2 className="text-xl font-black text-slate-900 dark:text-white flex items-center gap-2">
+                            <h2 className="text-xl font-black text-cq-text flex items-center gap-2">
                                 <Cake className="w-6 h-6 text-brand" />
                                 Your Age
                             </h2>
@@ -186,24 +176,24 @@ export function AgeCalculator() {
                         {ageDetails ? (
                             <div className="space-y-10">
                                 {/* Primary Display */}
-                                <div className="p-8 bg-slate-50 dark:bg-slate-800/50 rounded-3xl text-center relative overflow-hidden group">
+                                <div className="p-8 bg-slate-50 rounded-cq-lg text-center relative overflow-hidden group">
                                     <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:scale-110 transition-transform">
                                         <Cake className="w-24 h-24" />
                                     </div>
-                                    <div className="text-4xl md:text-5xl font-black text-slate-900 dark:text-white mb-3 tracking-tighter">
+                                    <div className="text-4xl md:text-5xl font-black text-cq-text mb-3 tracking-tighter">
                                         {ageDetails.years}{" "}
                                         <span className="text-brand">
                                             Years
                                         </span>
                                     </div>
-                                    <div className="text-xl font-bold text-slate-500 dark:text-slate-400">
+                                    <div className="text-xl font-bold text-cq-text-muted">
                                         {ageDetails.months} months,{" "}
                                         {ageDetails.days} days
                                     </div>
                                 </div>
 
                                 {/* Birthday Countdown */}
-                                <div className="bg-slate-900 text-white rounded-3xl p-6 md:p-8 flex items-center justify-between relative overflow-hidden">
+                                <div className="cq-tool-result flex items-center justify-between relative overflow-hidden">
                                     <div className="relative z-10">
                                         <h3 className="text-[10px] font-black text-brand uppercase tracking-[0.2em] mb-2">
                                             Next Birthday
@@ -215,7 +205,7 @@ export function AgeCalculator() {
                                             }{" "}
                                             Days
                                         </div>
-                                        <p className="text-sm text-slate-400 font-medium">
+                                        <p className="text-sm text-cq-text-muted font-medium">
                                             Until you turn{" "}
                                             {ageDetails.nextBirthday.yearsOld}
                                         </p>
@@ -223,7 +213,6 @@ export function AgeCalculator() {
                                     <div className="text-brand opacity-20 relative z-10">
                                         <Clock className="w-16 h-16 md:w-20 md:h-20" />
                                     </div>
-                                    <div className="absolute inset-0 bg-linear-to-r from-slate-900 via-slate-900 to-brand/20"></div>
                                 </div>
 
                                 {/* Statistics Cards */}
@@ -248,12 +237,12 @@ export function AgeCalculator() {
                                     ].map((stat) => (
                                         <div
                                             key={stat.label}
-                                            className="p-4 bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 rounded-2xl text-center shadow-sm hover:border-brand/20 transition-colors"
+                                            className="cq-tool-tile text-center"
                                         >
-                                            <div className="text-lg md:text-xl font-black text-slate-900 dark:text-white mb-1">
+                                            <div className="text-lg md:text-xl font-black text-cq-text mb-1">
                                                 {stat.value.toLocaleString()}
                                             </div>
-                                            <div className="text-[10px] font-black text-slate-400 uppercase tracking-widest leading-none">
+                                            <div className="text-[10px] font-black text-cq-text-muted uppercase tracking-widest leading-none">
                                                 {stat.label}
                                             </div>
                                         </div>
@@ -261,9 +250,9 @@ export function AgeCalculator() {
                                 </div>
                             </div>
                         ) : (
-                            <div className="h-64 flex flex-col items-center justify-center text-slate-400 italic">
+                            <div className="h-64 flex flex-col items-center justify-center text-cq-text-muted italic">
                                 <CalendarClock className="w-12 h-12 mb-4 opacity-20 text-brand" />
-                                <p className="font-medium text-slate-500">
+                                <p className="font-medium text-cq-text-muted">
                                     Provide your birth date to unlock your
                                     profile.
                                 </p>
@@ -272,11 +261,11 @@ export function AgeCalculator() {
                     </div>
 
                     {/* Informational Footer */}
-                    <div className="bg-slate-50 dark:bg-slate-900/50 rounded-2xl p-6 border border-slate-100 dark:border-slate-800">
-                        <h3 className="font-bold text-slate-900 dark:text-white mb-2 text-sm">
+                    <div className="bg-slate-50 rounded-cq-lg p-6 border border-slate-100">
+                        <h3 className="font-bold text-cq-text mb-2 text-sm">
                             How we calculate age
                         </h3>
-                        <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
+                        <p className="text-xs text-cq-text-muted leading-relaxed font-medium">
                             Our Age Calculator uses standard time-difference
                             algorithms to account for leap years and varying
                             month lengths. The next birthday countdown uses your

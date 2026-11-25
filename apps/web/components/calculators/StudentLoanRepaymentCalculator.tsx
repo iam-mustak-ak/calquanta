@@ -1,5 +1,6 @@
 "use client";
 
+import { ToolHeader } from "@/components/tools/ToolUi";
 import { InputField } from "@/components/calculators/FinanceCalculator";
 import { PrintButton } from "@/components/tools/PrintButton";
 import {
@@ -7,8 +8,7 @@ import {
     LoanPayoffInput,
 } from "@workspace/financial-engines";
 import { format } from "date-fns";
-import { ArrowLeft, Banknote, RotateCcw } from "@/components/content-icons";
-import Link from "next/link";
+import { Banknote, RotateCcw } from "@/components/content-icons";
 import { useMemo, useState } from "react";
 import {
     Area,
@@ -80,40 +80,23 @@ export function StudentLoanRepaymentCalculator() {
     }
 
     return (
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-            <header className="mb-10 text-center md:text-left">
-                <Link
-                    href="/tools"
-                    className="inline-flex items-center text-sm text-slate-500 hover:text-brand mb-4"
-                >
-                    <ArrowLeft className="w-4 h-4 mr-1" /> Back to Tools
-                </Link>
-                <div className="flex items-center justify-center md:justify-start gap-3 mb-3">
-                    <div className="p-3 bg-brand/10 rounded-xl">
-                        <Banknote className="w-8 h-8 text-brand" />
-                    </div>
-                    <h1 className="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white">
-                        Student Loan Payoff Calculator
-                    </h1>
-                </div>
-                <p className="text-slate-600 dark:text-slate-400 max-w-2xl">
-                    Find out exactly when you&apos;ll be debt-free based on your
-                    monthly budget. Visualize your payoff timeline and see total
-                    interest costs.
-                </p>
-            </header>
+        <div className="cq-tool">
+            <ToolHeader
+                title="Student Loan Payoff Calculator"
+                intro="Find out exactly when you&apos;ll be debt-free based on your monthly budget. Visualize your payoff timeline and see total interest costs."
+            />
 
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
                 {/* Input Section */}
-                <div className="lg:col-span-1 bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-brand/10 p-6 h-fit">
+                <div className="cq-tool-panel lg:col-span-1 h-fit">
                     <div className="flex justify-between items-center mb-6">
-                        <h2 className="text-lg font-bold text-slate-900 dark:text-white">
+                        <h2 className="text-lg font-bold text-cq-text">
                             Your Plan
                         </h2>
                         <div className="flex gap-4 print:hidden">
                             <button
                                 onClick={handleClear}
-                                className="text-xs text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 underline flex items-center gap-1"
+                                className="text-xs text-cq-text-muted hover:text-cq-text underline flex items-center gap-1"
                             >
                                 <RotateCcw className="w-3 h-3" /> Reset
                             </button>
@@ -149,11 +132,11 @@ export function StudentLoanRepaymentCalculator() {
                 <div className="lg:col-span-2 space-y-6">
                     {result ? (
                         result.isUnpayable ? (
-                            <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-xl p-6 text-center">
-                                <h3 className="text-red-600 dark:text-red-400 font-bold text-lg mb-2">
+                            <div className="bg-red-50 border border-red-200 rounded-xl p-6 text-center">
+                                <h3 className="text-red-600 font-bold text-lg mb-2">
                                     Payment Too Low
                                 </h3>
-                                <p className="text-slate-600 dark:text-slate-300">
+                                <p className="text-cq-text-muted">
                                     Your monthly payment of{" "}
                                     <strong>
                                         {formatMoney(
@@ -188,20 +171,20 @@ export function StudentLoanRepaymentCalculator() {
                                             result.payoffDate,
                                             "MMM yyyy",
                                         )}
-                                        color="text-emerald-500"
+                                        color="text-emerald-700"
                                     />
                                     <SummaryCard
                                         label="Total Interest Paid"
                                         value={formatMoney(
                                             result.totalInterest,
                                         )}
-                                        color="text-slate-600 dark:text-slate-400"
+                                        color="text-cq-text-muted"
                                     />
                                 </div>
 
                                 {/* Chart */}
-                                <div className="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-brand/10 p-6 flex flex-col justify-center items-center">
-                                    <h3 className="text-sm font-bold text-slate-500 uppercase mb-4 w-full text-left">
+                                <div className="cq-tool-panel flex flex-col justify-center items-center">
+                                    <h3 className="text-sm font-bold text-cq-text-muted uppercase mb-4 w-full text-left">
                                         Payoff Timeline (Balance Over Time)
                                     </h3>
                                     <div className="h-72 w-full min-h-[300px]">
@@ -306,7 +289,7 @@ export function StudentLoanRepaymentCalculator() {
                             </>
                         )
                     ) : (
-                        <div className="h-full flex flex-col items-center justify-center text-slate-400 p-10 bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-dashed border-slate-200 dark:border-slate-700">
+                        <div className="h-full flex flex-col items-center justify-center text-cq-text-muted p-10 bg-slate-50 rounded-xl border border-dashed border-cq-border">
                             <Banknote className="w-12 h-12 mb-4 opacity-20" />
                             <p>
                                 Enter loan details to see your payoff timeline.
@@ -333,17 +316,17 @@ function SummaryCard({
     color?: string;
 }) {
     return (
-        <div className="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-brand/10 p-5">
-            <h3 className="text-xs font-bold text-slate-500 uppercase mb-2">
+        <div className="cq-tool-tile">
+            <h3 className="text-xs font-bold text-cq-text-muted uppercase mb-2">
                 {label}
             </h3>
             <div
-                className={`text-2xl font-extrabold ${color || (highlight ? "text-brand" : "text-slate-900 dark:text-white")}`}
+                className={`text-2xl font-extrabold ${color || (highlight ? "text-brand" : "text-cq-text")}`}
             >
                 {value}
             </div>
             {subtext && (
-                <div className="text-xs font-medium text-slate-400 mt-1">
+                <div className="text-xs font-medium text-cq-text-muted mt-1">
                     {subtext}
                 </div>
             )}

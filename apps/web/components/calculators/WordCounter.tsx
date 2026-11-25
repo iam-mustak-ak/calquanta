@@ -1,5 +1,6 @@
 "use client";
 
+import { ToolHeader } from "@/components/tools/ToolUi";
 import { useDeferredValue, useMemo, useState } from "react";
 import { analyzeText, formatDuration, READING_WPM, SPEAKING_WPM } from "@/lib/word-count";
 
@@ -11,7 +12,7 @@ const CHARACTER_LIMITS = [
 ];
 
 const BUTTON_CLASS =
-    "rounded-lg border border-slate-200 px-3 py-1.5 text-sm font-semibold text-slate-700 transition-colors hover:border-brand hover:text-brand disabled:opacity-50 dark:border-slate-700 dark:text-slate-200";
+    "rounded-lg border border-slate-200 px-3 py-1.5 text-sm font-semibold text-cq-text transition-colors hover:border-brand hover:text-brand disabled:opacity-50";
 
 const numberFormat = new Intl.NumberFormat("en-US");
 
@@ -50,24 +51,24 @@ export function WordCounter() {
     ];
 
     return (
-        <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
-            <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">Word Counter</h1>
-            <p className="mb-8 mt-3 max-w-3xl text-slate-600 dark:text-slate-300">
-                Count words, characters, sentences and paragraphs as you type. See reading time, speaking time and keyword density. Your text stays in your browser and is never uploaded.
-            </p>
+        <div className="cq-tool">
+            <ToolHeader
+                title="Word Counter"
+                intro="Count words, characters, sentences and paragraphs as you type. See reading time, speaking time and keyword density. Your text stays in your browser and is never uploaded."
+            />
 
             <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start">
                 <div className="space-y-4">
                     <div role="status" aria-live="polite" aria-atomic="true" className="grid grid-cols-2 gap-3 sm:grid-cols-3">
                         {primary.map((item) => (
                             <div key={item.label} className="rounded-2xl border border-brand/30 bg-brand/5 p-4">
-                                <p className="text-xs font-semibold uppercase tracking-wide text-slate-600 dark:text-slate-400">{item.label}</p>
-                                <p className="mt-1 text-2xl font-extrabold text-slate-900 dark:text-white">{item.value}</p>
+                                <p className="text-xs font-semibold uppercase tracking-wide text-cq-text-muted">{item.label}</p>
+                                <p className="mt-1 text-2xl font-extrabold text-cq-text">{item.value}</p>
                             </div>
                         ))}
                     </div>
 
-                    <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-950 sm:p-5">
+                    <div className="cq-tool-panel">
                         <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
                             <label htmlFor="word-counter-text" className="text-sm font-semibold">
                                 Type or paste your text
@@ -88,46 +89,46 @@ export function WordCounter() {
                             placeholder="Start typing, or paste an essay, article or social post here…"
                             spellCheck
                             rows={14}
-                            className="block min-h-72 w-full resize-y rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-base leading-relaxed text-slate-900 focus:border-brand focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+                            className="cq-tool-input block min-h-72 resize-y leading-relaxed"
                         />
                     </div>
                 </div>
 
                 <aside className="space-y-4">
-                    <section className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-950">
+                    <section className="cq-tool-tile">
                         <h2 className="text-base font-bold">Details</h2>
                         <dl className="mt-3 space-y-2 text-sm">
                             {secondary.map((item) => (
                                 <div key={item.label} className="flex justify-between gap-4">
-                                    <dt className="text-slate-600 dark:text-slate-400">{item.label}</dt>
-                                    <dd className="truncate font-semibold text-slate-900 dark:text-white">{item.value}</dd>
+                                    <dt className="text-cq-text-muted">{item.label}</dt>
+                                    <dd className="truncate font-semibold text-cq-text">{item.value}</dd>
                                 </div>
                             ))}
                         </dl>
-                        <p className="mt-3 text-xs text-slate-500">
+                        <p className="mt-3 text-xs text-cq-text-muted">
                             Reading at {READING_WPM} wpm; speaking at {SPEAKING_WPM} wpm.
                         </p>
                     </section>
 
-                    <section className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-950">
+                    <section className="cq-tool-tile">
                         <h2 className="text-base font-bold">Keyword density</h2>
                         {stats.keywords.length ? (
                             <ol className="mt-3 space-y-2 text-sm">
                                 {stats.keywords.map((keyword) => (
                                     <li key={keyword.word} className="flex justify-between gap-4">
-                                        <span className="truncate text-slate-700 dark:text-slate-300">{keyword.word}</span>
-                                        <span className="shrink-0 font-semibold text-slate-900 dark:text-white">
+                                        <span className="truncate text-cq-text">{keyword.word}</span>
+                                        <span className="shrink-0 font-semibold text-cq-text">
                                             {keyword.count} · {keyword.density.toFixed(1)}%
                                         </span>
                                     </li>
                                 ))}
                             </ol>
                         ) : (
-                            <p className="mt-3 text-sm text-slate-600 dark:text-slate-400">Your most-used words appear here. Common words like “the” and “and” are skipped.</p>
+                            <p className="mt-3 text-sm text-cq-text-muted">Your most-used words appear here. Common words like “the” and “and” are skipped.</p>
                         )}
                     </section>
 
-                    <section className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-950">
+                    <section className="cq-tool-tile">
                         <h2 className="text-base font-bold">Character limits</h2>
                         <ul className="mt-3 space-y-3 text-sm">
                             {CHARACTER_LIMITS.map(({ label, limit }) => {
@@ -135,12 +136,12 @@ export function WordCounter() {
                                 return (
                                     <li key={label}>
                                         <div className="flex justify-between gap-4">
-                                            <span className="text-slate-600 dark:text-slate-400">{label}</span>
-                                            <span className={`font-semibold ${over ? "text-red-600" : "text-slate-900 dark:text-white"}`}>
+                                            <span className="text-cq-text-muted">{label}</span>
+                                            <span className={`font-semibold ${over ? "text-red-600" : "text-cq-text"}`}>
                                                 {numberFormat.format(stats.characters)} / {limit}
                                             </span>
                                         </div>
-                                        <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800" aria-hidden="true">
+                                        <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-slate-100" aria-hidden="true">
                                             <div
                                                 className={`h-full rounded-full ${over ? "bg-red-500" : "bg-brand"}`}
                                                 style={{ width: `${Math.min(100, (stats.characters / limit) * 100)}%` }}

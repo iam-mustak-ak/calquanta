@@ -2,16 +2,16 @@ export function AmortizationScheduleContent() {
     return (
         <div className="cq-content">
             <section className="space-y-6">
-                <h2 className="text-3xl font-bold text-slate-900 dark:text-white">
+                <h2 className="cq-heading mb-4">
                     Visualize Your Loan Payoff Journey
                 </h2>
-                <div className="prose dark:prose-invert max-w-none">
+                <div className="cq-prose">
                     <p>
                         An amortization schedule is a complete table of periodic
                         loan payments, showing the amount of principal and the
                         amount of interest that comprise each payment until the
-                        loan is paid off at the end of its term. Our
-                        **Amortization Schedule Calculator** breaks down every
+                        loan is paid off at the end of its term. Our{" "}
+                        <strong>Amortization Schedule Calculator</strong> breaks down every
                         single payment to show you exactly where your money is
                         going.
                     </p>
@@ -27,12 +27,12 @@ export function AmortizationScheduleContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="cq-heading">
+                <h2 className="cq-heading mb-4">
                     Key Components of Amortization
                 </h2>
-                <div className="grid md:grid-cols-2 gap-8 prose dark:prose-invert max-w-none">
+                <div className="cq-prose grid grid-cols-1 md:grid-cols-2 gap-8">
                     <div>
-                        <h3 className="text-xl font-semibold mb-3">
+                        <h3 className="cq-subheading mb-3">
                             Principal Payment
                         </h3>
                         <p>
@@ -44,7 +44,7 @@ export function AmortizationScheduleContent() {
                         </p>
                     </div>
                     <div>
-                        <h3 className="text-xl font-semibold mb-3">
+                        <h3 className="cq-subheading mb-3">
                             Interest Payment
                         </h3>
                         <p>
@@ -58,10 +58,10 @@ export function AmortizationScheduleContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="cq-heading">
+                <h2 className="cq-heading mb-4">
                     Benefits of an Amortization Schedule
                 </h2>
-                <div className="prose dark:prose-invert max-w-none">
+                <div className="cq-prose">
                     <ul className="list-disc pl-6 space-y-2">
                         <li>
                             <strong>Track Equity Building:</strong> accurate
@@ -84,7 +84,7 @@ export function AmortizationScheduleContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="cq-heading">
+                <h2 className="cq-heading mb-4">
                     Frequently Asked Questions
                 </h2>
                 <div className="content-faq w-full">

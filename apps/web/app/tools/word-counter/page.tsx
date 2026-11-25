@@ -1,3 +1,4 @@
+import { CalculationMethod } from "@/components/tools/CalculationMethod";
 import Link from "next/link";
 import { WordCounter } from "@/components/calculators/WordCounter";
 import { Footer } from "@/components/landing/Footer";
@@ -56,6 +57,7 @@ export default function WordCounterPage() {
             <main className="flex-1">
                 <ToolBreadcrumbs path={path} title="Word Counter" />
                 <WordCounter />
+                <CalculationMethod path="/tools/word-counter" />
 
                 <section className="cq-content">
                     <div className="space-y-4">

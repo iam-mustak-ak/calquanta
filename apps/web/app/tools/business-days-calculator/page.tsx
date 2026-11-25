@@ -1,3 +1,4 @@
+import { CalculationMethod } from "@/components/tools/CalculationMethod";
 import Link from "next/link";
 import { BusinessDaysCalculator } from "@/components/calculators/BusinessDaysCalculator";
 import { Footer } from "@/components/landing/Footer";
@@ -19,6 +20,7 @@ export default function BusinessDaysPage() {
             <main className="flex-1">
                 <ToolBreadcrumbs path={path} title="Business Days Calculator" />
                 <BusinessDaysCalculator />
+                <CalculationMethod path="/tools/business-days-calculator" />
                 <section className="cq-content space-y-4">
                     <h2 className="cq-heading">How to count working days between dates</h2>
                     <p>

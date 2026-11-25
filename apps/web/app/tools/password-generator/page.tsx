@@ -1,3 +1,4 @@
+import { CalculationMethod } from "@/components/tools/CalculationMethod";
 import { ToolBreadcrumbs } from "@/components/tools/ToolBreadcrumbs";
 import { PasswordGenerator } from "@/components/calculators/PasswordGenerator";
 import { PasswordGeneratorContent } from "@/components/calculators/PasswordGeneratorContent";
@@ -24,6 +25,7 @@ export default function PasswordGeneratorPage() {
             <main className="flex-1">
                 <ToolBreadcrumbs path="/tools/password-generator" title={toolItem?.title ?? "Calculator"} />
                 <PasswordGenerator />
+                <CalculationMethod path="/tools/password-generator" />
 
                 <RelatedTools currentPath="/tools/password-generator" />
 

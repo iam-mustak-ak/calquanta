@@ -4,10 +4,10 @@ export function InflationCalculatorContent() {
     return (
         <div className="cq-content">
             <section className="space-y-6">
-                <h2 className="text-3xl font-black text-slate-900 dark:text-white tracking-tight">
+                <h2 className="cq-heading mb-4">
                     What is Inflation and Why Does it Matter?
                 </h2>
-                <div className="prose dark:prose-invert max-w-none">
+                <div className="cq-prose">
                     <p className="text-lg leading-relaxed">
                         Inflation is the rate at which the general level of
                         prices for goods and services is rising, and,
@@ -21,35 +21,35 @@ export function InflationCalculatorContent() {
                         that reduces the value of savings. If you keep $1,000 in
                         a safe for 20 years, it will still be $1,000, but it
                         might only buy half as many groceries as it once did.
-                        Understanding these calculations is vital for long-term
-                        **retirement planning** and **investment strategy**.
+                        Understanding these calculations is vital for long-term{" "}
+                        <strong>retirement planning</strong> and <strong>investment strategy</strong>.
                     </p>
                 </div>
             </section>
 
-            <div className="grid md:grid-cols-2 gap-8 py-8">
-                <div className="bg-slate-50 dark:bg-slate-900 p-8 rounded-4xl border border-slate-100 dark:border-slate-800">
-                    <div className="bg-brand/10 w-12 h-12 rounded-2xl flex items-center justify-center mb-6 text-brand">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 py-8">
+                <div className="cq-callout">
+                    <div className="cq-callout-accent w-12 h-12 flex items-center justify-center mb-6 text-brand">
                         <PiggyBank className="w-6 h-6" />
                     </div>
-                    <h3 className="text-xl font-bold mb-3">
+                    <h3 className="cq-subheading mb-3">
                         Impact on Savings
                     </h3>
-                    <p className="text-sm text-slate-500 leading-relaxed">
+                    <p className="text-sm text-cq-text-muted leading-relaxed">
                         If your savings interest rate is lower than the
                         inflation rate, you are effectively losing money in
                         terms of real purchasing power, even if your balance is
                         growing.
                     </p>
                 </div>
-                <div className="bg-slate-50 dark:bg-slate-900 p-8 rounded-4xl border border-slate-100 dark:border-slate-800">
-                    <div className="bg-brand/10 w-12 h-12 rounded-2xl flex items-center justify-center mb-6 text-brand">
+                <div className="cq-callout">
+                    <div className="cq-callout-accent w-12 h-12 flex items-center justify-center mb-6 text-brand">
                         <TrendingUp className="w-6 h-6" />
                     </div>
-                    <h3 className="text-xl font-bold mb-3">Cost of Living</h3>
-                    <p className="text-sm text-slate-500 leading-relaxed">
-                        Annual salary increases are often measured against the
-                        **Consumer Price Index (CPI)**. A raise that
+                    <h3 className="cq-subheading mb-3">Cost of Living</h3>
+                    <p className="text-sm text-cq-text-muted leading-relaxed">
+                        Annual salary increases are often measured against the{" "}
+                        <strong>Consumer Price Index (CPI)</strong>. A raise that
                         doesn&apos;t beat inflation is technically a pay cut in
                         real value.
                     </p>
@@ -57,13 +57,13 @@ export function InflationCalculatorContent() {
             </div>
 
             <section className="space-y-6">
-                <h2 className="text-2xl font-black text-slate-900 dark:text-white">
+                <h2 className="cq-heading mb-4">
                     How Inflation is Measured
                 </h2>
-                <div className="prose dark:prose-invert max-w-none">
+                <div className="cq-prose">
                     <p>
                         Economists use various indices to track inflation, but
-                        the most common is the **Consumer Price Index (CPI)**.
+                        the most common is the <strong>Consumer Price Index (CPI)</strong>.
                         This measures the average change over time in the prices
                         paid by urban consumers for a market basket of consumer
                         goods and services.
@@ -88,7 +88,7 @@ export function InflationCalculatorContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="text-2xl font-black text-slate-900 dark:text-white">
+                <h2 className="cq-heading mb-4">
                     Frequently Asked Questions
                 </h2>
                 <div className="content-faq w-full">
@@ -96,10 +96,10 @@ export function InflationCalculatorContent() {
                         <summary className="content-faq-question text-left py-4 hover:no-underline font-bold">
                             What is a &quot;normal&quot; inflation rate?
                         </summary>
-                        <div className="content-faq-answer text-slate-500 leading-relaxed">
+                        <div className="content-faq-answer text-cq-text-muted leading-relaxed">
                             Most central banks, including the Federal Reserve in
                             the US, target an annual inflation rate of
-                            approximately **2%**. This is considered enough to
+                            approximately <strong>2%</strong>. This is considered enough to
                             encourage spending and investment without eroding
                             purchasing power too quickly.
                         </div>
@@ -108,10 +108,10 @@ export function InflationCalculatorContent() {
                         <summary className="content-faq-question text-left py-4 hover:no-underline font-bold">
                             How do I protect my money from inflation?
                         </summary>
-                        <div className="content-faq-answer text-slate-500 leading-relaxed">
+                        <div className="content-faq-answer text-cq-text-muted leading-relaxed">
                             Investors often use &quot;inflation hedges&quot;
                             such as real estate, gold, commodities, or
-                            inflation-protected securities like **TIPS**
+                            inflation-protected securities like <strong>TIPS</strong>{" "}
                             (Treasury Inflation-Protected Securities).
                             Diversifying into the stock market historically
                             provides returns that exceed inflation over long
@@ -122,10 +122,10 @@ export function InflationCalculatorContent() {
                         <summary className="content-faq-question text-left py-4 hover:no-underline font-bold">
                             What causes inflation?
                         </summary>
-                        <div className="content-faq-answer text-slate-500 leading-relaxed">
-                            The two main causes are **Demand-Pull inflation**
-                            (when demand for goods exceeds supply) and
-                            **Cost-Push inflation** (when production costs, like
+                        <div className="content-faq-answer text-cq-text-muted leading-relaxed">
+                            The two main causes are <strong>Demand-Pull inflation</strong>{" "}
+                            (when demand for goods exceeds supply) and{" "}
+                            <strong>Cost-Push inflation</strong> (when production costs, like
                             wages or raw materials, increase and are passed on
                             to consumers).
                         </div>
@@ -134,7 +134,7 @@ export function InflationCalculatorContent() {
                         <summary className="content-faq-question text-left py-4 hover:no-underline font-bold">
                             Is inflation always bad?
                         </summary>
-                        <div className="content-faq-answer text-slate-500 leading-relaxed">
+                        <div className="content-faq-answer text-cq-text-muted leading-relaxed">
                             Not necessarily. Low, stable inflation is often a
                             sign of a growing economy. It encourages people to
                             buy now rather than wait (preventing stagnation) and
@@ -145,22 +145,21 @@ export function InflationCalculatorContent() {
                 </div>
             </section>
 
-            <section className="bg-slate-900 rounded-4xl p-10 md:p-16 text-center text-white relative overflow-hidden group">
-                <div className="absolute top-0 left-0 w-full h-full bg-brand/5 group-hover:bg-brand/10 transition-colors duration-700"></div>
-                <h2 className="text-3xl md:text-4xl font-black mb-6 relative z-10">
+            <section className="cq-callout-accent p-8 text-center sm:p-12">
+                <h2 className="cq-heading mb-4">
                     Master Your Financial Future
                 </h2>
-                <p className="text-lg text-slate-400 max-w-2xl mx-auto mb-10 relative z-10 leading-relaxed">
+                <p className="text-lg text-cq-text-muted max-w-2xl mx-auto mb-10 leading-relaxed">
                     Use CalQuanta&apos;s financial suite to outpace inflation
                     and build generational wealth. Knowledge is the first step
                     to protection.
                 </p>
-                <div className="flex flex-col sm:flex-row items-center justify-center gap-4 relative z-10">
-                    <span className="flex items-center gap-2 px-6 py-3 bg-white/5 rounded-2xl font-bold text-sm border border-white/10 italic">
+                <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <span className="flex items-center gap-2 px-6 py-3 bg-cq-bg rounded-cq-lg font-bold text-sm border border-cq-blue/15 italic">
                         <Banknote className="w-4 h-4 text-brand" />
                         Data-Driven
                     </span>
-                    <span className="flex items-center gap-2 px-6 py-3 bg-white/5 rounded-2xl font-bold text-sm border border-white/10 italic">
+                    <span className="flex items-center gap-2 px-6 py-3 bg-cq-bg rounded-cq-lg font-bold text-sm border border-cq-blue/15 italic">
                         <Scale className="w-4 h-4 text-brand" />
                         Real-World Accuracy
                     </span>

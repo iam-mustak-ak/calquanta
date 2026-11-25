@@ -1,3 +1,4 @@
+import { CalculationMethod } from "@/components/tools/CalculationMethod";
 import { ToolBreadcrumbs } from "@/components/tools/ToolBreadcrumbs";
 import { StudentLoanCalculator } from "@/components/calculators/StudentLoanCalculator";
 import { StudentLoanCalculatorContent } from "@/components/calculators/StudentLoanCalculatorContent";
@@ -24,6 +25,7 @@ export default function StudentLoanCalculatorPage() {
             <main>
                 <ToolBreadcrumbs path="/tools/student-loan-calculator" title={toolItem?.title ?? "Calculator"} />
                 <StudentLoanCalculator />
+                <CalculationMethod path="/tools/student-loan-calculator" />
                 <div className="print:hidden">
                     <RelatedTools currentPath="/tools/student-loan-calculator" />
                 </div>

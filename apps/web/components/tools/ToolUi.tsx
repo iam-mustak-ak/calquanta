@@ -11,28 +11,43 @@ export function useToday(): string | null {
 }
 
 export const INPUT_CLASS =
-    "block min-w-0 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-slate-900 focus:border-brand focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-white";
-export const LABEL_CLASS = "block space-y-2 text-sm font-semibold";
-export const CHECKBOX_CLASS = "size-4 shrink-0 accent-brand";
+    "block min-h-11 min-w-0 w-full rounded-cq-md border border-cq-border-strong bg-cq-bg px-3.5 py-2.5 font-cq-sans text-cq-input text-cq-text outline-none hover:border-cq-text-muted focus-visible:border-cq-blue focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-cq-blue";
+export const LABEL_CLASS = "block space-y-1.5 text-cq-label text-cq-text";
+export const CHECKBOX_CLASS = "size-5 shrink-0 accent-cq-blue";
 export const BUTTON_CLASS =
-    "rounded-lg border border-slate-200 px-3 py-1.5 text-sm font-semibold text-slate-700 transition-colors hover:border-brand hover:text-brand disabled:opacity-50 dark:border-slate-700 dark:text-slate-200";
+    "cq-focus inline-flex min-h-9 items-center rounded-cq-md border border-cq-border-strong bg-cq-bg px-3 text-cq-small font-semibold text-cq-text transition-colors hover:border-cq-blue hover:text-cq-blue disabled:opacity-50";
 export const PRIMARY_BUTTON_CLASS =
-    "rounded-xl bg-brand px-5 py-2.5 font-bold text-white shadow-sm hover:bg-brand/90 disabled:opacity-50";
+    "cq-focus inline-flex h-11 items-center rounded-cq-md bg-cq-blue px-5 text-cq-button text-cq-on-accent shadow-cq-xs hover:bg-cq-blue-hover disabled:opacity-50";
 
 /** Page heading, intro and the two-column input / result layout used by every tool. */
 export function ToolFrame({ title, intro, children }: { title: string; intro: ReactNode; children: ReactNode }) {
     return (
-        <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
-            <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">{title}</h1>
-            <p className="mb-8 mt-3 max-w-3xl text-slate-600 dark:text-slate-300">{intro}</p>
+        <div className="cq-tool">
+            <ToolHeader title={title} intro={intro} />
             {children}
         </div>
     );
 }
 
+/**
+ * Heading block for the custom calculators: the page's single <h1>, the intro and
+ * optional actions (such as Reset), inside the shared `cq-tool` frame.
+ */
+export function ToolHeader({ title, intro, actions }: { title: ReactNode; intro?: ReactNode; actions?: ReactNode }) {
+    return (
+        <header className="cq-tool-header">
+            <div className="min-w-0">
+                <h1 className="cq-tool-title">{title}</h1>
+                {intro && <p className="cq-tool-intro">{intro}</p>}
+            </div>
+            {actions && <div className="flex shrink-0 flex-wrap gap-2 print:hidden">{actions}</div>}
+        </header>
+    );
+}
+
 export function Panel({ children, className = "" }: { children: ReactNode; className?: string }) {
     return (
-        <div className={`space-y-5 rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-950 sm:p-7 ${className}`}>
+        <div className={`min-w-0 space-y-5 rounded-cq-lg border border-cq-border bg-cq-bg p-5 shadow-cq-xs sm:p-6 ${className}`}>
             {children}
         </div>
     );
@@ -40,7 +55,7 @@ export function Panel({ children, className = "" }: { children: ReactNode; class
 
 export function ResultPanel({ children, className = "" }: { children: ReactNode; className?: string }) {
     return (
-        <div role="status" aria-live="polite" aria-atomic="true" className={`space-y-4 rounded-2xl border border-brand/30 bg-brand/5 p-5 sm:p-7 ${className}`}>
+        <div role="status" aria-live="polite" aria-atomic="true" className={`min-w-0 space-y-4 rounded-cq-lg border border-cq-blue/25 bg-cq-blue-subtle p-5 sm:p-6 ${className}`}>
             {children}
         </div>
     );
@@ -49,20 +64,20 @@ export function ResultPanel({ children, className = "" }: { children: ReactNode;
 export function BigResult({ label, value, note }: { label: string; value: ReactNode; note?: ReactNode }) {
     return (
         <div>
-            <h2 className="text-lg font-bold">{label}</h2>
-            <p className="mt-1 break-words text-3xl font-extrabold text-slate-900 dark:text-white sm:text-4xl">{value}</p>
-            {note && <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">{note}</p>}
+            <h2 className="text-cq-label text-cq-text-muted">{label}</h2>
+            <p className="mt-1 break-words text-cq-h1 tabular-nums text-cq-navy">{value}</p>
+            {note && <p className="mt-1 text-cq-small text-cq-text-muted">{note}</p>}
         </div>
     );
 }
 
 export function StatList({ items }: { items: { label: string; value: ReactNode }[] }) {
     return (
-        <dl className="space-y-2 border-t border-brand/20 pt-4 text-sm">
+        <dl className="divide-y divide-cq-blue/15 border-t border-cq-blue/20 text-cq-small">
             {items.map((item) => (
-                <div key={item.label} className="flex justify-between gap-4">
-                    <dt className="text-slate-600 dark:text-slate-400">{item.label}</dt>
-                    <dd className="text-right font-semibold tabular-nums text-slate-900 dark:text-white">{item.value}</dd>
+                <div key={item.label} className="flex justify-between gap-4 py-2">
+                    <dt className="text-cq-text-muted">{item.label}</dt>
+                    <dd className="text-right font-semibold tabular-nums text-cq-text">{item.value}</dd>
                 </div>
             ))}
         </dl>
@@ -74,7 +89,7 @@ export function Field({ label, children, hint }: { label: string; children: Reac
         <label className={LABEL_CLASS}>
             <span>{label}</span>
             {children}
-            {hint && <span className="block text-xs font-normal text-slate-500">{hint}</span>}
+            {hint && <span className="block text-cq-caption font-normal text-cq-text-muted">{hint}</span>}
         </label>
     );
 }
@@ -125,15 +140,15 @@ export function Segmented<T extends string>({
 }) {
     return (
         <fieldset>
-            <legend className="mb-2 text-sm font-semibold">{legend}</legend>
+            <legend className="mb-2 text-cq-label text-cq-text">{legend}</legend>
             <div className="flex flex-wrap gap-2">
                 {options.map((option) => (
                     <label
                         key={option.value}
-                        className={`cursor-pointer rounded-lg border px-3 py-2 text-sm font-semibold transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand ${
+                        className={`cursor-pointer rounded-cq-md border px-3.5 py-2 text-cq-small font-semibold transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-cq-blue ${
                             value === option.value
-                                ? "border-brand bg-brand text-white"
-                                : "border-slate-200 text-slate-700 hover:border-brand dark:border-slate-700 dark:text-slate-200"
+                                ? "border-cq-blue bg-cq-blue text-cq-on-accent"
+                                : "border-cq-border-strong bg-cq-bg text-cq-text hover:border-cq-blue"
                         }`}
                     >
                         <input type="radio" name={name} className="sr-only" checked={value === option.value} onChange={() => onChange(option.value)} />

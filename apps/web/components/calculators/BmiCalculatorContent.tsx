@@ -2,10 +2,10 @@ export function BmiCalculatorContent() {
     return (
         <div className="cq-content">
             <section className="space-y-6">
-                <h2 className="text-3xl font-bold text-slate-900 dark:text-white">
+                <h2 className="cq-heading mb-4">
                     Comprehensive BMI Calculator & Weight Analysis
                 </h2>
-                <div className="prose dark:prose-invert max-w-none">
+                <div className="cq-prose">
                     <p>
                         Body Mass Index (BMI) is a simple, widely used screening
                         method to categorize individuals based on their height
@@ -18,7 +18,7 @@ export function BmiCalculatorContent() {
                         being underweight, overweight, or obese.
                     </p>
                     <p>
-                        Our **BMI Calculator** uses standard formulas to compute
+                        Our <strong>BMI Calculator</strong> uses standard formulas to compute
                         your BMI instantly. Whether you use metric units
                         (kilograms and meters) or imperial units (pounds and
                         inches), this tool provides you with your precise BMI
@@ -30,19 +30,19 @@ export function BmiCalculatorContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="cq-heading">
+                <h2 className="cq-heading mb-4">
                     Understanding BMI Categories
                 </h2>
-                <div className="prose dark:prose-invert max-w-none">
+                <div className="cq-prose">
                     <p>
                         The World Health Organization (WHO) defines standard BMI
                         categories for adults. Understanding where you fall can
                         help you make informed decisions about your health and
                         diet.
                     </p>
-                    <div className="grid md:grid-cols-2 gap-6 mt-6">
-                        <div className="bg-blue-50 dark:bg-slate-800 p-4 rounded-lg border border-blue-100 dark:border-slate-700">
-                            <h3 className="text-lg font-bold text-blue-700 dark:text-blue-400 mb-2">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+                        <div className="bg-blue-50 p-4 rounded-lg border border-blue-100">
+                            <h3 className="cq-subheading mb-3 text-blue-700">
                                 Underweight
                             </h3>
                             <p className="font-bold text-xl mb-1">
@@ -56,8 +56,8 @@ export function BmiCalculatorContent() {
                                 recommended.
                             </p>
                         </div>
-                        <div className="bg-green-50 dark:bg-slate-800 p-4 rounded-lg border border-green-100 dark:border-slate-700">
-                            <h3 className="text-lg font-bold text-green-700 dark:text-green-400 mb-2">
+                        <div className="bg-green-50 p-4 rounded-lg border border-green-100">
+                            <h3 className="cq-subheading mb-3 text-green-700">
                                 Normal Weight
                             </h3>
                             <p className="font-bold text-xl mb-1">
@@ -71,8 +71,8 @@ export function BmiCalculatorContent() {
                                 a balanced diet and exercise.
                             </p>
                         </div>
-                        <div className="bg-yellow-50 dark:bg-slate-800 p-4 rounded-lg border border-yellow-100 dark:border-slate-700">
-                            <h3 className="text-lg font-bold text-yellow-700 dark:text-yellow-400 mb-2">
+                        <div className="bg-yellow-50 p-4 rounded-lg border border-yellow-100">
+                            <h3 className="cq-subheading mb-3 text-yellow-700">
                                 Overweight
                             </h3>
                             <p className="font-bold text-xl mb-1">
@@ -86,8 +86,8 @@ export function BmiCalculatorContent() {
                                 manage weight.
                             </p>
                         </div>
-                        <div className="bg-red-50 dark:bg-slate-800 p-4 rounded-lg border border-red-100 dark:border-slate-700">
-                            <h3 className="text-lg font-bold text-red-700 dark:text-red-400 mb-2">
+                        <div className="bg-red-50 p-4 rounded-lg border border-red-100">
+                            <h3 className="cq-subheading mb-3 text-red-700">
                                 Obese
                             </h3>
                             <p className="font-bold text-xl mb-1">
@@ -107,10 +107,10 @@ export function BmiCalculatorContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="cq-heading">
+                <h2 className="cq-heading mb-4">
                     Limitations of BMI
                 </h2>
-                <div className="prose dark:prose-invert max-w-none">
+                <div className="cq-prose">
                     <p>
                         While BMI is a useful screening tool, it does not
                         diagnose body fatness or health directly. It has several
@@ -150,7 +150,7 @@ export function BmiCalculatorContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="cq-heading">
+                <h2 className="cq-heading mb-4">
                     Frequently Asked Questions
                 </h2>
                 <div className="content-faq w-full">

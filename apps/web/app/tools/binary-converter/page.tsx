@@ -1,3 +1,4 @@
+import { CalculationMethod } from "@/components/tools/CalculationMethod";
 import { ToolBreadcrumbs } from "@/components/tools/ToolBreadcrumbs";
 import { BinaryConverter } from "@/components/calculators/BinaryConverter";
 import { BinaryConverterContent } from "@/components/calculators/BinaryConverterContent";
@@ -19,6 +20,7 @@ export default function Page() {
             <main className="flex-1">
                 <ToolBreadcrumbs path="/tools/binary-converter" title={toolItem?.title ?? "Calculator"} />
                 <BinaryConverter />
+                <CalculationMethod path="/tools/binary-converter" />
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
                     
                     <RelatedTools currentPath="/tools/binary-converter" />

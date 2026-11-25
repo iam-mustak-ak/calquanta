@@ -1,3 +1,4 @@
+import { CalculationMethod } from "@/components/tools/CalculationMethod";
 import { ToolBreadcrumbs } from "@/components/tools/ToolBreadcrumbs";
 import { BarcodeGenerator } from "@/components/calculators/BarcodeGenerator";
 import { BarcodeGeneratorContent } from "@/components/calculators/BarcodeGeneratorContent";
@@ -24,6 +25,7 @@ export default function BarcodeGeneratorPage() {
             <main className="flex-1">
                 <ToolBreadcrumbs path="/tools/barcode-generator" title={toolItem?.title ?? "Calculator"} />
                 <BarcodeGenerator />
+                <CalculationMethod path="/tools/barcode-generator" />
 
                 <RelatedTools currentPath="/tools/barcode-generator" />
 

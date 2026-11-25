@@ -1,3 +1,4 @@
+import { CalculationMethod } from "@/components/tools/CalculationMethod";
 import { ToolBreadcrumbs } from "@/components/tools/ToolBreadcrumbs";
 import { CreditCardPayoffCalculator } from "@/components/calculators/CreditCardPayoffCalculator";
 import { CreditCardPayoffCalculatorContent } from "@/components/calculators/CreditCardPayoffCalculatorContent";
@@ -19,6 +20,7 @@ export default function CreditCardPayoffCalculatorPage() {
             <main className="flex-1">
                 <ToolBreadcrumbs path="/tools/credit-card-payoff-calculator" title={toolItem?.title ?? "Calculator"} />
                 <CreditCardPayoffCalculator />
+                <CalculationMethod path="/tools/credit-card-payoff-calculator" />
 
                 <RelatedTools currentPath="/tools/credit-card-payoff-calculator" />
 

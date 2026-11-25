@@ -1,22 +1,22 @@
-"use client";
-
-import { ToolCard } from "@/components/tools/ToolCard";
-import { toolsData } from "@/data/tools";
+import Link from "next/link";
+import { CalculatorCard } from "@/components/discovery/CalculatorCard";
+import { ToolIntentGuide } from "@/components/tools/ToolIntentGuide";
 import { getToolGuides } from "@/data/guides";
 import { RELATED_TOOLS } from "@/data/related";
-import { ToolIntentGuide } from "@/components/tools/ToolIntentGuide";
-import { ArrowRight } from "@/components/content-icons";
-import Link from "next/link";
+import { toolsData } from "@/data/tools";
 
 interface RelatedToolsProps {
   currentPath: string;
 }
 
+/**
+ * Bottom-of-page discovery for calculator pages (server component).
+ * Order is unchanged: hand-picked next steps, then same-category tools, then others.
+ */
 export function RelatedTools({ currentPath }: RelatedToolsProps) {
   const currentTool = toolsData.find((t) => t.href === currentPath);
   const category = currentTool?.category;
 
-  // Hand-picked next steps first, then same-category tools, then anything else.
   const curated = (RELATED_TOOLS[currentPath] ?? [])
     .map((href) => toolsData.find((t) => t.href === href))
     .filter((t): t is (typeof toolsData)[number] => Boolean(t));
@@ -31,45 +31,17 @@ export function RelatedTools({ currentPath }: RelatedToolsProps) {
   if (displayTools.length === 0) return null;
 
   return (
-    <section className="py-12 border-t border-slate-200 dark:border-slate-800">
-      <div className="max-w-4xl mx-auto px-6">
+    <section aria-labelledby="related-tools-title" className="border-t border-cq-border bg-cq-bg-subtle py-12 font-cq-sans sm:py-16">
+      <div className="mx-auto w-full max-w-cq-lg px-(--cq-gutter)">
         <ToolIntentGuide path={currentPath} />
-        <div className="flex items-center justify-between mb-8">
-          <h2 className="cq-heading">
-            Related Tools
-          </h2>
-          <Link
-            href="/tools"
-            className="flex items-center gap-2 text-sm font-semibold text-brand hover:text-brand/80 transition-colors"
-          >
-            View All <ArrowRight className="w-4 h-4" />
-          </Link>
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {displayTools.map((tool) => (
-            <ToolCard
-              key={tool.href}
-              title={tool.title}
-              description={tool.description}
-              icon={tool.icon}
-              category={tool.category}
-              href={tool.href}
-              rating={tool.rating}
-            />
-          ))}
-        </div>
+
         {guides.length > 0 && (
-          <div className="mt-10">
-            <h2 className="text-xl font-bold mb-4">
-              How to use this calculator
-            </h2>
-            <ul className="space-y-3">
+          <div className="mb-12 rounded-cq-lg border border-cq-border bg-cq-bg p-5 sm:p-6">
+            <h2 className="text-cq-h3 text-cq-text">Guides for this calculator</h2>
+            <ul className="mt-3 flex flex-col gap-2">
               {guides.map((guide) => (
                 <li key={guide.slug}>
-                  <Link
-                    href={`/blog/${guide.slug}`}
-                    className="text-brand underline underline-offset-4"
-                  >
+                  <Link href={`/blog/${guide.slug}`} className="cq-text-action text-cq-body">
                     {guide.title}
                   </Link>
                 </li>
@@ -77,6 +49,22 @@ export function RelatedTools({ currentPath }: RelatedToolsProps) {
             </ul>
           </div>
         )}
+
+        <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
+          <h2 id="related-tools-title" className="text-cq-h2 text-cq-text">
+            Related calculators
+          </h2>
+          <Link href="/tools" className="cq-text-action">
+            Browse all calculators
+          </Link>
+        </div>
+        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {displayTools.map((tool) => (
+            <li key={tool.href}>
+              <CalculatorCard tool={tool} />
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

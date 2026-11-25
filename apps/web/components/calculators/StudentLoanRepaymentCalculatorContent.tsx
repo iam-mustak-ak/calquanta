@@ -2,15 +2,15 @@ export function StudentLoanRepaymentCalculatorContent() {
     return (
         <div className="cq-content">
             <section className="space-y-6">
-                <h2 className="text-3xl font-bold text-slate-900 dark:text-white">
+                <h2 className="cq-heading mb-4">
                     Accelerate Your Journey to Debt-Free
                 </h2>
-                <div className="prose dark:prose-invert max-w-none">
+                <div className="cq-prose">
                     <p>
                         Knowing exactly when you will be free of student loan
                         debt is empowering. While standard calculators tell you
-                        your required monthly payment, our **Student Loan
-                        Repayment Calculator** answers the more important
+                        your required monthly payment, our <strong>Student Loan
+                        Repayment Calculator</strong> answers the more important
                         question: &quot;If I pay $X per month, when will I be
                         free?&quot;
                     </p>
@@ -27,10 +27,10 @@ export function StudentLoanRepaymentCalculatorContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="cq-heading">
+                <h2 className="cq-heading mb-4">
                     The Power of Increasing Your Monthly Payment
                 </h2>
-                <div className="prose dark:prose-invert max-w-none">
+                <div className="cq-prose">
                     <p>
                         Student loans are typically amortized, meaning early
                         payments are mostly interest. However, any payment you
@@ -61,10 +61,10 @@ export function StudentLoanRepaymentCalculatorContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="cq-heading">
+                <h2 className="cq-heading mb-4">
                     Repayment Plans Explained
                 </h2>
-                <div className="prose dark:prose-invert max-w-none">
+                <div className="cq-prose">
                     <p>
                         Choosing the right repayment plan affects both your
                         monthly cash flow and total debt cost. Federal loans
@@ -72,7 +72,7 @@ export function StudentLoanRepaymentCalculatorContent() {
                     </p>
                     <div className="space-y-4 mt-4">
                         <div>
-                            <h3 className="font-bold text-lg">
+                            <h3 className="cq-subheading mb-3">
                                 Standard Repayment
                             </h3>
                             <p>
@@ -83,7 +83,7 @@ export function StudentLoanRepaymentCalculatorContent() {
                             </p>
                         </div>
                         <div>
-                            <h3 className="font-bold text-lg">
+                            <h3 className="cq-subheading mb-3">
                                 Graduated Repayment
                             </h3>
                             <p>
@@ -94,7 +94,7 @@ export function StudentLoanRepaymentCalculatorContent() {
                             </p>
                         </div>
                         <div>
-                            <h3 className="font-bold text-lg">
+                            <h3 className="cq-subheading mb-3">
                                 Extended Repayment
                             </h3>
                             <p>
@@ -105,7 +105,7 @@ export function StudentLoanRepaymentCalculatorContent() {
                             </p>
                         </div>
                         <div>
-                            <h3 className="font-bold text-lg">
+                            <h3 className="cq-subheading mb-3">
                                 Income-Driven Repayment (IDR)
                             </h3>
                             <p>
@@ -121,13 +121,13 @@ export function StudentLoanRepaymentCalculatorContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="cq-heading">
+                <h2 className="cq-heading mb-4">
                     Why Principal-Only Payments Matter
                 </h2>
-                <div className="prose dark:prose-invert max-w-none">
+                <div className="cq-prose">
                     <p>
                         When paying extra, you must ensure your loan servicer
-                        applies the excess to the **principal balance**, not to
+                        applies the excess to the <strong>principal balance</strong>, not to
                         &quot;future payments.&quot; If applied to future
                         payments, they simply advance your due date, which does
                         not save you interest. Check your lender&apos;s portal
@@ -137,7 +137,7 @@ export function StudentLoanRepaymentCalculatorContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="cq-heading">
+                <h2 className="cq-heading mb-4">
                     Frequently Asked Questions
                 </h2>
                 <div className="content-faq w-full">

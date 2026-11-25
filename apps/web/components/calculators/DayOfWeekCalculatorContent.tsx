@@ -8,12 +8,12 @@ export const DayOfWeekCalculatorContent = memo(
     function DayOfWeekCalculatorContent() {
         return (
             <section className="cq-content">
-                <div className="mt-16 bg-white dark:bg-[#0b131e] rounded-3xl p-8 md:p-12 shadow-sm border border-slate-200 dark:border-slate-800 text-left">
+                <div className="text-left">
                     <header className="mb-10">
-                        <h2 className="text-3xl font-extrabold text-slate-900 dark:text-white mb-4 tracking-tight">
+                        <h2 className="cq-heading mb-4">
                             Understanding Day Calculation Formulas
                         </h2>
-                        <p className="text-lg text-slate-600 dark:text-slate-400 font-medium leading-relaxed">
+                        <p className="text-lg text-cq-text-muted font-medium leading-relaxed">
                             Have you ever wondered what day of the week you were
                             born on, or what day of the week the Declaration of
                             Independence was signed? Identifying the weekday
@@ -25,14 +25,14 @@ export const DayOfWeekCalculatorContent = memo(
 
                     <div className="space-y-12">
                         <article>
-                            <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
+                            <h3 className="cq-subheading mb-3 flex items-center gap-2">
                                 <Lightbulb className="w-6 h-6 text-brand" />
                                 How Do Computers Calculate The Day?
                             </h3>
-                            <p className="text-slate-600 dark:text-slate-400 mb-6 leading-relaxed font-medium">
+                            <p className="text-cq-text-muted mb-6 leading-relaxed font-medium">
                                 The most famous mathematical formula to solve
                                 this is called
-                                <strong className="text-slate-900 dark:text-white font-bold ml-1">
+                                <strong className="text-cq-text font-bold ml-1">
                                     Zeller&apos;s Congruence
                                 </strong>
                                 . Created by Christian Zeller in 1882, it
@@ -46,11 +46,11 @@ export const DayOfWeekCalculatorContent = memo(
                         </article>
 
                         <article>
-                            <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
+                            <h3 className="cq-subheading mb-3 flex items-center gap-2">
                                 <HelpCircle className="w-6 h-6 text-brand" />
                                 Why Is 1582 Often Ignored?
                             </h3>
-                            <p className="text-slate-600 dark:text-slate-400 mb-6 leading-relaxed font-medium">
+                            <p className="text-cq-text-muted mb-6 leading-relaxed font-medium">
                                 If you calculate a date in the 1300s, it may
                                 feel historically incorrect. This is because the
                                 current calendar—the Gregorian—was not
@@ -67,30 +67,30 @@ export const DayOfWeekCalculatorContent = memo(
                             </p>
                         </article>
 
-                        <article className="border-t border-slate-100 dark:border-slate-800 pt-10">
-                            <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
+                        <article className="border-t border-cq-border pt-10">
+                            <h3 className="cq-subheading mb-3 flex items-center gap-2">
                                 <CalendarDays className="w-6 h-6 text-brand" />
                                 Complete Your Toolkit
                             </h3>
-                            <p className="text-slate-600 dark:text-slate-400 mb-6 leading-relaxed font-medium">
+                            <p className="text-cq-text-muted mb-6 leading-relaxed font-medium">
                                 If you are doing heavy calendar math,
                                 calculating single days is just one part of the
                                 timeline.
                             </p>
 
-                            <div className="grid md:grid-cols-2 gap-6">
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                 <Link
                                     href="/tools/date-calculator"
-                                    className="bg-slate-50 dark:bg-slate-900 p-6 rounded-2xl flex items-center gap-4 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors border border-slate-200 dark:border-slate-800 group"
+                                    className="cq-callout flex items-center gap-4 hover:bg-cq-bg-subtle transition-colors group"
                                 >
-                                    <div className="w-12 h-12 bg-white dark:bg-slate-800 rounded-xl flex items-center justify-center shadow-sm shrink-0 border border-slate-200 dark:border-slate-700">
+                                    <div className="cq-tool-tile w-12 h-12 flex items-center justify-center shrink-0">
                                         <CalendarDays className="w-6 h-6 text-brand" />
                                     </div>
                                     <div>
-                                        <h4 className="font-bold text-slate-900 dark:text-white mb-1 group-hover:text-brand transition-colors">
+                                        <h4 className="font-bold text-cq-text mb-1 group-hover:text-brand transition-colors">
                                             Date Calculator
                                         </h4>
-                                        <p className="text-sm text-slate-500 font-medium">
+                                        <p className="text-sm text-cq-text-muted font-medium">
                                             Shift exact years, months, and days
                                             into the future.
                                         </p>
@@ -98,16 +98,16 @@ export const DayOfWeekCalculatorContent = memo(
                                 </Link>
                                 <Link
                                     href="/tools/date-duration-calculator"
-                                    className="bg-slate-50 dark:bg-slate-900 p-6 rounded-2xl flex items-center gap-4 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors border border-slate-200 dark:border-slate-800 group"
+                                    className="cq-callout flex items-center gap-4 hover:bg-cq-bg-subtle transition-colors group"
                                 >
-                                    <div className="w-12 h-12 bg-white dark:bg-slate-800 rounded-xl flex items-center justify-center shadow-sm shrink-0 border border-slate-200 dark:border-slate-700">
+                                    <div className="cq-tool-tile w-12 h-12 flex items-center justify-center shrink-0">
                                         <CalendarDays className="w-6 h-6 text-brand" />
                                     </div>
                                     <div>
-                                        <h4 className="font-bold text-slate-900 dark:text-white mb-1 group-hover:text-brand transition-colors">
+                                        <h4 className="font-bold text-cq-text mb-1 group-hover:text-brand transition-colors">
                                             Duration Calculator
                                         </h4>
-                                        <p className="text-sm text-slate-500 font-medium">
+                                        <p className="text-sm text-cq-text-muted font-medium">
                                             Find the gap between two calendar
                                             dates.
                                         </p>

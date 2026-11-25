@@ -2,17 +2,17 @@ export function Retirement401kCalculatorContent() {
     return (
         <div className="cq-content">
             <section className="space-y-6">
-                <h2 className="text-3xl font-bold text-slate-900 dark:text-white">
+                <h2 className="cq-heading mb-4">
                     Secure Your Golden Years
                 </h2>
-                <div className="prose dark:prose-invert max-w-none">
+                <div className="cq-prose">
                     <p>
                         A 401(k) is one of the most powerful tools available for
                         building retirement wealth, thanks to its tax advantages
                         and potential employer matching. However, understanding
                         how your current contributions translate into future
-                        income can be complex. Our **401(k) Retirement
-                        Calculator** projects your account growth over time,
+                        income can be complex. Our <strong>401(k) Retirement
+                        Calculator</strong> projects your account growth over time,
                         helping you determine if you are on track to retire
                         comfortably or if you need to adjust your savings rate.
                     </p>
@@ -26,25 +26,25 @@ export function Retirement401kCalculatorContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="cq-heading">
+                <h2 className="cq-heading mb-4">
                     Key Features of a 401(k)
                 </h2>
-                <div className="grid md:grid-cols-2 gap-8 prose dark:prose-invert max-w-none">
+                <div className="cq-prose grid grid-cols-1 md:grid-cols-2 gap-8">
                     <div>
-                        <h3 className="text-xl font-semibold mb-3">
+                        <h3 className="cq-subheading mb-3">
                             Employer Match: Free Money
                         </h3>
                         <p>
                             Many employers match a percentage of your
                             contributions, often 50% or 100% up to a certain
                             limit (e.g., 3-6% of salary). This is essentially an
-                            immediate 50-100% return on your investment.
-                            **Always** contribute at least enough to get the
+                            immediate 50-100% return on your investment.{" "}
+                            <strong>Always</strong> contribute at least enough to get the
                             full match.
                         </p>
                     </div>
                     <div>
-                        <h3 className="text-xl font-semibold mb-3">
+                        <h3 className="cq-subheading mb-3">
                             Contribution Limits
                         </h3>
                         <p>
@@ -59,7 +59,7 @@ export function Retirement401kCalculatorContent() {
                         </p>
                     </div>
                     <div>
-                        <h3 className="text-xl font-semibold mb-3">
+                        <h3 className="cq-subheading mb-3">
                             Tax Advantages
                         </h3>
                         <p>
@@ -71,7 +71,7 @@ export function Retirement401kCalculatorContent() {
                         </p>
                     </div>
                     <div>
-                        <h3 className="text-xl font-semibold mb-3">
+                        <h3 className="cq-subheading mb-3">
                             Vesting Schedules
                         </h3>
                         <p>
@@ -86,7 +86,7 @@ export function Retirement401kCalculatorContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="cq-heading">
+                <h2 className="cq-heading mb-4">
                     Frequently Asked Questions
                 </h2>
                 <div className="content-faq w-full">

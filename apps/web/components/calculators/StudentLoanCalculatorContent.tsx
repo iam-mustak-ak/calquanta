@@ -2,17 +2,17 @@ export function StudentLoanCalculatorContent() {
     return (
         <div className="cq-content">
             <section className="space-y-6">
-                <h2 className="text-3xl font-bold text-slate-900 dark:text-white">
+                <h2 className="cq-heading mb-4">
                     Master Your Student Loan Repayment
                 </h2>
-                <div className="prose dark:prose-invert max-w-none">
+                <div className="cq-prose">
                     <p>
                         Managing student loan debt is a significant financial
                         challenge for millions of graduates. Whether you have
                         federal loans, private loans, or a mix of both,
                         understanding your repayment options is the first step
-                        toward financial freedom. Our **Student Loan
-                        Calculator** empowers you to visualize your debt,
+                        toward financial freedom. Our <strong>Student Loan
+                        Calculator</strong> empowers you to visualize your debt,
                         calculate your monthly obligations, and stratgeize the
                         most effective payoff plan.
                     </p>
@@ -30,10 +30,10 @@ export function StudentLoanCalculatorContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="cq-heading">
+                <h2 className="cq-heading mb-4">
                     How Student Loan Interest Works
                 </h2>
-                <div className="prose dark:prose-invert max-w-none">
+                <div className="cq-prose">
                     <p>
                         Student loans typically accrue interest daily. This
                         means that every day, a small percentage of your
@@ -58,10 +58,10 @@ export function StudentLoanCalculatorContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="cq-heading">
+                <h2 className="cq-heading mb-4">
                     Strategies to Pay Off Loans Faster
                 </h2>
-                <div className="prose dark:prose-invert max-w-none">
+                <div className="cq-prose">
                     <p>
                         If your goal is to eliminate student debt quickly,
                         consider these proven strategies using our calculator to
@@ -103,27 +103,27 @@ export function StudentLoanCalculatorContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="cq-heading">
+                <h2 className="cq-heading mb-4">
                     Federal vs. Private Loans
                 </h2>
-                <div className="grid md:grid-cols-2 gap-8 prose dark:prose-invert max-w-none">
+                <div className="cq-prose grid grid-cols-1 md:grid-cols-2 gap-8">
                     <div>
-                        <h3 className="text-xl font-semibold mb-3">
+                        <h3 className="cq-subheading mb-3">
                             Federal Student Loans
                         </h3>
                         <p>
                             Funded by the federal government, these loans often
                             have fixed interest rates and come with significant
-                            protections. Benefits include **Income-Driven
-                            Repayment (IDR)** plans, which cap payments based on
-                            your income, and potential **Public Service Loan
-                            Forgiveness (PSLF)** for qualifying government and
+                            protections. Benefits include <strong>Income-Driven
+                            Repayment (IDR)</strong> plans, which cap payments based on
+                            your income, and potential <strong>Public Service Loan
+                            Forgiveness (PSLF)</strong> for qualifying government and
                             non-profit employees. They also offer deferment and
                             forbearance options during financial hardship.
                         </p>
                     </div>
                     <div>
-                        <h3 className="text-xl font-semibold mb-3">
+                        <h3 className="cq-subheading mb-3">
                             Private Student Loans
                         </h3>
                         <p>
@@ -141,7 +141,7 @@ export function StudentLoanCalculatorContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="cq-heading">
+                <h2 className="cq-heading mb-4">
                     Frequently Asked Questions
                 </h2>
                 <div className="content-faq w-full">

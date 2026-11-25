@@ -2,17 +2,17 @@ export function CalorieCalculatorContent() {
     return (
         <div className="cq-content">
             <section className="space-y-6">
-                <h2 className="text-3xl font-bold text-slate-900 dark:text-white">
+                <h2 className="cq-heading mb-4">
                     Master Your Nutrition with the TDEE Calculator
                 </h2>
-                <div className="prose dark:prose-invert max-w-none">
+                <div className="cq-prose">
                     <p>
                         Understanding how many calories your body needs is the
                         fundamental first step to achieving any fitness goal.
                         Whether you want to lose weight, gain muscle, or simply
                         maintain your current physique, knowing your{" "}
-                        <strong>Total Daily Energy Expenditure (TDEE)</strong>
-                        is crucial. Our **Calorie Calculator** uses the
+                        <strong>Total Daily Energy Expenditure (TDEE)</strong>{" "}
+                        is crucial. Our <strong>Calorie Calculator</strong> uses the
                         scientifically validated Mifflin-St Jeor equation to
                         provide you with a personalized estimate of your daily
                         calorie needs.
@@ -29,13 +29,13 @@ export function CalorieCalculatorContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="cq-heading">
+                <h2 className="cq-heading mb-4">
                     How We Calculate Your Calories
                 </h2>
-                <div className="prose dark:prose-invert max-w-none">
+                <div className="cq-prose">
                     <p>
                         The calculation involves two main steps. First, we
-                        determine your **Basal Metabolic Rate (BMR)**. This is
+                        determine your <strong>Basal Metabolic Rate (BMR)</strong>. This is
                         the amount of energy your body burns at complete rest
                         just to keep you alive—powering your heart, lungs,
                         brain, and other organs. We use the Mifflin-St Jeor
@@ -43,7 +43,7 @@ export function CalorieCalculatorContent() {
                         for estimating BMR in healthy individuals.
                     </p>
                     <p>
-                        Next, we apply an **Activity Multiplier** based on your
+                        Next, we apply an <strong>Activity Multiplier</strong> based on your
                         lifestyle to find your TDEE. This accounts for the
                         calories you burn through movement, exercise, and daily
                         tasks. The result is your maintenance calories: the
@@ -51,8 +51,8 @@ export function CalorieCalculatorContent() {
                     </p>
                 </div>
 
-                <div className="bg-slate-50 dark:bg-slate-800 p-6 rounded-xl border border-slate-100 dark:border-slate-700">
-                    <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-4">
+                <div className="cq-callout">
+                    <h3 className="cq-subheading mb-3">
                         Activity Levels Explained
                     </h3>
                     <ul className="space-y-3">
@@ -103,13 +103,13 @@ export function CalorieCalculatorContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="cq-heading">
+                <h2 className="cq-heading mb-4">
                     Weight Goals: Cutting, Bulking, and Maintenance
                 </h2>
-                <div className="prose dark:prose-invert max-w-none">
-                    <div className="grid md:grid-cols-3 gap-6">
+                <div className="cq-prose">
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                         <div>
-                            <h3 className="text-lg font-bold text-green-600 dark:text-green-400 mb-2">
+                            <h3 className="cq-subheading mb-3 text-green-700">
                                 Weight Loss (Deficit)
                             </h3>
                             <p className="text-sm">
@@ -121,7 +121,7 @@ export function CalorieCalculatorContent() {
                             </p>
                         </div>
                         <div>
-                            <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2">
+                            <h3 className="cq-subheading mb-3">
                                 Maintenance
                             </h3>
                             <p className="text-sm">
@@ -133,7 +133,7 @@ export function CalorieCalculatorContent() {
                             </p>
                         </div>
                         <div>
-                            <h3 className="text-lg font-bold text-blue-600 dark:text-blue-400 mb-2">
+                            <h3 className="cq-subheading mb-3 text-blue-600">
                                 Weight Gain (Surplus)
                             </h3>
                             <p className="text-sm">
@@ -149,7 +149,7 @@ export function CalorieCalculatorContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="cq-heading">
+                <h2 className="cq-heading mb-4">
                     Frequently Asked Questions
                 </h2>
                 <div className="content-faq w-full">

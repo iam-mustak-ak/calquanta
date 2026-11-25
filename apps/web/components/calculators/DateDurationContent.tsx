@@ -4,10 +4,10 @@ export function DateDurationContent() {
     return (
         <div className="cq-content">
             <section className="space-y-6">
-                <h2 className="text-3xl font-bold text-slate-900 dark:text-white">
+                <h2 className="cq-heading mb-4">
                     About Date Duration
                 </h2>
-                <div className="prose dark:prose-invert max-w-none">
+                <div className="cq-prose">
                     <p>
                         The Date Duration Calculator is a versatile tool
                         designed to measure the precise amount of time between
@@ -29,12 +29,12 @@ export function DateDurationContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="cq-heading">
+                <h2 className="cq-heading mb-4">
                     Calculation Methods
                 </h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div className="p-6 bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-slate-100 dark:border-slate-700">
-                        <h3 className="font-bold text-slate-900 dark:text-white mb-2">
+                    <div className="cq-callout">
+                        <h3 className="cq-subheading mb-3">
                             Standard Difference
                         </h3>
                         <p className="text-sm">
@@ -43,8 +43,8 @@ export function DateDurationContent() {
                             counted as a full elapsed day unless specified.
                         </p>
                     </div>
-                    <div className="p-6 bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-slate-100 dark:border-slate-700">
-                        <h3 className="font-bold text-slate-900 dark:text-white mb-2">
+                    <div className="cq-callout">
+                        <h3 className="cq-subheading mb-3">
                             Inclusive Counting
                         </h3>
                         <p className="text-sm">
@@ -58,7 +58,7 @@ export function DateDurationContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="cq-heading">
+                <h2 className="cq-heading mb-4">
                     Frequently Asked Questions
                 </h2>
                 <div className="content-faq w-full">

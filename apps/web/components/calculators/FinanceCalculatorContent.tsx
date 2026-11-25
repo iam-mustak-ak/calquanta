@@ -2,15 +2,15 @@ export function FinanceCalculatorContent() {
     return (
         <div className="cq-content">
             <section className="space-y-6">
-                <h2 className="text-3xl font-bold text-slate-900 dark:text-white">
+                <h2 className="cq-heading mb-4">
                     Mastering the Time Value of Money (TVM)
                 </h2>
-                <div className="prose dark:prose-invert max-w-none">
+                <div className="cq-prose">
                     <p>
                         The Time Value of Money (TVM) is the fundamental concept
                         that money available today is worth more than the same
                         amount in the future due to its potential earning
-                        capacity. Our **Finance Calculator (TVM)** allows you to
+                        capacity. Our <strong>Finance Calculator (TVM)</strong> allows you to
                         solve for any of the five key variables in financial
                         problems (PV, FV, PMT, Rate, Periods), making it an
                         indispensable tool for investors, students, and
@@ -26,12 +26,12 @@ export function FinanceCalculatorContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="cq-heading">
+                <h2 className="cq-heading mb-4">
                     Key Variables Explained
                 </h2>
-                <div className="grid md:grid-cols-2 gap-8 prose dark:prose-invert max-w-none">
+                <div className="cq-prose grid grid-cols-1 md:grid-cols-2 gap-8">
                     <div>
-                        <h3 className="text-xl font-semibold mb-3">
+                        <h3 className="cq-subheading mb-3">
                             Present Value (PV)
                         </h3>
                         <p>
@@ -42,7 +42,7 @@ export function FinanceCalculatorContent() {
                         </p>
                     </div>
                     <div>
-                        <h3 className="text-xl font-semibold mb-3">
+                        <h3 className="cq-subheading mb-3">
                             Future Value (FV)
                         </h3>
                         <p>
@@ -52,7 +52,7 @@ export function FinanceCalculatorContent() {
                         </p>
                     </div>
                     <div>
-                        <h3 className="text-xl font-semibold mb-3">
+                        <h3 className="cq-subheading mb-3">
                             Payment (PMT)
                         </h3>
                         <p>
@@ -62,13 +62,13 @@ export function FinanceCalculatorContent() {
                         </p>
                     </div>
                     <div>
-                        <h3 className="text-xl font-semibold mb-3">
+                        <h3 className="cq-subheading mb-3">
                             Rate & Periods (N)
                         </h3>
                         <p>
                             <strong>N</strong> is the total number of
                             compounding periods (e.g., 30 years x 12 months =
-                            360).
+                            360).{" "}
                             <strong>Rate</strong> is the interest rate per
                             period.
                         </p>
@@ -77,10 +77,10 @@ export function FinanceCalculatorContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="cq-heading">
+                <h2 className="cq-heading mb-4">
                     Common Financial Problems Solved
                 </h2>
-                <div className="prose dark:prose-invert max-w-none">
+                <div className="cq-prose">
                     <ul className="list-disc pl-6 space-y-2">
                         <li>
                             <strong>Retirement Planning:</strong> Solve for PMT
@@ -107,7 +107,7 @@ export function FinanceCalculatorContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="cq-heading">
+                <h2 className="cq-heading mb-4">
                     Frequently Asked Questions
                 </h2>
                 <div className="content-faq w-full">
@@ -132,7 +132,7 @@ export function FinanceCalculatorContent() {
                         <div className="content-faq-answer">
                             <strong>End Mode</strong> (most common) assumes
                             payments are made at the end of the period (e.g.,
-                            mortgages, car loans). <strong>Begin Mode</strong>
+                            mortgages, car loans). <strong>Begin Mode</strong>{" "}
                             assumes payments are made at the beginning (e.g.,
                             rent, tuition). This affects the interest
                             calculation slightly.

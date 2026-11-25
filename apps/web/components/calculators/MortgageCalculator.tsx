@@ -1,5 +1,6 @@
 "use client";
 
+import { ToolHeader } from "@/components/tools/ToolUi";
 import { PrintButton } from "@/components/tools/PrintButton";
 import { exportToCSV, exportToPDF } from "@/lib/exports";
 import {
@@ -7,8 +8,7 @@ import {
     calculateMortgage,
     MortgageInput,
 } from "@workspace/financial-engines";
-import { ArrowLeft, ChevronRight, Download, FileText, X } from "@/components/content-icons";
-import Link from "next/link";
+import { ChevronRight, Download, FileText, X } from "@/components/content-icons";
 import { useRouter } from "next/navigation";
 import { useId, useState, useEffect } from "react";
 import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from "recharts";
@@ -217,34 +217,23 @@ export function MortgageCalculator({ initialStateSlug }: { initialStateSlug?: st
     };
 
     return (
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-            <header className="mb-10 text-center md:text-left">
-                <Link
-                    href="/tools"
-                    className="inline-flex items-center text-sm text-slate-500 hover:text-brand mb-4 print:hidden"
-                >
-                    <ArrowLeft className="w-4 h-4 mr-1" /> Back to Tools
-                </Link>
-                <h1 className="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white mb-3">
-                    {activeState ? `${activeState.name} Mortgage Calculator` : "Mortgage Calculator with Taxes and Insurance"}
-                </h1>
-                <p className="text-slate-600 dark:text-slate-400 max-w-2xl">
-                    {activeState
-                        ? `Estimate your monthly mortgage payments in ${activeState.name} with editable home-price, tax, insurance, and interest-rate assumptions.`
-                        : "Estimate your monthly mortgage payments using your home price, down payment, interest rate, taxes, and insurance."}
-                </p>
-            </header>
+        <div className="cq-tool">
+            <ToolHeader
+                title={activeState ? `${activeState.name} Mortgage Calculator` : "Mortgage Calculator with Taxes and Insurance"}
+                intro={<>{activeState ? `Estimate your monthly mortgage payments in ${activeState.name} with editable home-price, tax, insurance, and interest-rate assumptions.` : "Estimate your monthly mortgage payments using your home price, down payment, interest rate, taxes, and insurance."}</>}
+            />
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                 {/* Left Panel: Inputs */}
-                <div className="lg:col-span-5 bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-brand/10 p-6 md:p-8">
+                <div className="cq-tool-panel lg:col-span-5">
                     <div className="space-y-6">
                         {/* State Selection */}
                         <div className="space-y-2">
-                            <label className="text-xs font-bold text-slate-500 uppercase tracking-wider block">
+                            <label htmlFor="mortgage-select-location-state" className="text-xs font-bold text-cq-text-muted uppercase tracking-wider block">
                                 Select Location (State)
                             </label>
                             <select
+ id="mortgage-select-location-state"
                                 value={activeState ? activeState.slug : ""}
                                 onChange={(e) => {
                                     const val = e.target.value;
@@ -254,7 +243,7 @@ export function MortgageCalculator({ initialStateSlug }: { initialStateSlug?: st
                                         router.push(`/tools/mortgage-calculator`);
                                     }
                                 }}
-                                className="w-full px-3 py-2 bg-bg-light dark:bg-slate-800 border-none rounded focus:ring-2 focus:ring-brand text-slate-900 dark:text-white outline-none"
+                                className="cq-tool-input"
                             >
                                 <option value="">National Average</option>
                                 {statesData.map((s) => (
@@ -270,7 +259,7 @@ export function MortgageCalculator({ initialStateSlug }: { initialStateSlug?: st
                             <div className="flex justify-between items-center">
                                 <label
                                     htmlFor={homePriceId}
-                                    className="text-sm font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider"
+                                    className="text-sm font-bold text-cq-text uppercase tracking-wider"
                                 >
                                     Home Price
                                 </label>
@@ -288,7 +277,7 @@ export function MortgageCalculator({ initialStateSlug }: { initialStateSlug?: st
                                                 Number(e.target.value),
                                             )
                                         }
-                                        className="w-full pl-6 pr-3 py-2 text-right text-xl font-extrabold text-brand bg-transparent border border-transparent hover:border-slate-200 dark:hover:border-slate-700 focus:border-brand rounded transition-colors outline-none"
+                                        className="w-full pl-6 pr-3 py-2 text-right text-xl font-extrabold text-brand bg-transparent border border-transparent hover:border-slate-200 focus:border-brand rounded transition-colors outline-none"
                                     />
                                 </div>
                             </div>
@@ -304,9 +293,9 @@ export function MortgageCalculator({ initialStateSlug }: { initialStateSlug?: st
                                         Number(e.target.value),
                                     )
                                 }
-                                className="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer accent-brand"
+                                className="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-brand"
                             />
-                            <div className="flex justify-between text-xs text-slate-400 font-medium">
+                            <div className="flex justify-between text-xs text-cq-text-muted font-medium">
                                 <span>$50k</span>
                                 <span>$2M</span>
                             </div>
@@ -317,12 +306,12 @@ export function MortgageCalculator({ initialStateSlug }: { initialStateSlug?: st
                             <div className="space-y-2">
                                 <label
                                     htmlFor={downPaymentAmountId}
-                                    className="text-xs font-bold text-slate-500 uppercase"
+                                    className="text-xs font-bold text-cq-text-muted uppercase"
                                 >
                                     Down Payment ($)
                                 </label>
                                 <div className="relative">
-                                    <span className="absolute left-3 top-2.5 text-slate-400 font-bold">
+                                    <span className="absolute left-3 top-2.5 text-cq-text-muted font-bold">
                                         $
                                     </span>
                                     <input
@@ -334,14 +323,14 @@ export function MortgageCalculator({ initialStateSlug }: { initialStateSlug?: st
                                                 Number(e.target.value),
                                             )
                                         }
-                                        className="w-full pl-7 pr-3 py-2 bg-bg-light dark:bg-slate-800 border-none rounded focus:ring-2 focus:ring-brand text-slate-900 dark:text-white outline-none"
+                                        className="cq-tool-input pl-7 pr-3"
                                     />
                                 </div>
                             </div>
                             <div className="space-y-2">
                                 <label
                                     htmlFor={downPaymentPercentId}
-                                    className="text-xs font-bold text-slate-500 uppercase"
+                                    className="text-xs font-bold text-cq-text-muted uppercase"
                                 >
                                     Down Payment (%)
                                 </label>
@@ -357,9 +346,9 @@ export function MortgageCalculator({ initialStateSlug }: { initialStateSlug?: st
                                                 Number(e.target.value),
                                             )
                                         }
-                                        className="w-full pr-8 pl-3 py-2 bg-bg-light dark:bg-slate-800 border-none rounded focus:ring-2 focus:ring-brand text-slate-900 dark:text-white outline-none"
+                                        className="cq-tool-input pr-8 pl-3"
                                     />
-                                    <span className="absolute right-3 top-2.5 text-slate-400 font-bold">
+                                    <span className="absolute right-3 top-2.5 text-cq-text-muted font-bold">
                                         %
                                     </span>
                                 </div>
@@ -371,7 +360,7 @@ export function MortgageCalculator({ initialStateSlug }: { initialStateSlug?: st
                             <div className="space-y-2">
                                 <label
                                     htmlFor={interestRateId}
-                                    className="text-xs font-bold text-slate-500 uppercase"
+                                    className="text-xs font-bold text-cq-text-muted uppercase"
                                 >
                                     Interest Rate
                                 </label>
@@ -389,9 +378,9 @@ export function MortgageCalculator({ initialStateSlug }: { initialStateSlug?: st
                                                 ),
                                             })
                                         }
-                                        className="w-full pr-8 pl-3 py-2 bg-bg-light dark:bg-slate-800 border-none rounded focus:ring-2 focus:ring-brand text-slate-900 dark:text-white outline-none"
+                                        className="cq-tool-input pr-8 pl-3"
                                     />
-                                    <span className="absolute right-3 top-2.5 text-slate-400 font-bold">
+                                    <span className="absolute right-3 top-2.5 text-cq-text-muted font-bold">
                                         %
                                     </span>
                                 </div>
@@ -399,7 +388,7 @@ export function MortgageCalculator({ initialStateSlug }: { initialStateSlug?: st
                             <div className="space-y-2">
                                 <label
                                     htmlFor={loanTermId}
-                                    className="text-xs font-bold text-slate-500 uppercase"
+                                    className="text-xs font-bold text-cq-text-muted uppercase"
                                 >
                                     Loan Term
                                 </label>
@@ -414,7 +403,7 @@ export function MortgageCalculator({ initialStateSlug }: { initialStateSlug?: st
                                             ),
                                         })
                                     }
-                                    className="w-full px-3 py-2 bg-bg-light dark:bg-slate-800 border-none rounded focus:ring-2 focus:ring-brand text-slate-900 dark:text-white outline-none"
+                                    className="cq-tool-input"
                                 >
                                     <option value="30">30 Years Fixed</option>
                                     <option value="20">20 Years Fixed</option>
@@ -425,20 +414,20 @@ export function MortgageCalculator({ initialStateSlug }: { initialStateSlug?: st
                         </div>
 
                         {/* Additional Costs */}
-                        <div className="pt-6 border-t border-slate-100 dark:border-slate-800 space-y-4">
-                            <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+                        <div className="pt-6 border-t border-slate-100 space-y-4">
+                            <h3 className="text-sm font-bold text-cq-text">
                                 Monthly Extra Estimates
                             </h3>
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <div className="space-y-1">
                                     <label
                                         htmlFor={propertyTaxId}
-                                        className="text-xs text-slate-500"
+                                        className="text-xs text-cq-text-muted"
                                     >
                                         Property Tax (Monthly)
                                     </label>
                                     <div className="relative">
-                                        <span className="absolute left-3 top-2.5 text-slate-400">
+                                        <span className="absolute left-3 top-2.5 text-cq-text-muted">
                                             $
                                         </span>
                                         <input
@@ -456,19 +445,19 @@ export function MortgageCalculator({ initialStateSlug }: { initialStateSlug?: st
                                                         12,
                                                 })
                                             }
-                                            className="w-full pl-6 pr-3 py-1.5 bg-bg-light dark:bg-slate-800 border-none rounded text-sm text-slate-900 dark:text-white outline-none"
+                                            className="cq-tool-input pl-6 pr-3"
                                         />
                                     </div>
                                 </div>
                                 <div className="space-y-1">
                                     <label
                                         htmlFor={homeInsuranceId}
-                                        className="text-xs text-slate-500"
+                                        className="text-xs text-cq-text-muted"
                                     >
                                         Insurance (Monthly)
                                     </label>
                                     <div className="relative">
-                                        <span className="absolute left-3 top-2.5 text-slate-400">
+                                        <span className="absolute left-3 top-2.5 text-cq-text-muted">
                                             $
                                         </span>
                                         <input
@@ -486,7 +475,7 @@ export function MortgageCalculator({ initialStateSlug }: { initialStateSlug?: st
                                                         12,
                                                 })
                                             }
-                                            className="w-full pl-6 pr-3 py-1.5 bg-bg-light dark:bg-slate-800 border-none rounded text-sm text-slate-900 dark:text-white outline-none"
+                                            className="cq-tool-input pl-6 pr-3"
                                         />
                                     </div>
                                 </div>
@@ -494,20 +483,20 @@ export function MortgageCalculator({ initialStateSlug }: { initialStateSlug?: st
                         </div>
 
                         {/* Optional Costs & Increases */}
-                        <div className="pt-6 border-t border-slate-100 dark:border-slate-800 space-y-4">
-                            <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+                        <div className="pt-6 border-t border-slate-100 space-y-4">
+                            <h3 className="text-sm font-bold text-cq-text">
                                 Variable Costs & Increases (Optional)
                             </h3>
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <div className="space-y-1">
                                     <label
                                         htmlFor={pmiId}
-                                        className="text-xs text-slate-500"
+                                        className="text-xs text-cq-text-muted"
                                     >
                                         PMI (Monthly)
                                     </label>
                                     <div className="relative">
-                                        <span className="absolute left-3 top-2.5 text-slate-400">
+                                        <span className="absolute left-3 top-2.5 text-cq-text-muted">
                                             $
                                         </span>
                                         <input
@@ -520,19 +509,19 @@ export function MortgageCalculator({ initialStateSlug }: { initialStateSlug?: st
                                                     pmi: Number(e.target.value),
                                                 })
                                             }
-                                            className="w-full pl-6 pr-3 py-1.5 bg-bg-light dark:bg-slate-800 border-none rounded text-sm text-slate-900 dark:text-white outline-none"
+                                            className="cq-tool-input pl-6 pr-3"
                                         />
                                     </div>
                                 </div>
                                 <div className="space-y-1">
                                     <label
                                         htmlFor={hoaId}
-                                        className="text-xs text-slate-500"
+                                        className="text-xs text-cq-text-muted"
                                     >
                                         HOA Fee (Monthly)
                                     </label>
                                     <div className="relative">
-                                        <span className="absolute left-3 top-2.5 text-slate-400">
+                                        <span className="absolute left-3 top-2.5 text-cq-text-muted">
                                             $
                                         </span>
                                         <input
@@ -547,19 +536,19 @@ export function MortgageCalculator({ initialStateSlug }: { initialStateSlug?: st
                                                     ),
                                                 })
                                             }
-                                            className="w-full pl-6 pr-3 py-1.5 bg-bg-light dark:bg-slate-800 border-none rounded text-sm text-slate-900 dark:text-white outline-none"
+                                            className="cq-tool-input pl-6 pr-3"
                                         />
                                     </div>
                                 </div>
                                 <div className="space-y-1">
                                     <label
                                         htmlFor={otherCostsId}
-                                        className="text-xs text-slate-500"
+                                        className="text-xs text-cq-text-muted"
                                     >
                                         Other Costs (Monthly)
                                     </label>
                                     <div className="relative">
-                                        <span className="absolute left-3 top-2.5 text-slate-400">
+                                        <span className="absolute left-3 top-2.5 text-cq-text-muted">
                                             $
                                         </span>
                                         <input
@@ -574,14 +563,14 @@ export function MortgageCalculator({ initialStateSlug }: { initialStateSlug?: st
                                                     ),
                                                 })
                                             }
-                                            className="w-full pl-6 pr-3 py-1.5 bg-bg-light dark:bg-slate-800 border-none rounded text-sm text-slate-900 dark:text-white outline-none"
+                                            className="cq-tool-input pl-6 pr-3"
                                         />
                                     </div>
                                 </div>
                                 <div className="space-y-1">
                                     <label
                                         htmlFor={taxIncId}
-                                        className="text-xs text-slate-500"
+                                        className="text-xs text-cq-text-muted"
                                     >
                                         Tax Increase (%/Year)
                                     </label>
@@ -600,9 +589,9 @@ export function MortgageCalculator({ initialStateSlug }: { initialStateSlug?: st
                                                         Number(e.target.value),
                                                 })
                                             }
-                                            className="w-full pl-3 pr-6 py-1.5 bg-bg-light dark:bg-slate-800 border-none rounded text-sm text-slate-900 dark:text-white outline-none"
+                                            className="cq-tool-input pl-3 pr-6"
                                         />
-                                        <span className="absolute right-3 top-2.5 text-slate-400">
+                                        <span className="absolute right-3 top-2.5 text-cq-text-muted">
                                             %
                                         </span>
                                     </div>
@@ -610,7 +599,7 @@ export function MortgageCalculator({ initialStateSlug }: { initialStateSlug?: st
                                 <div className="space-y-1">
                                     <label
                                         htmlFor={insuranceIncId}
-                                        className="text-xs text-slate-500"
+                                        className="text-xs text-cq-text-muted"
                                     >
                                         Insurance Inc. (%/Year)
                                     </label>
@@ -629,9 +618,9 @@ export function MortgageCalculator({ initialStateSlug }: { initialStateSlug?: st
                                                         Number(e.target.value),
                                                 })
                                             }
-                                            className="w-full pl-3 pr-6 py-1.5 bg-bg-light dark:bg-slate-800 border-none rounded text-sm text-slate-900 dark:text-white outline-none"
+                                            className="cq-tool-input pl-3 pr-6"
                                         />
-                                        <span className="absolute right-3 top-2.5 text-slate-400">
+                                        <span className="absolute right-3 top-2.5 text-cq-text-muted">
                                             %
                                         </span>
                                     </div>
@@ -639,7 +628,7 @@ export function MortgageCalculator({ initialStateSlug }: { initialStateSlug?: st
                                 <div className="space-y-1">
                                     <label
                                         htmlFor={hoaIncId}
-                                        className="text-xs text-slate-500"
+                                        className="text-xs text-cq-text-muted"
                                     >
                                         HOA Increase (%/Year)
                                     </label>
@@ -659,9 +648,9 @@ export function MortgageCalculator({ initialStateSlug }: { initialStateSlug?: st
                                                     ),
                                                 })
                                             }
-                                            className="w-full pl-3 pr-6 py-1.5 bg-bg-light dark:bg-slate-800 border-none rounded text-sm text-slate-900 dark:text-white outline-none"
+                                            className="cq-tool-input pl-3 pr-6"
                                         />
-                                        <span className="absolute right-3 top-2.5 text-slate-400">
+                                        <span className="absolute right-3 top-2.5 text-cq-text-muted">
                                             %
                                         </span>
                                     </div>
@@ -669,7 +658,7 @@ export function MortgageCalculator({ initialStateSlug }: { initialStateSlug?: st
                                 <div className="space-y-1">
                                     <label
                                         htmlFor={otherIncId}
-                                        className="text-xs text-slate-500"
+                                        className="text-xs text-cq-text-muted"
                                     >
                                         Other Inc. (%/Year)
                                     </label>
@@ -688,9 +677,9 @@ export function MortgageCalculator({ initialStateSlug }: { initialStateSlug?: st
                                                         Number(e.target.value),
                                                 })
                                             }
-                                            className="w-full pl-3 pr-6 py-1.5 bg-bg-light dark:bg-slate-800 border-none rounded text-sm text-slate-900 dark:text-white outline-none"
+                                            className="cq-tool-input pl-3 pr-6"
                                         />
-                                        <span className="absolute right-3 top-2.5 text-slate-400">
+                                        <span className="absolute right-3 top-2.5 text-cq-text-muted">
                                             %
                                         </span>
                                     </div>
@@ -716,7 +705,7 @@ export function MortgageCalculator({ initialStateSlug }: { initialStateSlug?: st
                                             otherCostsIncreaseRate: 0,
                                         });
                                     }}
-                                    className="text-xs text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 underline"
+                                    className="text-xs text-cq-text-muted hover:text-cq-text underline"
                                 >
                                     Clear Inputs
                                 </button>
@@ -727,7 +716,7 @@ export function MortgageCalculator({ initialStateSlug }: { initialStateSlug?: st
 
                 {/* Right Panel: Visualization & Results */}
                 <div className="lg:col-span-7 space-y-8">
-                    <div className="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-brand/10 p-6 md:p-8">
+                    <div className="cq-tool-result">
                         <div className="flex flex-col md:flex-row items-center gap-10">
                             <div className="w-full h-64 md:w-1/2 min-w-[200px] relative">
                                 <ResponsiveContainer>
@@ -750,10 +739,10 @@ export function MortgageCalculator({ initialStateSlug }: { initialStateSlug?: st
                                     </PieChart>
                                 </ResponsiveContainer>
                                 <div className="text-center mt-[-150px] pointer-events-none">
-                                    <span className="text-xs font-bold text-slate-400 uppercase block">
+                                    <span className="text-xs font-bold text-cq-text-muted uppercase block">
                                         Monthly
                                     </span>
-                                    <span className="text-2xl font-extrabold text-slate-900 dark:text-white block">
+                                    <span className="text-2xl font-extrabold text-cq-text block">
                                         {formatCurrency(
                                             result.totalMonthlyPayment,
                                         )}
@@ -764,18 +753,18 @@ export function MortgageCalculator({ initialStateSlug }: { initialStateSlug?: st
                             </div>
 
                             <div className="grow space-y-4 w-full md:w-1/2">
-                                <h2 className="text-lg font-bold text-slate-900 dark:text-white">
+                                <h2 className="text-lg font-bold text-cq-text">
                                     Payment Breakdown
                                 </h2>
                                 <ul className="space-y-3">
                                     <li className="flex justify-between items-center text-sm">
                                         <div className="flex items-center gap-2">
                                             <div className="w-3 h-3 rounded-full bg-[#137fec]"></div>
-                                            <span className="text-slate-600 dark:text-slate-400">
+                                            <span className="text-cq-text-muted">
                                                 Principal & Interest
                                             </span>
                                         </div>
-                                        <span className="font-bold text-slate-900 dark:text-white">
+                                        <span className="font-bold text-cq-text">
                                             {formatCurrency(
                                                 result.monthlyPrincipalAndInterest,
                                             )}
@@ -784,11 +773,11 @@ export function MortgageCalculator({ initialStateSlug }: { initialStateSlug?: st
                                     <li className="flex justify-between items-center text-sm">
                                         <div className="flex items-center gap-2">
                                             <div className="w-3 h-3 rounded-full bg-[#fbbf24]"></div>
-                                            <span className="text-slate-600 dark:text-slate-400">
+                                            <span className="text-cq-text-muted">
                                                 Property Tax
                                             </span>
                                         </div>
-                                        <span className="font-bold text-slate-900 dark:text-white">
+                                        <span className="font-bold text-cq-text">
                                             {formatCurrency(
                                                 result.monthlyPropertyTax,
                                             )}
@@ -797,11 +786,11 @@ export function MortgageCalculator({ initialStateSlug }: { initialStateSlug?: st
                                     <li className="flex justify-between items-center text-sm">
                                         <div className="flex items-center gap-2">
                                             <div className="w-3 h-3 rounded-full bg-[#10b981]"></div>
-                                            <span className="text-slate-600 dark:text-slate-400">
+                                            <span className="text-cq-text-muted">
                                                 Home Insurance
                                             </span>
                                         </div>
-                                        <span className="font-bold text-slate-900 dark:text-white">
+                                        <span className="font-bold text-cq-text">
                                             {formatCurrency(
                                                 result.monthlyHomeInsurance,
                                             )}
@@ -810,55 +799,55 @@ export function MortgageCalculator({ initialStateSlug }: { initialStateSlug?: st
                                     <li className="flex justify-between items-center text-sm">
                                         <div className="flex items-center gap-2">
                                             <div className="w-3 h-3 rounded-full bg-[#f43f5e]"></div>
-                                            <span className="text-slate-600 dark:text-slate-400">
+                                            <span className="text-cq-text-muted">
                                                 PMI
                                             </span>
                                         </div>
-                                        <span className="font-bold text-slate-900 dark:text-white">
+                                        <span className="font-bold text-cq-text">
                                             {formatCurrency(result.monthlyPMI)}
                                         </span>
                                     </li>
                                     <li className="flex justify-between items-center text-sm">
                                         <div className="flex items-center gap-2">
                                             <div className="w-3 h-3 rounded-full bg-[#8b5cf6]"></div>
-                                            <span className="text-slate-600 dark:text-slate-400">
+                                            <span className="text-cq-text-muted">
                                                 HOA Fees
                                             </span>
                                         </div>
-                                        <span className="font-bold text-slate-900 dark:text-white">
+                                        <span className="font-bold text-cq-text">
                                             {formatCurrency(result.monthlyHOA)}
                                         </span>
                                     </li>
                                     <li className="flex justify-between items-center text-sm">
                                         <div className="flex items-center gap-2">
                                             <div className="w-3 h-3 rounded-full bg-[#f97316]"></div>
-                                            <span className="text-slate-600 dark:text-slate-400">
+                                            <span className="text-cq-text-muted">
                                                 Other Costs
                                             </span>
                                         </div>
-                                        <span className="font-bold text-slate-900 dark:text-white">
+                                        <span className="font-bold text-cq-text">
                                             {formatCurrency(
                                                 result.monthlyOtherCosts,
                                             )}
                                         </span>
                                     </li>
                                 </ul>
-                                <div className="pt-4 grid grid-cols-2 gap-4 border-t border-slate-100 dark:border-slate-800">
+                                <div className="pt-4 grid grid-cols-2 gap-4 border-t border-slate-100">
                                     <div>
-                                        <p className="text-[10px] font-bold text-slate-400 uppercase">
+                                        <p className="text-[10px] font-bold text-cq-text-muted uppercase">
                                             Total Interest
                                         </p>
-                                        <p className="text-lg font-bold text-slate-900 dark:text-white">
+                                        <p className="text-lg font-bold text-cq-text">
                                             {formatCurrency(
                                                 result.totalInterest,
                                             )}
                                         </p>
                                     </div>
                                     <div>
-                                        <p className="text-[10px] font-bold text-slate-400 uppercase">
+                                        <p className="text-[10px] font-bold text-cq-text-muted uppercase">
                                             Payoff Date
                                         </p>
-                                        <p className="text-lg font-bold text-slate-900 dark:text-white">
+                                        <p className="text-lg font-bold text-cq-text">
                                             {result.amortizationSchedule
                                                 .length > 0
                                                 ? result.amortizationSchedule[
@@ -881,9 +870,9 @@ export function MortgageCalculator({ initialStateSlug }: { initialStateSlug?: st
                     </div>
 
                     {/* Amortization Schedule Preview */}
-                    <div className="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-brand/10 overflow-hidden">
-                        <div className="p-6 flex justify-between items-center border-b border-slate-100 dark:border-slate-800">
-                            <h3 className="font-bold text-slate-900 dark:text-white">
+                    <div className="cq-tool-panel overflow-hidden">
+                        <div className="p-6 flex justify-between items-center border-b border-slate-100">
+                            <h3 className="font-bold text-cq-text">
                                 Amortization Schedule Preview
                             </h3>
                             <button
@@ -895,7 +884,7 @@ export function MortgageCalculator({ initialStateSlug }: { initialStateSlug?: st
                         </div>
                         <div className="overflow-x-auto">
                             <table className="w-full text-left text-sm">
-                                <thead className="bg-slate-50 dark:bg-slate-800/50 text-slate-500 uppercase text-[10px] font-bold">
+                                <thead className="bg-slate-50 text-cq-text-muted uppercase text-[10px] font-bold">
                                     <tr>
                                         <th className="px-6 py-3">Year</th>
                                         <th className="px-6 py-3 text-right">
@@ -909,29 +898,29 @@ export function MortgageCalculator({ initialStateSlug }: { initialStateSlug?: st
                                         </th>
                                     </tr>
                                 </thead>
-                                <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                                <tbody className="divide-y divide-slate-100">
                                     {result.amortizationSchedule
                                         .slice(0, 5)
                                         .map((payment) => (
                                             <tr key={payment.paymentNumber}>
-                                                <td className="px-6 py-3 text-slate-600 dark:text-slate-400 font-medium">
+                                                <td className="px-6 py-3 text-cq-text-muted font-medium">
                                                     {payment.paymentDate.getFullYear()}{" "}
                                                     (Month{" "}
                                                     {payment.paymentDate.getMonth() +
                                                         1}
                                                     )
                                                 </td>
-                                                <td className="px-6 py-3 text-right text-slate-600 dark:text-slate-400">
+                                                <td className="px-6 py-3 text-right text-cq-text-muted">
                                                     {formatCurrency(
                                                         payment.interestPayload,
                                                     )}
                                                 </td>
-                                                <td className="px-6 py-3 text-right text-slate-600 dark:text-slate-400">
+                                                <td className="px-6 py-3 text-right text-cq-text-muted">
                                                     {formatCurrency(
                                                         payment.principalPayload,
                                                     )}
                                                 </td>
-                                                <td className="px-6 py-3 text-right text-slate-900 dark:text-white font-bold">
+                                                <td className="px-6 py-3 text-right text-cq-text font-bold">
                                                     {formatCurrency(
                                                         payment.remainingBalance,
                                                     )}
@@ -947,14 +936,14 @@ export function MortgageCalculator({ initialStateSlug }: { initialStateSlug?: st
                     <div className="flex flex-col sm:flex-row gap-4 print:hidden">
                         <button
                             onClick={handleDownloadPDF}
-                            className="flex-1 flex items-center justify-center gap-2 bg-brand text-white py-3 px-4 rounded-lg font-bold hover:bg-brand/90 transition-all shadow-lg shadow-brand/20 cursor-pointer"
+                            className="cq-tool-action-primary flex-1"
                         >
                             <Download className="w-5 h-5" />
                             Download PDF Report
                         </button>
                         <button
                             onClick={handleExportCSV}
-                            className="flex-1 flex items-center justify-center gap-2 bg-white dark:bg-slate-900 border border-brand text-brand py-3 rounded-lg font-bold hover:bg-brand/5 transition-all cursor-pointer"
+                            className="flex-1 flex items-center justify-center gap-2 bg-white border border-brand text-brand py-3 rounded-lg font-bold hover:bg-brand/5 transition-all cursor-pointer"
                         >
                             <FileText className="w-5 h-5" />
                             Export to CSV
@@ -967,22 +956,22 @@ export function MortgageCalculator({ initialStateSlug }: { initialStateSlug?: st
             {/* Full Table Modal */}
             {isFullTableOpen && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4">
-                    <div className="bg-white dark:bg-slate-900 w-full max-w-4xl max-h-[90vh] rounded-2xl shadow-2xl flex flex-col">
-                        <div className="flex justify-between items-center p-6 border-b border-slate-100 dark:border-slate-800">
-                            <h2 className="text-xl font-bold text-slate-900 dark:text-white">
+                    <div className="bg-white w-full max-w-4xl max-h-[90vh] rounded-cq-lg shadow-2xl flex flex-col">
+                        <div className="flex justify-between items-center p-6 border-b border-slate-100">
+                            <h2 className="text-xl font-bold text-cq-text">
                                 Full Amortization Schedule
                             </h2>
                             <button
                                 onClick={() => setIsFullTableOpen(false)}
-                                className="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full transition-colors"
+                                className="p-2 hover:bg-slate-100 rounded-full transition-colors"
                             >
-                                <X className="w-5 h-5 text-slate-500" />
+                                <X className="w-5 h-5 text-cq-text-muted" />
                             </button>
                         </div>
 
                         <div className="overflow-auto flex-1 p-6">
                             <table className="w-full text-left text-sm">
-                                <thead className="sticky top-0 bg-white dark:bg-slate-900 text-slate-500 uppercase text-[10px] font-bold shadow-sm">
+                                <thead className="sticky top-0 bg-white text-cq-text-muted uppercase text-[10px] font-bold shadow-sm">
                                     <tr>
                                         <th className="px-6 py-3">Date</th>
                                         <th className="px-6 py-3 text-right">
@@ -999,14 +988,14 @@ export function MortgageCalculator({ initialStateSlug }: { initialStateSlug?: st
                                         </th>
                                     </tr>
                                 </thead>
-                                <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                                <tbody className="divide-y divide-slate-100">
                                     {result.amortizationSchedule.map(
                                         (payment) => (
                                             <tr
                                                 key={payment.paymentNumber}
-                                                className="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors"
+                                                className="hover:bg-slate-50 transition-colors"
                                             >
-                                                <td className="px-6 py-3 text-slate-600 dark:text-slate-400 font-medium">
+                                                <td className="px-6 py-3 text-cq-text-muted font-medium">
                                                     {payment.paymentDate.toLocaleDateString(
                                                         "en-US",
                                                         {
@@ -1015,22 +1004,22 @@ export function MortgageCalculator({ initialStateSlug }: { initialStateSlug?: st
                                                         },
                                                     )}
                                                 </td>
-                                                <td className="px-6 py-3 text-right text-slate-600 dark:text-slate-400">
+                                                <td className="px-6 py-3 text-right text-cq-text-muted">
                                                     {formatCurrency(
                                                         payment.interestPayload,
                                                     )}
                                                 </td>
-                                                <td className="px-6 py-3 text-right text-slate-600 dark:text-slate-400">
+                                                <td className="px-6 py-3 text-right text-cq-text-muted">
                                                     {formatCurrency(
                                                         payment.principalPayload,
                                                     )}
                                                 </td>
-                                                <td className="px-6 py-3 text-right text-slate-600 dark:text-slate-400">
+                                                <td className="px-6 py-3 text-right text-cq-text-muted">
                                                     {formatCurrency(
                                                         payment.totalPayment,
                                                     )}
                                                 </td>
-                                                <td className="px-6 py-3 text-right text-slate-900 dark:text-white font-bold">
+                                                <td className="px-6 py-3 text-right text-cq-text font-bold">
                                                     {formatCurrency(
                                                         payment.remainingBalance,
                                                     )}
@@ -1042,16 +1031,16 @@ export function MortgageCalculator({ initialStateSlug }: { initialStateSlug?: st
                             </table>
                         </div>
 
-                        <div className="p-4 border-t border-slate-100 dark:border-slate-800 flex justify-end gap-3">
+                        <div className="p-4 border-t border-slate-100 flex justify-end gap-3">
                             <button
                                 onClick={handleDownloadPDF}
-                                className="px-4 py-2 bg-brand text-white rounded-lg text-sm font-bold hover:bg-brand/90 transition-colors"
+                                className="cq-tool-action-primary"
                             >
                                 Download PDF
                             </button>
                             <button
                                 onClick={handleExportCSV}
-                                className="px-4 py-2 border border-slate-200 dark:border-slate-700 rounded-lg text-sm font-bold hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
+                                className="cq-tool-action"
                             >
                                 Export CSV
                             </button>

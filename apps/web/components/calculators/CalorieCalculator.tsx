@@ -1,5 +1,6 @@
 "use client";
 
+import { ToolHeader } from "@/components/tools/ToolUi";
 import {
     ActivityLevel,
     calculateCalories,
@@ -8,13 +9,11 @@ import {
 } from "@workspace/health-fitness-engines";
 import {
     Activity,
-    ArrowLeft,
     Flame,
     RefreshCw,
     Ruler,
     Weight,
 } from "@/components/content-icons";
-import Link from "next/link";
 import { useState } from "react";
 
 export function CalorieCalculator() {
@@ -111,38 +110,22 @@ export function CalorieCalculator() {
     };
 
     return (
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-            <header className="mb-10 text-center md:text-left">
-                <Link
-                    href="/tools"
-                    className="inline-flex items-center text-sm text-slate-500 hover:text-brand mb-4 print:hidden"
-                >
-                    <ArrowLeft className="w-4 h-4 mr-1" /> Back to Tools
-                </Link>
-                <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-                    <div>
-                        <h1 className="text-3xl md:text-4xl font-extrabold text-[#0d141b] dark:text-white mb-3">
-                            Calorie Calculator: Maintenance Calories and TDEE
-                        </h1>
-                        <p className="text-[#4c739a] dark:text-slate-400 max-w-2xl">
-                            Estimate accurately your daily calorie needs for
-                            weight maintenance, loss, or gain using the
-                            Mifflin-St Jeor formula.
-                        </p>
-                    </div>
-                </div>
-            </header>
+        <div className="cq-tool">
+            <ToolHeader
+                title="Calorie Calculator: Maintenance Calories and TDEE"
+                intro="Estimate accurately your daily calorie needs for weight maintenance, loss, or gain using the Mifflin-St Jeor formula."
+            />
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                <div className="lg:col-span-5 bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-brand/10 p-6 md:p-8">
+                <div className="cq-tool-panel lg:col-span-5">
                     {/* Unit Toggle */}
-                    <div className="flex bg-slate-100 dark:bg-slate-800 p-1 rounded-lg mb-8">
+                    <div className="flex bg-slate-100 p-1 rounded-lg mb-8">
                         <button
                             onClick={() => toggleUnit("imperial")}
                             className={`flex-1 py-2 text-sm font-bold rounded-md transition-all ${
                                 unit === "imperial"
-                                    ? "bg-white dark:bg-slate-700 text-brand shadow-sm"
-                                    : "text-slate-500 hover:text-slate-700 dark:text-slate-400"
+                                    ? "bg-white text-brand shadow-sm"
+                                    : "text-cq-text-muted hover:text-cq-text"
                             }`}
                         >
                             Imperial (US)
@@ -151,8 +134,8 @@ export function CalorieCalculator() {
                             onClick={() => toggleUnit("metric")}
                             className={`flex-1 py-2 text-sm font-bold rounded-md transition-all ${
                                 unit === "metric"
-                                    ? "bg-white dark:bg-slate-700 text-brand shadow-sm"
-                                    : "text-slate-500 hover:text-slate-700 dark:text-slate-400"
+                                    ? "bg-white text-brand shadow-sm"
+                                    : "text-cq-text-muted hover:text-cq-text"
                             }`}
                         >
                             Metric
@@ -163,16 +146,16 @@ export function CalorieCalculator() {
                         {/* Gender & Age */}
                         <div className="grid grid-cols-2 gap-4">
                             <div className="space-y-2">
-                                <label className="text-sm font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
+                                <label className="text-sm font-bold text-cq-text uppercase tracking-wider">
                                     Gender
                                 </label>
-                                <div className="flex bg-slate-100 dark:bg-slate-800 p-1 rounded-lg">
+                                <div className="flex bg-slate-100 p-1 rounded-lg">
                                     <button
                                         onClick={() => setGender("male")}
                                         className={`flex-1 py-2 text-sm font-bold rounded-md transition-all ${
                                             gender === "male"
-                                                ? "bg-white dark:bg-slate-700 text-brand shadow-sm"
-                                                : "text-slate-500"
+                                                ? "bg-white text-brand shadow-sm"
+                                                : "text-cq-text-muted"
                                         }`}
                                     >
                                         Male
@@ -181,8 +164,8 @@ export function CalorieCalculator() {
                                         onClick={() => setGender("female")}
                                         className={`flex-1 py-2 text-sm font-bold rounded-md transition-all ${
                                             gender === "female"
-                                                ? "bg-white dark:bg-slate-700 text-brand shadow-sm"
-                                                : "text-slate-500"
+                                                ? "bg-white text-brand shadow-sm"
+                                                : "text-cq-text-muted"
                                         }`}
                                     >
                                         Female
@@ -190,14 +173,15 @@ export function CalorieCalculator() {
                                 </div>
                             </div>
                             <div className="space-y-2">
-                                <label className="text-sm font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
+                                <label htmlFor="calorie-age" className="text-sm font-bold text-cq-text uppercase tracking-wider">
                                     Age
                                 </label>
                                 <input
+ id="calorie-age"
                                     type="number"
                                     value={age}
                                     onChange={(e) => setAge(e.target.value)}
-                                    className="w-full px-4 py-2 bg-slate-50 dark:bg-slate-800 border-none rounded-lg focus:ring-2 focus:ring-brand text-slate-900 dark:text-white outline-none font-bold"
+                                    className="cq-tool-input"
                                 />
                             </div>
                         </div>
@@ -205,36 +189,37 @@ export function CalorieCalculator() {
                         {/* Height Input */}
                         {unit === "imperial" ? (
                             <div className="space-y-3">
-                                <label className="flex items-center gap-2 text-sm font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
+                                <label htmlFor="calorie-height" className="flex items-center gap-2 text-sm font-bold text-cq-text uppercase tracking-wider">
                                     <Ruler className="w-4 h-4 text-brand" />{" "}
                                     Height
                                 </label>
                                 <div className="grid grid-cols-2 gap-4">
                                     <div className="relative">
                                         <input
+ id="calorie-height"
                                             type="number"
                                             value={heightFt}
                                             onChange={(e) =>
                                                 setHeightFt(e.target.value)
                                             }
-                                            className="w-full pl-3 pr-8 py-3 bg-slate-50 dark:bg-slate-800 border-none rounded-lg focus:ring-2 focus:ring-brand text-slate-900 dark:text-white outline-none text-lg font-bold"
+                                            className="cq-tool-input pl-3 pr-8"
                                             placeholder="5"
                                         />
-                                        <span className="absolute right-3 top-3.5 text-slate-400 font-bold text-sm">
+                                        <span className="absolute right-3 top-3.5 text-cq-text-muted font-bold text-sm">
                                             ft
                                         </span>
                                     </div>
                                     <div className="relative">
-                                        <input
+                                        <input aria-label="Height (inches)"
                                             type="number"
                                             value={heightIn}
                                             onChange={(e) =>
                                                 setHeightIn(e.target.value)
                                             }
-                                            className="w-full pl-3 pr-8 py-3 bg-slate-50 dark:bg-slate-800 border-none rounded-lg focus:ring-2 focus:ring-brand text-slate-900 dark:text-white outline-none text-lg font-bold"
+                                            className="cq-tool-input pl-3 pr-8"
                                             placeholder="10"
                                         />
-                                        <span className="absolute right-3 top-3.5 text-slate-400 font-bold text-sm">
+                                        <span className="absolute right-3 top-3.5 text-cq-text-muted font-bold text-sm">
                                             in
                                         </span>
                                     </div>
@@ -242,21 +227,22 @@ export function CalorieCalculator() {
                             </div>
                         ) : (
                             <div className="space-y-3">
-                                <label className="flex items-center gap-2 text-sm font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
+                                <label htmlFor="calorie-height-2" className="flex items-center gap-2 text-sm font-bold text-cq-text uppercase tracking-wider">
                                     <Ruler className="w-4 h-4 text-brand" />{" "}
                                     Height
                                 </label>
                                 <div className="relative">
                                     <input
+ id="calorie-height-2"
                                         type="number"
                                         value={heightCm}
                                         onChange={(e) =>
                                             setHeightCm(e.target.value)
                                         }
-                                        className="w-full pl-3 pr-10 py-3 bg-slate-50 dark:bg-slate-800 border-none rounded-lg focus:ring-2 focus:ring-brand text-slate-900 dark:text-white outline-none text-lg font-bold"
+                                        className="cq-tool-input pl-3 pr-10"
                                         placeholder="178"
                                     />
-                                    <span className="absolute right-3 top-3.5 text-slate-400 font-bold text-sm">
+                                    <span className="absolute right-3 top-3.5 text-cq-text-muted font-bold text-sm">
                                         cm
                                     </span>
                                 </div>
@@ -265,11 +251,12 @@ export function CalorieCalculator() {
 
                         {/* Weight Input */}
                         <div className="space-y-3">
-                            <label className="flex items-center gap-2 text-sm font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
+                            <label htmlFor="calorie-weight" className="flex items-center gap-2 text-sm font-bold text-cq-text uppercase tracking-wider">
                                 <Weight className="w-4 h-4 text-brand" /> Weight
                             </label>
                             <div className="relative">
                                 <input
+ id="calorie-weight"
                                     type="number"
                                     value={
                                         unit === "imperial"
@@ -281,12 +268,12 @@ export function CalorieCalculator() {
                                             ? setWeightLbs(e.target.value)
                                             : setWeightKg(e.target.value)
                                     }
-                                    className="w-full pl-3 pr-12 py-3 bg-slate-50 dark:bg-slate-800 border-none rounded-lg focus:ring-2 focus:ring-brand text-slate-900 dark:text-white outline-none text-lg font-bold"
+                                    className="cq-tool-input pl-3 pr-12"
                                     placeholder={
                                         unit === "imperial" ? "160" : "70"
                                     }
                                 />
-                                <span className="absolute right-3 top-3.5 text-slate-400 font-bold text-sm">
+                                <span className="absolute right-3 top-3.5 text-cq-text-muted font-bold text-sm">
                                     {unit === "imperial" ? "lbs" : "kg"}
                                 </span>
                             </div>
@@ -294,16 +281,17 @@ export function CalorieCalculator() {
 
                         {/* Activity Level */}
                         <div className="space-y-3">
-                            <label className="flex items-center gap-2 text-sm font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
+                            <label htmlFor="calorie-activity-value" className="flex items-center gap-2 text-sm font-bold text-cq-text uppercase tracking-wider">
                                 <Activity className="w-4 h-4 text-brand" />{" "}
                                 Activity Value
                             </label>
                             <select
+ id="calorie-activity-value"
                                 value={activity}
                                 onChange={(e) =>
                                     setActivity(e.target.value as ActivityLevel)
                                 }
-                                className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800 border-none rounded-lg focus:ring-2 focus:ring-brand text-slate-900 dark:text-white outline-none font-bold"
+                                className="cq-tool-input"
                             >
                                 <option value="sedentary">
                                     Sedentary (Little/no exercise)
@@ -321,7 +309,7 @@ export function CalorieCalculator() {
                                     Very Active (Physical job/training)
                                 </option>
                             </select>
-                            <p className="text-xs text-slate-500 pl-1">
+                            <p className="text-xs text-cq-text-muted pl-1">
                                 {activityInfo[activity]}
                             </p>
                         </div>
@@ -337,34 +325,34 @@ export function CalorieCalculator() {
 
                 <div className="lg:col-span-7 space-y-8">
                     {result && (
-                        <div className="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-brand/10 p-6 md:p-8">
+                        <div className="cq-tool-result">
                             <div className="text-center mb-10">
-                                <p className="text-sm font-bold text-slate-400 uppercase tracking-widest mb-4">
+                                <p className="text-sm font-bold text-cq-text-muted uppercase tracking-widest mb-4">
                                     Daily Maintenance Calories
                                 </p>
                                 <div className="inline-flex items-center justify-center gap-3">
                                     <Flame className="w-10 h-10 text-brand animate-pulse" />
-                                    <span className="text-7xl font-black text-[#0d141b] dark:text-white">
+                                    <span className="text-7xl font-black text-cq-text">
                                         {result.tdee.toLocaleString()}
                                     </span>
                                 </div>
-                                <p className="text-slate-500 mt-2">
+                                <p className="text-cq-text-muted mt-2">
                                     Calories / day to maintain current weight
                                 </p>
                             </div>
 
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 {/* Weight Loss Card */}
-                                <div className="bg-green-50 dark:bg-green-900/10 border border-green-200 dark:border-green-900/30 rounded-xl p-5">
-                                    <h3 className="text-lg font-bold text-green-700 dark:text-green-400 mb-4 flex items-center gap-2">
+                                <div className="bg-green-50 border border-green-200 rounded-xl p-5">
+                                    <h3 className="text-lg font-bold text-green-700 mb-4 flex items-center gap-2">
                                         Weight Loss
                                     </h3>
                                     <div className="space-y-4">
                                         <div className="flex justify-between items-center">
-                                            <span className="text-sm text-slate-600 dark:text-slate-400">
+                                            <span className="text-sm text-cq-text-muted">
                                                 Mild loss (0.5 lb/wk)
                                             </span>
-                                            <span className="font-black text-slate-900 dark:text-white">
+                                            <span className="font-black text-cq-text">
                                                 {result.goals.mildWeightLoss.toLocaleString()}
                                             </span>
                                         </div>
@@ -377,10 +365,10 @@ export function CalorieCalculator() {
                                             </span>
                                         </div>
                                         <div className="flex justify-between items-center">
-                                            <span className="text-sm text-slate-600 dark:text-slate-400">
+                                            <span className="text-sm text-cq-text-muted">
                                                 Extreme loss (2 lb/wk)
                                             </span>
-                                            <span className="font-black text-slate-900 dark:text-white">
+                                            <span className="font-black text-cq-text">
                                                 {result.goals.extremeWeightLoss.toLocaleString()}
                                             </span>
                                         </div>
@@ -388,16 +376,16 @@ export function CalorieCalculator() {
                                 </div>
 
                                 {/* Weight Gain Card */}
-                                <div className="bg-blue-50 dark:bg-blue-900/10 border border-blue-200 dark:border-blue-900/30 rounded-xl p-5">
-                                    <h3 className="text-lg font-bold text-blue-700 dark:text-blue-400 mb-4 flex items-center gap-2">
+                                <div className="bg-blue-50 border border-blue-200 rounded-xl p-5">
+                                    <h3 className="text-lg font-bold text-blue-700 mb-4 flex items-center gap-2">
                                         Weight Gain
                                     </h3>
                                     <div className="space-y-4">
                                         <div className="flex justify-between items-center">
-                                            <span className="text-sm text-slate-600 dark:text-slate-400">
+                                            <span className="text-sm text-cq-text-muted">
                                                 Mild gain (0.5 lb/wk)
                                             </span>
-                                            <span className="font-black text-slate-900 dark:text-white">
+                                            <span className="font-black text-cq-text">
                                                 {result.goals.mildWeightGain.toLocaleString()}
                                             </span>
                                         </div>
@@ -410,10 +398,10 @@ export function CalorieCalculator() {
                                             </span>
                                         </div>
                                         <div className="flex justify-between items-center">
-                                            <span className="text-sm text-slate-600 dark:text-slate-400">
+                                            <span className="text-sm text-cq-text-muted">
                                                 Fast gain (2 lb/wk)
                                             </span>
-                                            <span className="font-black text-slate-900 dark:text-white">
+                                            <span className="font-black text-cq-text">
                                                 {result.goals.fastWeightGain.toLocaleString()}
                                             </span>
                                         </div>
@@ -421,26 +409,26 @@ export function CalorieCalculator() {
                                 </div>
                             </div>
 
-                            <div className="mt-8 pt-6 border-t border-slate-100 dark:border-slate-800">
+                            <div className="mt-8 pt-6 border-t border-slate-100">
                                 <div className="flex items-center gap-2 mb-2">
-                                    <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
+                                    <span className="text-xs font-bold uppercase tracking-wider text-cq-text-muted">
                                         Stats
                                     </span>
                                 </div>
                                 <div className="flex items-center gap-8 text-sm">
                                     <div>
-                                        <span className="text-slate-500 mr-2">
+                                        <span className="text-cq-text-muted mr-2">
                                             BMR:
                                         </span>
-                                        <span className="font-bold dark:text-white">
+                                        <span className="font-bold">
                                             {result.bmr.toLocaleString()} kcal
                                         </span>
                                     </div>
                                     <div>
-                                        <span className="text-slate-500 mr-2">
+                                        <span className="text-cq-text-muted mr-2">
                                             TDEE:
                                         </span>
-                                        <span className="font-bold dark:text-white">
+                                        <span className="font-bold">
                                             {result.tdee.toLocaleString()} kcal
                                         </span>
                                     </div>

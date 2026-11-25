@@ -18,10 +18,11 @@ export function PrintButton({
     return (
         <button
             onClick={handlePrint}
-            className={`flex items-center justify-center gap-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 py-3 px-4 rounded-lg font-bold hover:bg-slate-50 dark:hover:bg-slate-800 transition-all cursor-pointer print:hidden ${className}`}
+            type="button"
+            className={`cq-tool-action justify-center print:hidden ${className}`}
             {...props}
         >
-            <Printer className="w-5 h-5" />
+            <Printer className="w-4 h-4" />
             {text}
         </button>
     );

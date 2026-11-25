@@ -1,3 +1,4 @@
+import { CalculationMethod } from "@/components/tools/CalculationMethod";
 import { ToolBreadcrumbs } from "@/components/tools/ToolBreadcrumbs";
 import { StockProfitCalculator } from "@/components/calculators/StockProfitCalculator";
 import { StockProfitCalculatorContent } from "@/components/calculators/StockProfitCalculatorContent";
@@ -26,6 +27,7 @@ export default function StockProfitCalculatorPage() {
             <main className="flex-1">
                 <ToolBreadcrumbs path="/tools/stock-profit-calculator" title={toolItem?.title ?? "Calculator"} />
                 <StockProfitCalculator />
+                <CalculationMethod path="/tools/stock-profit-calculator" />
                 <div className="print:hidden">
                     <RelatedTools currentPath="/tools/stock-profit-calculator" />
                 </div>

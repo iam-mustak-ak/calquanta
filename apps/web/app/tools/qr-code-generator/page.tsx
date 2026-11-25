@@ -1,3 +1,4 @@
+import { CalculationMethod } from "@/components/tools/CalculationMethod";
 import { ToolBreadcrumbs } from "@/components/tools/ToolBreadcrumbs";
 import { QrCodeGenerator } from "@/components/calculators/QrCodeGenerator";
 import { QrCodeGeneratorContent } from "@/components/calculators/QrCodeGeneratorContent";
@@ -24,6 +25,7 @@ export default function QrCodeGeneratorPage() {
             <main className="flex-1">
                 <ToolBreadcrumbs path="/tools/qr-code-generator" title={toolItem?.title ?? "Calculator"} />
                 <QrCodeGenerator />
+                <CalculationMethod path="/tools/qr-code-generator" />
 
                 <RelatedTools currentPath="/tools/qr-code-generator" />
 

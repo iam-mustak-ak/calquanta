@@ -4,27 +4,27 @@ import { Activity, BookOpen, Calculator, Move } from "@/components/content-icons
 
 export function VelocityCalculatorContent() {
     return (
-        <article className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 prose prose-lg prose-slate dark:prose-invert">
-            <h2 className="text-3xl font-black text-slate-900 dark:text-white mb-6 flex items-center gap-3">
+        <article className="cq-prose max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 -slate">
+            <h2 className="cq-heading mb-4 flex items-center gap-3">
                 <BookOpen className="w-8 h-8 text-brand" />
                 The Complete Guide to Kinematic Velocity
             </h2>
 
-            <p className="text-xl text-slate-600 dark:text-slate-300 leading-relaxed mb-8">
+            <p className="text-xl text-cq-text-muted leading-relaxed mb-8">
                 Motion is defined by five critical variables: Initial Velocity,
                 Final Velocity, Acceleration, Time, and Displacement. Master
                 these kinematic equations to solve physics problems with ease.
             </p>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 my-12">
-                <div className="bg-white dark:bg-slate-800 p-8 rounded-2xl shadow-xl shadow-slate-200/50 dark:shadow-none border border-slate-100 dark:border-slate-700">
-                    <div className="w-12 h-12 bg-blue-100 dark:bg-blue-900/30 rounded-xl flex items-center justify-center mb-6">
-                        <Move className="w-6 h-6 text-blue-600 dark:text-blue-400" />
+                <div className="space-y-8">
+                    <div className="w-12 h-12 bg-blue-100 rounded-cq-md flex items-center justify-center mb-6">
+                        <Move className="w-6 h-6 text-blue-600" />
                     </div>
-                    <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-4">
+                    <h3 className="cq-subheading mb-3">
                         What is Velocity?
                     </h3>
-                    <p className="text-slate-600 dark:text-slate-300">
+                    <p className="text-cq-text-muted">
                         Unlike speed, which is simply a magnitude (how fast),
                         velocity is a <strong>vector quantity</strong>. It
                         determines both the <em>rate</em> of motion and the{" "}
@@ -33,14 +33,14 @@ export function VelocityCalculatorContent() {
                     </p>
                 </div>
 
-                <div className="bg-white dark:bg-slate-800 p-8 rounded-2xl shadow-xl shadow-slate-200/50 dark:shadow-none border border-slate-100 dark:border-slate-700">
-                    <div className="w-12 h-12 bg-emerald-100 dark:bg-emerald-900/30 rounded-xl flex items-center justify-center mb-6">
-                        <Activity className="w-6 h-6 text-emerald-600 dark:text-emerald-400" />
+                <div className="space-y-8">
+                    <div className="w-12 h-12 bg-emerald-100 rounded-cq-md flex items-center justify-center mb-6">
+                        <Activity className="w-6 h-6 text-emerald-700" />
                     </div>
-                    <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-4">
+                    <h3 className="cq-subheading mb-3">
                         Constant Acceleration
                     </h3>
-                    <p className="text-slate-600 dark:text-slate-300">
+                    <p className="text-cq-text-muted">
                         The &quot;Big Four&quot; kinematic equations rely on the
                         assumption that acceleration (the rate at which velocity
                         changes) is <strong>constant</strong>. For example,
@@ -50,7 +50,7 @@ export function VelocityCalculatorContent() {
                 </div>
             </div>
 
-            <h3 className="text-2xl font-bold text-slate-900 dark:text-white mt-12 mb-6">
+            <h3 className="cq-subheading mb-3 mt-12">
                 The Big Four Equations
             </h3>
 
@@ -60,12 +60,12 @@ export function VelocityCalculatorContent() {
                 mathematical formula based on the data you provide.
             </p>
 
-            <div className="bg-slate-50 dark:bg-[#0b131e] rounded-xl p-8 my-8 border border-slate-200 dark:border-slate-800 font-mono text-sm md:text-base space-y-4 shadow-inner">
+            <div className="cq-callout my-8 font-mono text-sm md:text-base space-y-4">
                 <div className="flex items-center gap-4">
                     <span className="font-bold text-brand w-20">
                         Equation 1:
                     </span>
-                    <span className="text-slate-700 dark:text-slate-300">
+                    <span className="text-cq-text">
                         v = v₀ + at
                     </span>
                 </div>
@@ -73,7 +73,7 @@ export function VelocityCalculatorContent() {
                     <span className="font-bold text-brand w-20">
                         Equation 2:
                     </span>
-                    <span className="text-slate-700 dark:text-slate-300">
+                    <span className="text-cq-text">
                         d = v₀t + ½at²
                     </span>
                 </div>
@@ -81,7 +81,7 @@ export function VelocityCalculatorContent() {
                     <span className="font-bold text-brand w-20">
                         Equation 3:
                     </span>
-                    <span className="text-slate-700 dark:text-slate-300">
+                    <span className="text-cq-text">
                         v² = v₀² + 2ad
                     </span>
                 </div>
@@ -89,13 +89,13 @@ export function VelocityCalculatorContent() {
                     <span className="font-bold text-brand w-20">
                         Equation 4:
                     </span>
-                    <span className="text-slate-700 dark:text-slate-300">
+                    <span className="text-cq-text">
                         d = ½(v + v₀)t
                     </span>
                 </div>
             </div>
 
-            <h3 className="text-2xl font-bold text-slate-900 dark:text-white mt-12 mb-6">
+            <h3 className="cq-subheading mb-3 mt-12">
                 Real World Applications
             </h3>
             <ul className="space-y-4 mb-12">
@@ -125,11 +125,11 @@ export function VelocityCalculatorContent() {
                 </li>
             </ul>
 
-            <div className="bg-brand/5 border border-brand/20 rounded-2xl p-8 text-center my-12">
-                <h4 className="text-xl font-bold text-slate-900 dark:text-white mb-4">
+            <div className="cq-callout-accent text-center my-12">
+                <h4 className="text-xl font-bold text-cq-text mb-4">
                     Notes on Sign Convention
                 </h4>
-                <p className="text-slate-600 dark:text-slate-300 mb-0">
+                <p className="text-cq-text-muted mb-0">
                     Always be rigorous with your positive and negative signs. If
                     a car is moving forward (Positive Velocity) but is braking
                     (slowing down), its acceleration value must be entered as a{" "}

@@ -1,3 +1,4 @@
+import { CalculationMethod } from "@/components/tools/CalculationMethod";
 import { ToolBreadcrumbs } from "@/components/tools/ToolBreadcrumbs";
 import { InflationCalculator } from "@/components/calculators/InflationCalculator";
 import { InflationCalculatorContent } from "@/components/calculators/InflationCalculatorContent";
@@ -19,6 +20,7 @@ export default function InflationCalculatorPage() {
             <main className="flex-1">
                 <ToolBreadcrumbs path="/tools/inflation-calculator" title={toolItem?.title ?? "Calculator"} />
                 <InflationCalculator />
+                <CalculationMethod path="/tools/inflation-calculator" />
 
                 <RelatedTools currentPath="/tools/inflation-calculator" />
 

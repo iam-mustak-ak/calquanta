@@ -16,6 +16,21 @@ const ts = require("typescript");
 const fixture = path.join(__dirname, "fixtures/engine-baseline.json");
 const update = process.argv.includes("--update");
 
+// Some engines date their schedules from "today" (new Date()). Freeze the clock so the
+// snapshots only change when a calculation changes, not when the calendar day does.
+const RealDate = Date;
+const FROZEN_NOW = RealDate.UTC(2026, 0, 1, 12, 0, 0);
+class FrozenDate extends RealDate {
+  constructor(...args) {
+    if (args.length === 0) super(FROZEN_NOW);
+    else super(...args);
+  }
+  static now() {
+    return FROZEN_NOW;
+  }
+}
+global.Date = FrozenDate;
+
 // Engines import decimal.js/date-fns/marked; resolve them from the web app if not found locally.
 const fallbackPaths = [path.join(root, "apps/web/node_modules"), path.join(root, "packages/financial-engines/node_modules")];
 const originalResolve = Module._resolveFilename;

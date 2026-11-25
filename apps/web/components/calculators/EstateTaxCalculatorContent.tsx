@@ -2,10 +2,10 @@ export function EstateTaxCalculatorContent() {
     return (
         <div className="cq-content">
             <section className="space-y-6">
-                <h2 className="text-3xl font-bold text-slate-900 dark:text-white">
+                <h2 className="cq-heading mb-4">
                     Understanding the Federal Estate Tax
                 </h2>
-                <div className="prose dark:prose-invert max-w-none">
+                <div className="cq-prose">
                     <p>
                         The Federal Estate Tax is a tax on your right to
                         transfer property at your death. It consists of an
@@ -15,7 +15,7 @@ export function EstateTaxCalculatorContent() {
                         due to the generous lifetime exemption amount.
                     </p>
                     <p>
-                        Our **Estate Tax Calculator** helps you estimate your
+                        Our <strong>Estate Tax Calculator</strong> helps you estimate your
                         gross estate value and potential tax liability. By
                         factoring in the current year&apos;s exemption limit and
                         allowable deductions, you can see if your heirs might
@@ -26,10 +26,10 @@ export function EstateTaxCalculatorContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="cq-heading">
+                <h2 className="cq-heading mb-4">
                     What is Included in the Gross Estate?
                 </h2>
-                <div className="prose dark:prose-invert max-w-none">
+                <div className="cq-prose">
                     <p>
                         The &quot;Gross Estate&quot; includes the fair market
                         value of all assets you own at the time of death, not
@@ -52,12 +52,12 @@ export function EstateTaxCalculatorContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="cq-heading">
+                <h2 className="cq-heading mb-4">
                     Key Deductions & Strategies
                 </h2>
-                <div className="grid md:grid-cols-2 gap-8 prose dark:prose-invert max-w-none">
+                <div className="cq-prose grid grid-cols-1 md:grid-cols-2 gap-8">
                     <div>
-                        <h3 className="text-xl font-semibold mb-3">
+                        <h3 className="cq-subheading mb-3">
                             Marital Deduction
                         </h3>
                         <p>
@@ -69,7 +69,7 @@ export function EstateTaxCalculatorContent() {
                         </p>
                     </div>
                     <div>
-                        <h3 className="text-xl font-semibold mb-3">
+                        <h3 className="cq-subheading mb-3">
                             Charitable Deduction
                         </h3>
                         <p>
@@ -79,7 +79,7 @@ export function EstateTaxCalculatorContent() {
                         </p>
                     </div>
                     <div>
-                        <h3 className="text-xl font-semibold mb-3">
+                        <h3 className="cq-subheading mb-3">
                             Debts & Expenses
                         </h3>
                         <p>
@@ -90,7 +90,7 @@ export function EstateTaxCalculatorContent() {
                         </p>
                     </div>
                     <div>
-                        <h3 className="text-xl font-semibold mb-3">
+                        <h3 className="cq-subheading mb-3">
                             Annual Gifting
                         </h3>
                         <p>
@@ -105,7 +105,7 @@ export function EstateTaxCalculatorContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="cq-heading">
+                <h2 className="cq-heading mb-4">
                     Frequently Asked Questions
                 </h2>
                 <div className="content-faq w-full">

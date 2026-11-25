@@ -1,19 +1,18 @@
 "use client";
 
+import { ToolHeader } from "@/components/tools/ToolUi";
 import {
     binaryToText,
     convertBase,
     textToBinary,
 } from "@workspace/computing-engines";
 import {
-    ArrowLeft,
     ArrowRightLeft,
     Binary,
     Copy,
     Hash,
     Type,
 } from "@/components/content-icons";
-import Link from "next/link";
 import { useMemo, useState } from "react";
 
 export function BinaryConverter() {
@@ -90,32 +89,21 @@ export function BinaryConverter() {
     };
 
     return (
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-            <header className="mb-10 text-center md:text-left">
-                <Link
-                    href="/tools"
-                    className="inline-flex items-center text-sm text-slate-500 hover:text-brand mb-4 print:hidden"
-                >
-                    <ArrowLeft className="w-4 h-4 mr-1" /> Back to Tools
-                </Link>
-                <h1 className="text-3xl md:text-4xl font-extrabold text-[#0d141b] dark:text-white mb-3">
-                    Binary Converter: Text to Binary, Decimal and Hex
-                </h1>
-                <p className="text-[#4c739a] dark:text-slate-400 max-w-2xl">
-                    Translate text to binary code, or convert numbers between
-                    decimal, hexadecimal, octal, and binary formats.
-                </p>
-            </header>
+        <div className="cq-tool">
+            <ToolHeader
+                title="Binary Converter: Text to Binary, Decimal and Hex"
+                intro="Translate text to binary code, or convert numbers between decimal, hexadecimal, octal, and binary formats."
+            />
 
             {/* Mode Toggle */}
             <div className="flex justify-center md:justify-start mb-8">
-                <div className="bg-slate-100 dark:bg-slate-800 p-1 rounded-lg inline-flex">
+                <div className="bg-slate-100 p-1 rounded-lg inline-flex">
                     <button
                         onClick={() => setMode("text")}
                         className={`px-4 py-2 text-sm font-bold rounded-md transition-all flex items-center gap-2 ${
                             mode === "text"
-                                ? "bg-white dark:bg-slate-700 text-brand shadow-sm"
-                                : "text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
+                                ? "bg-white text-brand shadow-sm"
+                                : "text-cq-text-muted hover:text-cq-text"
                         }`}
                     >
                         <Type className="w-4 h-4" /> Text Translation
@@ -124,8 +112,8 @@ export function BinaryConverter() {
                         onClick={() => setMode("number")}
                         className={`px-4 py-2 text-sm font-bold rounded-md transition-all flex items-center gap-2 ${
                             mode === "number"
-                                ? "bg-white dark:bg-slate-700 text-brand shadow-sm"
-                                : "text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
+                                ? "bg-white text-brand shadow-sm"
+                                : "text-cq-text-muted hover:text-cq-text"
                         }`}
                     >
                         <Hash className="w-4 h-4" /> Number Base
@@ -133,11 +121,11 @@ export function BinaryConverter() {
                 </div>
             </div>
 
-            <div className="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-brand/10 p-6 md:p-8">
+            <div className="cq-tool-panel">
                 {mode === "text" ? (
                     <div className="space-y-6">
                         <div className="flex flex-col md:flex-row items-center justify-between gap-4 mb-4">
-                            <h2 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                            <h2 className="text-xl font-bold text-cq-text flex items-center gap-2">
                                 <Binary className="w-5 h-5 text-brand" />
                                 {isBinaryToText
                                     ? "Binary to Text"
@@ -157,12 +145,12 @@ export function BinaryConverter() {
 
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                             <div className="space-y-2">
-                                <label className="text-xs font-bold text-slate-500 uppercase tracking-wider">
+                                <label className="text-xs font-bold text-cq-text-muted uppercase tracking-wider">
                                     {isBinaryToText
                                         ? "Binary Input"
                                         : "Text Input"}
                                 </label>
-                                <textarea
+                                <textarea aria-label={isBinaryToText ? "Binary input" : "Text input"}
                                     value={textInput}
                                     onChange={(e) =>
                                         setTextInput(e.target.value)
@@ -172,11 +160,11 @@ export function BinaryConverter() {
                                             ? "01001000 01100101 01101100 01101100 01101111"
                                             : "Type something..."
                                     }
-                                    className="w-full h-40 p-4 bg-slate-50 dark:bg-slate-800 border-none rounded-lg focus:ring-2 focus:ring-brand text-slate-900 dark:text-white outline-none font-mono resize-none"
+                                    className="cq-tool-input h-40 p-4 font-mono resize-none"
                                 />
                             </div>
                             <div className="space-y-2">
-                                <label className="text-xs font-bold text-slate-500 uppercase tracking-wider flex items-center justify-between">
+                                <label className="text-xs font-bold text-cq-text-muted uppercase tracking-wider flex items-center justify-between">
                                     <span>
                                         {isBinaryToText
                                             ? "Text Output"
@@ -200,9 +188,9 @@ export function BinaryConverter() {
                                         </button>
                                     )}
                                 </label>
-                                <div className="w-full h-40 p-4 bg-slate-100 dark:bg-slate-950/50 rounded-lg text-slate-700 dark:text-slate-300 font-mono break-all overflow-y-auto border border-slate-200 dark:border-slate-800">
+                                <div className="w-full h-40 p-4 bg-slate-100 rounded-lg text-cq-text font-mono break-all overflow-y-auto border border-slate-200">
                                     {textOutput || (
-                                        <span className="text-slate-400 italic">
+                                        <span className="text-cq-text-muted italic">
                                             Result will appear here...
                                         </span>
                                     )}
@@ -213,7 +201,7 @@ export function BinaryConverter() {
                 ) : (
                     <div className="space-y-6">
                         <div className="flex flex-col md:flex-row items-center justify-between gap-4 mb-4">
-                            <h2 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                            <h2 className="text-xl font-bold text-cq-text flex items-center gap-2">
                                 <Hash className="w-5 h-5 text-brand" />
                                 Base Converter
                             </h2>
@@ -231,10 +219,11 @@ export function BinaryConverter() {
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                             <div className="space-y-2">
                                 <div className="flex justify-between items-center mb-1">
-                                    <label className="text-xs font-bold text-slate-500 uppercase tracking-wider">
+                                    <label htmlFor="binary-converter-from" className="text-xs font-bold text-cq-text-muted uppercase tracking-wider">
                                         From
                                     </label>
                                     <select
+ id="binary-converter-from"
                                         value={numberValues.fromBase}
                                         onChange={(e) =>
                                             setNumberValues((p) => ({
@@ -244,7 +233,7 @@ export function BinaryConverter() {
                                                 ),
                                             }))
                                         }
-                                        className="bg-slate-100 dark:bg-slate-800 border-none rounded px-2 py-0.5 text-xs font-bold text-slate-700 dark:text-slate-300 outline-none focus:ring-1 focus:ring-brand"
+                                        className="bg-slate-100 border-none rounded px-2 py-0.5 text-xs font-bold text-cq-text outline-none focus:ring-1 focus:ring-brand"
                                     >
                                         {bases.map((b) => (
                                             <option
@@ -266,16 +255,17 @@ export function BinaryConverter() {
                                         }))
                                     }
                                     placeholder={`Enter Base ${numberValues.fromBase} Number`}
-                                    className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800 border-none rounded-lg focus:ring-2 focus:ring-brand text-slate-900 dark:text-white outline-none font-mono font-bold"
+                                    className="cq-tool-input font-mono"
                                 />
                             </div>
                             <div className="space-y-2">
                                 <div className="flex justify-between items-center mb-1">
-                                    <label className="text-xs font-bold text-slate-500 uppercase tracking-wider flex items-center gap-2">
+                                    <label htmlFor="binary-converter-to" className="text-xs font-bold text-cq-text-muted uppercase tracking-wider flex items-center gap-2">
                                         <span>To</span>
                                     </label>
                                     <div className="flex items-center gap-2">
                                         <select
+ id="binary-converter-to"
                                             value={numberValues.toBase}
                                             onChange={(e) =>
                                                 setNumberValues((p) => ({
@@ -285,7 +275,7 @@ export function BinaryConverter() {
                                                     ),
                                                 }))
                                             }
-                                            className="bg-slate-100 dark:bg-slate-800 border-none rounded px-2 py-0.5 text-xs font-bold text-slate-700 dark:text-slate-300 outline-none focus:ring-1 focus:ring-brand"
+                                            className="bg-slate-100 border-none rounded px-2 py-0.5 text-xs font-bold text-cq-text outline-none focus:ring-1 focus:ring-brand"
                                         >
                                             {bases.map((b) => (
                                                 <option
@@ -314,9 +304,9 @@ export function BinaryConverter() {
                                         )}
                                     </div>
                                 </div>
-                                <div className="w-full px-4 py-3 bg-slate-100 dark:bg-slate-950/50 rounded-lg text-slate-700 dark:text-slate-300 font-mono font-bold break-all border border-slate-200 dark:border-slate-800 min-h-12.5 flex items-center">
+                                <div className="w-full px-4 py-3 bg-slate-100 rounded-lg text-cq-text font-mono font-bold break-all border border-slate-200 min-h-12.5 flex items-center">
                                     {numberOutput || (
-                                        <span className="text-slate-400 italic font-normal">
+                                        <span className="text-cq-text-muted italic font-normal">
                                             Result...
                                         </span>
                                     )}

@@ -2,10 +2,10 @@ export function GpaCalculatorContent() {
     return (
         <div className="cq-content">
             <section className="space-y-6">
-                <h2 className="text-3xl font-bold text-slate-900 dark:text-white">
+                <h2 className="cq-heading mb-4">
                     GPA Calculator — Weighted Grade Point Average
                 </h2>
-                <div className="prose dark:prose-invert max-w-none">
+                <div className="cq-prose">
                     <p>
                         Grade Point Average (GPA) is the standard measure of academic performance used by
                         colleges, universities, and employers worldwide. Our GPA calculator computes your
@@ -23,14 +23,14 @@ export function GpaCalculatorContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="cq-heading">
+                <h2 className="cq-heading mb-4">
                     How GPA is Calculated
                 </h2>
-                <div className="prose dark:prose-invert max-w-none">
+                <div className="cq-prose">
                     <p>
                         Your cumulative GPA is a credit-weighted average. The formula is:
                     </p>
-                    <div className="bg-slate-50 dark:bg-slate-800 rounded-xl p-6 border border-slate-100 dark:border-slate-700 my-4 font-mono text-center text-lg">
+                    <div className="cq-callout my-4 font-mono text-center text-lg">
                         GPA = Σ(Grade Points × Credits) ÷ Σ(Total Credits)
                     </div>
                     <p>
@@ -42,15 +42,15 @@ export function GpaCalculatorContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="cq-heading">
+                <h2 className="cq-heading mb-4">
                     Letter Grade to GPA Conversion Table (4.0 Scale)
                 </h2>
                 <div className="overflow-x-auto">
                     <table className="w-full text-sm border-collapse">
                         <thead>
-                            <tr className="bg-slate-50 dark:bg-slate-800">
+                            <tr className="bg-cq-bg-subtle">
                                 {["Letter Grade", "Percentage", "GPA (4.0)", "GPA (4.33)"].map((h) => (
-                                    <th key={h} className="px-4 py-3 text-left font-bold text-slate-600 dark:text-slate-300 border border-slate-100 dark:border-slate-700">
+                                    <th key={h} className="px-4 py-3 text-left font-bold text-cq-text-muted border border-cq-border">
                                         {h}
                                     </th>
                                 ))}
@@ -70,9 +70,9 @@ export function GpaCalculatorContent() {
                                 ["D", "60–69%", "1.0", "1.0"],
                                 ["F", "< 60%", "0.0", "0.0"],
                             ].map((row, i) => (
-                                <tr key={i} className="border-b border-slate-50 dark:border-slate-800 hover:bg-slate-50/50 dark:hover:bg-slate-800/30">
+                                <tr key={i} className="border-b border-slate-50 hover:bg-cq-bg-subtle/50">
                                     {row.map((cell, j) => (
-                                        <td key={j} className="px-4 py-2.5 border border-slate-100 dark:border-slate-700 font-medium">
+                                        <td key={j} className="px-4 py-2.5 border border-cq-border font-medium">
                                             {cell}
                                         </td>
                                     ))}
@@ -84,7 +84,7 @@ export function GpaCalculatorContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="cq-heading">
+                <h2 className="cq-heading mb-4">
                     Frequently Asked Questions
                 </h2>
                 <div className="content-faq w-full">

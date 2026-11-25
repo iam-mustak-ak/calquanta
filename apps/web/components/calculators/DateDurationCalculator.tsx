@@ -1,11 +1,11 @@
 "use client";
 
+import { ToolHeader } from "@/components/tools/ToolUi";
 import {
     calculateDateDuration,
     type DateDuration,
 } from "@workspace/date-time-engines";
-import { ArrowLeft, Calendar, CalendarClock, Copy } from "@/components/content-icons";
-import Link from "next/link";
+import { Calendar, CalendarClock, Copy } from "@/components/content-icons";
 import { useMemo, useState } from "react";
 
 function parseLocalDate(dateStr: string): Date {
@@ -62,38 +62,28 @@ export function DateDurationCalculator() {
     };
 
     return (
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-            <header className="mb-10 text-center md:text-left">
-                <Link
-                    href="/tools"
-                    className="inline-flex items-center text-sm text-slate-500 hover:text-brand mb-4 print:hidden"
-                >
-                    <ArrowLeft className="w-4 h-4 mr-1" /> Back to Tools
-                </Link>
-                <h1 className="text-3xl md:text-4xl font-extrabold text-[#0d141b] dark:text-white mb-3">
-                    Days Between Dates Calculator
-                </h1>
-                <p className="text-[#4c739a] dark:text-slate-400 max-w-2xl">
-                    Calculate the exact time difference between two dates in
-                    years, months, weeks, and days.
-                </p>
-            </header>
+        <div className="cq-tool">
+            <ToolHeader
+                title="Days Between Dates Calculator"
+                intro="Calculate the exact time difference between two dates in years, months, weeks, and days."
+            />
 
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
                 {/* Inputs */}
                 <div className="lg:col-span-1 space-y-6">
-                    <div className="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-brand/10 p-6">
-                        <h2 className="text-lg font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
+                    <div className="cq-tool-panel">
+                        <h2 className="text-lg font-bold text-cq-text mb-4 flex items-center gap-2">
                             <Calendar className="w-5 h-5 text-brand" />
                             Select Dates
                         </h2>
 
                         <div className="space-y-4">
                             <div className="space-y-2">
-                                <label className="text-xs font-bold text-slate-500 uppercase tracking-wider">
+                                <label htmlFor="date-duration-start-date" className="text-xs font-bold text-cq-text-muted uppercase tracking-wider">
                                     Start Date
                                 </label>
                                 <input
+ id="date-duration-start-date"
                                     type="date"
                                     value={dates.startDate}
                                     onChange={(e) =>
@@ -102,15 +92,16 @@ export function DateDurationCalculator() {
                                             startDate: e.target.value,
                                         }))
                                     }
-                                    className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border-none rounded-lg focus:ring-2 focus:ring-brand text-slate-900 dark:text-white outline-none"
+                                    className="cq-tool-input"
                                 />
                             </div>
 
                             <div className="space-y-2">
-                                <label className="text-xs font-bold text-slate-500 uppercase tracking-wider">
+                                <label htmlFor="date-duration-end-date" className="text-xs font-bold text-cq-text-muted uppercase tracking-wider">
                                     End Date
                                 </label>
                                 <input
+ id="date-duration-end-date"
                                     type="date"
                                     value={dates.endDate}
                                     onChange={(e) =>
@@ -119,7 +110,7 @@ export function DateDurationCalculator() {
                                             endDate: e.target.value,
                                         }))
                                     }
-                                    className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border-none rounded-lg focus:ring-2 focus:ring-brand text-slate-900 dark:text-white outline-none"
+                                    className="cq-tool-input"
                                 />
                             </div>
 
@@ -138,7 +129,7 @@ export function DateDurationCalculator() {
                                 />
                                 <label
                                     htmlFor="includeEndDate"
-                                    className="text-sm font-medium text-slate-600 dark:text-slate-400 cursor-pointer"
+                                    className="text-sm font-medium text-cq-text-muted cursor-pointer"
                                 >
                                     Include end date (+1 day)
                                 </label>
@@ -149,9 +140,9 @@ export function DateDurationCalculator() {
 
                 {/* Results */}
                 <div className="lg:col-span-2 space-y-6">
-                    <div className="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-brand/10 p-6 md:p-8">
+                    <div className="cq-tool-panel">
                         <div className="flex items-center justify-between mb-6">
-                            <h2 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                            <h2 className="text-xl font-bold text-cq-text flex items-center gap-2">
                                 <CalendarClock className="w-6 h-6 text-brand" />
                                 Duration Result
                             </h2>
@@ -179,45 +170,45 @@ export function DateDurationCalculator() {
                         {result ? (
                             <div className="space-y-8">
                                 {/* Primary Display */}
-                                <div className="p-6 bg-slate-50 dark:bg-slate-800/50 rounded-2xl text-center">
-                                    <div className="text-3xl md:text-4xl font-black text-slate-900 dark:text-white mb-2 wrap-break-word">
+                                <div className="p-6 bg-slate-50 rounded-2xl text-center">
+                                    <div className="text-3xl md:text-4xl font-black text-cq-text mb-2 wrap-break-word">
                                         {formatResultString(result)}
                                     </div>
-                                    <p className="text-slate-500 dark:text-slate-400 font-medium">
+                                    <p className="text-cq-text-muted font-medium">
                                         is the difference between the two dates
                                     </p>
                                 </div>
 
                                 {/* Secondary Stats */}
                                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                                    <div className="p-4 bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 rounded-xl text-center shadow-xs">
+                                    <div className="cq-tool-tile text-center">
                                         <div className="text-2xl font-bold text-brand mb-1">
                                             {result.totalDays.toLocaleString()}
                                         </div>
-                                        <div className="text-xs font-bold text-slate-400 uppercase tracking-tighter">
+                                        <div className="text-xs font-bold text-cq-text-muted uppercase tracking-tighter">
                                             Total Days
                                         </div>
                                     </div>
-                                    <div className="p-4 bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 rounded-xl text-center shadow-xs">
+                                    <div className="cq-tool-tile text-center">
                                         <div className="text-2xl font-bold text-brand mb-1">
                                             {result.totalWeeks.toLocaleString()}
                                         </div>
-                                        <div className="text-xs font-bold text-slate-400 uppercase tracking-tighter">
+                                        <div className="text-xs font-bold text-cq-text-muted uppercase tracking-tighter">
                                             Total Weeks
                                         </div>
                                     </div>
-                                    <div className="p-4 bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 rounded-xl text-center shadow-xs">
+                                    <div className="cq-tool-tile text-center">
                                         <div className="text-2xl font-bold text-brand mb-1">
                                             {result.totalMonths.toLocaleString()}
                                         </div>
-                                        <div className="text-xs font-bold text-slate-400 uppercase tracking-tighter">
+                                        <div className="text-xs font-bold text-cq-text-muted uppercase tracking-tighter">
                                             Total Months
                                         </div>
                                     </div>
                                 </div>
                             </div>
                         ) : (
-                            <div className="h-64 flex flex-col items-center justify-center text-slate-400 italic">
+                            <div className="h-64 flex flex-col items-center justify-center text-cq-text-muted italic">
                                 <CalendarClock className="w-12 h-12 mb-4 opacity-20" />
                                 <p>Select both dates to see the duration.</p>
                             </div>

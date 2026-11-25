@@ -1,3 +1,4 @@
+import { CalculationMethod } from "@/components/tools/CalculationMethod";
 import { ToolBreadcrumbs } from "@/components/tools/ToolBreadcrumbs";
 import { DateCalculator } from "@/components/calculators/DateCalculator";
 import { DateCalculatorContent } from "@/components/calculators/DateCalculatorContent";
@@ -24,6 +25,7 @@ export default function DateCalculatorPage() {
             <main>
                 <ToolBreadcrumbs path="/tools/date-calculator" title={toolItem?.title ?? "Calculator"} />
                 <DateCalculator />
+                <CalculationMethod path="/tools/date-calculator" />
 
                 <div className="print:hidden">
                     <RelatedTools currentPath="/tools/date-calculator" />

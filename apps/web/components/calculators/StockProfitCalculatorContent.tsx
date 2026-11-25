@@ -2,15 +2,15 @@ export function StockProfitCalculatorContent() {
     return (
         <div className="cq-content">
             <section className="space-y-6">
-                <h2 className="text-3xl font-bold text-slate-900 dark:text-white">
+                <h2 className="cq-heading mb-4">
                     Track Your Trading Performance
                 </h2>
-                <div className="prose dark:prose-invert max-w-none">
+                <div className="cq-prose">
                     <p>
                         Successful trading requires more than just picking
                         winners; it requires managing costs and understanding
-                        your Return on Investment (ROI). Our **Stock Profit
-                        Calculator** helps you quickly determine the
+                        your Return on Investment (ROI). Our <strong>Stock Profit
+                        Calculator</strong> helps you quickly determine the
                         profitability of a trade by factoring in buying price,
                         selling price, quantity, and trading commissions.
                     </p>
@@ -24,12 +24,12 @@ export function StockProfitCalculatorContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="cq-heading">
+                <h2 className="cq-heading mb-4">
                     Key Metrics for Traders
                 </h2>
-                <div className="grid md:grid-cols-2 gap-8 prose dark:prose-invert max-w-none">
+                <div className="cq-prose grid grid-cols-1 md:grid-cols-2 gap-8">
                     <div>
-                        <h3 className="text-xl font-semibold mb-3">ROI (%)</h3>
+                        <h3 className="cq-subheading mb-3">ROI (%)</h3>
                         <p>
                             Return on Investment measures the efficiency of a
                             trade. It is the net profit divided by the total
@@ -38,7 +38,7 @@ export function StockProfitCalculatorContent() {
                         </p>
                     </div>
                     <div>
-                        <h3 className="text-xl font-semibold mb-3">
+                        <h3 className="cq-subheading mb-3">
                             Break-Even Price
                         </h3>
                         <p>
@@ -48,7 +48,7 @@ export function StockProfitCalculatorContent() {
                         </p>
                     </div>
                     <div>
-                        <h3 className="text-xl font-semibold mb-3">
+                        <h3 className="cq-subheading mb-3">
                             Total Investment
                         </h3>
                         <p>
@@ -58,7 +58,7 @@ export function StockProfitCalculatorContent() {
                         </p>
                     </div>
                     <div>
-                        <h3 className="text-xl font-semibold mb-3">
+                        <h3 className="cq-subheading mb-3">
                             Net Profit
                         </h3>
                         <p>
@@ -71,7 +71,7 @@ export function StockProfitCalculatorContent() {
             </section>
 
             <section className="space-y-6">
-                <h2 className="cq-heading">
+                <h2 className="cq-heading mb-4">
                     Frequently Asked Questions
                 </h2>
                 <div className="content-faq w-full">
