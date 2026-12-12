@@ -63,6 +63,7 @@ const L = {
   holidays: lib("holidays"),
   loan: lib("loan"),
   markdown: lib("markdown"),
+  math: lib("math-tools"),
   pregnancy: lib("pregnancy"),
   pricing: lib("pricing"),
   timecard: lib("timecard"),
@@ -230,6 +231,17 @@ same("cd $10,000 at 4% APY, 5 years", () => F.calculateCd({ deposit: 10000, rate
 same("cd 6 months at 5% APY", () => F.calculateCd({ deposit: 5000, rate: 5, termMonths: 6 }).interest, 123.48);
 near("APR 4.4% daily → APY", () => F.aprToApy(4.4, "daily"), 4.498, 0.0005);
 same("cd after 24% tax", () => F.calculateCd({ deposit: 10000, rate: 4.5, termMonths: 12, taxRate: 24 }).afterTaxInterest, 342);
+
+// Fractions: parse mixed numbers, add with the LCD, divide by the reciprocal, simplify.
+same("parse 1 1/2, -3/4, 0.75", () => ["1 1/2", "-3/4", "0.75", "6/8", "2/0"].map(L.math.parseFraction), [{ n: 3, d: 2 }, { n: -3, d: 4 }, { n: 3, d: 4 }, { n: 3, d: 4 }, null]);
+same("1/2 + 1/3 = 5/6", () => L.math.fractionOp({ n: 1, d: 2 }, "+", { n: 1, d: 3 }).result, { n: 5, d: 6 });
+same("3/4 - 5/6 = -1/12", () => L.math.fractionOp({ n: 3, d: 4 }, "-", { n: 5, d: 6 }).result, { n: -1, d: 12 });
+same("2/3 × 9/4 = 3/2 (mixed 1 1/2)", () => { const r = L.math.fractionOp({ n: 2, d: 3 }, "×", { n: 9, d: 4 }).result; return [r, L.math.toMixed(r)]; }, [{ n: 3, d: 2 }, "1 1/2"]);
+same("3/4 ÷ -1/2 = -3/2", () => L.math.fractionOp({ n: 3, d: 4 }, "÷", { n: -1, d: 2 }).result, { n: -3, d: 2 });
+same("toMixed -7/4", () => L.math.toMixed({ n: -7, d: 4 }), "-1 3/4");
+// Statistics: classic data set 2,4,4,4,5,5,7,9 has mean 5, population SD 2, sample SD √(32/7).
+same("describe 2,4,4,4,5,5,7,9", () => { const s = L.math.describe(L.math.parseNumbers("2, 4 4\n4;5,5,7,9")); return [s.count, s.mean, s.median, s.modes, s.range, s.populationSd, Number(s.sampleSd.toFixed(6))]; }, [8, 5, 4.5, [4], 7, 2, 2.13809]);
+same("parseNumbers rejects text", () => L.math.parseNumbers("1, 2, x"), null);
 
 const failures = [];
 for (const check of known) {

@@ -54,7 +54,9 @@ export const RELATED_TOOLS: Record<string, string[]> = {
     // Education and math
     [t("gpa-calculator")]: [t("final-grade-calculator"), t("percentage-calculator"), t("word-counter")],
     [t("final-grade-calculator")]: [t("gpa-calculator"), t("percentage-calculator"), t("word-counter"), t("days-until-calculator")],
-    [t("percentage-calculator")]: [t("discount-calculator"), t("margin-calculator"), t("tip-calculator"), t("final-grade-calculator"), t("unit-converter"), t("compound-interest-calculator")],
+    [t("percentage-calculator")]: [t("fraction-calculator"), t("discount-calculator"), t("margin-calculator"), t("tip-calculator"), t("final-grade-calculator"), t("unit-converter"), t("compound-interest-calculator")],
+    [t("standard-deviation-calculator")]: [t("percentage-calculator"), t("fraction-calculator"), t("gpa-calculator"), t("final-grade-calculator")],
+    [t("fraction-calculator")]: [t("percentage-calculator"), t("standard-deviation-calculator"), t("unit-converter"), t("discount-calculator")],
     [t("discount-calculator")]: [t("percentage-calculator"), t("sales-tax-calculator"), t("margin-calculator"), t("tip-calculator")],
     [t("sales-tax-calculator")]: [t("discount-calculator"), t("margin-calculator"), t("percentage-calculator"), t("tip-calculator")],
     [t("margin-calculator")]: [t("sales-tax-calculator"), t("discount-calculator"), t("percentage-calculator"), t("stock-profit-calculator")],

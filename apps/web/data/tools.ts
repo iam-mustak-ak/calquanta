@@ -52,6 +52,8 @@ import {
     FileText,
     BadgePercent,
     Tag,
+    Divide,
+    Sigma,
 } from "lucide-react";
 
 export type ToolDomain =
@@ -441,6 +443,24 @@ const baseToolsData: Tool[] = [
         domain: "Education",
         category: "Math",
         href: "/tools/discount-calculator",
+    },
+    {
+        title: "Fraction Calculator",
+        description:
+            "Add, subtract, multiply and divide fractions and mixed numbers, with the answer simplified and every step shown.",
+        icon: Divide,
+        domain: "Education",
+        category: "Math",
+        href: "/tools/fraction-calculator",
+    },
+    {
+        title: "Standard Deviation Calculator",
+        description:
+            "Calculate sample and population standard deviation, variance, mean, median, mode and range from a list of numbers.",
+        icon: Sigma,
+        domain: "Education",
+        category: "Math",
+        href: "/tools/standard-deviation-calculator",
     },
     {
         title: "Word Counter",

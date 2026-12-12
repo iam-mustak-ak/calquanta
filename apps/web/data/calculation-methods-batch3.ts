@@ -4,6 +4,7 @@
 import { calculateBmr } from "@workspace/health-fitness-engines";
 import { calculateCd, calculateDebtPayoff } from "@workspace/financial-engines";
 import { discount, margin, salesTax } from "@/lib/pricing";
+import { describe, formatFraction, fractionOp, toMixed } from "@/lib/math-tools";
 import type { CalculationMethodData } from "./calculation-methods";
 
 const usd = (n: number) => n.toLocaleString("en-US", { style: "currency", currency: "USD" });
@@ -186,6 +187,53 @@ export const batch3Methods: Record<string, () => CalculationMethodData> = {
                 "Assumes interest is left in the CD until maturity and there is no early withdrawal penalty.",
                 "Tax uses one flat rate for the whole interest; in reality it is due each year as interest is credited.",
             ],
+        };
+    },
+    // apps/web/lib/math-tools.ts (fractionOp, simplify)
+    "/tools/fraction-calculator": () => {
+        const add = fractionOp({ n: 3, d: 4 }, "+", { n: 5, d: 6 })!;
+        return {
+            title: "How fractions are calculated",
+            intro: "Mixed numbers and decimals are first turned into fractions. The calculator then applies the standard rule for each operation and reduces the result by the greatest common divisor.",
+            formulas: [
+                { label: "Add / subtract", expression: "a/b ± c/d = (a × L/b ± c × L/d) / L,  L = least common denominator of b and d" },
+                { label: "Multiply", expression: "a/b × c/d = (a × c) / (b × d)" },
+                { label: "Divide", expression: "a/b ÷ c/d = a/b × d/c = (a × d) / (b × c)" },
+                { label: "Simplify", expression: "n/d = (n ÷ g) / (d ÷ g),  g = GCD(n, d)" },
+            ],
+            variables: [{ symbol: "LCD", meaning: "Least common denominator: LCD(b, d) = b × d ÷ GCD(b, d)" }],
+            example: {
+                scenario: "Add 3/4 + 5/6.",
+                steps: add.steps,
+                result: `3/4 + 5/6 = ${formatFraction(add.result)} = ${toMixed(add.result)}.`,
+            },
+            notes: ["Decimals with up to 9 decimal places are converted exactly, e.g. 0.75 = 3/4."],
+        };
+    },
+    // apps/web/lib/math-tools.ts (describe)
+    "/tools/standard-deviation-calculator": () => {
+        const s = describe([2, 4, 4, 4, 5, 5, 7, 9])!;
+        return {
+            title: "How standard deviation is calculated",
+            intro: "The calculator finds the mean, measures how far each value is from it, averages the squared distances to get the variance, and takes the square root.",
+            formulas: [
+                { label: "Mean", expression: "x̄ = Σx ÷ n" },
+                { label: "Sample variance", expression: "s² = Σ(x − x̄)² ÷ (n − 1)" },
+                { label: "Population variance", expression: "σ² = Σ(x − μ)² ÷ N" },
+                { label: "Standard deviation", expression: "s = √s²,  σ = √σ²;  standard error = s ÷ √n" },
+            ],
+            variables: [{ symbol: "n, N", meaning: "Number of values in the sample or population" }],
+            example: {
+                scenario: "Data: 2, 4, 4, 4, 5, 5, 7, 9.",
+                steps: [
+                    `Mean = ${num(s.sum)} ÷ ${s.count} = ${num(s.mean)}.`,
+                    `Squared deviations: 9, 1, 1, 1, 0, 0, 4, 16; sum = ${num(s.sumSquares)}.`,
+                    `Population variance = ${num(s.sumSquares)} ÷ 8 = ${num(s.populationVariance)}; σ = ${num(s.populationSd)}.`,
+                    `Sample variance = ${num(s.sumSquares)} ÷ 7 = ${num(s.sampleVariance ?? 0, 4)}; s = ${num(s.sampleSd ?? 0, 4)}.`,
+                ],
+                result: `σ = ${num(s.populationSd)} (population) and s ≈ ${num(s.sampleSd ?? 0, 4)} (sample).`,
+            },
+            notes: ["The sample formula needs at least 2 values.", "Median is the middle value of the sorted data (the average of the two middle values for an even count)."],
         };
     },
 };
