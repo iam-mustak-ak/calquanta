@@ -68,7 +68,7 @@ export function DateCalculator() {
     return (
         <div className="cq-tool">
             <ToolHeader
-                title="Date Calculator: Add or Subtract Days"
+                title="Date Calculator"
                 intro="Add or subtract calendar days, weeks, months, or years from any specific date to find a future or past date precisely."
             />
 

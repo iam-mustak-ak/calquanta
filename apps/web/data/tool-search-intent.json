@@ -226,15 +226,18 @@
     "answer": "Historical mode compares the completed-year CPI averages available in the tool. Projection mode applies an inflation rate you choose over a future period. Use the latter for scenarios, not as a claim that future inflation is known."
   },
   "tip-calculator": {
-    "primaryKeyword": "tip and bill split calculator",
+    "primaryKeyword": "tip calculator",
     "secondaryKeywords": [
-      "restaurant tip calculator",
-      "split bill with tip",
-      "tip per person"
+      "how to calculate tip",
+      "20% tip calculator",
+      "15% tip calculator",
+      "split bill calculator",
+      "tip per person",
+      "restaurant tip calculator"
     ],
-    "title": "Tip Calculator & Bill Splitter | Amount Per Person",
-    "description": "Calculate a restaurant tip and split the bill among your group. Adjust the tip percentage and number of people to see each person's share.",
-    "heading": "Tip and Bill Split Calculator",
+    "title": "Tip Calculator | 15%, 18% & 20% Tip and Bill Split",
+    "description": "Free tip calculator: find a 15%, 18% or 20% tip and split the bill per person. Includes a tip chart and the quick way to work out a tip in your head.",
+    "heading": "Tip Calculator",
     "question": "How much does each person pay when splitting a bill with tip?",
     "answer": "Enter the bill amount, choose the tip percentage, and set the number of people. The result separates the tip from the total and shows the equal share per person. Check whether the bill already includes a service charge before adding another tip."
   },
@@ -373,28 +376,34 @@
     "answer": "Enter your date of birth and change the target date to the date you want to check. The calculator shows calendar age in years, months, and days, as well as totals. Use the birthday section to see the next birthday relative to that target date."
   },
   "time-calculator": {
-    "primaryKeyword": "time duration calculator",
+    "primaryKeyword": "time calculator",
     "secondaryKeywords": [
+      "add time calculator",
       "hours and minutes calculator",
-      "time difference calculator",
-      "add subtract time"
+      "time duration calculator",
+      "time between two times",
+      "time addition calculator",
+      "subtract time calculator"
     ],
-    "title": "Time Calculator | Duration, Add or Subtract Time",
-    "description": "Find the duration between clock times or add and subtract hours and minutes. Compare start and end times, including a modeled crossing of midnight.",
-    "heading": "Time Duration Calculator",
+    "title": "Time Calculator | Add & Subtract Hours, Time Between",
+    "description": "Free time calculator: add or subtract hours and minutes, or find the time between two clock times, including shifts that cross midnight.",
+    "heading": "Time Calculator",
     "question": "Can I calculate hours between times that cross midnight?",
     "answer": "In difference mode, an end time earlier than the start time is treated as the following day. Use add/subtract mode to shift a clock time by hours and minutes. This is clock arithmetic, not a time-zone, payroll, or daylight-saving calculator."
   },
   "date-calculator": {
-    "primaryKeyword": "add or subtract days from a date",
+    "primaryKeyword": "date calculator",
     "secondaryKeywords": [
-      "date calculator",
+      "add days to a date",
+      "subtract days from a date",
+      "calendar calculator",
       "date plus days calculator",
-      "weeks months from a date"
+      "weeks or months from a date",
+      "day calculator"
     ],
-    "title": "Date Calculator | Add or Subtract Days, Months, Years",
-    "description": "Add or subtract days, weeks, months, and years from a calendar date. Find a future or past date using the interval you choose.",
-    "heading": "Date Calculator: Add or Subtract Days",
+    "title": "Date Calculator | Add or Subtract Days From a Date",
+    "description": "Free date calculator: add or subtract days, weeks, months and years from any date to find a future or past calendar date.",
+    "heading": "Date Calculator",
     "question": "What date is a chosen number of days from my start date?",
     "answer": "Choose a start date, select add or subtract, and enter the interval. You can combine years, months, weeks, and days. These are calendar intervals, not business days; use the separate duration calculator when you already have both dates."
   },

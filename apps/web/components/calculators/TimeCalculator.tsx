@@ -70,7 +70,7 @@ export function TimeCalculator() {
     return (
         <div className="cq-tool">
             <ToolHeader
-                title="Time Duration Calculator"
+                title="Time Calculator"
                 intro="Calculate the exact duration between two times, or add and subtract hours and minutes from a specific starting time."
             />
 

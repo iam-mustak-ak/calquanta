@@ -8,6 +8,7 @@
         "lint": "turbo lint",
         "check-types": "turbo run check-types",
         "test:seo": "node scripts/verify-seo.mjs",
+        "seo:indexnow": "node scripts/indexnow.mjs",
         "test:finance": "node scripts/verify-finance.cjs",
         "test:engines": "node scripts/verify-engines.cjs",
         "format": "prettier --write \"**/*.{ts,tsx,md}\""

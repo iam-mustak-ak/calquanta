@@ -53,7 +53,7 @@ export function TipCalculator() {
     return (
         <div className="cq-tool">
             <ToolHeader
-                title="Tip and Bill Split Calculator"
+                title="Tip Calculator"
                 intro="Calculate the tip amount and split the bill among any number of people instantly."
                 actions={<button type="button" onClick={handleReset} className="cq-tool-action"><RefreshCw className="w-4 h-4" /> Reset</button>}
             />
