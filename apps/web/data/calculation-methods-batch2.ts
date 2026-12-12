@@ -7,6 +7,7 @@ import {
     calculate401k,
     calculateEstateTax,
     calculateFV,
+    calculateIncomeTax,
     calculateLoanPayoff,
     calculateRothIra,
     calculateStudentLoan,
@@ -29,6 +30,41 @@ const mmss = (seconds: number) => `${Math.floor(seconds / 60)}:${String(Math.rou
 const HEALTH_NOTE = "This is a general estimate, not a diagnosis or medical advice. Discuss your results with a qualified healthcare professional before acting on them.";
 
 export const batch2Methods: Record<string, () => CalculationMethodData> = {
+    // packages/financial-engines/src/income-tax-calculator.ts
+    "/tools/income-tax-calculator": () => {
+        const r = calculateIncomeTax({ taxYear: 2027, filingStatus: "single", grossIncome: 85000 });
+        const [b10, b12, b22] = r.brackets;
+        return {
+            title: "How federal income tax is calculated",
+            intro: "The calculator follows the order of Form 1040: income minus pre-tax deductions gives adjusted gross income (AGI), minus the larger of the standard or itemized deduction (plus the senior deduction) gives taxable income, and each slice of taxable income is taxed at its bracket's rate. Credits are subtracted last.",
+            formulas: [
+                { label: "Adjusted gross income", expression: "AGI = income − pre-tax deductions" },
+                { label: "Taxable income", expression: "taxable = max(0, AGI − max(standard, itemized) − senior deduction)" },
+                { label: "Tax before credits", expression: "tax = Σ rate_i × (taxable income that falls inside bracket i)" },
+                { label: "Child tax credit", expression: "credit = children × per-child amount − $50 per $1,000 of AGI over $200,000 ($400,000 joint)" },
+                { label: "Effective rate", expression: "effective % = total tax ÷ income × 100" },
+            ],
+            variables: [
+                { symbol: "standard", meaning: "Standard deduction for the filing status, plus $1,700 or $2,100 for each filer who is 65+ or blind (2027)" },
+                { symbol: "senior deduction", meaning: "$6,000 per filer age 65+, reduced by 6% of AGI over $75,000 ($150,000 joint)" },
+            ],
+            example: {
+                scenario: "Single filer, $85,000 of wages in 2027, no pre-tax deductions or children.",
+                steps: [
+                    `Taxable income = $85,000 − ${usd(r.standardDeduction)} standard deduction = ${usd(r.taxableIncome)}.`,
+                    `10% of the first ${usd(b10!.taxedAmount)} = ${usd(b10!.tax)}.`,
+                    `12% of the next ${usd(b12!.taxedAmount)} = ${usd(b12!.tax)}.`,
+                    `22% of the remaining ${usd(b22!.taxedAmount)} = ${usd(b22!.tax)}.`,
+                ],
+                result: `Federal income tax ≈ ${usd(r.totalTax)} in the ${num(r.marginalRate)}% bracket, an effective rate of ${num(r.effectiveRate, 1)}%.`,
+            },
+            notes: [
+                "All income is taxed at ordinary rates. Long-term capital gains and qualified dividends, which have their own 0/15/20% rates, are not modeled separately.",
+                "FICA, self-employment tax, state tax, the earned income credit and other credits are not included.",
+                "2027 figures come from IRS Rev. Proc. 2026-35, and 2026 figures from Rev. Proc. 2025-32.",
+            ],
+        };
+    },
     // packages/financial-engines/src/retirement-401k-calculator.ts
     "/tools/401k-retirement-calculator": () => {
         const r = calculate401k({ currentAge: 30, retirementAge: 65, lifeExpectancy: 90, currentBalance: 10000, annualSalary: 60000, contributionPercent: 6, employerMatchPercent: 50, employerMatchLimit: 6, annualReturnRate: 7, salaryIncreaseRate: 2, inflationRate: 2.5 });

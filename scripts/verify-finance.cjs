@@ -122,3 +122,48 @@ assert.ok(
 console.log(
   "Published mortgage, extra-payment, and download-time examples verified.",
 );
+
+// Income tax calculator: cumulative amounts printed in Rev. Proc. 2026-35 §3.01 Tables 1–4.
+const { calculateIncomeTax, taxFromBrackets, INCOME_TAX_TABLES } = require(
+  path.join(engines, "income-tax-calculator.ts"),
+);
+for (const [status, points] of Object.entries({
+  single: [[52025, 5987], [109125, 18549], [661375, 199237.75]],
+  married_filing_jointly: [[104050, 11974], [793650, 213290.5]],
+  head_of_household: [[69650, 7993], [661350, 197360]],
+  married_filing_separately: [[396825, 106645.25]],
+})) {
+  for (const [income, tax] of points) {
+    assert.equal(
+      taxFromBrackets(income, INCOME_TAX_TABLES[2027].brackets[status]).tax,
+      tax,
+    );
+  }
+}
+// 2026 single matches the salary calculator; 2027 MFJ with two children.
+assert.equal(
+  calculateIncomeTax({ taxYear: 2026, filingStatus: "single", grossIncome: 75000 })
+    .totalTax,
+  7670,
+);
+const mfj2027 = calculateIncomeTax({
+  taxYear: 2027,
+  filingStatus: "married_filing_jointly",
+  grossIncome: 120000,
+  qualifyingChildren: 2,
+  taxWithheld: 6000,
+});
+assert.equal(mfj2027.taxableIncome, 86800);
+assert.equal(mfj2027.taxBeforeCredits, 9904);
+assert.equal(mfj2027.totalTax, 5304);
+assert.equal(mfj2027.refundOrOwed, 696);
+assert.equal(
+  calculateIncomeTax({
+    taxYear: 2027,
+    filingStatus: "married_filing_jointly",
+    grossIncome: 160000,
+    filersAge65: 2,
+  }).seniorDeduction,
+  10800,
+);
+console.log("2026/2027 income tax bracket checks passed.");

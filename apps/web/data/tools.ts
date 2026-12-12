@@ -104,6 +104,15 @@ const baseToolsData: Tool[] = [
         href: "/tools/salary-calculator",
     },
     {
+        title: "Income Tax Calculator",
+        description:
+            "Estimate 2027 or 2026 federal income tax with IRS brackets, standard deduction and child tax credit.",
+        icon: Receipt,
+        domain: "Personal Finance",
+        category: "Tax",
+        href: "/tools/income-tax-calculator",
+    },
+    {
         title: "Hourly to Salary Calculator",
         description:
             "Convert hourly pay to annual salary and back, with daily, weekly, biweekly and monthly amounts.",

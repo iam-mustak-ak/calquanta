@@ -5,6 +5,7 @@ export * from "./credit-card-payoff-calculator";
 export * from "./emergency-fund-calculator";
 export * from "./estate-tax-calculator";
 export * from "./finance-calculator";
+export * from "./income-tax-calculator";
 export * from "./inflation-calculator";
 export * from "./mortgage-calculator";
 export * from "./retirement-401k-calculator";

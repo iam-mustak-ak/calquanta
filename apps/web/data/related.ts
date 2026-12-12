@@ -17,7 +17,8 @@ export const RELATED_TOOLS: Record<string, string[]> = {
 
     // Pay and personal finance
     [t("tip-calculator")]: [t("percentage-calculator"), t("salary-calculator"), t("hourly-to-salary-calculator")],
-    [t("salary-calculator")]: [t("hourly-to-salary-calculator"), t("hours-calculator"), t("home-affordability-calculator"), t("emergency-fund-calculator")],
+    [t("salary-calculator")]: [t("income-tax-calculator"), t("hourly-to-salary-calculator"), t("hours-calculator"), t("home-affordability-calculator"), t("emergency-fund-calculator")],
+    [t("income-tax-calculator")]: [t("salary-calculator"), t("401k-retirement-calculator"), t("hourly-to-salary-calculator"), t("roth-ira-calculator")],
     [t("hourly-to-salary-calculator")]: [t("salary-calculator"), t("hours-calculator"), t("percentage-calculator")],
     [t("mortgage-calculator")]: [t("home-affordability-calculator"), t("amortization-schedule"), t("personal-loan-calculator"), t("emergency-fund-calculator")],
     [t("home-affordability-calculator")]: [t("mortgage-calculator"), t("amortization-schedule"), t("salary-calculator"), t("emergency-fund-calculator")],

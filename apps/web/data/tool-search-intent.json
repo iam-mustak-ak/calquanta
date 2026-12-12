@@ -13,6 +13,21 @@
     "question": "How much of my salary will I take home after tax?",
     "answer": "Enter your pay amount and frequency, filing status, deductions, and an assumed state tax rate. The estimate breaks gross salary into federal tax, FICA, and take-home pay. State tax is a simplified input, not a complete state-specific tax return."
   },
+  "income-tax-calculator": {
+    "primaryKeyword": "income tax calculator",
+    "secondaryKeywords": [
+      "tax bracket calculator",
+      "2027 tax brackets",
+      "federal income tax calculator 2026",
+      "effective tax rate calculator",
+      "what tax bracket am i in"
+    ],
+    "title": "Income Tax Calculator 2027 | Federal Tax Brackets",
+    "description": "Estimate your 2027 or 2026 federal income tax with official IRS brackets and standard deductions. See your tax bracket, effective rate, child tax credit and refund.",
+    "heading": "Income Tax Calculator",
+    "question": "How much federal income tax will I owe?",
+    "answer": "Subtract pre-tax deductions and the standard deduction from your income, then apply each IRS bracket rate to the income inside it. A single filer earning $85,000 in 2027 has $68,400 of taxable income and owes about $9,590, an effective rate of about 11.3%."
+  },
   "mortgage-calculator": {
     "primaryKeyword": "mortgage calculator with taxes and insurance",
     "secondaryKeywords": [
