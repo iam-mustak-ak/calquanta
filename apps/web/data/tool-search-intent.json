@@ -249,6 +249,21 @@
     "question": "How do I estimate my maintenance calories?",
     "answer": "Enter your measurements, age, and activity level to estimate BMR and total daily energy expenditure. The maintenance estimate includes the selected activity multiplier. It is a starting estimate rather than a measured metabolism or a personalized nutrition prescription."
   },
+  "macro-calculator": {
+    "primaryKeyword": "macro calculator",
+    "secondaryKeywords": [
+      "macro calculator for weight loss",
+      "keto macro calculator",
+      "iifym calculator",
+      "protein carbs fat calculator",
+      "how many macros should i eat"
+    ],
+    "title": "Macro Calculator | Protein, Carbs & Fat for Your Goal",
+    "description": "Calculate your daily macros in grams for weight loss, maintenance or muscle gain. Choose balanced, high-protein, low-carb, keto or a custom split.",
+    "heading": "Macro Calculator",
+    "question": "How many grams of protein, carbs and fat should I eat?",
+    "answer": "Estimate your daily calories, then multiply by each macro's share and divide by its calories per gram (4 for protein and carbs, 9 for fat). At 2,000 kcal with a 30/40/30 split, that is 150 g protein, 200 g carbs and 67 g fat."
+  },
   "body-fat-calculator": {
     "primaryKeyword": "Navy body fat calculator",
     "secondaryKeywords": [

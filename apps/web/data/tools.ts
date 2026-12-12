@@ -296,6 +296,15 @@ const baseToolsData: Tool[] = [
         href: "/tools/calorie-calculator",
     },
     {
+        title: "Macro Calculator",
+        description:
+            "Calculate daily protein, carbs and fat in grams for weight loss, maintenance or muscle gain.",
+        icon: Activity,
+        domain: "Health & Fitness",
+        category: "Fitness",
+        href: "/tools/macro-calculator",
+    },
+    {
         title: "Pace Calculator",
         description:
             "Running pace, finish time or distance in km or miles, with race predictions and splits.",

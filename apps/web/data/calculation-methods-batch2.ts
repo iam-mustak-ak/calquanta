@@ -12,7 +12,7 @@ import {
     calculateRothIra,
     calculateStudentLoan,
 } from "@workspace/financial-engines";
-import { calculateBMI } from "@workspace/health-fitness-engines";
+import { calculateBMI, calculateMacros, MACRO_PRESETS } from "@workspace/health-fitness-engines";
 import { calculateSpeed } from "@workspace/physics-engines";
 import { daysBetween } from "@/lib/date-utils";
 import { aprWithFee, monthlyPayment } from "@/lib/loan";
@@ -315,6 +315,39 @@ export const batch2Methods: Record<string, () => CalculationMethodData> = {
             notes: [
                 "These are gross (before-tax) amounts. Use the salary calculator for take-home pay.",
                 "Overtime, bonuses and unpaid leave beyond the weeks you enter are not included.",
+            ],
+        };
+    },
+
+    // packages/health-fitness-engines/src/macros.ts (calorie target from calories.ts)
+    "/tools/macro-calculator": () => {
+        const r = calculateMacros({ weight: 175, height: 70, age: 30, gender: "male", activityLevel: "moderate", unit: "imperial", goal: "lose", split: MACRO_PRESETS.high_protein });
+        return {
+            title: "How your macros are calculated",
+            intro: "The calculator estimates your daily calorie needs, adjusts them for your goal, then splits those calories between protein, carbohydrates and fat and converts each share to grams.",
+            formulas: [
+                { label: "BMR (Mifflin-St Jeor)", expression: "BMR = 10 × kg + 6.25 × cm − 5 × age + 5 (men) or − 161 (women)" },
+                { label: "Calorie target", expression: "target = BMR × activity factor ± goal adjustment (−500, −250, 0, +250 or +500 kcal)" },
+                { label: "Grams of each macro", expression: "protein g = target × protein % ÷ 4;  carbs g = target × carbs % ÷ 4;  fat g = target × fat % ÷ 9" },
+            ],
+            variables: [
+                { symbol: "activity factor", meaning: "1.2 sedentary, 1.375 light, 1.55 moderate, 1.725 active, 1.9 very active" },
+                { symbol: "4 / 4 / 9", meaning: "Calories per gram of protein, carbohydrate and fat (Atwater factors)" },
+            ],
+            example: {
+                scenario: "Man, 30 years, 175 lb, 5 ft 10 in, moderately active, losing 1 lb a week on a high-protein 40/30/30 split.",
+                steps: [
+                    `BMR ≈ ${num(r.bmr, 0)} kcal; × 1.55 activity = ${num(r.tdee, 0)} kcal maintenance.`,
+                    `Target = ${num(r.tdee, 0)} − 500 = ${num(r.calories, 0)} kcal.`,
+                    `Protein = ${num(r.calories, 0)} × 40% ÷ 4 = ${r.protein} g; carbs = × 30% ÷ 4 = ${r.carbs} g.`,
+                    `Fat = ${num(r.calories, 0)} × 30% ÷ 9 = ${r.fat} g.`,
+                ],
+                result: `${r.protein} g protein, ${r.carbs} g carbs and ${r.fat} g fat a day (${r.proteinPerKg} g protein per kg of body weight).`,
+            },
+            notes: [
+                "Weight-loss targets never go below 1,200 kcal for women or 1,500 kcal for men.",
+                "Mifflin-St Jeor is usually within about 10% of measured metabolic rate for most adults; adjust after 2–3 weeks based on your actual weight trend.",
+                HEALTH_NOTE,
             ],
         };
     },

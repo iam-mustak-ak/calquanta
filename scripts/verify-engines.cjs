@@ -197,6 +197,13 @@ for (const [name, run] of Object.entries(cases)) {
 }
 
 // ---------------------------------------------------------------- run
+// Macros: grams = calories × share ÷ (4 kcal protein/carbs, 9 kcal fat)
+same("macros 2000 kcal balanced 30/40/30", () => { const m = H.macrosFromCalories(2000, H.MACRO_PRESETS.balanced); return [m.protein, m.carbs, m.fat]; }, [150, 200, 67]);
+same("macros keto 1800 kcal 25/5/70", () => { const m = H.macrosFromCalories(1800, H.MACRO_PRESETS.keto); return [m.protein, m.carbs, m.fat]; }, [113, 23, 140]);
+// Female 65 kg, 165 cm, 41 y, moderate: BMR 1,315.25 × 1.55 → TDEE 2,039 kcal
+same("macros maintain from TDEE", () => { const m = H.calculateMacros({ weight: 65, height: 165, age: 41, gender: "female", activityLevel: "moderate", unit: "metric", goal: "maintain", split: H.MACRO_PRESETS.balanced }); return [m.calories, m.protein, m.carbs, m.fat, m.proteinPerKg]; }, [2039, 153, 204, 68, 2.4]);
+same("macros calorie override", () => H.calculateMacros({ weight: 180, height: 70, age: 30, gender: "male", activityLevel: "active", unit: "imperial", goal: "lose", split: H.MACRO_PRESETS.high_protein, calorieOverride: 2200 }).protein, 220);
+
 const failures = [];
 for (const check of known) {
   try {

@@ -39,8 +39,9 @@ export const RELATED_TOOLS: Record<string, string[]> = {
 
     // Health
     [t("bmi-calculator")]: [t("ideal-weight-calculator"), t("calorie-calculator"), t("body-fat-calculator"), t("pace-calculator")],
-    [t("calorie-calculator")]: [t("pace-calculator"), t("bmi-calculator"), t("body-fat-calculator")],
-    [t("body-fat-calculator")]: [t("bmi-calculator"), t("calorie-calculator"), t("pace-calculator")],
+    [t("calorie-calculator")]: [t("macro-calculator"), t("pace-calculator"), t("bmi-calculator"), t("body-fat-calculator")],
+    [t("macro-calculator")]: [t("calorie-calculator"), t("body-fat-calculator"), t("bmi-calculator"), t("ideal-weight-calculator")],
+    [t("body-fat-calculator")]: [t("bmi-calculator"), t("calorie-calculator"), t("macro-calculator"), t("pace-calculator")],
     [t("ideal-weight-calculator")]: [t("bmi-calculator"), t("calorie-calculator"), t("body-fat-calculator")],
     [t("pace-calculator")]: [t("calorie-calculator"), t("speed-calculator"), t("bmi-calculator")],
     [t("pregnancy-due-date-calculator")]: [t("ovulation-calculator"), t("days-until-calculator"), t("date-calculator")],
