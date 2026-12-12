@@ -834,5 +834,20 @@
     "heading": "BMR Calculator",
     "question": "How many calories does my body burn at rest?",
     "answer": "Use the Mifflin-St Jeor equation: 10 × weight (kg) + 6.25 × height (cm) − 5 × age, plus 5 for men or minus 161 for women. A 30-year-old man at 80 kg and 180 cm burns about 1,780 calories a day at rest."
+  },
+  "debt-payoff-calculator": {
+    "primaryKeyword": "debt snowball calculator",
+    "secondaryKeywords": [
+      "debt avalanche calculator",
+      "debt payoff calculator",
+      "snowball vs avalanche",
+      "debt free date calculator",
+      "pay off multiple credit cards"
+    ],
+    "title": "Debt Snowball Calculator | Snowball vs Avalanche Payoff",
+    "description": "Plan your debt payoff with the snowball or avalanche method. Enter all your debts to see your debt-free date, total interest, payoff order and how much each method saves.",
+    "heading": "Debt Snowball & Avalanche Calculator",
+    "question": "Should I pay off my smallest debt or highest-interest debt first?",
+    "answer": "Paying the highest APR first (the avalanche) always costs the least interest. Paying the smallest balance first (the snowball) clears accounts sooner and keeps many people motivated. Enter your debts to see the exact difference in months and dollars."
   }
 }

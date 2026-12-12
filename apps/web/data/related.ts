@@ -25,8 +25,9 @@ export const RELATED_TOOLS: Record<string, string[]> = {
     [t("home-affordability-calculator")]: [t("mortgage-calculator"), t("amortization-schedule"), t("salary-calculator"), t("emergency-fund-calculator")],
     [t("amortization-schedule")]: [t("personal-loan-calculator"), t("mortgage-calculator"), t("home-affordability-calculator"), t("auto-loan-estimator")],
     [t("auto-loan-estimator")]: [t("personal-loan-calculator"), t("amortization-schedule"), t("credit-card-payoff-calculator")],
-    [t("personal-loan-calculator")]: [t("credit-card-payoff-calculator"), t("amortization-schedule"), t("auto-loan-estimator"), t("mortgage-calculator")],
-    [t("credit-card-payoff-calculator")]: [t("personal-loan-calculator"), t("emergency-fund-calculator"), t("amortization-schedule")],
+    [t("personal-loan-calculator")]: [t("debt-payoff-calculator"), t("credit-card-payoff-calculator"), t("amortization-schedule"), t("auto-loan-estimator"), t("mortgage-calculator")],
+    [t("credit-card-payoff-calculator")]: [t("debt-payoff-calculator"), t("personal-loan-calculator"), t("emergency-fund-calculator"), t("amortization-schedule")],
+    [t("debt-payoff-calculator")]: [t("credit-card-payoff-calculator"), t("personal-loan-calculator"), t("emergency-fund-calculator"), t("amortization-schedule")],
     [t("stock-profit-calculator")]: [t("capital-gains-tax-calculator"), t("percentage-calculator"), t("compound-interest-calculator"), t("inflation-calculator")],
     [t("compound-interest-calculator")]: [t("percentage-calculator"), t("roth-ira-calculator"), t("401k-retirement-calculator"), t("inflation-calculator")],
     [t("inflation-calculator")]: [t("percentage-calculator"), t("compound-interest-calculator"), t("salary-calculator")],
@@ -36,7 +37,7 @@ export const RELATED_TOOLS: Record<string, string[]> = {
     [t("roth-ira-calculator")]: [t("401k-retirement-calculator"), t("compound-interest-calculator"), t("stock-profit-calculator"), t("finance-calculator")],
     [t("finance-calculator")]: [t("compound-interest-calculator"), t("amortization-schedule"), t("personal-loan-calculator")],
     [t("estate-tax-calculator")]: [t("401k-retirement-calculator"), t("roth-ira-calculator"), t("inflation-calculator")],
-    [t("emergency-fund-calculator")]: [t("salary-calculator"), t("credit-card-payoff-calculator"), t("home-affordability-calculator")],
+    [t("emergency-fund-calculator")]: [t("debt-payoff-calculator"), t("salary-calculator"), t("credit-card-payoff-calculator"), t("home-affordability-calculator")],
 
     // Health
     [t("bmi-calculator")]: [t("ideal-weight-calculator"), t("calorie-calculator"), t("body-fat-calculator"), t("pace-calculator")],

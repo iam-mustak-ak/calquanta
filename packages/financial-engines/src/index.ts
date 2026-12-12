@@ -3,6 +3,7 @@ export * from "./auto-loan-calculator";
 export * from "./capital-gains-tax-calculator";
 export * from "./compound-interest-calculator";
 export * from "./credit-card-payoff-calculator";
+export * from "./debt-payoff-calculator";
 export * from "./emergency-fund-calculator";
 export * from "./estate-tax-calculator";
 export * from "./finance-calculator";

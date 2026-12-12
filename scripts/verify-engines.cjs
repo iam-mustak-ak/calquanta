@@ -208,6 +208,12 @@ same("macros calorie override", () => H.calculateMacros({ weight: 180, height: 7
 same("bmr male 80 kg 180 cm 30 y, 15% fat", () => { const r = H.calculateBmr({ weight: 80, height: 180, age: 30, gender: "male", unit: "metric", bodyFatPercent: 15 }); return [r.mifflinStJeor, r.harrisBenedict, r.katchMcArdle, r.tdee.moderate]; }, [1780, 1854, 1839, 2759]);
 same("bmr female 65 kg 165 cm 41 y", () => { const r = H.calculateBmr({ weight: 65, height: 165, age: 41, gender: "female", unit: "metric" }); return [r.mifflinStJeor, r.harrisBenedict, r.katchMcArdle]; }, [1315, 1382, null]);
 
+// Debt snowball / avalanche: 0% case worked by hand; with interest, avalanche never costs more.
+same("debt snowball 0% two debts", () => { const p = F.calculateDebtPayoff([{ name: "A", balance: 1000, apr: 0, minPayment: 50 }, { name: "B", balance: 500, apr: 0, minPayment: 25 }], 150, "snowball"); return [p.months, p.totalInterest, p.order.map((o) => `${o.name}@${o.paidOffMonth}`)]; }, [10, 0, ["B@5", "A@10"]]);
+same("debt avalanche targets highest APR first", () => { const debts = [{ name: "Card", balance: 3000, apr: 24, minPayment: 90 }, { name: "Loan", balance: 1000, apr: 6, minPayment: 40 }]; const a = F.calculateDebtPayoff(debts, 400, "avalanche"); const s = F.calculateDebtPayoff(debts, 400, "snowball"); return [a.order[0].name, s.order[0].name, a.totalInterest < s.totalInterest, a.paidOff && s.paidOff]; }, ["Card", "Loan", true, true]);
+// One debt, $1,000 at 12% with $100/month: 11 payments and $59.06 of interest by hand.
+same("debt single 1000 @12% $100", () => { const p = F.calculateDebtPayoff([{ name: "X", balance: 1000, apr: 12, minPayment: 25 }], 100, "avalanche"); return [p.months, Math.round(p.totalInterest)]; }, [11, 59]);
+
 const failures = [];
 for (const check of known) {
   try {

@@ -2,6 +2,7 @@
 // transcribed from the code each calculator runs (source cited per entry), worked examples
 // computed by that code at build time.
 import { calculateBmr } from "@workspace/health-fitness-engines";
+import { calculateDebtPayoff } from "@workspace/financial-engines";
 import type { CalculationMethodData } from "./calculation-methods";
 
 const usd = (n: number) => n.toLocaleString("en-US", { style: "currency", currency: "USD" });
@@ -40,6 +41,40 @@ export const batch3Methods: Record<string, () => CalculationMethodData> = {
             notes: [
                 "Equations are population averages; measured BMR can differ by 10% or more.",
                 HEALTH_NOTE,
+            ],
+        };
+    },
+    // packages/financial-engines/src/debt-payoff-calculator.ts
+    "/tools/debt-payoff-calculator": () => {
+        const debts = [
+            { name: "Card", balance: 3000, apr: 24, minPayment: 90 },
+            { name: "Loan", balance: 1000, apr: 6, minPayment: 40 },
+        ];
+        const a = calculateDebtPayoff(debts, 400, "avalanche");
+        const s = calculateDebtPayoff(debts, 400, "snowball");
+        return {
+            title: "How the payoff plan is calculated",
+            intro: "The calculator simulates your debts month by month until every balance reaches zero. Your total monthly payment stays the same, so each time a debt is paid off its minimum payment rolls into the next focus debt.",
+            formulas: [
+                { label: "Monthly interest", expression: "interest = balance × APR ÷ 12 ÷ 100" },
+                { label: "Payments each month", expression: "every debt: min(minimum, balance);  focus debt: everything left of the monthly budget" },
+                { label: "Focus order", expression: "snowball: smallest starting balance first;  avalanche: highest APR first" },
+            ],
+            variables: [
+                { symbol: "budget", meaning: "Your total monthly payment across all debts (at least the sum of minimums)" },
+            ],
+            example: {
+                scenario: "A $3,000 card at 24% (minimum $90) and a $1,000 loan at 6% (minimum $40), paying $400 a month.",
+                steps: [
+                    `Month 1 interest: card $3,000 × 24% ÷ 12 = $60; loan $1,000 × 6% ÷ 12 = $5.`,
+                    `Avalanche puts the extra $270 on the card and clears it in month ${a.order[0]!.paidOffMonth}; total interest ${usd(a.totalInterest)}.`,
+                    `Snowball puts the extra $270 on the loan and clears it in month ${s.order[0]!.paidOffMonth}; total interest ${usd(s.totalInterest)}.`,
+                ],
+                result: `Avalanche: debt-free in ${a.months} months. Snowball: ${s.months} months. The avalanche saves ${usd(s.totalInterest - a.totalInterest)} in interest.`,
+            },
+            notes: [
+                "APRs are fixed and no new charges are added.",
+                "Interest is charged monthly at APR ÷ 12; card issuers use a daily rate, so their figures differ slightly.",
             ],
         };
     },

@@ -267,6 +267,15 @@ const baseToolsData: Tool[] = [
         href: "/tools/credit-card-payoff-calculator",
     },
     {
+        title: "Debt Snowball & Avalanche Calculator",
+        description:
+            "Compare debt snowball and avalanche payoff plans: debt-free date, total interest and payoff order for all your debts.",
+        icon: CreditCard,
+        domain: "Personal Finance",
+        category: "Analysis",
+        href: "/tools/debt-payoff-calculator",
+    },
+    {
         title: "Inflation Calculator",
         description:
             "Calculate how inflation erodes your purchasing power and estimate future costs of living.",
