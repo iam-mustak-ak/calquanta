@@ -204,6 +204,10 @@ same("macros keto 1800 kcal 25/5/70", () => { const m = H.macrosFromCalories(180
 same("macros maintain from TDEE", () => { const m = H.calculateMacros({ weight: 65, height: 165, age: 41, gender: "female", activityLevel: "moderate", unit: "metric", goal: "maintain", split: H.MACRO_PRESETS.balanced }); return [m.calories, m.protein, m.carbs, m.fat, m.proteinPerKg]; }, [2039, 153, 204, 68, 2.4]);
 same("macros calorie override", () => H.calculateMacros({ weight: 180, height: 70, age: 30, gender: "male", activityLevel: "active", unit: "imperial", goal: "lose", split: H.MACRO_PRESETS.high_protein, calorieOverride: 2200 }).protein, 220);
 
+// BMR: Mifflin-St Jeor, revised Harris-Benedict (Roza & Shizgal 1984), Katch-McArdle
+same("bmr male 80 kg 180 cm 30 y, 15% fat", () => { const r = H.calculateBmr({ weight: 80, height: 180, age: 30, gender: "male", unit: "metric", bodyFatPercent: 15 }); return [r.mifflinStJeor, r.harrisBenedict, r.katchMcArdle, r.tdee.moderate]; }, [1780, 1854, 1839, 2759]);
+same("bmr female 65 kg 165 cm 41 y", () => { const r = H.calculateBmr({ weight: 65, height: 165, age: 41, gender: "female", unit: "metric" }); return [r.mifflinStJeor, r.harrisBenedict, r.katchMcArdle]; }, [1315, 1382, null]);
+
 const failures = [];
 for (const check of known) {
   try {

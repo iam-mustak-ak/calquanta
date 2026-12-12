@@ -314,6 +314,15 @@ const baseToolsData: Tool[] = [
         href: "/tools/macro-calculator",
     },
     {
+        title: "BMR Calculator",
+        description:
+            "Calculate your basal metabolic rate with Mifflin-St Jeor, Harris-Benedict and Katch-McArdle, plus daily calories by activity.",
+        icon: Activity,
+        domain: "Health & Fitness",
+        category: "Fitness",
+        href: "/tools/bmr-calculator",
+    },
+    {
         title: "Pace Calculator",
         description:
             "Running pace, finish time or distance in km or miles, with race predictions and splits.",

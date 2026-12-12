@@ -40,8 +40,9 @@ export const RELATED_TOOLS: Record<string, string[]> = {
 
     // Health
     [t("bmi-calculator")]: [t("ideal-weight-calculator"), t("calorie-calculator"), t("body-fat-calculator"), t("pace-calculator")],
-    [t("calorie-calculator")]: [t("macro-calculator"), t("pace-calculator"), t("bmi-calculator"), t("body-fat-calculator")],
-    [t("macro-calculator")]: [t("calorie-calculator"), t("body-fat-calculator"), t("bmi-calculator"), t("ideal-weight-calculator")],
+    [t("calorie-calculator")]: [t("bmr-calculator"), t("macro-calculator"), t("pace-calculator"), t("bmi-calculator"), t("body-fat-calculator")],
+    [t("bmr-calculator")]: [t("calorie-calculator"), t("macro-calculator"), t("body-fat-calculator"), t("bmi-calculator")],
+    [t("macro-calculator")]: [t("bmr-calculator"), t("calorie-calculator"), t("body-fat-calculator"), t("bmi-calculator"), t("ideal-weight-calculator")],
     [t("body-fat-calculator")]: [t("bmi-calculator"), t("calorie-calculator"), t("macro-calculator"), t("pace-calculator")],
     [t("ideal-weight-calculator")]: [t("bmi-calculator"), t("calorie-calculator"), t("body-fat-calculator")],
     [t("pace-calculator")]: [t("calorie-calculator"), t("speed-calculator"), t("bmi-calculator")],

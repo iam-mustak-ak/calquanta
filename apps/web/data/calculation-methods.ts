@@ -15,6 +15,7 @@ import {
 } from "@workspace/financial-engines";
 import { batch2Methods } from "./calculation-methods-batch2";
 import { batch2bMethods } from "./calculation-methods-batch2b";
+import { batch3Methods } from "./calculation-methods-batch3";
 
 export interface CalculationMethodData {
     title: string;
@@ -291,7 +292,7 @@ const methods: Record<string, () => CalculationMethodData> = {
     },
 };
 
-const allMethods: Record<string, () => CalculationMethodData> = { ...methods, ...batch2Methods, ...batch2bMethods };
+const allMethods: Record<string, () => CalculationMethodData> = { ...methods, ...batch2Methods, ...batch2bMethods, ...batch3Methods };
 
 export function getCalculationMethod(path: string): CalculationMethodData | null {
     return allMethods[path]?.() ?? null;

@@ -819,5 +819,20 @@
     "heading": "Markdown to Text Converter",
     "question": "How do I convert Markdown to plain text?",
     "answer": "Paste your Markdown into the converter. It parses the document and returns only the readable text, removing symbols like #, ** and backticks, while keeping list markers and table rows readable."
+  },
+  "bmr-calculator": {
+    "primaryKeyword": "bmr calculator",
+    "secondaryKeywords": [
+      "basal metabolic rate calculator",
+      "mifflin st jeor calculator",
+      "harris benedict calculator",
+      "katch mcardle calculator",
+      "how many calories do i burn at rest"
+    ],
+    "title": "BMR Calculator | Basal Metabolic Rate (3 Formulas)",
+    "description": "Calculate your basal metabolic rate with the Mifflin-St Jeor, Harris-Benedict and Katch-McArdle equations, and see how many calories you burn each day by activity level.",
+    "heading": "BMR Calculator",
+    "question": "How many calories does my body burn at rest?",
+    "answer": "Use the Mifflin-St Jeor equation: 10 × weight (kg) + 6.25 × height (cm) − 5 × age, plus 5 for men or minus 161 for women. A 30-year-old man at 80 kg and 180 cm burns about 1,780 calories a day at rest."
   }
 }
