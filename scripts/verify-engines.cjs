@@ -64,6 +64,7 @@ const L = {
   loan: lib("loan"),
   markdown: lib("markdown"),
   pregnancy: lib("pregnancy"),
+  pricing: lib("pricing"),
   timecard: lib("timecard"),
   units: lib("units"),
   words: lib("word-count"),
@@ -213,6 +214,15 @@ same("debt snowball 0% two debts", () => { const p = F.calculateDebtPayoff([{ na
 same("debt avalanche targets highest APR first", () => { const debts = [{ name: "Card", balance: 3000, apr: 24, minPayment: 90 }, { name: "Loan", balance: 1000, apr: 6, minPayment: 40 }]; const a = F.calculateDebtPayoff(debts, 400, "avalanche"); const s = F.calculateDebtPayoff(debts, 400, "snowball"); return [a.order[0].name, s.order[0].name, a.totalInterest < s.totalInterest, a.paidOff && s.paidOff]; }, ["Card", "Loan", true, true]);
 // One debt, $1,000 at 12% with $100/month: 11 payments and $59.06 of interest by hand.
 same("debt single 1000 @12% $100", () => { const p = F.calculateDebtPayoff([{ name: "X", balance: 1000, apr: 12, minPayment: 25 }], 100, "avalanche"); return [p.months, Math.round(p.totalInterest)]; }, [11, 59]);
+
+// Pricing: sales tax add/remove, margin vs markup, stacked discounts.
+same("sales tax add 8.25% on $100", () => L.pricing.salesTax(100, 8.25, "add"), { beforeTax: 100, tax: 8.25, afterTax: 108.25 });
+same("sales tax remove 8.25% from $108.25", () => L.pricing.salesTax(108.25, 8.25, "remove"), { beforeTax: 100, tax: 8.25, afterTax: 108.25 });
+same("margin from price: cost 60, price 100", () => { const m = L.pricing.margin(60, { price: 100 }); return [m.profit, m.marginPct, m.markupPct]; }, [40, 40, 66.67]);
+same("price from 40% margin on cost 60", () => L.pricing.margin(60, { marginPct: 40 }).price, 100);
+same("price from 50% markup on cost 60", () => L.pricing.margin(60, { markupPct: 50 }).price, 90);
+same("discount 20% then extra 10% off $100", () => { const d = L.pricing.discount(100, 20, 10); return [d.finalPrice, d.saved, d.totalPercentOff]; }, [72, 28, 28]);
+same("sales tax table: 51 jurisdictions, CA 7.25", () => [L.pricing.STATE_SALES_TAX.length, L.pricing.STATE_SALES_TAX.find((s) => s.name === "California").state], [51, 7.25]);
 
 const failures = [];
 for (const check of known) {

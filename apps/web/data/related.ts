@@ -16,7 +16,7 @@ export const RELATED_TOOLS: Record<string, string[]> = {
     [t("hours-calculator")]: [t("hourly-to-salary-calculator"), t("salary-calculator"), t("time-calculator"), t("business-days-calculator")],
 
     // Pay and personal finance
-    [t("tip-calculator")]: [t("percentage-calculator"), t("salary-calculator"), t("hourly-to-salary-calculator")],
+    [t("tip-calculator")]: [t("sales-tax-calculator"), t("percentage-calculator"), t("salary-calculator"), t("hourly-to-salary-calculator")],
     [t("salary-calculator")]: [t("income-tax-calculator"), t("hourly-to-salary-calculator"), t("hours-calculator"), t("home-affordability-calculator"), t("emergency-fund-calculator")],
     [t("capital-gains-tax-calculator")]: [t("income-tax-calculator"), t("stock-profit-calculator"), t("roth-ira-calculator"), t("home-affordability-calculator")],
     [t("income-tax-calculator")]: [t("salary-calculator"), t("capital-gains-tax-calculator"), t("401k-retirement-calculator"), t("hourly-to-salary-calculator"), t("roth-ira-calculator")],
@@ -53,7 +53,10 @@ export const RELATED_TOOLS: Record<string, string[]> = {
     // Education and math
     [t("gpa-calculator")]: [t("final-grade-calculator"), t("percentage-calculator"), t("word-counter")],
     [t("final-grade-calculator")]: [t("gpa-calculator"), t("percentage-calculator"), t("word-counter"), t("days-until-calculator")],
-    [t("percentage-calculator")]: [t("tip-calculator"), t("final-grade-calculator"), t("unit-converter"), t("compound-interest-calculator")],
+    [t("percentage-calculator")]: [t("discount-calculator"), t("margin-calculator"), t("tip-calculator"), t("final-grade-calculator"), t("unit-converter"), t("compound-interest-calculator")],
+    [t("discount-calculator")]: [t("percentage-calculator"), t("sales-tax-calculator"), t("margin-calculator"), t("tip-calculator")],
+    [t("sales-tax-calculator")]: [t("discount-calculator"), t("margin-calculator"), t("percentage-calculator"), t("tip-calculator")],
+    [t("margin-calculator")]: [t("sales-tax-calculator"), t("discount-calculator"), t("percentage-calculator"), t("stock-profit-calculator")],
     [t("word-counter")]: [t("markdown-to-text"), t("final-grade-calculator"), t("gpa-calculator")],
 
     // Science and conversions

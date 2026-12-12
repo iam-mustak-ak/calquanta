@@ -3,6 +3,7 @@
 // computed by that code at build time.
 import { calculateBmr } from "@workspace/health-fitness-engines";
 import { calculateDebtPayoff } from "@workspace/financial-engines";
+import { discount, margin, salesTax } from "@/lib/pricing";
 import type { CalculationMethodData } from "./calculation-methods";
 
 const usd = (n: number) => n.toLocaleString("en-US", { style: "currency", currency: "USD" });
@@ -76,6 +77,88 @@ export const batch3Methods: Record<string, () => CalculationMethodData> = {
                 "APRs are fixed and no new charges are added.",
                 "Interest is charged monthly at APR ÷ 12; card issuers use a daily rate, so their figures differ slightly.",
             ],
+        };
+    },
+    // apps/web/lib/pricing.ts (salesTax)
+    "/tools/sales-tax-calculator": () => {
+        const add = salesTax(250, 8.2, "add");
+        const back = salesTax(add.afterTax, 8.2, "remove");
+        return {
+            title: "How sales tax is calculated",
+            intro: "Sales tax is a percentage of the pre-tax price. To reverse it, divide the tax-inclusive total by one plus the rate.",
+            formulas: [
+                { label: "Add tax", expression: "tax = price × rate ÷ 100;  total = price + tax" },
+                { label: "Remove tax (reverse)", expression: "price = total ÷ (1 + rate ÷ 100);  tax = total − price" },
+                { label: "Rate for a state", expression: "rate = state rate + average local rate (or your exact local rate)" },
+            ],
+            variables: [{ symbol: "rate", meaning: "Combined sales tax rate in percent" }],
+            example: {
+                scenario: "A $250 purchase in Texas at the state rate (6.25%) plus the average local rate (1.95%) = 8.2%.",
+                steps: [
+                    `Tax = $250 × 0.082 = ${usd(add.tax)}.`,
+                    `Total = $250 + ${usd(add.tax)} = ${usd(add.afterTax)}.`,
+                    `Reverse: ${usd(add.afterTax)} ÷ 1.082 = ${usd(back.beforeTax)}.`,
+                ],
+                result: `${usd(add.afterTax)} total, of which ${usd(add.tax)} is tax.`,
+            },
+            notes: [
+                "Amounts are rounded to the cent. Retailers may round per item, so receipts can differ by a cent.",
+                "State and average local rates are from the Tax Foundation as of July 1, 2026; your city's rate may be higher or lower.",
+            ],
+        };
+    },
+    // apps/web/lib/pricing.ts (margin)
+    "/tools/margin-calculator": () => {
+        const r = margin(60, { price: 100 })!;
+        const t = margin(60, { marginPct: 40 })!;
+        return {
+            title: "How margin and markup are calculated",
+            intro: "Margin and markup use the same profit, measured against different bases: margin against the selling price, markup against the cost.",
+            formulas: [
+                { label: "Gross profit", expression: "profit = price − cost" },
+                { label: "Margin", expression: "margin % = profit ÷ price × 100" },
+                { label: "Markup", expression: "markup % = profit ÷ cost × 100" },
+                { label: "Price for a target", expression: "price = cost ÷ (1 − margin ÷ 100)  or  price = cost × (1 + markup ÷ 100)" },
+            ],
+            variables: [{ symbol: "cost", meaning: "What the item costs you, including freight" }],
+            example: {
+                scenario: "An item costs $60 and sells for $100.",
+                steps: [
+                    `Profit = $100 − $60 = ${usd(r.profit)}.`,
+                    `Margin = $40 ÷ $100 = ${num(r.marginPct)}%.`,
+                    `Markup = $40 ÷ $60 = ${num(r.markupPct)}%.`,
+                    `For a 40% margin on a $60 cost: $60 ÷ 0.6 = ${usd(t.price)}.`,
+                ],
+                result: `A ${num(r.marginPct)}% margin is a ${num(r.markupPct)}% markup.`,
+            },
+            notes: ["Gross margin ignores operating costs such as rent, wages and marketing."],
+        };
+    },
+    // apps/web/lib/pricing.ts (discount)
+    "/tools/discount-calculator": () => {
+        const d = discount(100, 20, 10, 0, 8);
+        return {
+            title: "How the discount is calculated",
+            intro: "Each discount is applied in turn: the percent off, then any extra percent off on the reduced price, then any coupon amount. Tax is added to the final price.",
+            formulas: [
+                { label: "Sale price", expression: "sale = price × (1 − d1) × (1 − d2) − coupon" },
+                { label: "Savings", expression: "saved = price − sale;  total % off = saved ÷ price × 100" },
+                { label: "With tax", expression: "total = sale × (1 + tax rate)" },
+            ],
+            variables: [
+                { symbol: "d1, d2", meaning: "First and extra discounts as decimals (25% = 0.25)" },
+            ],
+            example: {
+                scenario: "A $100 item at 20% off, with an extra 10% off at checkout and 8% sales tax.",
+                steps: [
+                    "After 20% off: $100 × 0.8 = $80.00.",
+                    `After the extra 10% off: $80 × 0.9 = ${usd(d.finalPrice)}.`,
+                    `Saved ${usd(d.saved)}, which is ${num(d.totalPercentOff)}% off overall.`,
+                    `With 8% tax: ${usd(d.finalPrice)} × 1.08 = ${usd(d.afterTax ?? 0)}.`,
+                ],
+                result: `You pay ${usd(d.afterTax ?? 0)}; stacked discounts give ${num(d.totalPercentOff)}% off, not 30%.`,
+            },
+            notes: ["Some stores apply coupons before percentage discounts, which changes the result slightly."],
         };
     },
 };

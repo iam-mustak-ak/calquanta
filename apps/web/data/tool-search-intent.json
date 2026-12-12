@@ -849,5 +849,50 @@
     "heading": "Debt Snowball & Avalanche Calculator",
     "question": "Should I pay off my smallest debt or highest-interest debt first?",
     "answer": "Paying the highest APR first (the avalanche) always costs the least interest. Paying the smallest balance first (the snowball) clears accounts sooner and keeps many people motivated. Enter your debts to see the exact difference in months and dollars."
+  },
+  "sales-tax-calculator": {
+    "primaryKeyword": "sales tax calculator",
+    "secondaryKeywords": [
+      "reverse sales tax calculator",
+      "sales tax by state 2026",
+      "how to calculate sales tax",
+      "price before tax calculator",
+      "texas sales tax calculator"
+    ],
+    "title": "Sales Tax Calculator 2026 | Add or Reverse Sales Tax",
+    "description": "Add sales tax to any price or work backward from a total to the price before tax. Uses 2026 state and average local sales tax rates for all 50 states and DC.",
+    "heading": "Sales Tax Calculator",
+    "question": "How much is the sales tax on my purchase?",
+    "answer": "Multiply the price by the tax rate as a decimal and add it on: $100 at 8.25% is $8.25 of tax, $108.25 in total. To find the price before tax, divide the total by (1 + rate): $108.25 ÷ 1.0825 = $100."
+  },
+  "margin-calculator": {
+    "primaryKeyword": "margin calculator",
+    "secondaryKeywords": [
+      "profit margin calculator",
+      "markup calculator",
+      "margin vs markup",
+      "gross margin calculator",
+      "how to calculate profit margin"
+    ],
+    "title": "Profit Margin Calculator | Margin & Markup",
+    "description": "Calculate gross profit margin and markup from cost and selling price, or find the price that hits a target margin. Includes a margin-to-markup conversion table.",
+    "heading": "Profit Margin Calculator",
+    "question": "How do I calculate profit margin?",
+    "answer": "Margin = (price − cost) ÷ price × 100. An item that costs $60 and sells for $100 has a $40 profit, a 40% margin and a 66.67% markup. To hit a target margin, price = cost ÷ (1 − margin)."
+  },
+  "discount-calculator": {
+    "primaryKeyword": "discount calculator",
+    "secondaryKeywords": [
+      "percent off calculator",
+      "sale price calculator",
+      "20 percent off calculator",
+      "double discount calculator",
+      "how to calculate discount"
+    ],
+    "title": "Discount Calculator | Percent Off & Sale Price",
+    "description": "Calculate the sale price and how much you save for any percent off. Stack an extra discount or coupon, add sales tax, and see the true total discount.",
+    "heading": "Discount Calculator",
+    "question": "How much will I pay after the discount?",
+    "answer": "Multiply the price by (1 − discount). For 25% off $80: $80 × 0.75 = $60, a $20 saving. An extra 10% off after 20% off is 28% off in total, not 30%."
   }
 }

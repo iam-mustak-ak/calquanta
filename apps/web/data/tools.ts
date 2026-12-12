@@ -50,6 +50,8 @@ import {
     Palette,
     FileCode2,
     FileText,
+    BadgePercent,
+    Tag,
 } from "lucide-react";
 
 export type ToolDomain =
@@ -120,6 +122,15 @@ const baseToolsData: Tool[] = [
         domain: "Personal Finance",
         category: "Tax",
         href: "/tools/capital-gains-tax-calculator",
+    },
+    {
+        title: "Sales Tax Calculator",
+        description:
+            "Add sales tax to a price or reverse it out of a total, with 2026 state and average local rates for every state.",
+        icon: Receipt,
+        domain: "Personal Finance",
+        category: "Tax",
+        href: "/tools/sales-tax-calculator",
     },
     {
         title: "Hourly to Salary Calculator",
@@ -211,6 +222,15 @@ const baseToolsData: Tool[] = [
         domain: "Personal Finance",
         category: "Stock",
         href: "/tools/stock-profit-calculator",
+    },
+    {
+        title: "Profit Margin Calculator",
+        description:
+            "Calculate gross profit margin and markup from cost and price, or set a price for a target margin or markup.",
+        icon: BadgePercent,
+        domain: "Personal Finance",
+        category: "Analysis",
+        href: "/tools/margin-calculator",
     },
     {
         title: "Emergency Fund Calc",
@@ -403,6 +423,15 @@ const baseToolsData: Tool[] = [
         domain: "Education",
         category: "Math",
         href: "/tools/percentage-calculator",
+    },
+    {
+        title: "Discount Calculator",
+        description:
+            "Find the sale price and savings for any percent off, with stacked discounts, coupons and sales tax.",
+        icon: Tag,
+        domain: "Education",
+        category: "Math",
+        href: "/tools/discount-calculator",
     },
     {
         title: "Word Counter",
