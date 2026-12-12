@@ -939,5 +939,35 @@
     "heading": "Standard Deviation Calculator",
     "question": "How do I calculate standard deviation?",
     "answer": "Find the mean, square each value's distance from it, add the squares, divide by n − 1 for a sample (or N for a population), then take the square root. For 2, 4, 4, 4, 5, 5, 7, 9 the population standard deviation is √(32 ÷ 8) = 2."
+  },
+  "grade-calculator": {
+    "primaryKeyword": "grade calculator",
+    "secondaryKeywords": [
+      "weighted grade calculator",
+      "class grade calculator",
+      "grade percentage calculator",
+      "points grade calculator",
+      "what is my grade"
+    ],
+    "title": "Grade Calculator | Weighted & Points Class Grade",
+    "description": "Calculate your current grade in a class from weighted categories or total points. Get your percentage, letter grade and GPA points instantly.",
+    "heading": "Grade Calculator",
+    "question": "How do I calculate my weighted grade?",
+    "answer": "Multiply each category grade by its weight, add the results and divide by the total weight. Homework 90% (20%), quizzes 80% (30%) and exams 70% (50%) give (1,800 + 2,400 + 3,500) ÷ 100 = 77%."
+  },
+  "military-time-converter": {
+    "primaryKeyword": "military time converter",
+    "secondaryKeywords": [
+      "military time chart",
+      "24 hour time converter",
+      "military time to standard time",
+      "what time is 1700",
+      "convert to military time"
+    ],
+    "title": "Military Time Converter | 24-Hour to AM/PM & Chart",
+    "description": "Convert military time to standard 12-hour time and back instantly. Includes a full military time chart and how to say each time.",
+    "heading": "Military Time Converter",
+    "question": "How do I convert military time to standard time?",
+    "answer": "For 1300 to 2359, subtract 12 from the hour and add PM: 1730 is 5:30 PM. For 0100 to 1159, drop the leading zero and add AM. 0000 is midnight and 1200 is noon."
   }
 }

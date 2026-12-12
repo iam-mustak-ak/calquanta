@@ -60,6 +60,7 @@ const L = {
   affordability: lib("affordability"),
   color: lib("color"),
   dates: lib("date-utils"),
+  grades: lib("grades"),
   holidays: lib("holidays"),
   loan: lib("loan"),
   markdown: lib("markdown"),
@@ -242,6 +243,16 @@ same("toMixed -7/4", () => L.math.toMixed({ n: -7, d: 4 }), "-1 3/4");
 // Statistics: classic data set 2,4,4,4,5,5,7,9 has mean 5, population SD 2, sample SD √(32/7).
 same("describe 2,4,4,4,5,5,7,9", () => { const s = L.math.describe(L.math.parseNumbers("2, 4 4\n4;5,5,7,9")); return [s.count, s.mean, s.median, s.modes, s.range, s.populationSd, Number(s.sampleSd.toFixed(6))]; }, [8, 5, 4.5, [4], 7, 2, 2.13809]);
 same("parseNumbers rejects text", () => L.math.parseNumbers("1, 2, x"), null);
+
+// Grades: weighted average Σ(g×w)/Σw, points average, letter scale; military time conversions.
+same("weighted 90×20 + 80×30 + 70×50", () => L.grades.weightedAverage([{ grade: 90, weight: 20 }, { grade: 80, weight: 30 }, { grade: 70, weight: 50 }]).average, 77);
+same("weighted with 50% graded", () => L.grades.weightedAverage([{ grade: 92, weight: 20 }, { grade: 84, weight: 30 }]).average, 87.2);
+near("points 45/50 + 80/100", () => L.grades.pointsAverage([{ earned: 45, possible: 50 }, { earned: 80, possible: 100 }]).average, 83.3333, 0.0001);
+same("letters 93, 89.9, 59", () => [93, 89.9, 59].map((p) => L.grades.letterGrade(p).letter), ["A", "B+", "F"]);
+same("24h → 12h", () => ["0000", "0730", "1200", "1730", "2359", "2400"].map((s) => L.grades.format12(L.grades.parse24(s))), ["12:00 AM", "7:30 AM", "12:00 PM", "5:30 PM", "11:59 PM", "12:00 AM"]);
+same("12h → 24h", () => ["12:15 am", "5 PM", "11:59 p.m.", "12:00 PM"].map((s) => L.grades.format24(L.grades.parse12(s))), ["0015", "1700", "2359", "1200"]);
+same("spoken", () => ["0730", "1700", "0000", "2145", "0905"].map((s) => L.grades.spoken24(L.grades.parse24(s))), ["zero seven thirty hours", "seventeen hundred hours", "zero hundred hours", "twenty-one forty-five hours", "zero nine zero five hours"]);
+same("invalid times", () => [L.grades.parse24("2460"), L.grades.parse12("13:00 pm"), L.grades.parse24("abc")], [null, null, null]);
 
 const failures = [];
 for (const check of known) {

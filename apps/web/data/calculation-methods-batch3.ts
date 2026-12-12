@@ -5,6 +5,7 @@ import { calculateBmr } from "@workspace/health-fitness-engines";
 import { calculateCd, calculateDebtPayoff } from "@workspace/financial-engines";
 import { discount, margin, salesTax } from "@/lib/pricing";
 import { describe, formatFraction, fractionOp, toMixed } from "@/lib/math-tools";
+import { format12, format24, letterGrade, parse24, weightedAverage } from "@/lib/grades";
 import type { CalculationMethodData } from "./calculation-methods";
 
 const usd = (n: number) => n.toLocaleString("en-US", { style: "currency", currency: "USD" });
@@ -234,6 +235,50 @@ export const batch3Methods: Record<string, () => CalculationMethodData> = {
                 result: `σ = ${num(s.populationSd)} (population) and s ≈ ${num(s.sampleSd ?? 0, 4)} (sample).`,
             },
             notes: ["The sample formula needs at least 2 values.", "Median is the middle value of the sorted data (the average of the two middle values for an even count)."],
+        };
+    },
+    // apps/web/lib/grades.ts (weightedAverage, pointsAverage, letterGrade)
+    "/tools/grade-calculator": () => {
+        const items = [{ grade: 92, weight: 20 }, { grade: 85, weight: 15 }, { grade: 78, weight: 25 }, { grade: 88, weight: 15 }];
+        const w = weightedAverage(items)!;
+        const l = letterGrade(w.average);
+        return {
+            title: "How your grade is calculated",
+            intro: "In weighted mode each category counts in proportion to its weight, divided by the weight graded so far, so the result is your grade right now. In points mode every point counts equally.",
+            formulas: [
+                { label: "Weighted grade", expression: "grade = Σ(category grade × weight) ÷ Σ(weight)" },
+                { label: "Points grade", expression: "grade = Σ(points earned) ÷ Σ(points possible) × 100" },
+                { label: "Letter grade", expression: "A 93+, A− 90+, B+ 87+, B 83+, B− 80+, C+ 77+, C 73+, C− 70+, D+ 67+, D 63+, D− 60+, F below 60" },
+            ],
+            variables: [{ symbol: "weight", meaning: "Share of the course grade from the syllabus, in percent" }],
+            example: {
+                scenario: "Homework 92% (20%), quizzes 85% (15%), midterm 78% (25%), project 88% (15%); 75% of the course graded.",
+                steps: [
+                    "Weighted points = 92 × 20 + 85 × 15 + 78 × 25 + 88 × 15 = 1,840 + 1,275 + 1,950 + 1,320 = 6,385.",
+                    `Divide by the weight graded: 6,385 ÷ ${num(w.totalWeight)} = ${num(w.average, 2)}%.`,
+                ],
+                result: `Current grade ${num(w.average, 2)}%, a ${l.letter} (${l.gpa.toFixed(1)} GPA points).`,
+            },
+            notes: ["Letter cutoffs and rounding vary by school; check your syllabus.", "Extra credit can be entered as a grade above 100%."],
+        };
+    },
+    // apps/web/lib/grades.ts (parse24, parse12, format12, format24)
+    "/tools/military-time-converter": () => {
+        const t = parse24("2145")!;
+        return {
+            title: "How military time is converted",
+            intro: "Military time counts hours from 00 to 23 after midnight and writes them as four digits with no colon. Converting only changes the hour; minutes stay the same.",
+            formulas: [
+                { label: "Military → standard", expression: "hour 0 → 12 AM;  1–11 → AM;  12 → 12 PM;  13–23 → hour − 12, PM" },
+                { label: "Standard → military", expression: "12 AM → 00;  1–11 AM → same hour;  12 PM → 12;  1–11 PM → hour + 12" },
+            ],
+            variables: [{ symbol: "HHMM", meaning: "Two-digit hour (00–23) followed by two-digit minutes (00–59)" }],
+            example: {
+                scenario: "Convert 2145 to standard time.",
+                steps: ["Hour 21 is after 12, so it is PM.", "21 − 12 = 9; the minutes stay 45."],
+                result: `2145 = ${format12(t)}, and ${format12(t)} = ${format24(t)}.`,
+            },
+            notes: ["2400 is accepted and read as midnight (0000).", "Seconds are not used."],
         };
     },
 };

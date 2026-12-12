@@ -427,6 +427,15 @@ const baseToolsData: Tool[] = [
         href: "/tools/final-grade-calculator",
     },
     {
+        title: "Grade Calculator",
+        description:
+            "Calculate your current class grade from weighted categories or total points, with letter grade and GPA points.",
+        icon: ClipboardCheck,
+        domain: "Education",
+        category: "Education",
+        href: "/tools/grade-calculator",
+    },
+    {
         title: "Percentage Calculator",
         description:
             "Percent of a number, percentage change, percentage difference and reverse percentages in one place.",
@@ -517,6 +526,15 @@ const baseToolsData: Tool[] = [
         domain: "Date & Time",
         category: "Time",
         href: "/tools/time-calculator",
+    },
+    {
+        title: "Military Time Converter",
+        description:
+            "Convert military (24-hour) time to standard AM/PM time and back, with a full military time chart.",
+        icon: Clock,
+        domain: "Date & Time",
+        category: "Time",
+        href: "/tools/military-time-converter",
     },
     {
         title: "Hours Calculator",

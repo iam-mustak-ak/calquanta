@@ -12,7 +12,8 @@ export const RELATED_TOOLS: Record<string, string[]> = {
     [t("days-until-calculator")]: [t("date-calculator"), t("date-duration-calculator"), t("business-days-calculator"), t("age-calculator"), t("pregnancy-due-date-calculator"), t("day-of-week-calculator")],
     [t("age-calculator")]: [t("days-until-calculator"), t("day-of-week-calculator"), t("date-duration-calculator"), t("date-calculator")],
     [t("day-of-week-calculator")]: [t("days-until-calculator"), t("date-calculator"), t("age-calculator")],
-    [t("time-calculator")]: [t("hours-calculator"), t("hourly-to-salary-calculator"), t("date-duration-calculator"), t("unix-timestamp-converter")],
+    [t("time-calculator")]: [t("military-time-converter"), t("hours-calculator"), t("hourly-to-salary-calculator"), t("date-duration-calculator"), t("unix-timestamp-converter")],
+    [t("military-time-converter")]: [t("time-calculator"), t("unix-timestamp-converter"), t("hours-calculator"), t("age-calculator")],
     [t("hours-calculator")]: [t("hourly-to-salary-calculator"), t("salary-calculator"), t("time-calculator"), t("business-days-calculator")],
 
     // Pay and personal finance
@@ -52,8 +53,9 @@ export const RELATED_TOOLS: Record<string, string[]> = {
     [t("ovulation-calculator")]: [t("pregnancy-due-date-calculator"), t("days-until-calculator"), t("date-calculator")],
 
     // Education and math
-    [t("gpa-calculator")]: [t("final-grade-calculator"), t("percentage-calculator"), t("word-counter")],
-    [t("final-grade-calculator")]: [t("gpa-calculator"), t("percentage-calculator"), t("word-counter"), t("days-until-calculator")],
+    [t("gpa-calculator")]: [t("grade-calculator"), t("final-grade-calculator"), t("percentage-calculator"), t("word-counter")],
+    [t("final-grade-calculator")]: [t("grade-calculator"), t("gpa-calculator"), t("percentage-calculator"), t("word-counter"), t("days-until-calculator")],
+    [t("grade-calculator")]: [t("final-grade-calculator"), t("gpa-calculator"), t("percentage-calculator"), t("standard-deviation-calculator")],
     [t("percentage-calculator")]: [t("fraction-calculator"), t("discount-calculator"), t("margin-calculator"), t("tip-calculator"), t("final-grade-calculator"), t("unit-converter"), t("compound-interest-calculator")],
     [t("standard-deviation-calculator")]: [t("percentage-calculator"), t("fraction-calculator"), t("gpa-calculator"), t("final-grade-calculator")],
     [t("fraction-calculator")]: [t("percentage-calculator"), t("standard-deviation-calculator"), t("unit-converter"), t("discount-calculator")],
