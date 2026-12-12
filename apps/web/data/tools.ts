@@ -196,6 +196,15 @@ const baseToolsData: Tool[] = [
         href: "/tools/compound-interest-calculator",
     },
     {
+        title: "CD Calculator",
+        description:
+            "Calculate CD interest and balance at maturity from deposit, APY and term, with interest after tax.",
+        icon: PiggyBank,
+        domain: "Personal Finance",
+        category: "Growth",
+        href: "/tools/cd-calculator",
+    },
+    {
         title: "401k Retirement Planner",
         description:
             "Project your retirement nest egg based on current contributions and market returns.",

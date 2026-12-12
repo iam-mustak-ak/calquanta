@@ -894,5 +894,20 @@
     "heading": "Discount Calculator",
     "question": "How much will I pay after the discount?",
     "answer": "Multiply the price by (1 − discount). For 25% off $80: $80 × 0.75 = $60, a $20 saving. An extra 10% off after 20% off is 28% off in total, not 30%."
+  },
+  "cd-calculator": {
+    "primaryKeyword": "cd calculator",
+    "secondaryKeywords": [
+      "cd interest calculator",
+      "certificate of deposit calculator",
+      "apy calculator",
+      "cd rates calculator",
+      "how much will my cd earn"
+    ],
+    "title": "CD Calculator | CD Interest & APY Calculator",
+    "description": "Calculate how much a certificate of deposit will earn. Enter your deposit, APY or interest rate and term to see your balance at maturity, total interest and interest after tax.",
+    "heading": "CD Calculator",
+    "question": "How much interest will my CD earn?",
+    "answer": "Multiply your deposit by (1 + APY) raised to the number of years. $10,000 in a 12-month CD at 4.5% APY grows to $10,450, earning $450 before tax."
   }
 }

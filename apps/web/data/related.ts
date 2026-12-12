@@ -29,7 +29,8 @@ export const RELATED_TOOLS: Record<string, string[]> = {
     [t("credit-card-payoff-calculator")]: [t("debt-payoff-calculator"), t("personal-loan-calculator"), t("emergency-fund-calculator"), t("amortization-schedule")],
     [t("debt-payoff-calculator")]: [t("credit-card-payoff-calculator"), t("personal-loan-calculator"), t("emergency-fund-calculator"), t("amortization-schedule")],
     [t("stock-profit-calculator")]: [t("capital-gains-tax-calculator"), t("percentage-calculator"), t("compound-interest-calculator"), t("inflation-calculator")],
-    [t("compound-interest-calculator")]: [t("percentage-calculator"), t("roth-ira-calculator"), t("401k-retirement-calculator"), t("inflation-calculator")],
+    [t("compound-interest-calculator")]: [t("cd-calculator"), t("percentage-calculator"), t("roth-ira-calculator"), t("401k-retirement-calculator"), t("inflation-calculator")],
+    [t("cd-calculator")]: [t("compound-interest-calculator"), t("inflation-calculator"), t("emergency-fund-calculator"), t("roth-ira-calculator")],
     [t("inflation-calculator")]: [t("percentage-calculator"), t("compound-interest-calculator"), t("salary-calculator")],
     [t("student-loan-calculator")]: [t("student-loan-repayment-calculator"), t("personal-loan-calculator"), t("final-grade-calculator")],
     [t("student-loan-repayment-calculator")]: [t("student-loan-calculator"), t("personal-loan-calculator"), t("credit-card-payoff-calculator")],
@@ -37,7 +38,7 @@ export const RELATED_TOOLS: Record<string, string[]> = {
     [t("roth-ira-calculator")]: [t("401k-retirement-calculator"), t("compound-interest-calculator"), t("stock-profit-calculator"), t("finance-calculator")],
     [t("finance-calculator")]: [t("compound-interest-calculator"), t("amortization-schedule"), t("personal-loan-calculator")],
     [t("estate-tax-calculator")]: [t("401k-retirement-calculator"), t("roth-ira-calculator"), t("inflation-calculator")],
-    [t("emergency-fund-calculator")]: [t("debt-payoff-calculator"), t("salary-calculator"), t("credit-card-payoff-calculator"), t("home-affordability-calculator")],
+    [t("emergency-fund-calculator")]: [t("cd-calculator"), t("debt-payoff-calculator"), t("salary-calculator"), t("credit-card-payoff-calculator"), t("home-affordability-calculator")],
 
     // Health
     [t("bmi-calculator")]: [t("ideal-weight-calculator"), t("calorie-calculator"), t("body-fat-calculator"), t("pace-calculator")],

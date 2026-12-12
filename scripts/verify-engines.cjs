@@ -224,6 +224,13 @@ same("price from 50% markup on cost 60", () => L.pricing.margin(60, { markupPct:
 same("discount 20% then extra 10% off $100", () => { const d = L.pricing.discount(100, 20, 10); return [d.finalPrice, d.saved, d.totalPercentOff]; }, [72, 28, 28]);
 same("sales tax table: 51 jurisdictions, CA 7.25", () => [L.pricing.STATE_SALES_TAX.length, L.pricing.STATE_SALES_TAX.find((s) => s.name === "California").state], [51, 7.25]);
 
+// CD: balance = P(1 + APY)^(months/12); APY = (1 + APR/n)^n − 1
+same("cd $10,000 at 4.5% APY, 12 months", () => { const r = F.calculateCd({ deposit: 10000, rate: 4.5, termMonths: 12 }); return [r.finalBalance, r.interest]; }, [10450, 450]);
+same("cd $10,000 at 4% APY, 5 years", () => F.calculateCd({ deposit: 10000, rate: 4, termMonths: 60 }).finalBalance, 12166.53);
+same("cd 6 months at 5% APY", () => F.calculateCd({ deposit: 5000, rate: 5, termMonths: 6 }).interest, 123.48);
+near("APR 4.4% daily → APY", () => F.aprToApy(4.4, "daily"), 4.498, 0.0005);
+same("cd after 24% tax", () => F.calculateCd({ deposit: 10000, rate: 4.5, termMonths: 12, taxRate: 24 }).afterTaxInterest, 342);
+
 const failures = [];
 for (const check of known) {
   try {

@@ -1,6 +1,7 @@
 export * from "./amortization-calculator";
 export * from "./auto-loan-calculator";
 export * from "./capital-gains-tax-calculator";
+export * from "./cd-calculator";
 export * from "./compound-interest-calculator";
 export * from "./credit-card-payoff-calculator";
 export * from "./debt-payoff-calculator";

@@ -2,7 +2,7 @@
 // transcribed from the code each calculator runs (source cited per entry), worked examples
 // computed by that code at build time.
 import { calculateBmr } from "@workspace/health-fitness-engines";
-import { calculateDebtPayoff } from "@workspace/financial-engines";
+import { calculateCd, calculateDebtPayoff } from "@workspace/financial-engines";
 import { discount, margin, salesTax } from "@/lib/pricing";
 import type { CalculationMethodData } from "./calculation-methods";
 
@@ -159,6 +159,33 @@ export const batch3Methods: Record<string, () => CalculationMethodData> = {
                 result: `You pay ${usd(d.afterTax ?? 0)}; stacked discounts give ${num(d.totalPercentOff)}% off, not 30%.`,
             },
             notes: ["Some stores apply coupons before percentage discounts, which changes the result slightly."],
+        };
+    },
+    // packages/financial-engines/src/cd-calculator.ts
+    "/tools/cd-calculator": () => {
+        const r = calculateCd({ deposit: 10000, rate: 4.25, termMonths: 24, taxRate: 22 });
+        return {
+            title: "How CD interest is calculated",
+            intro: "Banks quote APY, which already includes compounding, so the calculator grows your deposit by the APY for each year of the term (and a fraction of a year for partial terms). If you enter an interest rate instead, it is converted to APY first.",
+            formulas: [
+                { label: "Balance at maturity", expression: "balance = deposit × (1 + APY ÷ 100)^(months ÷ 12)" },
+                { label: "Rate to APY", expression: "APY = (1 + rate ÷ n)^n − 1,  n = 365 daily, 12 monthly, 4 quarterly, 1 annually" },
+                { label: "After-tax interest", expression: "after-tax = interest × (1 − tax rate ÷ 100)" },
+            ],
+            variables: [{ symbol: "APY", meaning: "Annual percentage yield, the effective yearly return including compounding" }],
+            example: {
+                scenario: "$10,000 in a 2-year CD at 4.25% APY, in the 22% tax bracket.",
+                steps: [
+                    `Balance = $10,000 × 1.0425² = ${usd(r.finalBalance)}.`,
+                    `Interest = ${usd(r.finalBalance)} − $10,000 = ${usd(r.interest)}.`,
+                    `Tax at 22% = ${usd(r.tax)}, leaving ${usd(r.afterTaxInterest)}.`,
+                ],
+                result: `The CD matures at ${usd(r.finalBalance)}, earning ${usd(r.interest)} (${usd(r.afterTaxInterest)} after tax).`,
+            },
+            notes: [
+                "Assumes interest is left in the CD until maturity and there is no early withdrawal penalty.",
+                "Tax uses one flat rate for the whole interest; in reality it is due each year as interest is credited.",
+            ],
         };
     },
 };
