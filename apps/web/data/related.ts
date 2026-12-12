@@ -18,7 +18,8 @@ export const RELATED_TOOLS: Record<string, string[]> = {
     // Pay and personal finance
     [t("tip-calculator")]: [t("percentage-calculator"), t("salary-calculator"), t("hourly-to-salary-calculator")],
     [t("salary-calculator")]: [t("income-tax-calculator"), t("hourly-to-salary-calculator"), t("hours-calculator"), t("home-affordability-calculator"), t("emergency-fund-calculator")],
-    [t("income-tax-calculator")]: [t("salary-calculator"), t("401k-retirement-calculator"), t("hourly-to-salary-calculator"), t("roth-ira-calculator")],
+    [t("capital-gains-tax-calculator")]: [t("income-tax-calculator"), t("stock-profit-calculator"), t("roth-ira-calculator"), t("home-affordability-calculator")],
+    [t("income-tax-calculator")]: [t("salary-calculator"), t("capital-gains-tax-calculator"), t("401k-retirement-calculator"), t("hourly-to-salary-calculator"), t("roth-ira-calculator")],
     [t("hourly-to-salary-calculator")]: [t("salary-calculator"), t("hours-calculator"), t("percentage-calculator")],
     [t("mortgage-calculator")]: [t("home-affordability-calculator"), t("amortization-schedule"), t("personal-loan-calculator"), t("emergency-fund-calculator")],
     [t("home-affordability-calculator")]: [t("mortgage-calculator"), t("amortization-schedule"), t("salary-calculator"), t("emergency-fund-calculator")],
@@ -26,7 +27,7 @@ export const RELATED_TOOLS: Record<string, string[]> = {
     [t("auto-loan-estimator")]: [t("personal-loan-calculator"), t("amortization-schedule"), t("credit-card-payoff-calculator")],
     [t("personal-loan-calculator")]: [t("credit-card-payoff-calculator"), t("amortization-schedule"), t("auto-loan-estimator"), t("mortgage-calculator")],
     [t("credit-card-payoff-calculator")]: [t("personal-loan-calculator"), t("emergency-fund-calculator"), t("amortization-schedule")],
-    [t("stock-profit-calculator")]: [t("percentage-calculator"), t("compound-interest-calculator"), t("inflation-calculator")],
+    [t("stock-profit-calculator")]: [t("capital-gains-tax-calculator"), t("percentage-calculator"), t("compound-interest-calculator"), t("inflation-calculator")],
     [t("compound-interest-calculator")]: [t("percentage-calculator"), t("roth-ira-calculator"), t("401k-retirement-calculator"), t("inflation-calculator")],
     [t("inflation-calculator")]: [t("percentage-calculator"), t("compound-interest-calculator"), t("salary-calculator")],
     [t("student-loan-calculator")]: [t("student-loan-repayment-calculator"), t("personal-loan-calculator"), t("final-grade-calculator")],

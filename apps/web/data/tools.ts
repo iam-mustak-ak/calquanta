@@ -113,6 +113,15 @@ const baseToolsData: Tool[] = [
         href: "/tools/income-tax-calculator",
     },
     {
+        title: "Capital Gains Tax Calculator",
+        description:
+            "Estimate tax on selling stocks, crypto or property with 2026 and 2027 long-term and short-term rates.",
+        icon: TrendingUp,
+        domain: "Personal Finance",
+        category: "Tax",
+        href: "/tools/capital-gains-tax-calculator",
+    },
+    {
         title: "Hourly to Salary Calculator",
         description:
             "Convert hourly pay to annual salary and back, with daily, weekly, biweekly and monthly amounts.",

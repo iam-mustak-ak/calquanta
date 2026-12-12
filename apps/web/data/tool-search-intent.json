@@ -28,6 +28,21 @@
     "question": "How much federal income tax will I owe?",
     "answer": "Subtract pre-tax deductions and the standard deduction from your income, then apply each IRS bracket rate to the income inside it. A single filer earning $85,000 in 2027 has $68,400 of taxable income and owes about $9,590, an effective rate of about 11.3%."
   },
+  "capital-gains-tax-calculator": {
+    "primaryKeyword": "capital gains tax calculator",
+    "secondaryKeywords": [
+      "long term capital gains tax rate 2026",
+      "short term capital gains tax",
+      "capital gains tax on home sale",
+      "crypto capital gains tax calculator",
+      "stock capital gains calculator"
+    ],
+    "title": "Capital Gains Tax Calculator 2026 | Stocks, Crypto & Home",
+    "description": "Estimate capital gains tax on stocks, crypto or real estate with 2026 and 2027 IRS rates. See your 0%, 15% or 20% rate, NIIT, home sale exclusion and profit after tax.",
+    "heading": "Capital Gains Tax Calculator",
+    "question": "How much tax will I pay on my capital gain?",
+    "answer": "Long-term gains on assets held over a year are taxed at 0%, 15% or 20% depending on your taxable income; short-term gains are taxed at ordinary rates up to 37%. A single filer in 2026 with $50,000 of other taxable income pays 15% on a $20,000 long-term gain, which is $3,000."
+  },
   "mortgage-calculator": {
     "primaryKeyword": "mortgage calculator with taxes and insurance",
     "secondaryKeywords": [

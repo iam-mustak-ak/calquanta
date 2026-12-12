@@ -5,6 +5,7 @@
 import { countBusinessDays, calculateTimeDifference, parseClockTime, shiftDate } from "@workspace/date-time-engines";
 import {
     calculate401k,
+    calculateCapitalGainsTax,
     calculateEstateTax,
     calculateFV,
     calculateIncomeTax,
@@ -30,6 +31,42 @@ const mmss = (seconds: number) => `${Math.floor(seconds / 60)}:${String(Math.rou
 const HEALTH_NOTE = "This is a general estimate, not a diagnosis or medical advice. Discuss your results with a qualified healthcare professional before acting on them.";
 
 export const batch2Methods: Record<string, () => CalculationMethodData> = {
+    // packages/financial-engines/src/capital-gains-tax-calculator.ts
+    "/tools/capital-gains-tax-calculator": () => {
+        const r = calculateCapitalGainsTax({ taxYear: 2026, filingStatus: "married_filing_jointly", costBasis: 40000, salePrice: 100000, longTerm: true, otherIncome: 110000 });
+        const ordinaryTaxable = 110000 - 32200;
+        return {
+            title: "How capital gains tax is calculated",
+            intro: "The calculator works out your gain, then follows the IRS Qualified Dividends and Capital Gain Tax Worksheet: long-term gains sit on top of your other taxable income and each part is taxed at the rate for the range it falls in. Short-term gains are simply added to ordinary income.",
+            formulas: [
+                { label: "Capital gain", expression: "gain = sale price − selling costs − cost basis (− home exclusion)" },
+                { label: "Long-term gain at 0%", expression: "at0 = min(gain, max(0, 0% limit − other taxable income))" },
+                { label: "Long-term gain at 15% and 20%", expression: "at15 = min(gain − at0, max(0, 15% limit − other taxable income − at0));  at20 = the rest" },
+                { label: "Net investment income tax", expression: "NIIT = 3.8% × min(gain, MAGI − $200,000 / $250,000 joint / $125,000 separate)" },
+                { label: "Tax on the gain", expression: "tax with the sale − tax without the sale + NIIT + state rate × taxable gain" },
+            ],
+            variables: [
+                { symbol: "other taxable income", meaning: "Other income minus pre-tax deductions and the standard deduction" },
+                { symbol: "0% / 15% limit", meaning: "IRS maximum zero-rate and 15%-rate amounts for the year and filing status" },
+            ],
+            example: {
+                scenario: "Married couple filing jointly in 2026: $110,000 of wages and a $60,000 long-term gain on stock bought for $40,000 and sold for $100,000.",
+                steps: [
+                    `Other taxable income = $110,000 − $32,200 standard deduction = ${usd(ordinaryTaxable)}.`,
+                    `0% applies up to $98,900 of taxable income, so ${usd(r.taxedAt0)} of the gain is taxed at 0%.`,
+                    `The remaining ${usd(r.taxedAt15)} is under the $613,700 limit, so it is taxed at 15% = ${usd(r.federalTax)}.`,
+                    `MAGI of $170,000 is below $250,000, so NIIT = ${usd(r.niit)}.`,
+                ],
+                result: `Federal tax on the $60,000 gain ≈ ${usd(r.totalTax)}, an effective rate of ${num(r.effectiveRate, 1)}%.`,
+            },
+            notes: [
+                "Assumes the standard deduction and that this is your only capital gain or loss for the year.",
+                "Unrecaptured section 1250 gain (25%), collectibles (28%), qualified small business stock and AMT are not modeled.",
+                "Thresholds come from IRS Rev. Proc. 2025-32 (2026) and Rev. Proc. 2026-35 (2027).",
+            ],
+        };
+    },
+
     // packages/financial-engines/src/income-tax-calculator.ts
     "/tools/income-tax-calculator": () => {
         const r = calculateIncomeTax({ taxYear: 2027, filingStatus: "single", grossIncome: 85000 });
